@@ -1,50 +1,145 @@
 'use client';
-import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
-import type { ButtonProps, SwitchProps, TextFieldProps } from 'react-aria-components';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  type ComponentType,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
+import { UNSAFE_PortalProvider } from 'react-aria';
+import type { ComponentName, ComponentPropsMap } from './contract';
 
-/** Props each component accepts. Themes implement these; apps pass them. */
-export type ButtonOwnProps = Omit<ButtonProps, 'className' | 'style'> & {
-  variant?: 'primary' | 'secondary' | 'ghost';
-};
-export type SwitchOwnProps = Omit<SwitchProps, 'className' | 'style' | 'children'> & { children?: ReactNode };
-export type TextFieldOwnProps = Omit<TextFieldProps, 'className' | 'style' | 'children'> & {
-  label: string;
-  description?: string;
-  placeholder?: string;
-};
+export type ThemeComponents = { [K in ComponentName]: ComponentType<ComponentPropsMap[K]> };
 
-/** Every component a theme must provide. Add a key here to add a component everywhere. */
-export interface ThemeComponents {
-  Button: ComponentType<ButtonOwnProps>;
-  Switch: ComponentType<SwitchOwnProps>;
-  TextField: ComponentType<TextFieldOwnProps>;
-}
+/** Icons every theme ships, drawn in its own style. Apps can use them too. */
+export const iconNames = [
+  'add', 'close', 'check', 'chevronDown', 'chevronUp', 'chevronStart', 'chevronEnd',
+  'search', 'calendar', 'clock', 'menu', 'more', 'settings', 'home', 'person', 'heart',
+  'star', 'share', 'trash', 'edit', 'info', 'warning', 'error', 'success', 'mail',
+  'folder', 'file', 'bell', 'bold', 'italic', 'underline', 'copy', 'download', 'filter',
+] as const;
+export type IconName = (typeof iconNames)[number];
 
 export interface Theme {
-  /** Unique id, also used as the data-theme attribute. */
+  /** Unique id. Written to `data-ss-theme` on the root, which scopes the theme's CSS. */
   id: string;
   name: string;
-  components: ThemeComponents;
+  /**
+   * Implemented components. Partial while a theme is being built: missing ones
+   * render a visible placeholder instead of crashing.
+   */
+  components: Partial<ThemeComponents>;
+  icons: Partial<Record<IconName, ComponentType<{ size?: number }>>>;
+  /** Accent used when the app does not pass one. */
+  defaultAccent: string;
+  /**
+   * Optional wrapper rendered inside the themed root, around both the app and
+   * the portal host. Use it for computed CSS variables (e.g. a Material scheme
+   * from the accent) or shared SVG filter defs (e.g. Liquid Glass refraction).
+   */
+  Root?: ComponentType<{ children: ReactNode; options: Required<ThemeOptions> }>;
 }
+
+export interface ThemeOptions {
+  /** 'system' follows prefers-color-scheme. */
+  colorScheme?: 'light' | 'dark' | 'system';
+  /** Any CSS color. Themes derive their palette from it (Material: tonal palette from a seed). */
+  accent?: string;
+  /** Apple: 'frosted' (iOS 7-18 material) or 'liquid' (iOS 26 Liquid Glass). Others ignore it. */
+  glass?: 'frosted' | 'liquid';
+  /** Apple: control metrics. 'auto' = iOS on touch screens, macOS with a mouse. */
+  platform?: 'auto' | 'ios' | 'macos';
+  /** Material: 'expressive' (M3 Expressive, default) or 'baseline'. */
+  expressiveness?: 'baseline' | 'expressive';
+}
+
+interface ThemeContextValue {
+  theme: Theme;
+  options: Required<ThemeOptions>;
+}
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function defineTheme(theme: Theme): Theme {
   return theme;
 }
 
-const ThemeContext = createContext<Theme | null>(null);
-
-export function ThemeProvider({ theme, children }: { theme: Theme; children: ReactNode }) {
+/**
+ * Root of a themed subtree. Renders a <div> carrying the theme's data
+ * attributes, and a portal host inside it so popovers and modals stay in
+ * the themed subtree (and inherit its CSS variables).
+ */
+export function ThemeProvider({
+  theme,
+  children,
+  colorScheme = 'system',
+  accent,
+  glass = 'frosted',
+  platform = 'auto',
+  expressiveness = 'expressive',
+  style,
+}: ThemeOptions & { theme: Theme; children: ReactNode; style?: CSSProperties }) {
+  const portalRef = useRef<HTMLDivElement>(null);
+  const getContainer = useCallback(() => portalRef.current, []);
+  const value = useMemo<ThemeContextValue>(
+    () => ({
+      theme,
+      options: { colorScheme, accent: accent ?? theme.defaultAccent, glass, platform, expressiveness },
+    }),
+    [theme, colorScheme, accent, glass, platform, expressiveness],
+  );
+  const attrs = useThemeRootAttributes(value);
   return (
-    <ThemeContext.Provider value={theme}>
-      <div data-theme={theme.id} className="contents">
-        {children}
-      </div>
+    <ThemeContext.Provider value={value}>
+      <UNSAFE_PortalProvider getContainer={getContainer}>
+        <div {...attrs} style={{ ...attrs.style, ...style }}>
+          <RootWrap theme={theme} options={value.options}>
+            {children}
+            <div ref={portalRef} data-ss-portal="" />
+          </RootWrap>
+        </div>
+      </UNSAFE_PortalProvider>
     </ThemeContext.Provider>
   );
 }
 
+function RootWrap({ theme, options, children }: { theme: Theme; options: Required<ThemeOptions>; children: ReactNode }) {
+  const R = theme.Root;
+  return R ? <R options={options}>{children}</R> : <>{children}</>;
+}
+
+function useThemeRootAttributes({ theme, options }: ThemeContextValue) {
+  return {
+    'data-ss-theme': theme.id,
+    'data-ss-scheme': options.colorScheme,
+    'data-ss-glass': options.glass,
+    'data-ss-platform': options.platform,
+    'data-ss-expressiveness': options.expressiveness,
+    // Themes read --ss-accent; Material derives a full scheme from it in JS too.
+    style: { '--ss-accent': options.accent, colorScheme: options.colorScheme === 'system' ? 'light dark' : options.colorScheme } as CSSProperties,
+  };
+}
+
+export function useThemeContext(): ThemeContextValue {
+  const v = useContext(ThemeContext);
+  if (!v) throw new Error('Shapeshift components must be inside <ThemeProvider theme={...}>.');
+  return v;
+}
+
 export function useTheme(): Theme {
-  const t = useContext(ThemeContext);
-  if (!t) throw new Error('Wrap your app in <ThemeProvider theme={...}>.');
-  return t;
+  return useThemeContext().theme;
+}
+
+export function useThemeOptions(): Required<ThemeOptions> {
+  return useThemeContext().options;
+}
+
+/** A theme icon by name, in the active theme's style. */
+export function Icon({ name, size }: { name: IconName; size?: number }) {
+  const C = useTheme().icons[name];
+  if (!C) return <span aria-hidden style={{ display: 'inline-block', width: size ?? 20, height: size ?? 20 }} />;
+  return <C size={size} />;
 }

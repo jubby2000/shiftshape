@@ -1,4 +1,7 @@
 import './globals.css';
+import '@shapeshift/theme-material/styles.css';
+import '@shapeshift/theme-glass/styles.css';
+import '@shapeshift/theme-brutal/styles.css';
 
 export const metadata = { title: 'Shapeshift catalog' };
 
