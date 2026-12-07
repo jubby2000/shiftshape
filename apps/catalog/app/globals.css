@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@source "../../../packages/*/src";
+
+/* react-aria exposes state as data attributes. These variants let themes
+   write pressed:, group-selected:, etc. Themes ship these classes, so any app
+   using a theme needs this block (the core package will export it later). */
+@custom-variant pressed (&[data-pressed]);
+@custom-variant group-pressed (:merge(.group)[data-pressed] &);
+@custom-variant group-selected (:merge(.group)[data-selected] &);
+@custom-variant group-focus-visible (:merge(.group)[data-focus-visible] &);
