@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../../../packages/*/src";
+@source "../../../packages";
 
 /* react-aria exposes state as data attributes. These variants let themes
    write pressed:, group-selected:, etc. Themes ship these classes, so any app
