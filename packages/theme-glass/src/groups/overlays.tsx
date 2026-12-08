@@ -14,7 +14,6 @@ import {
   MenuTrigger,
   Modal,
   ModalOverlay,
-  OverlayArrow,
   Popover as RACPopover,
   SearchField,
   Text,
@@ -27,7 +26,8 @@ import type { Item, ThemeComponents } from '@shapeshift/core';
 import { Icon, useThemeOptions } from '@shapeshift/core';
 import { useGlass } from '../lib/glass';
 import { usePlatform } from '../lib/platform';
-import { PopoverArrow, SearchGlyph, XGlyph, cx, useOpenState } from '../lib/overlays-common';
+import { PopoverShape } from '../lib/overlays-shape';
+import { SearchGlyph, XGlyph, cx, useOpenState } from '../lib/overlays-common';
 import { MenuList, MenuPopover } from '../lib/overlays-menu';
 
 // Apple: Dialog, Sheet, Popover, Tooltip, Menu, ContextMenu, CommandPalette.
@@ -324,37 +324,31 @@ const Sheet: ThemeComponents['Sheet'] = ({
 /* ----------------------------------------------------------------- Popover */
 const Popover: ThemeComponents['Popover'] = ({ trigger, children, title, placement = 'bottom', showArrow }) => {
   const ios = usePlatform() === 'ios';
-  const g = useGlass({ material: ios ? 'regular' : 'thick', radius: ios ? 14 : 10 });
+  const radius = ios ? 14 : 10;
+  const g = useGlass({ material: 'regular', radius });
   const { glass } = useThemeOptions();
-  // NSPopover and frosted UIPopover point at their anchor. iOS 26 Liquid Glass popovers have no arrow
-  // (a separate triangle cannot refract with the body), so liquid mode drops it.
+  // NSPopover and frosted UIPopover point at their anchor. iOS 26 Liquid Glass popovers have no arrow,
+  // so liquid mode drops it. Both modes draw the same single shape (PopoverShape): one surface, one
+  // outline, one shadow; the arrow is just part of the silhouette.
   const arrow = showArrow !== false && glass !== 'liquid';
-  const dialog = (
-    <RACDialog className="glass-popover__body" aria-label={title ? undefined : 'Popover'}>
-      {title && (
-        <Heading slot="title" className="glass-popover__title">
-          {title}
-        </Heading>
-      )}
-      {children}
-    </RACDialog>
-  );
   return (
     <DialogTrigger>
       {trigger}
       <RACPopover
-        ref={arrow ? undefined : g.ref}
-        style={arrow ? undefined : g.style}
-        className={cx(!arrow && g.className, 'glass-popover', ios ? 'glass-popover--ios' : 'glass-popover--mac')}
+        className={cx('glass-popover', ios ? 'glass-popover--ios' : 'glass-popover--mac')}
         placement={placement}
         offset={arrow ? 12 : 8}
       >
-        {arrow && (
-          <OverlayArrow className="glass-popover__arrow-wrap">
-            <PopoverArrow material={ios ? 'regular' : 'thick'} />
-          </OverlayArrow>
-        )}
-        {arrow ? <div ref={g.ref} style={g.style} className={cx(g.className, 'glass-popover__surface')}>{dialog}</div> : dialog}
+        <PopoverShape arrow={arrow} radius={radius} surfaceRef={g.ref} surfaceClass={g.className} surfaceStyle={g.style}>
+          <RACDialog className="glass-popover__body" aria-label={title ? undefined : 'Popover'}>
+            {title && (
+              <Heading slot="title" className="glass-popover__title">
+                {title}
+              </Heading>
+            )}
+            {children}
+          </RACDialog>
+        </PopoverShape>
       </RACPopover>
     </DialogTrigger>
   );

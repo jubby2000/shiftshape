@@ -34,6 +34,8 @@
 @keyframes glass-alert-out { to { opacity: 0; scale: 0.96; } }
 @keyframes glass-pop-in { from { opacity: 0; scale: 0.94; } }
 @keyframes glass-pop-out { to { opacity: 0; scale: 0.97; } }
+@keyframes glass-pop-scale { from { scale: 0.94; } }
+@keyframes glass-pop-scale-out { to { scale: 0.97; } }
 @keyframes glass-sheet-up { from { translate: 0 100%; } }
 @keyframes glass-sheet-down { to { translate: 0 100%; } }
 @keyframes glass-sheet-drop { from { translate: 0 -100%; } }
@@ -71,7 +73,7 @@
   .glass-ov--cmd { align-items: flex-start; padding-top: 14dvh; background: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.3)); }
 
   /* Liquid: scrim over the clear glass so labels stay readable on busy content. */
-  &[data-ss-glass='liquid'] :is(.glass-dialog, .glass-sheet, .glass-popover, .glass-menu-pop, .glass-toast, .glass-cmd__field-wrap, .glass-cmd__list).gl-glass {
+  &[data-ss-glass='liquid'] :is(.glass-dialog, .glass-sheet, .glass-popover__surface, .glass-menu-pop, .glass-toast, .glass-cmd__field-wrap, .glass-cmd__list).gl-glass {
     --gl-glass-tint: var(--gl-scrim);
   }
   &[data-ss-glass='liquid'] .glass-tooltip.gl-glass { --gl-glass-tint: light-dark(rgb(255 252 222 / 0.5), rgb(70 70 74 / 0.45)); }
@@ -344,12 +346,19 @@
     outline: none;
     color: var(--gl-text);
     max-width: min(360px, calc(100vw - 24px));
-    transform-origin: var(--trigger-anchor-point, 50% 0);
-    &[data-entering] { animation: glass-pop-in var(--gl-dur-control) var(--gl-spring-control), glass-fade-in 140ms ease-out; }
-    &[data-exiting] { animation: glass-pop-out 120ms ease-in forwards; }
+    /* RAC owns position. The popover box is the body; arrow and shadow overflow it. The whole popover
+       scales from the arrow tip (--gl-tip, set by PopoverShape). Only transform animates on the root:
+       opacity/filter on an ancestor would make it the backdrop root and kill the blur, so the layers
+       below fade individually with the same timing. */
+    transform-origin: var(--gl-tip, var(--trigger-anchor-point, 50% 0));
+    &[data-entering] { animation: glass-pop-scale var(--gl-dur-control) var(--gl-spring-control); }
+    &[data-exiting] { animation: glass-pop-scale-out 120ms ease-in forwards; }
+    &[data-entering] :is(.glass-popover__surface, .glass-popover__outline, .glass-popover__shadow, .glass-popover__body) { animation: glass-fade-in 140ms ease-out; }
+    &[data-exiting] :is(.glass-popover__surface, .glass-popover__outline, .glass-popover__shadow, .glass-popover__body) { animation: glass-fade-out 120ms ease-in forwards; }
   }
-  .glass-popover--ios { --gl-r: 14px; border-radius: 14px; }
+  .glass-popover--ios { --gl-r: 14px; }
   .glass-popover__body {
+    position: relative;
     outline: none;
     padding: 12px 14px;
     font-size: var(--gl-fs-body);
@@ -359,40 +368,25 @@
   .glass-popover--ios .glass-popover__body { padding: 14px 16px; font-size: var(--gl-fs-subhead); line-height: var(--gl-lh-subhead); letter-spacing: var(--gl-tr-subhead); }
   .glass-popover__title { margin: 0 0 6px; font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font); letter-spacing: var(--gl-tr-headline); }
   .glass-popover__body p { margin: 0; }
-  /* RAC places the arrow wrap flush outside the body (top/bottom/left/right: 100% on the popover's
-     placement side) and sets the cross-axis offset. The wrap is exactly the tip box (22 x 11, swapped for
-     left/right) plus 1px that tucks under the body edge, so the base sits at 0px gap and covers the
-     body's hairline. The tip is a sibling glass layer clipped to the triangle. */
-  .glass-popover__surface { border-radius: inherit; }
-  .glass-popover--ios .glass-popover__surface { border-radius: 14px; }
-  .glass-popover--mac .glass-popover__surface { border-radius: 10px; }
-  /* Body and tip share one denser material (0.92) so the tip, which samples a different patch of
-     backdrop than the large body, still reads as the same surface. */
-  .glass-popover :is(.glass-popover__surface, .glass-popover__arrow) { --gl-mat: light-dark(rgb(246 246 246 / 0.92), rgb(34 34 36 / 0.92)); }
-  .glass-popover__arrow-wrap { line-height: 0; pointer-events: none; }
-  .glass-popover__arrow {
-    position: absolute;
-    width: 22px;
-    height: 12px;
-    left: 50%;
-    top: 50%;
-    margin: -6px 0 0 -11px;
-    background: var(--gl-mat);
-    -webkit-backdrop-filter: blur(var(--gl-mat-blur)) saturate(1.8);
-    backdrop-filter: blur(var(--gl-mat-blur)) saturate(1.8);
-    clip-path: path('M0 12 L0 11 L8.6 1.9 Q11 0 13.4 1.9 L22 11 L22 12 Z');
+  /* Single shape: lib/overlays-shape.tsx. One clipped surface (blur + tint), one stroked outline, one blurred shadow. */
+  .glass-popover__shape { position: absolute; inset: 0; pointer-events: none; }
+  .glass-popover__surface { position: absolute; border-radius: 0; box-shadow: none; }
+  .glass-popover__surface::before { content: none; }
+  .glass-popover__outline, .glass-popover__shadow { position: absolute; overflow: visible; }
+  .glass-popover__outline path { fill: none; stroke: var(--gl-hairline); stroke-width: 1; stroke-linejoin: round; }
+  .glass-popover__shadow-far { fill: rgb(0 0 0 / 0.16); filter: blur(12px); }
+  .glass-popover__shadow-near { fill: rgb(0 0 0 / 0.12); filter: blur(2px); }
+  /* The arrow wrapper is only measured (RAC computes its offset along the edge). */
+  .glass-popover__arrow-wrap { position: absolute; line-height: 0; pointer-events: none; visibility: hidden; }
+  .glass-popover__arrow-wrap[data-placement='bottom'], .glass-popover__arrow-wrap[data-placement='top'] { width: 22px; height: 10px; }
+  .glass-popover__arrow-wrap[data-placement='left'], .glass-popover__arrow-wrap[data-placement='right'] { width: 10px; height: 22px; }
+  /* Liquid keeps its inset rim highlights; the clip drops the outer shadow, the shadow layer replaces it. */
+  &[data-ss-glass='liquid'] .glass-popover__surface {
+    border-radius: var(--gl-r);
+    box-shadow:
+      inset 0 0 0 0.5px light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.12)),
+      inset 0 1px 1.5px light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.18));
   }
-  .glass-popover__arrow-wrap[data-placement='bottom'] { width: 22px; height: 12px; margin-bottom: -1px; }
-  .glass-popover__arrow-wrap[data-placement='top'] { width: 22px; height: 12px; margin-top: -1px; }
-  .glass-popover__arrow-wrap[data-placement='top'] .glass-popover__arrow { rotate: 180deg; }
-  .glass-popover__arrow-wrap[data-placement='left'] { width: 12px; height: 22px; margin-left: -1px; }
-  .glass-popover__arrow-wrap[data-placement='left'] .glass-popover__arrow { rotate: 90deg; }
-  .glass-popover__arrow-wrap[data-placement='right'] { width: 12px; height: 22px; margin-right: -1px; }
-  .glass-popover__arrow-wrap[data-placement='right'] .glass-popover__arrow { rotate: -90deg; }
-  @media (prefers-reduced-transparency: reduce) {
-    &:not([data-ss-transparency='full']) .glass-popover__arrow { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-m-chrome); }
-  }
-  &[data-ss-transparency='reduced'] .glass-popover__arrow { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-m-chrome); }
 
   /* ------------------------------------------------------------ Tooltip (NSView help tag) */
   .glass-tooltip {
