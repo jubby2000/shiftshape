@@ -256,7 +256,7 @@ export default function MailDemo() {
       </Box>
 
       {/* Message list */}
-      <Surface variant="raised" radius="none" width="full">
+      <Surface variant="raised" radius="none" padding="none" width="full">
         <Column gap="none" height="full">
           <Box paddingX="md" paddingTop="md" paddingBottom="sm">
             <Column gap="sm">

@@ -44,7 +44,7 @@ Rules name a level, never a number. Each level is a theme step:
 | 8 | Row | gap = group, centered |
 | 9 | Row of only buttons ("actions") | gap = `xs`, wraps; in a surface and last in its Column: end-aligned; narrower than 360px: buttons fill the row |
 | 10 | Row or Column in a toolbar | gap = `2xs` |
-| 11 | Surface at depth 0 / 1 / 2+ | padding = `lg` / `md` / `sm` |
+| 11 | Surface (raised, sunken, floating) at depth 0 / 1 / 2+ | padding = `lg` / `md` / `sm`. A `base` Surface (the default) is only a background for a pane: no default padding, and it does not start a surface region. |
 | 12 | Surface inside a surface | corner = outer corner minus outer padding (concentric), never below `sm` (theme CSS) |
 | 13 | Heading inside a surface, no size | one size step smaller than on the page |
 | 14 | Button, IconButton, ToggleButton in a compact region, no size | `sm` |

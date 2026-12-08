@@ -42,8 +42,13 @@ function withContextDefaults<K extends ComponentName>(name: K, props: ComponentP
   if (name === 'Heading' && ctx.region === 'surface' && p.size === undefined) {
     return { ...p, size: surfaceHeadingSize[(p.level as number | undefined) ?? 2] } as ComponentPropsMap[K];
   }
-  if (name === 'Surface' && p.padding === undefined) return { ...p, padding: surfacePadding(ctx) } as ComponentPropsMap[K];
+  if (name === 'Surface' && !isBaseSurface(p) && p.padding === undefined) return { ...p, padding: surfacePadding(ctx) } as ComponentPropsMap[K];
   return props;
+}
+
+/** A 'base' Surface (the default) is only a background, like a pane: no surface rules. */
+function isBaseSurface(p: Record<string, unknown>) {
+  return p.variant === undefined || p.variant === 'base';
 }
 
 function create<K extends ComponentName>(name: K): ComponentType<ComponentPropsMap[K]> {
@@ -52,7 +57,9 @@ function create<K extends ComponentName>(name: K): ComponentType<ComponentPropsM
     const ctx = useLayout();
     if (!Impl) return <Missing name={name} />;
     const el = <Impl {...(withContextDefaults(name, props, ctx) as ComponentPropsMap[K] & object)} />;
-    if (surfaceRegions.has(name)) return <SurfaceRegion>{el}</SurfaceRegion>;
+    if (surfaceRegions.has(name) && !(name === 'Surface' && isBaseSurface(props as Record<string, unknown>))) {
+      return <SurfaceRegion>{el}</SurfaceRegion>;
+    }
     if (compactRegions.has(name)) return <CompactRegion region={name === 'Toolbar' ? 'toolbar' : undefined}>{el}</CompactRegion>;
     return el;
   }
