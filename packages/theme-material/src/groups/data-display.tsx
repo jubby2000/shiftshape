@@ -325,12 +325,13 @@ const Accordion: ThemeComponents['Accordion'] = ({ items, allowsMultipleExpanded
 
 /* ---------------------------------------------------------------- Avatar */
 
-function AvatarView({ name, src, size = 'md', status, label = true }: { name: string; src?: string; size?: string; status?: string; label?: boolean }) {
+function AvatarView({ name, src, size = 'md', status, shape = 'circle', label = true }: { name: string; src?: string; size?: string; status?: string; shape?: 'circle' | 'square'; label?: boolean }) {
   const [failed, setFailed] = useState(false);
   const showImg = src && !failed;
   return (
     <span
       className={`material-avatar material-avatar--${size} material-avatar--${avatarTone(name)}`}
+      data-shape={shape}
       role={label ? 'img' : undefined}
       aria-label={label ? (status ? `${name}, ${status}` : name) : undefined}
     >
@@ -342,16 +343,16 @@ function AvatarView({ name, src, size = 'md', status, label = true }: { name: st
 
 const Avatar: ThemeComponents['Avatar'] = (props) => <AvatarView {...props} />;
 
-const AvatarGroup: ThemeComponents['AvatarGroup'] = ({ people, max = 4, size = 'md' }) => {
+const AvatarGroup: ThemeComponents['AvatarGroup'] = ({ people, max = 4, size = 'md', shape = 'circle' }) => {
   const shown = people.slice(0, max);
   const extra = people.length - shown.length;
   return (
     <span className="material-avatar-group" role="group" aria-label={people.map((p) => p.name).join(', ')}>
       {shown.map((p) => (
-        <AvatarView key={p.name} name={p.name} src={p.src} size={size} label={false} />
+        <AvatarView key={p.name} name={p.name} src={p.src} size={size} shape={shape} label={false} />
       ))}
       {extra > 0 && (
-        <span className={`material-avatar material-avatar--${size} material-avatar--more`} aria-label={`${extra} more`}>
+        <span className={`material-avatar material-avatar--${size} material-avatar--more`} data-shape={shape} aria-label={`${extra} more`}>
           <span className="material-avatar__initials">+{extra}</span>
         </span>
       )}

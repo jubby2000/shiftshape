@@ -298,25 +298,25 @@ function Face({ name, src }: { name: string; src?: string }) {
   );
 }
 
-const Avatar: ThemeComponents['Avatar'] = ({ name, src, size = 'md', status }) => (
-  <span className={cx('glass-avatar', `glass-avatar--${size}`)}>
+const Avatar: ThemeComponents['Avatar'] = ({ name, src, size = 'md', status, shape = 'circle' }) => (
+  <span className={cx('glass-avatar', `glass-avatar--${size}`)} data-shape={shape}>
     <Face name={name} src={src} />
     {status && <span className="glass-avatar__status" data-status={status} role="img" aria-label={status} />}
   </span>
 );
 
-const AvatarGroup: ThemeComponents['AvatarGroup'] = ({ people, max = 4, size = 'md' }) => {
+const AvatarGroup: ThemeComponents['AvatarGroup'] = ({ people, max = 4, size = 'md', shape = 'circle' }) => {
   const shown = people.slice(0, max);
   const rest = people.length - shown.length;
   return (
     <div className={cx('glass-avatars', `glass-avatars--${size}`)} role="group" aria-label={`${people.length} people`}>
       {shown.map((p, i) => (
-        <span key={`${p.name}${i}`} className={cx('glass-avatar', `glass-avatar--${size}`)} style={{ zIndex: shown.length - i }}>
+        <span key={`${p.name}${i}`} className={cx('glass-avatar', `glass-avatar--${size}`)} data-shape={shape} style={{ zIndex: shown.length - i }}>
           <Face name={p.name} src={p.src} />
         </span>
       ))}
       {rest > 0 && (
-        <span className={cx('glass-avatar glass-avatar--more', `glass-avatar--${size}`)} role="img" aria-label={`${rest} more`}>
+        <span className={cx('glass-avatar glass-avatar--more', `glass-avatar--${size}`)} data-shape={shape} role="img" aria-label={`${rest} more`}>
           <span className="glass-avatar__mono" aria-hidden>+{rest}</span>
         </span>
       )}

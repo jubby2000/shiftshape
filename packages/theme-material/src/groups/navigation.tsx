@@ -248,10 +248,10 @@ const Toolbar: ThemeComponents['Toolbar'] = ({ 'aria-label': ariaLabel, children
 
 /* ----------------------------------------------------------------- Steps */
 
-const Steps: ThemeComponents['Steps'] = ({ steps, currentKey, onStepPress, orientation = 'horizontal' }) => {
+const Steps: ThemeComponents['Steps'] = ({ steps, currentKey, onStepPress, orientation = 'horizontal', 'aria-label': ariaLabel }) => {
   const current = Math.max(0, steps.findIndex((s) => s.id === currentKey));
   return (
-    <ol className={`material-steps material-steps--${orientation}`}>
+    <ol className={`material-steps material-steps--${orientation}`} aria-label={ariaLabel ?? 'Progress'}>
       {steps.map((s, i) => {
         const state = i < current ? 'complete' : i === current ? 'current' : 'upcoming';
         const body = (

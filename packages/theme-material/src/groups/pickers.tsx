@@ -262,7 +262,7 @@ const DateRangePicker: ThemeComponents['DateRangePicker'] = ({
 );
 
 /** Inline M3 date picker (the docked picker's calendar surface, in flow, no elevation). */
-const Calendar: ThemeComponents['Calendar'] = ({ value, defaultValue, onChange, minValue, maxValue, isDateUnavailable, isRange, 'aria-label': ariaLabel }) => {
+const Calendar: ThemeComponents['Calendar'] = ({ value, defaultValue, onChange, rangeValue, defaultRangeValue, onRangeChange, minValue, maxValue, isDateUnavailable, isRange, 'aria-label': ariaLabel }) => {
   if (isRange) {
     return (
       <RangeCalendar
@@ -270,7 +270,9 @@ const Calendar: ThemeComponents['Calendar'] = ({ value, defaultValue, onChange, 
         minValue={minValue}
         maxValue={maxValue}
         isDateUnavailable={isDateUnavailable}
-        onChange={onChange ? (r) => onChange(r.end) : undefined}
+        value={rangeValue}
+        defaultValue={defaultRangeValue}
+        onChange={onRangeChange}
         aria-label={ariaLabel ?? 'Date range'}
       >
         <CalendarBody range />

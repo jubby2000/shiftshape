@@ -72,7 +72,6 @@ const common = (p: {
 });
 
 function Select({ label, description, errorMessage, items, selectedKey, defaultSelectedKey, onSelectionChange, placeholder, ...rest }: SelectProps) {
-  const { isReadOnly: _ro, ...c } = common(rest);
   return (
     <RSelect
       className="brutal-field brutal-tf brutal-select"
@@ -80,7 +79,11 @@ function Select({ label, description, errorMessage, items, selectedKey, defaultS
       defaultSelectedKey={defaultSelectedKey}
       onSelectionChange={(k) => onSelectionChange?.(k as never)}
       placeholder={placeholder ?? 'Select…'}
-      {...c}
+      isDisabled={rest.isDisabled}
+      isRequired={rest.isRequired}
+      isInvalid={rest.isInvalid}
+      name={rest.name}
+      aria-label={rest['aria-label']}
     >
       <Lab text={label} />
       <Button className="brutal-box brutal-select__btn">
@@ -208,12 +211,15 @@ function DateRangePicker({ label, description, errorMessage, value, defaultValue
   );
 }
 
-function Calendar({ value, defaultValue, onChange, minValue, maxValue, isDateUnavailable, isRange, 'aria-label': ariaLabel }: CalendarProps) {
+function Calendar({ value, defaultValue, onChange, rangeValue, defaultRangeValue, onRangeChange, minValue, maxValue, isDateUnavailable, isRange, 'aria-label': ariaLabel }: CalendarProps) {
   if (isRange) {
     return (
       <RangeCalendar
         className="brutal-cal brutal-cal--range brutal-cal--standalone"
         aria-label={ariaLabel ?? 'Calendar'}
+        value={rangeValue}
+        defaultValue={defaultRangeValue}
+        onChange={onRangeChange}
         minValue={minValue}
         maxValue={maxValue}
         isDateUnavailable={isDateUnavailable}

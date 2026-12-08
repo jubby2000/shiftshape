@@ -381,7 +381,9 @@
   font: 800 calc(var(--_s) * 0.36) / 1 var(--b-font-mono);
   letter-spacing: -0.02em;
   vertical-align: middle;
+  border-radius: 50%;
 }
+[data-ss-theme='brutal'] .brutal-avatar[data-shape='square'] { border-radius: 0; }
 [data-ss-theme='brutal'] .brutal-avatar--sm { --_s: 28px; }
 [data-ss-theme='brutal'] .brutal-avatar--lg { --_s: 56px; border-width: var(--b-bw-lg); box-shadow: var(--b-off-1) var(--b-off-1) 0 0 var(--b-ink); }
 [data-ss-theme='brutal'] .brutal-avatar--xl { --_s: 80px; border-width: var(--b-bw-lg); box-shadow: var(--b-off-2) var(--b-off-2) 0 0 var(--b-ink); }
@@ -389,8 +391,8 @@
 [data-ss-theme='brutal'] .brutal-avatar[data-c='3'] { --_fill: var(--b-c3); }
 [data-ss-theme='brutal'] .brutal-avatar[data-c='4'] { --_fill: var(--b-c4); }
 [data-ss-theme='brutal'] .brutal-avatar[data-c='5'] { --_fill: var(--b-c5); }
-[data-ss-theme='brutal'] .brutal-avatar__img { width: 100%; height: 100%; object-fit: cover; display: block; }
-[data-ss-theme='brutal'] .brutal-avatar__initials { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+[data-ss-theme='brutal'] .brutal-avatar__img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+[data-ss-theme='brutal'] .brutal-avatar__initials { border-radius: inherit; display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 [data-ss-theme='brutal'] .brutal-avatar__status {
   position: absolute;
   inset-inline-end: -6px;
@@ -400,7 +402,14 @@
   height: max(10px, calc(var(--_s) * 0.3));
   border: var(--b-bw) solid var(--b-ink);
   background: var(--b-muted);
+  border-radius: 50%;
 }
+/* circle: a 45deg point on the rim sits at ~14.6% in from the corner; pull the dot onto it */
+[data-ss-theme='brutal'] .brutal-avatar:not([data-shape='square']) .brutal-avatar__status {
+  inset-inline-end: calc(var(--_s) * -0.04 - 3px);
+  inset-block-end: calc(var(--_s) * -0.04 - 3px);
+}
+[data-ss-theme='brutal'] .brutal-avatar[data-shape='square'] .brutal-avatar__status { border-radius: 0; }
 [data-ss-theme='brutal'] .brutal-avatar__status[data-status='online'] { background: var(--b-positive); }
 [data-ss-theme='brutal'] .brutal-avatar__status[data-status='away'] { background: var(--b-warning); }
 [data-ss-theme='brutal'] .brutal-avatar__status[data-status='busy'] { background: var(--b-critical); }
@@ -408,8 +417,7 @@
 
 /* ------------------------------------------------------------- AvatarGroup */
 [data-ss-theme='brutal'] .brutal-avatars { display: inline-flex; align-items: center; }
-[data-ss-theme='brutal'] .brutal-avatars .brutal-avatar { box-shadow: none; border-radius: 50%; }
-[data-ss-theme='brutal'] .brutal-avatars .brutal-avatar__img { border-radius: 50%; }
+[data-ss-theme='brutal'] .brutal-avatars .brutal-avatar { box-shadow: none; }
 [data-ss-theme='brutal'] .brutal-avatars .brutal-avatar + .brutal-avatar { margin-inline-start: calc(var(--_s) * -0.3); }
 [data-ss-theme='brutal'] .brutal-avatars--sm { --_s: 28px; }
 [data-ss-theme='brutal'] .brutal-avatars--md { --_s: 40px; }

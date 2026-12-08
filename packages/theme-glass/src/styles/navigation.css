@@ -41,88 +41,27 @@
   .glass-nav-badge--dot { min-width: 0; width: 8px; height: 8px; padding: 0; border-radius: 50%; }
 
   /* ------------------------------------------------------------ Tabs */
+  /* The control is the SegmentedControl itself: the bar, thumb and tabs also carry the
+     .glass-seg / .glass-seg__thumb / .glass-seg__item classes, so track, raised white thumb,
+     separators, label colour and dark mode come from actions.css and cannot drift. This block
+     only lays the control out (centered and straddling the box on macOS, full width on iOS). */
   .glass-tabs { display: flex; flex-direction: column; min-width: 0; }
   .glass-tabs__bar-wrap {
-    --gl-dir: 1;
     position: relative;
     z-index: 1;
     display: flex;
     justify-content: var(--gl-on-mac, stretch) var(--gl-on-ios, center);
-    margin-bottom: var(--gl-on-mac, 12px) var(--gl-on-ios, -11px);
+    margin-bottom: var(--gl-on-mac, 12px) var(--gl-on-ios, calc(var(--gl-seg-h) / -2));
   }
-  [dir='rtl'] .glass-tabs__bar-wrap { --gl-dir: -1; }
-  .glass-tabs__bar {
-    position: relative;
-    box-sizing: border-box;
-    display: grid;
-    height: var(--gl-seg-h);
-    padding: var(--gl-seg-pad);
-    border-radius: var(--gl-seg-r);
-    width: var(--gl-on-mac, 100%) var(--gl-on-ios, auto);
-    background: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, light-dark(#e3e3e5, rgb(255 255 255 / 0.16)));
-    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-mac-btn-border));
-    isolation: isolate;
-  }
+  .glass-tabs__bar { display: grid; width: var(--gl-on-mac, 100%) var(--gl-on-ios, auto); }
   .glass-tabs__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--gl-on-mac, 0px) var(--gl-on-ios, 72px), 1fr); align-items: stretch; }
-  .glass-tabs__thumb {
-    position: absolute;
-    z-index: 0;
-    inset-block: calc(var(--gl-seg-pad) + (1 - var(--gl-ios)) * 1px);
-    inset-inline-start: calc(var(--gl-seg-pad) + (1 - var(--gl-ios)) * 1px);
-    width: calc((100% - 2 * (var(--gl-seg-pad) + (1 - var(--gl-ios)) * 1px)) / var(--n));
-    translate: calc(var(--i) * 100% * var(--gl-dir, 1)) 0;
-    border-radius: calc(var(--gl-seg-r) - var(--gl-seg-pad) - (1 - var(--gl-ios)) * 1px);
-    background: var(--gl-on-mac, light-dark(#fff, #636366)) var(--gl-on-ios, linear-gradient(rgb(255 255 255 / 0.2), #0000 55%), var(--gl-accent));
-    box-shadow: var(--gl-on-mac, 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04)) var(--gl-on-ios, 0 0.5px 1px rgb(0 0 0 / 0.3));
-    transition: translate var(--gl-dur-control) var(--gl-spring-control);
-    pointer-events: none;
-  }
-  &[data-ss-glass='liquid'] .glass-tabs__thumb.gl-glass {
-    --gl-glass-tint: var(--gl-on-mac, light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.18))) var(--gl-on-ios, color-mix(in srgb, var(--gl-accent) 80%, transparent));
-  }
-  .glass-tabs__tab {
-    position: relative;
-    z-index: 1;
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    min-width: 0;
-    padding: 0 calc(10px + var(--gl-ios) * 4px);
-    border-radius: inherit;
-    color: var(--gl-text);
-    font: 500 var(--gl-seg-fs) / 1 var(--ss-font);
-    letter-spacing: var(--gl-tr-small);
-    white-space: nowrap;
-    cursor: default;
-    outline: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: color var(--gl-dur-quick) var(--gl-ease-out), opacity var(--gl-dur-quick) var(--gl-ease-out);
-  }
-  .glass-tabs__tab[data-selected] {
-    color: var(--gl-on-mac, var(--gl-text)) var(--gl-on-ios, var(--gl-on-accent));
-    font-weight: var(--gl-on-mac, 600) var(--gl-on-ios, 500);
-  }
-  .glass-tabs__tab[data-pressed]:not([data-selected]) { opacity: 0.5; }
-  .glass-tabs__tab[data-disabled] { opacity: 0.35; }
-  .glass-tabs__tab[data-focus-visible] { outline: var(--gl-focus-w) solid var(--gl-focus-ring); outline-offset: calc(var(--gl-ios) * -1px); }
+  .glass-tabs__tab { outline: none; }
   .glass-tabs__icon { display: inline-flex; font-size: calc(var(--gl-seg-fs) + 4px); }
-  .glass-tabs__tab + .glass-tabs__tab::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block: calc(50% - 7px);
-    width: 0.5px;
-    background: var(--gl-on-mac, var(--gl-text-3)) var(--gl-on-ios, var(--gl-text-4));
-    transition: opacity var(--gl-dur-quick) var(--gl-ease-out);
-  }
-  .glass-tabs__tab[data-selected]::before,
-  .glass-tabs__tab[data-selected] + .glass-tabs__tab::before { opacity: 0; }
   .glass-tabs__tab .glass-nav-badge { min-width: 14px; height: 14px; padding: 0 4px; font-size: 10px; }
   .glass-tabs__tab .glass-nav-badge--dot { width: 7px; height: 7px; min-width: 0; padding: 0; }
 
-  /* iOS: plain content below the control. macOS: a bordered NSTabView box the control straddles. */
+  /* iOS: plain content below the control. macOS: the NSTabView box the control straddles:
+     6pt radius, 0.5px separator border, a fill a touch darker than the window (NSBox bezel). */
   .glass-tabs__panel {
     box-sizing: border-box;
     min-width: 0;
@@ -131,8 +70,7 @@
     padding: var(--gl-on-mac, 4px 0 0) var(--gl-on-ios, 22px 16px 16px);
     border: var(--gl-on-mac, 0) var(--gl-on-ios, 0.5px solid var(--gl-sep));
     border-radius: var(--gl-on-mac, 0) var(--gl-on-ios, 6px);
-    background: var(--gl-on-mac, transparent) var(--gl-on-ios, var(--gl-mac-control-bg));
-    box-shadow: var(--gl-on-mac, none) var(--gl-on-ios, 0 0.5px 1px rgb(0 0 0 / 0.06));
+    background: var(--gl-on-mac, transparent) var(--gl-on-ios, light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.04)));
   }
   .glass-tabs__panel[data-focus-visible] { box-shadow: 0 0 0 var(--gl-focus-w) var(--gl-focus-ring); }
 
@@ -373,7 +311,71 @@
     box-shadow: 0 0.5px 0 var(--gl-sep);
   }
   .glass-navbar--large .glass-navbar__bar,
-  .glass-navbar--medium .glass-navbar__bar { box-shadow: none; }
+  .glass-navbar--medium .glass-navbar__bar { box-shadow: var(--gl-on-mac, 0 0.5px 0 var(--gl-sep)) var(--gl-on-ios, none); }
+
+  /* iOS large / medium: collapsing large title (UINavigationBar prefersLargeTitles).
+     The header is sticky with a negative top, so it scrolls until only the 52pt bar row is left;
+     the bar-row items are sticky inside it, so they hold still while the big title (and search)
+     slide up under them and are clipped at the bar's bottom edge. The 17pt inline title fades in
+     as the big one disappears; the material + hairline fade in once the collapse completes.
+     Measured by lib/navigation-collapse.ts (px): --nb-c collapse distance, --nb-t title block.
+     Driven by animation-timeline: scroll() (data-nb-driver='css') or by the same file writing
+     --nb-s (px scrolled into the collapse), --nb-p (title 0..1) and --nb-bar (0..1). macOS: static. */
+  .glass-navbar--medium, .glass-navbar--large {
+    --nb-s: 0px; --nb-p: 0; --nb-bar: 0;
+    position: var(--gl-on-mac, sticky) var(--gl-on-ios, relative);
+    top: calc(var(--nb-c, 0px) * -1);
+    z-index: var(--gl-on-mac, 3) var(--gl-on-ios, auto);
+  }
+  .glass-navbar--medium > .glass-navbar__bar, .glass-navbar--large > .glass-navbar__bar,
+  .glass-navbar--medium > .glass-navbar__lead, .glass-navbar--large > .glass-navbar__lead,
+  .glass-navbar--medium > .glass-navbar__actions, .glass-navbar--large > .glass-navbar__actions,
+  .glass-navbar__inline {
+    position: var(--gl-on-mac, sticky) var(--gl-on-ios, relative);
+    top: 0;
+  }
+  .glass-navbar--medium > .glass-navbar__bar, .glass-navbar--large > .glass-navbar__bar {
+    z-index: var(--gl-on-mac, 1) var(--gl-on-ios, -1);
+    opacity: var(--gl-on-mac, var(--nb-bar)) var(--gl-on-ios, 1);
+    box-shadow: var(--gl-on-mac, 0 0.5px 0 var(--gl-sep)) var(--gl-on-ios, none);
+  }
+  .glass-navbar--medium > .glass-navbar__lead, .glass-navbar--large > .glass-navbar__lead,
+  .glass-navbar--medium > .glass-navbar__actions, .glass-navbar--large > .glass-navbar__actions,
+  .glass-navbar__inline { z-index: 2; }
+  .glass-navbar--medium .glass-navbar__titles, .glass-navbar--large .glass-navbar__titles {
+    clip-path: var(--gl-on-mac, inset(max(0px, var(--nb-s)) 0 0 0)) var(--gl-on-ios, none);
+  }
+  .glass-navbar--medium .glass-navbar__search, .glass-navbar--large .glass-navbar__search {
+    clip-path: var(--gl-on-mac, inset(max(0px, var(--nb-s) - var(--nb-t, 0px)) 0 0 0)) var(--gl-on-ios, none);
+  }
+  /* inline title: centered in the bar row, hidden until the big title is under the bar */
+  .glass-navbar__inline {
+    display: var(--gl-d-ios);
+    grid-row: 1;
+    grid-column: 1 / -1;
+    justify-self: center;
+    align-self: center;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: clamp(0, calc((var(--nb-p) - 0.55) * 3), 1);
+    /* sticky drops the row centring once stuck, so the line box fills the 52pt bar row instead */
+    align-self: stretch;
+    font: 600 var(--gl-fs-headline) / 52px var(--ss-font);
+    letter-spacing: var(--gl-tr-headline);
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .glass-navbar[data-nb-driver='css'] > .glass-navbar__bar,
+    .glass-navbar[data-nb-driver='css'] .glass-navbar__titles,
+    .glass-navbar[data-nb-driver='css'] .glass-navbar__search,
+    .glass-navbar[data-nb-driver='css'] .glass-navbar__inline { animation-timeline: scroll(nearest block); animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; }
+    .glass-navbar[data-nb-driver='css'] .glass-navbar__titles { animation-name: glass-nb-clip; --nb-to: var(--nb-t); animation-range: 0px var(--nb-t); }
+    .glass-navbar[data-nb-driver='css'] .glass-navbar__search { animation-name: glass-nb-clip; --nb-to: calc(var(--nb-c) - var(--nb-t)); animation-range: var(--nb-t) var(--nb-c); }
+    .glass-navbar[data-nb-driver='css'] .glass-navbar__inline { animation-name: glass-nb-inline; animation-range: 0px var(--nb-t); }
+    .glass-navbar[data-nb-driver='css'] > .glass-navbar__bar { animation-name: glass-nb-bar; animation-range: calc(var(--nb-c) - 12px) var(--nb-c); }
+  }
   @media (prefers-reduced-transparency: reduce) {
     .glass-navbar__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-system-bg)) var(--gl-on-ios, var(--gl-mac-window)); }
   }
@@ -620,3 +622,7 @@
     .glass-tabs__thumb, .glass-tabbar__pill, .glass-pg__dot::before { transition-property: background-color, opacity; }
   }
 }
+
+@keyframes glass-nb-clip { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(var(--nb-to) 0 0 0); } }
+@keyframes glass-nb-inline { 0%, 55% { opacity: 0; } 85%, 100% { opacity: 1; } }
+@keyframes glass-nb-bar { to { opacity: 1; } }

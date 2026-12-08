@@ -242,15 +242,15 @@ const DateRangePicker: ThemeComponents['DateRangePicker'] = ({
 );
 
 /* ---------------------------------------------------------------- Calendar */
-// shortcut: with isRange the contract's onChange(DateValue) receives the range end; `value`
-// is ignored in range mode (a single DateValue cannot describe a range).
-const Calendar: ThemeComponents['Calendar'] = ({ value, defaultValue, onChange, minValue, maxValue, isDateUnavailable, isRange, 'aria-label': ariaLabel }) => (
+const Calendar: ThemeComponents['Calendar'] = ({ value, defaultValue, onChange, rangeValue, defaultRangeValue, onRangeChange, minValue, maxValue, isDateUnavailable, isRange, 'aria-label': ariaLabel }) => (
   <CalendarView
     range={isRange}
     value={value}
     defaultValue={defaultValue}
     onChange={onChange}
-    onRangeChange={(r) => onChange?.(r.end)}
+    rangeValue={rangeValue}
+    defaultRangeValue={defaultRangeValue}
+    onRangeChange={onRangeChange}
     minValue={minValue}
     maxValue={maxValue}
     isDateUnavailable={isDateUnavailable}

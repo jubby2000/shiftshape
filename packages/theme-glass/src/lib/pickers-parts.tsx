@@ -147,6 +147,8 @@ export function CalendarView({
   value,
   defaultValue,
   onChange,
+  rangeValue,
+  defaultRangeValue,
   onRangeChange,
   minValue,
   maxValue,
@@ -158,6 +160,8 @@ export function CalendarView({
   value?: DateValue | null;
   defaultValue?: DateValue;
   onChange?: (v: DateValue) => void;
+  rangeValue?: { start: DateValue; end: DateValue } | null;
+  defaultRangeValue?: { start: DateValue; end: DateValue };
   onRangeChange?: (v: { start: DateValue; end: DateValue }) => void;
   minValue?: DateValue;
   maxValue?: DateValue;
@@ -173,6 +177,8 @@ export function CalendarView({
         minValue={minValue}
         maxValue={maxValue}
         isDateUnavailable={isDateUnavailable}
+        value={rangeValue}
+        defaultValue={defaultRangeValue}
         onChange={onRangeChange}
         style={style}
       >

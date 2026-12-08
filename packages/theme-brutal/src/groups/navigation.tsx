@@ -224,10 +224,10 @@ function Toolbar({ 'aria-label': ariaLabel, children, orientation = 'horizontal'
 }
 
 /* ------------------------------------------------------------------- Steps */
-function Steps({ steps, currentKey, onStepPress, orientation = 'horizontal' }: StepsProps) {
+function Steps({ steps, currentKey, onStepPress, orientation = 'horizontal', 'aria-label': ariaLabel }: StepsProps) {
   const cur = Math.max(0, steps.findIndex((s) => s.id === currentKey));
   return (
-    <ol className={cx('brutal-steps', `brutal-steps--${orientation}`)}>
+    <ol className={cx('brutal-steps', `brutal-steps--${orientation}`)} aria-label={ariaLabel ?? 'Progress'}>
       {steps.map((s, i) => {
         const state = i < cur ? 'complete' : i === cur ? 'current' : 'upcoming';
         const body = (

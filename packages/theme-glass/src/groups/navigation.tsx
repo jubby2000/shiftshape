@@ -1,5 +1,5 @@
 'use client';
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   Breadcrumb,
   Breadcrumbs as RACBreadcrumbs,
@@ -19,6 +19,7 @@ import { Icon, useThemeOptions, type Key, type ThemeComponents } from '@shapeshi
 import { useGlass } from '../lib/glass';
 import { usePlatform } from '../lib/platform';
 import { Pod } from '../lib/navigation-pod';
+import { useLargeTitleCollapse } from '../lib/navigation-collapse';
 import { dotWindow, pageRange } from '../lib/navigation-pages';
 
 // Apple: Tabs, TabBar, Sidebar, NavBar, Breadcrumbs, Pagination, Toolbar, Steps, Link.
@@ -64,16 +65,16 @@ const Tabs: ThemeComponents['Tabs'] = ({ tabs, selectedKey, defaultSelectedKey, 
   return (
     <RACTabs className="glass-tabs" selectedKey={sel} onSelectionChange={(k) => setSel(k as Key)}>
       <div className="glass-tabs__bar-wrap">
-        <div className="glass-tabs__bar gl-squircle" style={{ '--n': tabs.length, '--i': idx } as CSSProperties}>
+        <div className="glass-seg glass-tabs__bar gl-squircle" style={{ '--n': tabs.length, '--i': idx } as CSSProperties}>
           <span
             aria-hidden
             ref={liquid ? g.ref : undefined}
-            className={cx('glass-tabs__thumb gl-squircle', liquid && g.className)}
+            className={cx('glass-seg__thumb glass-tabs__thumb gl-squircle', liquid && g.className)}
             style={liquid ? g.style : undefined}
           />
           <TabList aria-label={ariaLabel ?? 'Tabs'} className="glass-tabs__list">
             {tabs.map((t) => (
-              <Tab key={t.id} id={t.id} isDisabled={t.isDisabled} className="glass-tabs__tab">
+              <Tab key={t.id} id={t.id} isDisabled={t.isDisabled} className="glass-seg__item glass-tabs__tab">
                 {t.icon && <span className="glass-tabs__icon" aria-hidden>{t.icon}</span>}
                 <span className="glass-tabs__label">{t.label}</span>
                 <CountBadge badge={t.badge} />
@@ -182,18 +183,31 @@ const Sidebar: ThemeComponents['Sidebar'] = ({
 // One DOM, laid out by CSS grid areas that depend on platform and size:
 //   iOS  small: [lead | inline title | actions]; medium/large: bar row, then the big title row.
 //   macOS: unified toolbar [lead | title + subtitle | spacer | actions | search]; large adds a title row.
-const NavBar: ThemeComponents['NavBar'] = ({ title, subtitle, leading, actions, size = 'small', search }) => (
-  <header className={cx('glass-navbar', `glass-navbar--${size}`, search ? 'glass-navbar--search' : undefined)}>
-    <div className="glass-navbar__bar" aria-hidden />
-    {leading && <Pod className="glass-navbar__lead">{leading}</Pod>}
-    <div className="glass-navbar__titles">
-      <h1 className="glass-navbar__title">{title}</h1>
-      {subtitle && <p className="glass-navbar__subtitle">{subtitle}</p>}
-    </div>
-    {actions && <Pod className="glass-navbar__actions">{actions}</Pod>}
-    {search && <div className="glass-navbar__search">{search}</div>}
-  </header>
-);
+// iOS medium/large: the bar sticks to the top of its scroller, the big title scrolls away and the
+// 17pt inline title fades into the bar (lib/navigation-collapse.ts drives it; CSS does the drawing).
+const NavBar: ThemeComponents['NavBar'] = ({ title, subtitle, leading, actions, size = 'small', search }) => {
+  const ref = useRef<HTMLElement>(null);
+  const big = size !== 'small';
+  const ios = usePlatform() === 'ios';
+  useLargeTitleCollapse(ref, big && ios);
+  return (
+    <header ref={ref} className={cx('glass-navbar', `glass-navbar--${size}`, search ? 'glass-navbar--search' : undefined)}>
+      <div className="glass-navbar__bar" aria-hidden />
+      {leading && <Pod className="glass-navbar__lead">{leading}</Pod>}
+      {big && (
+        <span className="glass-navbar__inline" aria-hidden>
+          {title}
+        </span>
+      )}
+      <div className="glass-navbar__titles">
+        <h1 className="glass-navbar__title">{title}</h1>
+        {subtitle && <p className="glass-navbar__subtitle">{subtitle}</p>}
+      </div>
+      {actions && <Pod className="glass-navbar__actions">{actions}</Pod>}
+      {search && <div className="glass-navbar__search">{search}</div>}
+    </header>
+  );
+};
 
 /* ------------------------------------------------------------- Breadcrumbs */
 // macOS Finder path bar: a folder glyph and a label per crumb, chevrons between, the last crumb is current.
@@ -295,10 +309,10 @@ const Toolbar: ThemeComponents['Toolbar'] = ({ 'aria-label': ariaLabel, children
 };
 
 /* ------------------------------------------------------------------- Steps */
-const Steps: ThemeComponents['Steps'] = ({ steps, currentKey, onStepPress, orientation = 'horizontal' }) => {
+const Steps: ThemeComponents['Steps'] = ({ steps, currentKey, onStepPress, orientation = 'horizontal', 'aria-label': ariaLabel }) => {
   const cur = Math.max(0, steps.findIndex((s) => s.id === currentKey));
   return (
-    <nav aria-label="Progress">
+    <nav aria-label={ariaLabel ?? 'Progress'}>
       <ol className={cx('glass-steps', `glass-steps--${orientation}`)}>
         {steps.map((s, i) => {
           const state = i < cur ? 'done' : i === cur ? 'current' : 'todo';

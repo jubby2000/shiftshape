@@ -316,27 +316,27 @@ function Face({ name, src }: { name: string; src?: string }) {
   );
 }
 
-function Avatar({ name, src, size = 'md', status }: AvatarProps) {
+function Avatar({ name, src, size = 'md', status, shape = 'circle' }: AvatarProps) {
   return (
-    <span className={cx('brutal-avatar', `brutal-avatar--${size}`)} data-c={colorSlot(name)}>
+    <span className={cx('brutal-avatar', `brutal-avatar--${size}`)} data-shape={shape} data-c={colorSlot(name)}>
       <Face name={name} src={src} />
       {status && <span className="brutal-avatar__status" data-status={status} role="img" aria-label={status} />}
     </span>
   );
 }
 
-function AvatarGroup({ people, max = 4, size = 'md' }: AvatarGroupProps) {
+function AvatarGroup({ people, max = 4, size = 'md', shape = 'circle' }: AvatarGroupProps) {
   const shown = people.slice(0, max);
   const rest = people.length - shown.length;
   return (
-    <div className={cx('brutal-avatars', `brutal-avatars--${size}`)} role="group" aria-label={`${people.length} people`}>
+    <div className={cx('brutal-avatars', `brutal-avatars--${size}`)} data-shape={shape} role="group" aria-label={`${people.length} people`}>
       {shown.map((p, i) => (
-        <span key={`${p.name}${i}`} className={cx('brutal-avatar', `brutal-avatar--${size}`)} data-c={colorSlot(p.name)} style={{ zIndex: shown.length - i }}>
+        <span key={`${p.name}${i}`} className={cx('brutal-avatar', `brutal-avatar--${size}`)} data-shape={shape} data-c={colorSlot(p.name)} style={{ zIndex: shown.length - i }}>
           <Face name={p.name} src={p.src} />
         </span>
       ))}
       {rest > 0 && (
-        <span className={cx('brutal-avatar', 'brutal-avatar--more', `brutal-avatar--${size}`)} aria-label={`${rest} more`}>
+        <span className={cx('brutal-avatar', 'brutal-avatar--more', `brutal-avatar--${size}`)} data-shape={shape} aria-label={`${rest} more`}>
           <span className="brutal-avatar__initials">+{rest}</span>
         </span>
       )}

@@ -394,7 +394,16 @@
     letter-spacing: 0.02em;
     text-shadow: 0 0.5px 1px rgb(0 0 0 / 0.12);
   }
-  .glass-avatar__img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .glass-avatar__img { width: 100%; height: 100%; border-radius: inherit; corner-shape: inherit; object-fit: cover; }
+  /* shape="square": app-icon rounded square, ~22.5% radius with a continuous corner where
+     corner-shape exists (tokens.css --gl-corner is squircle there, round otherwise). The circle
+     keeps corner-shape round: a superellipse on 50% would turn it into a squircle. */
+  .glass-avatar[data-shape='square'] { border-radius: calc(var(--av) * 0.225); }
+  /* a squircle corner at the same radius is far tighter; Apple's continuous curve starts ~1.53x
+     the nominal radius from the corner, so scale it to match the icon mask */
+  @supports (corner-shape: squircle) {
+    .glass-avatar[data-shape='square'] { border-radius: calc(var(--av) * 0.36); corner-shape: squircle; }
+  }
   .glass-avatar__status {
     position: absolute;
     inset-inline-end: calc(var(--av) * -0.02);

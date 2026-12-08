@@ -54,6 +54,7 @@
   --_bg: var(--md-sys-color-primary-container);
   --_fg: var(--md-sys-color-on-primary-container);
   --_dot: 10px;
+  --_radius: 50%;
   position: relative;
   box-sizing: border-box;
   display: inline-flex;
@@ -62,7 +63,7 @@
   flex: none;
   width: var(--_size);
   height: var(--_size);
-  border-radius: 50%;
+  border-radius: var(--_radius);
   background: var(--_bg);
   color: var(--_fg);
   font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / 1 var(--md-ref-typeface-plain);
@@ -77,7 +78,14 @@
 [data-ss-theme='material'] .material-avatar--md { --_size: 40px; --_dot: 10px; }
 [data-ss-theme='material'] .material-avatar--lg { --_size: 56px; --_dot: 14px; font-size: 22px; font-weight: 400; }
 [data-ss-theme='material'] .material-avatar--xl { --_size: 80px; --_dot: 18px; font-size: 32px; font-weight: 400; }
-[data-ss-theme='material'] .material-avatar__img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+/* Square: M3 shape scale. sm 32 -> small 8, md 40 -> medium 12, lg 56 -> large 16, xl 80 -> extra-large 28. */
+[data-ss-theme='material'] .material-avatar[data-shape='square'] { --_radius: 12px; }
+[data-ss-theme='material'] .material-avatar--sm[data-shape='square'] { --_radius: 8px; }
+[data-ss-theme='material'] .material-avatar--lg[data-shape='square'] { --_radius: 16px; }
+[data-ss-theme='material'] .material-avatar--xl[data-shape='square'] { --_radius: 28px; }
+/* Badge straddles the rounded corner instead of floating in its empty corner. */
+[data-ss-theme='material'] .material-avatar[data-shape='square'] .material-avatar__status { inset-inline-end: -3px; bottom: -3px; }
+[data-ss-theme='material'] .material-avatar__img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; display: block; }
 [data-ss-theme='material'] .material-avatar__status {
   position: absolute;
   inset-inline-end: 0;
