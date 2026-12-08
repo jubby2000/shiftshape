@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { CalendarDate, isWeekend, type DateValue } from '@internationalized/date';
-import { Calendar, Card, List, Badge } from '@shapeshift/core';
+import { Calendar, Card, List, Badge, type DateRange } from '@shapeshift/core';
 import { Section } from './Section';
 
 const slots: Record<string, string[]> = {
@@ -13,13 +13,22 @@ const slots: Record<string, string[]> = {
 export default function CalendarDemo() {
   const [day, setDay] = useState<DateValue>(new CalendarDate(2026, 12, 8));
   const times = slots[day.toString()] ?? [];
+  const [stay, setStay] = useState<DateRange>({ start: new CalendarDate(2026, 12, 18), end: new CalendarDate(2026, 12, 22) });
   return (
     <>
       <Section title="Single date">
         <Calendar aria-label="Pick a date" defaultValue={new CalendarDate(2026, 12, 7)} />
       </Section>
-      <Section title="Range" note="isRange">
+      <Section title="Range" note="isRange (uncontrolled)">
         <Calendar aria-label="Trip dates" isRange />
+      </Section>
+      <Section title="Range, controlled" note="rangeValue + onRangeChange">
+        <div className="flex flex-col gap-3">
+          <Calendar aria-label="Stay" isRange rangeValue={stay} onRangeChange={setStay} />
+          <span className="font-mono text-xs opacity-70">
+            {stay.start.toString()} → {stay.end.toString()}
+          </span>
+        </div>
       </Section>
       <Section title="Min / max + unavailable" note="Weekends unavailable, only December 2026">
         <Calendar

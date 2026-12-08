@@ -53,7 +53,6 @@ const Select: ThemeComponents['Select'] = ({
   isInvalid,
   isDisabled,
   isRequired,
-  isReadOnly,
   name,
   'aria-label': ariaLabel,
   items,
@@ -70,7 +69,7 @@ const Select: ThemeComponents['Select'] = ({
       defaultSelectedKey={defaultSelectedKey}
       onSelectionChange={(k) => onSelectionChange?.(k as string | number | null)}
       isInvalid={isInvalid}
-      isDisabled={isDisabled || isReadOnly}
+      isDisabled={isDisabled}
       isRequired={isRequired}
       name={name}
       aria-label={ariaLabel ?? (label ? undefined : 'Select')}

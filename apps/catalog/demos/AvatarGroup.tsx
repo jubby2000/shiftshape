@@ -21,6 +21,9 @@ export default function AvatarGroupDemo() {
           <AvatarGroup key={s} size={s} people={team.slice(0, 4)} />
         ))}
       </Section>
+      <Section title="Square" note="shape=square" layout="column">
+        <AvatarGroup shape="square" people={team.slice(0, 5)} max={4} />
+      </Section>
       <Section title="Max with overflow" note="max 3 / 5 of 8 people" layout="column">
         <AvatarGroup people={team} max={3} />
         <AvatarGroup people={team} max={5} />

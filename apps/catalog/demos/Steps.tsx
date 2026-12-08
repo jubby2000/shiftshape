@@ -18,7 +18,7 @@ export default function StepsDemo() {
       <Section title="Horizontal" layout="column">
         {['cart', 'payment', 'review'].map((k) => (
           <div key={k} className="w-full max-w-2xl">
-            <Steps steps={checkout} currentKey={k} />
+            <Steps aria-label="Checkout progress" steps={checkout} currentKey={k} />
           </div>
         ))}
       </Section>

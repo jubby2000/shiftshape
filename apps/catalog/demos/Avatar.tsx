@@ -18,6 +18,12 @@ export default function AvatarDemo() {
           <Avatar key={s} size={s} name="Grace Liu" src={photo} />
         ))}
       </Section>
+      <Section title="Shape" note="shape: circle (default) / square for teams and apps">
+        <Avatar name="Isabel Navarro" size="lg" />
+        <Avatar name="Northwind Traders" shape="square" size="lg" />
+        <Avatar name="Acme Inc" shape="square" size="lg" status="online" />
+        <Avatar name="Grace Liu" src={photo} shape="square" size="lg" />
+      </Section>
       <Section title="Status">
         <Avatar name="Omar Aziz" status="online" size="lg" />
         <Avatar name="Freya Nilsson" status="away" size="lg" />

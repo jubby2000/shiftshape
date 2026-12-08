@@ -54,7 +54,6 @@ export default function SelectDemo() {
       <Section title="States" layout="grid">
         <Select label="Country" isRequired items={countries} selectedKey={country} onSelectionChange={setCountry} isInvalid={!country} errorMessage="Select your country." placeholder="Required" />
         <Select label="Disabled" isDisabled items={countries} defaultSelectedKey="us" />
-        <Select label="Read-only" isReadOnly items={countries} defaultSelectedKey="jp" />
       </Section>
       <Section title="In context" note="Invite member form" layout="block">
         <div className="max-w-md">

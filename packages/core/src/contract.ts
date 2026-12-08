@@ -219,7 +219,8 @@ export interface OtpFieldProps extends FieldBase {
 
 /* ----------------------------------------------------------------- pickers */
 
-export interface SelectProps extends FieldBase {
+/** RAC Select has no read-only mode, so the prop is not offered. */
+export interface SelectProps extends Omit<FieldBase, 'isReadOnly'> {
   items: Item[];
   selectedKey?: Key | null;
   defaultSelectedKey?: Key;
@@ -275,9 +276,17 @@ export interface CalendarProps {
   maxValue?: DateValue;
   /** Dates that cannot be picked. */
   isDateUnavailable?: (date: DateValue) => boolean;
-  /** Pick a range instead of one day. */
+  /** Pick a range instead of one day. Uses the range props below; value/onChange are ignored. */
   isRange?: boolean;
+  rangeValue?: DateRange | null;
+  defaultRangeValue?: DateRange;
+  onRangeChange?: (value: DateRange) => void;
   'aria-label'?: string;
+}
+
+export interface DateRange {
+  start: DateValue;
+  end: DateValue;
 }
 
 export interface TimeFieldProps extends FieldBase {
@@ -487,6 +496,8 @@ export interface StepsProps {
   currentKey: Key;
   onStepPress?: (key: Key) => void;
   orientation?: 'horizontal' | 'vertical';
+  /** Names the step list for screen readers. Default "Progress". */
+  'aria-label'?: string;
 }
 
 export interface LinkProps {
@@ -594,6 +605,8 @@ export interface AvatarProps {
   size?: Size | 'xl';
   /** Presence dot. */
   status?: 'online' | 'away' | 'busy' | 'offline';
+  /** 'square' for teams, apps and organizations. Default 'circle'. */
+  shape?: 'circle' | 'square';
 }
 
 export interface AvatarGroupProps {
@@ -601,6 +614,8 @@ export interface AvatarGroupProps {
   /** Show at most this many, then "+N". */
   max?: number;
   size?: Size;
+  /** Default 'circle'. */
+  shape?: 'circle' | 'square';
 }
 
 export interface BadgeProps {
