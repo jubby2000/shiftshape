@@ -1,1 +1,398 @@
-/* Polaris: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider */
+/*
+ * Polaris selection: Checkbox, ChoiceList (CheckboxGroup, RadioGroup), RangeSlider, Switch.
+ *
+ * Ported from polaris-react Checkbox.module.css, RadioButton.module.css, Choice.module.css,
+ * RangeSlider.module.css and RangeSlider/SingleThumb.module.css (read from main):
+ *   control 16px inside an 18px cell (--pc-choice-size 18, 1px margin), 0.66px input-border ring,
+ *   checked = bg-fill-brand-selected with on-fill glyph, hover = input-bg-surface-hover,
+ *   pressed = 2px brand ring, focus = 2px border-focus outline offset 1px,
+ *   Choice: 4px block padding, 8px gap to the label; RangeSlider: 4px track, 16px thumb, 1.5x on drag.
+ * Switch: no polaris-react source; see groups/selection.tsx.
+ */
+
+/* ---- Choice (Checkbox + Radio) */
+[data-ss-theme='polaris'] :is(.polaris-check, .polaris-radio) {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--p-space-200);
+  padding-block: var(--p-space-100);
+  font: var(--p-text-body-md);
+  color: var(--p-color-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='polaris'] :is(.polaris-check, .polaris-radio)[data-disabled] {
+  cursor: default;
+  color: var(--p-color-text-disabled);
+}
+[data-ss-theme='polaris'] .polaris-choice__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+[data-ss-theme='polaris'] .polaris-choice__label {
+  /* the 20px line box centres on the 18px control cell */
+  min-height: var(--p-font-line-height-500);
+}
+[data-ss-theme='polaris'] :is(.polaris-check, .polaris-radio)[data-disabled] .polaris-description {
+  color: var(--p-color-text-disabled);
+}
+[data-ss-theme='polaris'] .polaris-choices {
+  display: flex;
+  flex-direction: column;
+}
+[data-ss-theme='polaris'] .polaris-choices[data-orientation='horizontal'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--p-space-400);
+}
+
+/* ---- Checkbox box */
+[data-ss-theme='polaris'] .polaris-check__box {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: var(--p-space-025) var(--p-space-025);
+  /* the Choice control cell is 18px; centre the 16px box against the 20px first line */
+  margin-block: 2px;
+  border-radius: var(--p-border-radius-100);
+  background: var(--p-color-input-bg-surface);
+  box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border);
+  color: var(--p-color-text-brand-on-bg-fill);
+  transition: box-shadow var(--p-motion-duration-100) var(--p-motion-ease-out), background-color var(--p-motion-duration-100) var(--p-motion-ease-out);
+}
+[data-ss-theme='polaris'] .polaris-check__box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-ss-theme='polaris'] .polaris-check__tick,
+[data-ss-theme='polaris'] .polaris-check__dash {
+  opacity: 0;
+  transition: opacity var(--p-motion-duration-100) var(--p-motion-ease-out);
+}
+[data-ss-theme='polaris'] .polaris-check[data-hovered] .polaris-check__box {
+  background: var(--p-color-input-bg-surface-hover);
+  box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-input-border-hover);
+}
+[data-ss-theme='polaris'] .polaris-check[data-pressed] .polaris-check__box {
+  box-shadow: inset 0 0 0 var(--p-border-width-050) var(--p-color-bg-fill-brand);
+}
+[data-ss-theme='polaris'] .polaris-check[data-selected] .polaris-check__box,
+[data-ss-theme='polaris'] .polaris-check[data-indeterminate] .polaris-check__box {
+  background: var(--p-color-bg-fill-brand-selected);
+  box-shadow: inset 0 0 0 var(--p-space-800) var(--p-color-bg-fill-brand-selected);
+}
+[data-ss-theme='polaris'] .polaris-check[data-selected]:not([data-indeterminate]) .polaris-check__tick,
+[data-ss-theme='polaris'] .polaris-check[data-indeterminate] .polaris-check__dash {
+  opacity: 1;
+}
+[data-ss-theme='polaris'] .polaris-check[data-focus-visible] .polaris-check__box {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-check[data-disabled] .polaris-check__box {
+  background: var(--p-color-checkbox-bg-surface-disabled);
+  box-shadow: none;
+  color: var(--p-color-checkbox-icon-disabled);
+}
+/* error: critical surface and ring (Checkbox.module.css .error) */
+[data-ss-theme='polaris'] .polaris-check[data-invalid] .polaris-check__box {
+  background: var(--p-color-bg-surface-critical);
+  box-shadow: inset 0 0 0 var(--p-border-width-0165) var(--p-color-bg-fill-critical-active);
+}
+[data-ss-theme='polaris'] .polaris-check[data-invalid][data-selected] .polaris-check__box,
+[data-ss-theme='polaris'] .polaris-check[data-invalid][data-indeterminate] .polaris-check__box {
+  background: var(--p-color-bg-fill-critical-selected);
+  box-shadow: inset 0 0 0 var(--p-space-300) var(--p-color-bg-fill-critical-selected);
+  color: var(--p-color-text-critical-on-bg-fill);
+}
+
+/* ---- Radio */
+[data-ss-theme='polaris'] .polaris-radio__dot {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 2px var(--p-space-025);
+  border: var(--p-border-width-0165) solid var(--p-color-input-border);
+  border-radius: var(--p-border-radius-full);
+  background: var(--p-color-input-bg-surface);
+  transition: border-color var(--p-motion-duration-100) var(--p-motion-ease-out);
+}
+[data-ss-theme='polaris'] .polaris-radio__dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-border-radius-full);
+  background: var(--p-color-text-brand-on-bg-fill);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.1);
+  transition: opacity var(--p-motion-duration-100) var(--p-motion-ease-out), transform var(--p-motion-duration-100) var(--p-motion-ease-out);
+}
+[data-ss-theme='polaris'] .polaris-radio[data-hovered] .polaris-radio__dot {
+  border-color: var(--p-color-input-border-hover);
+  background: var(--p-color-input-bg-surface-hover);
+}
+[data-ss-theme='polaris'] .polaris-radio[data-pressed] .polaris-radio__dot {
+  border-color: var(--p-color-bg-fill-brand);
+  border-width: var(--p-border-width-050);
+}
+[data-ss-theme='polaris'] .polaris-radio[data-selected] .polaris-radio__dot {
+  background: var(--p-color-bg-fill-brand-selected);
+  border-color: var(--p-color-bg-fill-brand-selected);
+}
+[data-ss-theme='polaris'] .polaris-radio[data-selected] .polaris-radio__dot::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+[data-ss-theme='polaris'] .polaris-radio[data-focus-visible] .polaris-radio__dot {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-radio[data-disabled] .polaris-radio__dot {
+  border: none;
+  background: var(--p-color-radio-button-bg-surface-disabled);
+}
+[data-ss-theme='polaris'] .polaris-radio[data-disabled] .polaris-radio__dot::before {
+  background: var(--p-color-border-disabled);
+}
+[data-ss-theme='polaris'] .polaris-radio[data-disabled][data-selected] .polaris-radio__dot::before {
+  background: var(--p-color-radio-button-icon-disabled);
+}
+
+/* ---- Switch (admin toggle, see selection.tsx) */
+[data-ss-theme='polaris'] .polaris-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-space-200);
+  padding-block: var(--p-space-100);
+  font: var(--p-text-body-md);
+  color: var(--p-color-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='polaris'] .polaris-switch[data-disabled] {
+  cursor: default;
+  color: var(--p-color-text-disabled);
+}
+[data-ss-theme='polaris'] .polaris-switch__track {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 36px;
+  height: 20px;
+  border-radius: var(--p-border-radius-full);
+  background: var(--p-color-bg-fill-tertiary);
+  background: light-dark(#8a8a8a, #616161);
+  box-shadow: var(--p-shadow-inset-100);
+  transition: background-color var(--p-motion-duration-150) var(--p-motion-ease);
+}
+[data-ss-theme='polaris'] .polaris-switch__thumb {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--p-border-radius-full);
+  background: #ffffff;
+  box-shadow: var(--p-shadow-200), 0 0 0 0.5px rgb(0 0 0 / 0.1);
+  transition: transform var(--p-motion-duration-150) var(--p-motion-ease-out);
+}
+[data-ss-theme='polaris'] .polaris-switch[data-hovered] .polaris-switch__track {
+  background: light-dark(#757575, #707070);
+}
+[data-ss-theme='polaris'] .polaris-switch[data-selected] .polaris-switch__track {
+  background: var(--p-color-bg-fill-brand);
+}
+[data-ss-theme='polaris'] .polaris-switch[data-selected][data-hovered] .polaris-switch__track {
+  background: var(--p-color-bg-fill-brand-hover);
+}
+[data-ss-theme='polaris'] .polaris-switch[data-selected] .polaris-switch__thumb {
+  transform: translateX(16px);
+}
+[dir='rtl'] [data-ss-theme='polaris'] .polaris-switch[data-selected] .polaris-switch__thumb,
+[data-ss-theme='polaris'] [dir='rtl'] .polaris-switch[data-selected] .polaris-switch__thumb {
+  transform: translateX(-16px);
+}
+[data-ss-theme='polaris'] .polaris-switch[data-pressed] .polaris-switch__thumb {
+  width: 18px;
+}
+[data-ss-theme='polaris'] .polaris-switch[data-pressed][data-selected] .polaris-switch__thumb {
+  transform: translateX(14px);
+}
+[data-ss-theme='polaris'] .polaris-switch[data-focus-visible] .polaris-switch__track {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-switch[data-disabled] .polaris-switch__track {
+  background: var(--p-color-bg-fill-disabled);
+  box-shadow: none;
+}
+[data-ss-theme='polaris'] .polaris-switch[data-disabled] .polaris-switch__thumb {
+  background: var(--p-color-bg-surface);
+  box-shadow: none;
+}
+
+/* ---- Slider (RangeSlider) */
+[data-ss-theme='polaris'] .polaris-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-100);
+  width: 100%;
+  font: var(--p-text-body-md);
+  color: var(--p-color-text);
+}
+[data-ss-theme='polaris'] .polaris-slider[data-orientation='vertical'] {
+  width: auto;
+  height: 200px;
+}
+[data-ss-theme='polaris'] .polaris-slider__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--p-space-200);
+}
+[data-ss-theme='polaris'] .polaris-slider__out {
+  color: var(--p-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-theme='polaris'] .polaris-slider__body {
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-200);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+[data-ss-theme='polaris'] .polaris-slider[data-orientation='vertical'] .polaris-slider__body {
+  flex-direction: column-reverse;
+}
+[data-ss-theme='polaris'] .polaris-slider__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--p-color-icon-secondary);
+}
+[data-ss-theme='polaris'] .polaris-slider__main {
+  position: relative;
+  flex: 1 1 auto;
+  align-self: stretch;
+  display: flex;
+  min-width: 0;
+}
+[data-ss-theme='polaris'] .polaris-slider__track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 16px;
+  cursor: pointer;
+}
+[data-ss-theme='polaris'] .polaris-slider[data-orientation='vertical'] .polaris-slider__track {
+  height: auto;
+  width: 16px;
+}
+/* the 4px bar: track colour (the unfilled part is bg-fill-tertiary in light, input-border dim in dark) */
+[data-ss-theme='polaris'] .polaris-slider__track::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+  background: var(--p-color-bg-fill-tertiary);
+  background: light-dark(var(--p-color-border), var(--p-color-border-tertiary));
+}
+[data-ss-theme='polaris'] .polaris-slider[data-orientation='vertical'] .polaris-slider__track::before {
+  inset-inline: auto;
+  inset-block: 0;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: auto;
+  margin: 0 0 0 -2px;
+}
+[data-ss-theme='polaris'] .polaris-slider__fill {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+  background: var(--p-color-bg-fill-brand);
+}
+[data-ss-theme='polaris'] .polaris-slider[data-orientation='vertical'] .polaris-slider__fill {
+  top: auto;
+  left: 50%;
+  width: 4px;
+  height: auto;
+  margin: 0 0 0 -2px;
+}
+[data-ss-theme='polaris'] .polaris-slider__thumb {
+  top: 50%;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: var(--p-border-width-025) solid transparent;
+  border-radius: var(--p-border-radius-full);
+  background: var(--p-color-bg-fill-brand);
+  transition: scale var(--p-motion-duration-200) var(--p-motion-ease);
+  cursor: grab;
+}
+[data-ss-theme='polaris'] .polaris-slider[data-orientation='vertical'] .polaris-slider__thumb {
+  top: auto;
+  left: 50%;
+}
+/* RAC positions the thumb with an inline transform; scale is a separate property so it stacks. */
+[data-ss-theme='polaris'] .polaris-slider__thumb[data-dragging] {
+  scale: 1.5;
+  cursor: grabbing;
+}
+[data-ss-theme='polaris'] .polaris-slider__thumb[data-focus-visible] {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-slider[data-disabled] {
+  opacity: 0.8;
+}
+[data-ss-theme='polaris'] .polaris-slider[data-disabled] :is(.polaris-slider__track, .polaris-slider__thumb) {
+  cursor: not-allowed;
+}
+[data-ss-theme='polaris'] .polaris-slider__ticks {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 4px;
+  pointer-events: none;
+}
+[data-ss-theme='polaris'] .polaris-slider__tick {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 4px;
+  margin-inline-start: -0.5px;
+  background: var(--p-color-border);
+}
+[data-ss-theme='polaris'] .polaris-slider[data-orientation='vertical'] .polaris-slider__ticks {
+  inset: 0 auto 0 100%;
+  width: 4px;
+  height: auto;
+  margin-left: 4px;
+}
+[data-ss-theme='polaris'] .polaris-slider[data-orientation='vertical'] .polaris-slider__tick {
+  left: 0;
+  top: auto;
+  width: 4px;
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='polaris'] :is(.polaris-check__box, .polaris-check__tick, .polaris-check__dash, .polaris-radio__dot, .polaris-radio__dot::before, .polaris-switch__track, .polaris-switch__thumb, .polaris-slider__thumb) {
+    transition: none;
+  }
+}

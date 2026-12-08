@@ -1,1 +1,231 @@
-/* Geist: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider */
+/*
+ * Geist selection: Switch (Geist "Toggle"), Checkbox, CheckboxGroup, RadioGroup, Slider.
+ * Numbers read from the rendered markup/CSS of vercel.com/geist/{toggle,checkbox,radio,slider}:
+ *   Toggle    track 28x14, radius 14, off gray-400 / on blue-700 (--geist-success), thumb 11px at 1.5px inset
+ *             (travels 14px), 150ms, thumb ease-in-out, track ease-out(0,0,.2,1); disabled gray-200 / gray-500.
+ *   Checkbox  16px, radius 4, 1px gray-700, on = gray-1000 fill, hover gray-200, 200ms; indeterminate = dash in gray-700.
+ *   Radio     16px, 1px gray-700 -> 1000 when checked, 8px dot scales in 150ms, hover gray-200 + gray-900 border.
+ *   Slider    track 8px gray-200, fill blue-700, thumb 6x14 white radius 1 ring gray-alpha-500, focus scale 1.2.
+ * Option text is 14px (the docs demo uses 13px; Geist forms in the dashboard use 14px next to 14px inputs).
+ */
+
+/* ---- option lists */
+[data-ss-theme='geist'] .geist-options { display: flex; flex-direction: column; gap: 12px; }
+[data-ss-theme='geist'] .geist-options[data-orientation='horizontal'] { flex-direction: row; flex-wrap: wrap; gap: 12px 24px; }
+
+/* ---- Switch (Toggle) */
+[data-ss-theme='geist'] .geist-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px; /* --geist-space-gap-half */
+  padding-block: 3px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ds-gray-1000);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='geist'] .geist-switch__track {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: 28px;
+  height: 14px;
+  border-radius: 14px;
+  background: var(--ds-gray-400);
+  transition: background-color var(--geist-dur) var(--geist-ease-out);
+}
+[data-ss-theme='geist'] .geist-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 1.5px;
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--ds-background-100);
+  box-shadow: 0 0 3px -1px rgba(0, 0, 0, 0.24), 0 0 0.5px rgba(0, 0, 0, 0.16), -0.5px 2px 3px -2px rgba(0, 0, 0, 0.36);
+  transform: translateY(-50%);
+  transition: transform var(--geist-dur) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-switch[data-selected] .geist-switch__track { background: var(--ds-blue-700); }
+[data-ss-theme='geist'] .geist-switch[data-selected] .geist-switch__thumb { transform: translate(14px, -50%); }
+[data-ss-theme='geist'] .geist-switch[data-focus-visible] .geist-switch__track { box-shadow: var(--ds-focus-ring); }
+[data-ss-theme='geist'] .geist-switch[data-disabled] { cursor: not-allowed; color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-switch[data-disabled] .geist-switch__track { background: var(--ds-gray-200); }
+[data-ss-theme='geist'] .geist-switch[data-disabled][data-selected] .geist-switch__track { background: light-dark(var(--ds-gray-500), var(--ds-gray-400)); }
+[data-ss-theme='geist'] .geist-switch[data-disabled] .geist-switch__thumb { background: light-dark(var(--ds-background-200), var(--ds-gray-500)); box-shadow: none; }
+/* dark: the thumb is gray-1000 at 84% with a gray-alpha-600 ring (site: dark-theme:bg-[hsla(gray-1000, .84)]) */
+[data-ss-theme='geist'] .geist-switch:not([data-disabled]) .geist-switch__thumb {
+  background: light-dark(var(--ds-background-100), color-mix(in srgb, var(--ds-gray-1000) 84%, transparent));
+  box-shadow:
+    0 0 3px -1px rgba(0, 0, 0, 0.24),
+    0 0 0.5px rgba(0, 0, 0, 0.16),
+    -0.5px 2px 3px -2px rgba(0, 0, 0, 0.36),
+    inset 0 0 0 1px light-dark(transparent, var(--ds-gray-alpha-600));
+}
+
+/* ---- Checkbox */
+[data-ss-theme='geist'] .geist-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ds-gray-1000);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='geist'] .geist-check__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1px solid var(--ds-gray-700);
+  border-radius: 4px;
+  background: var(--ds-background-100);
+  color: var(--ds-background-100);
+  transition:
+    background-color var(--geist-dur-slow) var(--geist-ease),
+    border-color var(--geist-dur-slow) var(--geist-ease),
+    box-shadow var(--geist-dur-slow) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-check__box svg { width: 16px; height: 16px; overflow: visible; }
+[data-ss-theme='geist'] .geist-check__tick,
+[data-ss-theme='geist'] .geist-check__dash { stroke: currentColor; stroke-width: 1.75; visibility: hidden; }
+[data-ss-theme='geist'] .geist-check[data-selected] .geist-check__tick { visibility: visible; }
+[data-ss-theme='geist'] .geist-check[data-selected] .geist-check__box { background: var(--ds-gray-1000); border-color: var(--ds-gray-1000); }
+/* indeterminate: Geist keeps the empty box and draws a gray-700 dash */
+[data-ss-theme='geist'] .geist-check[data-indeterminate] .geist-check__box { background: var(--ds-background-100); border-color: var(--ds-gray-700); color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-check[data-indeterminate] .geist-check__tick { visibility: hidden; }
+[data-ss-theme='geist'] .geist-check[data-indeterminate] .geist-check__dash { visibility: visible; }
+[data-ss-theme='geist'] .geist-check[data-hovered]:not([data-selected], [data-indeterminate]) .geist-check__box { background: var(--ds-gray-200); }
+[data-ss-theme='geist'] .geist-check[data-focus-visible] .geist-check__box { box-shadow: var(--ds-focus-ring); }
+[data-ss-theme='geist'] .geist-check[data-invalid] .geist-check__box { border-color: var(--ds-red-800); }
+[data-ss-theme='geist'] .geist-check[data-invalid][data-selected] .geist-check__box { background: var(--ds-red-800); border-color: var(--ds-red-800); color: #fff; }
+[data-ss-theme='geist'] .geist-check[data-disabled] { cursor: not-allowed; color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-check[data-disabled] .geist-check__box { background: var(--ds-gray-100); border-color: var(--ds-gray-500); }
+[data-ss-theme='geist'] .geist-check[data-disabled][data-selected] .geist-check__box { background: var(--ds-gray-600); border-color: var(--ds-gray-600); }
+[data-ss-theme='geist'] .geist-check[data-disabled][data-indeterminate] .geist-check__box { color: var(--ds-gray-500); }
+[data-ss-theme='geist'] .geist-check__text,
+[data-ss-theme='geist'] .geist-radio__text { display: flex; flex-direction: column; min-width: 0; }
+[data-ss-theme='geist'] .geist-check .geist-description,
+[data-ss-theme='geist'] .geist-radio .geist-description { margin: 0; }
+
+/* ---- Radio */
+[data-ss-theme='geist'] .geist-radio {
+  --radio-color: var(--ds-gray-700);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ds-gray-1000);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='geist'] .geist-radio__dot {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1px solid var(--radio-color);
+  border-radius: 9999px;
+  background: var(--ds-background-100);
+  transition: border-color var(--geist-dur-slow) ease-in, background-color var(--geist-dur-slow) ease-in, box-shadow var(--geist-dur-slow) ease-in;
+}
+[data-ss-theme='geist'] .geist-radio__dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--radio-color);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform var(--geist-dur) ease-in;
+}
+[data-ss-theme='geist'] .geist-radio[data-hovered]:not([data-selected], [data-pressed], [data-disabled]) { --radio-color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-radio[data-hovered]:not([data-selected], [data-pressed], [data-disabled]) .geist-radio__dot { background: var(--ds-gray-200); }
+[data-ss-theme='geist'] .geist-radio[data-pressed] { --radio-color: var(--ds-gray-600); }
+[data-ss-theme='geist'] .geist-radio[data-selected] { --radio-color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-radio[data-selected] .geist-radio__dot::after { transform: translate(-50%, -50%) scale(1); }
+[data-ss-theme='geist'] .geist-radio[data-focus-visible] .geist-radio__dot { box-shadow: var(--ds-focus-ring); }
+[data-ss-theme='geist'] .geist-radio[data-invalid] { --radio-color: var(--ds-red-800); }
+[data-ss-theme='geist'] .geist-radio[data-disabled] { --radio-color: var(--ds-gray-500); color: var(--ds-gray-700); cursor: not-allowed; }
+[data-ss-theme='geist'] .geist-radio[data-disabled] .geist-radio__dot { background: var(--ds-gray-100); }
+[data-ss-theme='geist'] .geist-radio[data-disabled][data-selected] { --radio-color: var(--ds-gray-600); }
+
+/* ---- Slider */
+[data-ss-theme='geist'] .geist-slider { display: flex; flex-direction: column; min-width: 216px; width: 100%; }
+[data-ss-theme='geist'] .geist-slider__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+[data-ss-theme='geist'] .geist-slider__head .geist-label { margin-bottom: 8px; }
+[data-ss-theme='geist'] .geist-slider__out {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ds-gray-1000);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+[data-ss-theme='geist'] .geist-slider__body { display: flex; align-items: center; gap: 12px; }
+[data-ss-theme='geist'] .geist-slider__icon { display: inline-flex; flex: none; color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-slider__main { position: relative; flex: 1 1 auto; min-width: 0; }
+[data-ss-theme='geist'] .geist-slider__track {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--ds-gray-200);
+  cursor: pointer;
+  touch-action: none;
+}
+[data-ss-theme='geist'] .geist-slider__fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--ds-blue-700);
+}
+[data-ss-theme='geist'] .geist-slider__thumb {
+  box-sizing: border-box;
+  top: 50%;
+  width: 6px;
+  height: 14px;
+  border-radius: 1px;
+  background: #fff;
+  box-shadow: 0 0 0 1px light-dark(var(--ds-gray-alpha-500), #000);
+  outline: none;
+  cursor: grab;
+  transition: scale var(--geist-dur-fast) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-slider__thumb::after { content: ''; position: absolute; inset: -8px; }
+[data-ss-theme='geist'] .geist-slider__thumb[data-dragging] { cursor: grabbing; scale: 1.2; }
+[data-ss-theme='geist'] .geist-slider__thumb[data-focus-visible] { scale: 1.2; outline: var(--ds-focus-ring-outline); outline-offset: 2px; }
+[data-ss-theme='geist'] .geist-slider[data-disabled] { cursor: not-allowed; }
+[data-ss-theme='geist'] .geist-slider[data-disabled] .geist-slider__fill { background: var(--ds-gray-500); }
+[data-ss-theme='geist'] .geist-slider[data-disabled] .geist-slider__thumb { cursor: not-allowed; }
+[data-ss-theme='geist'] .geist-slider[data-disabled] .geist-label,
+[data-ss-theme='geist'] .geist-slider[data-disabled] .geist-slider__out { color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-slider__ticks { position: relative; height: 6px; margin-top: 6px; }
+[data-ss-theme='geist'] .geist-slider__tick { position: absolute; top: 0; width: 1px; height: 4px; background: var(--ds-gray-500); }
+[data-ss-theme='geist'] .geist-slider__tick--major { height: 6px; background: var(--ds-gray-700); }
+
+/* vertical */
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] { width: auto; min-width: 0; align-items: center; height: 192px; }
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] .geist-slider__body { flex: 1 1 auto; flex-direction: column-reverse; min-height: 0; }
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] .geist-slider__main { display: flex; flex: 1 1 auto; align-items: stretch; gap: 6px; }
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] .geist-slider__track { width: 8px; height: 100%; }
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] .geist-slider__fill { top: auto; left: 0; width: 100%; }
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] .geist-slider__thumb { top: auto; left: 50%; width: 14px; height: 6px; }
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] .geist-slider__ticks { width: 6px; height: 100%; margin: 0; }
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] .geist-slider__tick { left: 0; width: 4px; height: 1px; }
+[data-ss-theme='geist'] .geist-slider[data-orientation='vertical'] .geist-slider__tick--major { width: 6px; height: 1px; }

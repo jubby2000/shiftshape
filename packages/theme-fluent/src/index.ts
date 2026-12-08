@@ -1,5 +1,7 @@
-import { defineTheme } from '@shapeshift/core';
+import { createElement, useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
+import { defineTheme, type ThemeOptions } from '@shapeshift/core';
 import { icons } from './icons';
+import { colorVars } from './lib/tokens';
 import { actions } from './groups/actions';
 import { selection } from './groups/selection';
 import { textInput } from './groups/text-input';
@@ -10,10 +12,34 @@ import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
 import { layout } from './groups/layout';
 
+export { brandRamp, colorVars, brandSteps } from './lib/tokens';
+export { FluentSpinner } from './lib/spinner';
+
+/**
+ * Generates the 16-step brand ramp from options.accent (Fluent theme designer algorithm, see
+ * lib/brand-ramp.ts) and writes every alias color token (`--colorNeutralForeground1`, ...) as
+ * `light-dark(light, dark)`. Written inline on a `display: contents` wrapper (SSR-safe) and mirrored
+ * onto the themed root element so `--ss-page-bg` / `--ss-page-fg` resolve there too.
+ */
+function Root({ children, options }: { children: ReactNode; options: Required<ThemeOptions> }) {
+  const vars = useMemo(() => colorVars(options.accent), [options.accent]);
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const host = ref.current?.parentElement;
+    if (!host) return undefined;
+    for (const [k, v] of Object.entries(vars)) host.style.setProperty(k, v);
+    return () => {
+      for (const k of Object.keys(vars)) host.style.removeProperty(k);
+    };
+  }, [vars]);
+  return createElement('div', { ref, 'data-fl-root': '', style: { display: 'contents', ...vars } as CSSProperties }, children);
+}
+
 export const fluent = defineTheme({
   id: 'fluent',
   name: 'Fluent 2',
   defaultAccent: '#0F6CBD',
   icons,
+  Root,
   components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout },
 });

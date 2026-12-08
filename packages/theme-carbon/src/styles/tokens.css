@@ -1,1 +1,463 @@
-/* Carbon: design tokens, fonts, base. Scope everything under [data-ss-theme='carbon']. */
+@import '@fontsource/ibm-plex-sans/300.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+/*
+ * Carbon: design tokens, fonts, base. Everything is scoped under [data-ss-theme='carbon'].
+ *
+ * Sources (all read from the repo / site, not guessed)
+ *   Colour    carbon-design-system/carbon  packages/themes/tokens/themes/{white,g100}/{theme,button}.tokens.json
+ *             (values resolved against packages/colors/tokens/colors.tokens.json).
+ *   Type      packages/type/src/styles.ts  (productive set; `body-compact-*` = bodyShort, `body-*` = bodyLong).
+ *   Layout    packages/layout/tokens/layout.tokens.json  (spacing-01..13, container, size, icon-size).
+ *   Motion    packages/motion/tokens/motion.tokens.json  (durations, easings).
+ *   Grid      https://www.carbondesignsystem.com/elements/2x-grid/overview/  (breakpoints, margins, gutters).
+ *
+ * Light = the White theme. White is Carbon's default and the reference for every component
+ * page; layer-01 (#f4f4f4) sits on the white page exactly as Carbon tiles do. Gray 10 would
+ * make raised surfaces pure white, which reads as a different product (IBM Cloud shells).
+ * Dark = Gray 100 (#161616 page, #262626 layer-01). Gray 90 is Carbon's UI-shell dark, with a
+ * lighter page; g100 is the standard dark page and what the component pages show.
+ *
+ * Token names mirror Carbon's CSS custom properties (--cds-*), so Carbon docs and SCSS
+ * translate 1:1. Component code reads the *context* tokens (--cds-layer, --cds-field,
+ * --cds-border-subtle, ...) and never the numbered ones, exactly as Carbon components do.
+ * Surfaces re-point the context tokens one layer deeper (see layout.css), which is Carbon's
+ * <Layer> mechanism.
+ *
+ * Accent: --ss-accent replaces blue-60 (#0f62fe) wherever Carbon uses blue-60 (interactive,
+ * button-primary, tertiary, link, focus, border-interactive, icon-interactive). The other
+ * blue steps are derived from it in OKLCH with deltas measured from the Carbon ramp
+ * (blue-60 -> 50: L+0.090 C*0.78; -> 40: L+0.180 C*0.56; -> 30: L+0.271 C*0.35; -> hover
+ * (0050e6): L-0.057 C*0.97; -> 70: L-0.103 C*0.91; -> 80: L-0.194 C*0.76). With the default
+ * accent they reproduce Carbon's blues to within a rounding step.
+ */
+
+[data-ss-theme='carbon'] {
+  /* ---- families */
+  --cds-font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --cds-font-mono: 'IBM Plex Mono', Menlo, 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace;
+  --ss-font-display: var(--cds-font-sans);
+
+  /* ---- accent (blue-60 slot) and its derived steps */
+  --cds-accent: var(--ss-accent, #0f62fe);
+  --cds-accent-50: oklch(from var(--cds-accent) calc(l + 0.09) calc(c * 0.78) h);
+  --cds-accent-40: oklch(from var(--cds-accent) calc(l + 0.18) calc(c * 0.56) h);
+  --cds-accent-30: oklch(from var(--cds-accent) calc(l + 0.271) calc(c * 0.35) h);
+  --cds-accent-60-hover: oklch(from var(--cds-accent) calc(l - 0.057) calc(c * 0.97) h);
+  --cds-accent-70: oklch(from var(--cds-accent) calc(l - 0.103) calc(c * 0.91) h);
+  --cds-accent-80: oklch(from var(--cds-accent) calc(l - 0.194) calc(c * 0.76) h);
+  /* Text on an accent fill: white (Carbon's text-on-color) unless the accent is light. */
+  --cds-text-on-accent: oklch(from var(--cds-accent) clamp(0, calc((0.7 - l) * 1000), 1) 0 0);
+
+  /* ---- background */
+  --cds-background: light-dark(#ffffff, #161616);
+  --cds-background-hover: light-dark(rgba(141, 141, 141, 0.12), rgba(141, 141, 141, 0.16));
+  --cds-background-active: light-dark(rgba(141, 141, 141, 0.5), rgba(141, 141, 141, 0.4));
+  --cds-background-selected: light-dark(rgba(141, 141, 141, 0.2), rgba(141, 141, 141, 0.24));
+  --cds-background-selected-hover: rgba(141, 141, 141, 0.32);
+  --cds-background-inverse: light-dark(#393939, #f4f4f4);
+  --cds-background-inverse-hover: light-dark(#474747, #e8e8e8);
+  --cds-background-brand: var(--cds-accent);
+
+  /* ---- layers 01..03 (white | g100) */
+  --cds-layer-01: light-dark(#f4f4f4, #262626);
+  --cds-layer-hover-01: light-dark(#e8e8e8, #333333);
+  --cds-layer-active-01: light-dark(#c6c6c6, #525252);
+  --cds-layer-selected-01: light-dark(#e0e0e0, #393939);
+  --cds-layer-selected-hover-01: light-dark(#d1d1d1, #474747);
+  --cds-layer-accent-01: light-dark(#e0e0e0, #393939);
+  --cds-layer-accent-hover-01: light-dark(#d1d1d1, #474747);
+  --cds-layer-accent-active-01: light-dark(#a8a8a8, #6f6f6f);
+  --cds-layer-background-01: light-dark(#ffffff, #161616);
+
+  --cds-layer-02: light-dark(#ffffff, #393939);
+  --cds-layer-hover-02: light-dark(#e8e8e8, #474747);
+  --cds-layer-active-02: light-dark(#c6c6c6, #6f6f6f);
+  --cds-layer-selected-02: light-dark(#e0e0e0, #525252);
+  --cds-layer-selected-hover-02: light-dark(#d1d1d1, #636363);
+  --cds-layer-accent-02: light-dark(#e0e0e0, #525252);
+  --cds-layer-accent-hover-02: light-dark(#d1d1d1, #636363);
+  --cds-layer-accent-active-02: light-dark(#a8a8a8, #8d8d8d);
+  --cds-layer-background-02: light-dark(#f4f4f4, #262626);
+
+  --cds-layer-03: light-dark(#f4f4f4, #525252);
+  --cds-layer-hover-03: light-dark(#e8e8e8, #636363);
+  --cds-layer-active-03: light-dark(#c6c6c6, #8d8d8d);
+  --cds-layer-selected-03: light-dark(#e0e0e0, #6f6f6f);
+  --cds-layer-selected-hover-03: light-dark(#d1d1d1, #5e5e5e);
+  --cds-layer-accent-03: light-dark(#e0e0e0, #6f6f6f);
+  --cds-layer-accent-hover-03: light-dark(#d1d1d1, #5e5e5e);
+  --cds-layer-accent-active-03: light-dark(#a8a8a8, #393939);
+  --cds-layer-background-03: light-dark(#ffffff, #393939);
+
+  --cds-layer-selected-inverse: light-dark(#161616, #f4f4f4);
+  --cds-layer-selected-disabled: light-dark(#8d8d8d, #a8a8a8);
+
+  /* ---- fields */
+  --cds-field-01: light-dark(#f4f4f4, #262626);
+  --cds-field-hover-01: light-dark(#e8e8e8, #333333);
+  --cds-field-02: light-dark(#ffffff, #393939);
+  --cds-field-hover-02: light-dark(#e8e8e8, #474747);
+  --cds-field-03: light-dark(#f4f4f4, #525252);
+  --cds-field-hover-03: light-dark(#e8e8e8, #636363);
+
+  /* ---- borders */
+  --cds-border-subtle-00: light-dark(#e0e0e0, #393939);
+  --cds-border-subtle-01: light-dark(#c6c6c6, #525252);
+  --cds-border-subtle-selected-01: light-dark(#c6c6c6, #6f6f6f);
+  --cds-border-subtle-02: light-dark(#e0e0e0, #6f6f6f);
+  --cds-border-subtle-selected-02: light-dark(#c6c6c6, #8d8d8d);
+  --cds-border-subtle-03: light-dark(#c6c6c6, #6f6f6f);
+  --cds-border-subtle-selected-03: light-dark(#c6c6c6, #8d8d8d);
+  --cds-border-strong-01: light-dark(#8d8d8d, #6f6f6f);
+  --cds-border-strong-02: #8d8d8d;
+  --cds-border-strong-03: light-dark(#8d8d8d, #a8a8a8);
+  --cds-border-tile-01: light-dark(#c6c6c6, #525252);
+  --cds-border-tile-02: light-dark(#a8a8a8, #6f6f6f);
+  --cds-border-tile-03: light-dark(#c6c6c6, #8d8d8d);
+  --cds-border-inverse: light-dark(#161616, #f4f4f4);
+  --cds-border-interactive: var(--cds-interactive);
+  --cds-border-disabled: light-dark(#c6c6c6, rgba(141, 141, 141, 0.5));
+
+  /* ---- text */
+  --cds-text-primary: light-dark(#161616, #f4f4f4);
+  --cds-text-secondary: light-dark(#525252, #c6c6c6);
+  --cds-text-placeholder: light-dark(rgba(22, 22, 22, 0.4), rgba(244, 244, 244, 0.4));
+  --cds-text-helper: light-dark(#6f6f6f, #a8a8a8);
+  --cds-text-error: light-dark(#da1e28, #ff8389);
+  --cds-text-inverse: light-dark(#ffffff, #161616);
+  --cds-text-on-color: #ffffff;
+  --cds-text-on-color-disabled: light-dark(#8d8d8d, rgba(255, 255, 255, 0.25));
+  --cds-text-disabled: light-dark(rgba(22, 22, 22, 0.25), rgba(244, 244, 244, 0.25));
+
+  /* ---- link, icon */
+  --cds-link-primary: light-dark(var(--cds-accent), var(--cds-accent-40));
+  --cds-link-primary-hover: light-dark(var(--cds-accent-70), var(--cds-accent-30));
+  --cds-link-secondary: light-dark(var(--cds-accent-70), var(--cds-accent-30));
+  --cds-link-visited: light-dark(#8a3ffc, #be95ff);
+  --cds-link-inverse: light-dark(var(--cds-accent-40), var(--cds-accent));
+  --cds-icon-primary: light-dark(#161616, #f4f4f4);
+  --cds-icon-secondary: light-dark(#525252, #c6c6c6);
+  --cds-icon-inverse: light-dark(#ffffff, #161616);
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-on-color-disabled: light-dark(#8d8d8d, rgba(255, 255, 255, 0.25));
+  --cds-icon-disabled: light-dark(rgba(22, 22, 22, 0.25), rgba(244, 244, 244, 0.25));
+  --cds-icon-interactive: light-dark(var(--cds-accent), #ffffff);
+
+  /* ---- interactive, support */
+  --cds-interactive: light-dark(var(--cds-accent), var(--cds-accent-50));
+  --cds-support-error: light-dark(#da1e28, #fa4d56);
+  --cds-support-success: light-dark(#24a148, #42be65);
+  --cds-support-warning: #f1c21b;
+  --cds-support-info: light-dark(#0043ce, #4589ff);
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+  --cds-support-caution-undefined: light-dark(#8a3ffc, #a56eff);
+  /* Readable text colours for status (Carbon uses green-60 / yellow-70 for text on white). */
+  --cds-text-success: light-dark(#198038, #42be65);
+  --cds-text-warning: light-dark(#8e6a00, #f1c21b);
+
+  /* ---- misc */
+  --cds-highlight: light-dark(oklch(from var(--cds-accent) 0.908 calc(c * 0.181) h), oklch(from var(--cds-accent) 0.28 calc(c * 0.576) h));
+  --cds-overlay: rgba(0, 0, 0, 0.6);
+  --cds-toggle-off: light-dark(#8d8d8d, #6f6f6f);
+  --cds-shadow: light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+  --cds-skeleton-background: light-dark(#e8e8e8, #292929);
+  --cds-skeleton-element: light-dark(#c6c6c6, #393939);
+
+  /* ---- focus: 2px border (focus) + 1px inset ring against the control (focus-inset) */
+  --cds-focus: light-dark(var(--cds-accent), #ffffff);
+  --cds-focus-inset: light-dark(#ffffff, #161616);
+  --cds-focus-inverse: light-dark(#ffffff, var(--cds-accent));
+  /* Buttons and other filled controls: border-color: var(--cds-focus) plus this. */
+  --cds-focus-shadow: inset 0 0 0 1px var(--cds-focus), inset 0 0 0 2px var(--cds-focus-inset);
+  --cds-focus-width: 2px;
+
+  /* ---- buttons (button.tokens.json) */
+  --cds-button-primary: var(--cds-accent);
+  --cds-button-primary-hover: var(--cds-accent-60-hover);
+  --cds-button-primary-active: var(--cds-accent-80);
+  --cds-button-secondary: light-dark(#393939, #6f6f6f);
+  --cds-button-secondary-hover: light-dark(#474747, #5e5e5e);
+  --cds-button-secondary-active: light-dark(#6f6f6f, #393939);
+  --cds-button-tertiary: light-dark(var(--cds-accent), #ffffff);
+  --cds-button-tertiary-hover: light-dark(var(--cds-accent-60-hover), #f4f4f4);
+  --cds-button-tertiary-active: light-dark(var(--cds-accent-80), #c6c6c6);
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-secondary: light-dark(#da1e28, #fa4d56);
+  --cds-button-danger-hover: #b81921;
+  --cds-button-danger-active: #750e13;
+  --cds-button-disabled: light-dark(#c6c6c6, rgba(141, 141, 141, 0.3));
+  --cds-button-separator: light-dark(#e0e0e0, #161616);
+
+  /* ---- layer context (level 0: components sitting on the page use the -01 tokens).
+     Surfaces re-point these one level deeper via [data-cds-layer] in layout.css. */
+  --cds-layer: var(--cds-layer-01);
+  --cds-layer-hover: var(--cds-layer-hover-01);
+  --cds-layer-active: var(--cds-layer-active-01);
+  --cds-layer-selected: var(--cds-layer-selected-01);
+  --cds-layer-selected-hover: var(--cds-layer-selected-hover-01);
+  --cds-layer-accent: var(--cds-layer-accent-01);
+  --cds-layer-accent-hover: var(--cds-layer-accent-hover-01);
+  --cds-layer-accent-active: var(--cds-layer-accent-active-01);
+  --cds-field: var(--cds-field-01);
+  --cds-field-hover: var(--cds-field-hover-01);
+  --cds-border-subtle: var(--cds-border-subtle-01);
+  --cds-border-subtle-selected: var(--cds-border-subtle-selected-01);
+  --cds-border-strong: var(--cds-border-strong-01);
+  --cds-border-tile: var(--cds-border-tile-01);
+
+  /* ---- spacing 01..13 (packages/layout/tokens/layout.tokens.json) */
+  --cds-spacing-01: 0.125rem; /* 2 */
+  --cds-spacing-02: 0.25rem; /* 4 */
+  --cds-spacing-03: 0.5rem; /* 8 */
+  --cds-spacing-04: 0.75rem; /* 12 */
+  --cds-spacing-05: 1rem; /* 16 */
+  --cds-spacing-06: 1.5rem; /* 24 */
+  --cds-spacing-07: 2rem; /* 32 */
+  --cds-spacing-08: 2.5rem; /* 40 */
+  --cds-spacing-09: 3rem; /* 48 */
+  --cds-spacing-10: 4rem; /* 64 */
+  --cds-spacing-11: 5rem; /* 80 */
+  --cds-spacing-12: 6rem; /* 96 */
+  --cds-spacing-13: 10rem; /* 160 */
+
+  /* ---- control heights (layout "size" tokens) and icon sizes */
+  --cds-size-xs: 1.5rem; /* 24 */
+  --cds-size-sm: 2rem; /* 32 */
+  --cds-size-md: 2.5rem; /* 40 */
+  --cds-size-lg: 3rem; /* 48 */
+  --cds-size-xl: 4rem; /* 64 */
+  --cds-size-2xl: 5rem; /* 80 */
+  --cds-icon-size-01: 1rem;
+  --cds-icon-size-02: 1.25rem;
+
+  /* ---- 2x grid (carbondesignsystem.com/elements/2x-grid/overview) */
+  --cds-grid-breakpoint-sm: 20rem; /* 320, 4 columns, margin 0 */
+  --cds-grid-breakpoint-md: 42rem; /* 672, 8 columns, margin 16 */
+  --cds-grid-breakpoint-lg: 66rem; /* 1056, 16 columns, margin 16 */
+  --cds-grid-breakpoint-xlg: 82rem; /* 1312, 16 columns, margin 16 */
+  --cds-grid-breakpoint-max: 99rem; /* 1584, 16 columns, margin 24 */
+  --cds-grid-gutter: 2rem; /* wide: 16 padding + 16 margin per column */
+  --cds-grid-gutter-condensed: 1px;
+  --cds-grid-margin: 1rem;
+  --cds-mini-unit: 0.5rem; /* the 8px mini unit */
+
+  /* ---- motion (packages/motion/tokens/motion.tokens.json) */
+  --cds-duration-fast-01: 70ms;
+  --cds-duration-fast-02: 110ms;
+  --cds-duration-moderate-01: 150ms;
+  --cds-duration-moderate-02: 240ms;
+  --cds-duration-slow-01: 400ms;
+  --cds-duration-slow-02: 700ms;
+  --cds-ease-standard-productive: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --cds-ease-standard-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);
+  --cds-ease-entrance-productive: cubic-bezier(0, 0, 0.38, 0.9);
+  --cds-ease-entrance-expressive: cubic-bezier(0, 0, 0.3, 1);
+  --cds-ease-exit-productive: cubic-bezier(0.2, 0, 1, 0.9);
+  --cds-ease-exit-expressive: cubic-bezier(0.4, 0.14, 1, 1);
+
+  /* ---- type (packages/type/src/styles.ts). Use: font: var(--cds-body-01); letter-spacing: var(--cds-body-01-ls); */
+  --cds-label-01: 400 0.75rem/1.33333 var(--cds-font-sans);
+  --cds-label-01-ls: 0.32px;
+  --cds-label-02: 400 0.875rem/1.28572 var(--cds-font-sans);
+  --cds-label-02-ls: 0.16px;
+  --cds-helper-text-01: 400 0.75rem/1.33333 var(--cds-font-sans);
+  --cds-helper-text-01-ls: 0.32px;
+  --cds-helper-text-02: 400 0.875rem/1.28572 var(--cds-font-sans);
+  --cds-helper-text-02-ls: 0.16px;
+  --cds-body-compact-01: 400 0.875rem/1.28572 var(--cds-font-sans);
+  --cds-body-compact-01-ls: 0.16px;
+  --cds-body-compact-02: 400 1rem/1.375 var(--cds-font-sans);
+  --cds-body-compact-02-ls: 0;
+  --cds-body-01: 400 0.875rem/1.42857 var(--cds-font-sans);
+  --cds-body-01-ls: 0.16px;
+  --cds-body-02: 400 1rem/1.5 var(--cds-font-sans);
+  --cds-body-02-ls: 0;
+  --cds-heading-compact-01: 600 0.875rem/1.28572 var(--cds-font-sans);
+  --cds-heading-compact-01-ls: 0.16px;
+  --cds-heading-compact-02: 600 1rem/1.375 var(--cds-font-sans);
+  --cds-heading-compact-02-ls: 0;
+  --cds-heading-01: 600 0.875rem/1.42857 var(--cds-font-sans);
+  --cds-heading-01-ls: 0.16px;
+  --cds-heading-02: 600 1rem/1.5 var(--cds-font-sans);
+  --cds-heading-02-ls: 0;
+  --cds-heading-03: 400 1.25rem/1.4 var(--cds-font-sans);
+  --cds-heading-03-ls: 0;
+  --cds-heading-04: 400 1.75rem/1.28572 var(--cds-font-sans);
+  --cds-heading-04-ls: 0;
+  --cds-heading-05: 400 2rem/1.25 var(--cds-font-sans);
+  --cds-heading-05-ls: 0;
+  --cds-heading-06: 300 2.625rem/1.199 var(--cds-font-sans);
+  --cds-heading-06-ls: 0;
+  --cds-heading-07: 300 3.375rem/1.199 var(--cds-font-sans);
+  --cds-heading-07-ls: 0;
+  --cds-code-01: 400 0.75rem/1.33333 var(--cds-font-mono);
+  --cds-code-01-ls: 0.32px;
+  --cds-code-02: 400 0.875rem/1.42857 var(--cds-font-mono);
+  --cds-code-02-ls: 0.32px;
+  /* expressive set (fixed sizes; the fluid breakpoints are not modelled) */
+  --cds-expressive-heading-01: 600 0.875rem/1.25 var(--cds-font-sans);
+  --cds-expressive-heading-01-ls: 0.16px;
+  --cds-expressive-paragraph-01: 300 1.5rem/1.334 var(--cds-font-sans);
+  --cds-expressive-paragraph-01-ls: 0;
+
+  /* ---- Shapeshift layout tokens (docs/THEME-AUTHORING.md "Layout and context") */
+  --ss-space-3xs: var(--cds-spacing-01); /* 2 */
+  --ss-space-2xs: var(--cds-spacing-02); /* 4 */
+  --ss-space-xs: var(--cds-spacing-03); /* 8 */
+  --ss-space-sm: var(--cds-spacing-04); /* 12 */
+  --ss-space-md: var(--cds-spacing-05); /* 16 */
+  --ss-space-lg: var(--cds-spacing-06); /* 24 */
+  --ss-space-xl: var(--cds-spacing-07); /* 32 */
+  --ss-space-2xl: var(--cds-spacing-09); /* 48 */
+  --ss-space-3xl: var(--cds-spacing-10); /* 64 */
+
+  /* Square: Carbon's default radius is border-radius-00. Only pills and avatars are round. */
+  --ss-radius-sm: 0px;
+  --ss-radius-md: 0px;
+  --ss-radius-lg: 0px;
+  --ss-radius-xl: 0px;
+  --ss-radius-full: 9999px;
+
+  /* The 2x grid breakpoints are the natural max widths: md, lg, xlg, max. */
+  --ss-container-sm: var(--cds-grid-breakpoint-md);
+  --ss-container-md: var(--cds-grid-breakpoint-lg);
+  --ss-container-lg: var(--cds-grid-breakpoint-xlg);
+  --ss-container-xl: var(--cds-grid-breakpoint-max);
+
+  /* Minimum Grid column widths: multiples of the 80px base unit (2x, 3x, 4x, 5x, 6x). */
+  --ss-column-xs: 10rem; /* 160 */
+  --ss-column-sm: 15rem; /* 240 */
+  --ss-column-md: 20rem; /* 320 */
+  --ss-column-lg: 25rem; /* 400 */
+  --ss-column-xl: 30rem; /* 480 */
+
+  /* Carbon form items are separated by spacing-06. */
+  --ss-form-gap: var(--cds-spacing-06);
+  --ss-actions-justify: flex-end;
+  --ss-border-color: var(--cds-border-subtle);
+  --ss-border-width: 1px;
+
+  /* ---- page */
+  --ss-page-bg: var(--cds-background);
+  --ss-page-fg: var(--cds-text-primary);
+
+  font-family: var(--cds-font-sans);
+  color: var(--cds-text-primary);
+  background: var(--cds-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Layer context, one level at a time (Carbon <Layer>). Level 1 reads the -02 tokens. */
+[data-ss-theme='carbon'] [data-cds-layer='1'] {
+  --cds-layer: var(--cds-layer-02);
+  --cds-layer-hover: var(--cds-layer-hover-02);
+  --cds-layer-active: var(--cds-layer-active-02);
+  --cds-layer-selected: var(--cds-layer-selected-02);
+  --cds-layer-selected-hover: var(--cds-layer-selected-hover-02);
+  --cds-layer-accent: var(--cds-layer-accent-02);
+  --cds-layer-accent-hover: var(--cds-layer-accent-hover-02);
+  --cds-layer-accent-active: var(--cds-layer-accent-active-02);
+  --cds-field: var(--cds-field-02);
+  --cds-field-hover: var(--cds-field-hover-02);
+  --cds-border-subtle: var(--cds-border-subtle-02);
+  --cds-border-subtle-selected: var(--cds-border-subtle-selected-02);
+  --cds-border-strong: var(--cds-border-strong-02);
+  --cds-border-tile: var(--cds-border-tile-02);
+}
+/* Level 2 and deeper read the -03 tokens (Carbon stops at three layers). */
+[data-ss-theme='carbon'] [data-cds-layer='2'] {
+  --cds-layer: var(--cds-layer-03);
+  --cds-layer-hover: var(--cds-layer-hover-03);
+  --cds-layer-active: var(--cds-layer-active-03);
+  --cds-layer-selected: var(--cds-layer-selected-03);
+  --cds-layer-selected-hover: var(--cds-layer-selected-hover-03);
+  --cds-layer-accent: var(--cds-layer-accent-03);
+  --cds-layer-accent-hover: var(--cds-layer-accent-hover-03);
+  --cds-layer-accent-active: var(--cds-layer-accent-active-03);
+  --cds-field: var(--cds-field-03);
+  --cds-field-hover: var(--cds-field-hover-03);
+  --cds-border-subtle: var(--cds-border-subtle-03);
+  --cds-border-subtle-selected: var(--cds-border-subtle-selected-03);
+  --cds-border-strong: var(--cds-border-strong-03);
+  --cds-border-tile: var(--cds-border-tile-03);
+}
+
+/* Reduced motion: Carbon's own rule is to drop transitions. One switch for every duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='carbon'] {
+    --cds-duration-fast-01: 0ms;
+    --cds-duration-fast-02: 0ms;
+    --cds-duration-moderate-01: 0ms;
+    --cds-duration-moderate-02: 0ms;
+    --cds-duration-slow-01: 0ms;
+    --cds-duration-slow-02: 0ms;
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+[data-ss-theme='carbon'] *,
+[data-ss-theme='carbon'] *::before,
+[data-ss-theme='carbon'] *::after {
+  box-sizing: border-box;
+}
+
+/* Generic focus for parts without their own: Carbon's "focus-outline: border" (2px, inset). */
+[data-ss-theme='carbon'] :where([data-focus-visible], :focus-visible) {
+  outline: var(--cds-focus-width) solid var(--cds-focus);
+  outline-offset: -2px;
+}
+
+[dir='rtl'] [data-ss-theme='carbon'] .carbon-icon--dir,
+[data-ss-theme='carbon'] [dir='rtl'] .carbon-icon--dir {
+  transform: scaleX(-1);
+}
+
+/* ---------------------------------------------------- shared field furniture
+   Every Carbon field: label-01 in text-secondary above, helper-text-01 in
+   text-helper below, error in text-error with the filled error icon. */
+[data-ss-theme='carbon'] .carbon-label {
+  display: block;
+  font: var(--cds-label-01);
+  letter-spacing: var(--cds-label-01-ls);
+  color: var(--cds-text-secondary);
+  margin-block-end: var(--cds-spacing-03);
+}
+[data-ss-theme='carbon'] .carbon-label[data-disabled],
+[data-ss-theme='carbon'] [data-disabled] > .carbon-label {
+  color: var(--cds-text-disabled);
+}
+[data-ss-theme='carbon'] .carbon-helper {
+  display: block;
+  font: var(--cds-helper-text-01);
+  letter-spacing: var(--cds-helper-text-01-ls);
+  color: var(--cds-text-helper);
+  margin-block-start: var(--cds-spacing-02);
+}
+[data-ss-theme='carbon'] .carbon-helper[data-disabled],
+[data-ss-theme='carbon'] [data-disabled] > .carbon-helper {
+  color: var(--cds-text-disabled);
+}
+[data-ss-theme='carbon'] .carbon-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cds-spacing-03);
+  font: var(--cds-label-01);
+  letter-spacing: var(--cds-label-01-ls);
+  color: var(--cds-text-error);
+  margin-block-start: var(--cds-spacing-02);
+}
+[data-ss-theme='carbon'] .carbon-error:empty {
+  display: none;
+}
+[data-ss-theme='carbon'] .carbon-error > svg {
+  flex: none;
+  fill: var(--cds-support-error);
+  margin-block-start: -1px;
+}

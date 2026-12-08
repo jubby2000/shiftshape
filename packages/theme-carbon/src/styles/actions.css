@@ -1,1 +1,407 @@
-/* Carbon: Button, IconButton, ToggleButton, Fab, SegmentedControl */
+/*
+ * Carbon: Button, IconButton, ToggleButton, Fab, SegmentedControl (ContentSwitcher), Loading.
+ *
+ * Numbers from carbon-design-system/carbon packages/styles/scss/components/button/_mixins.scss + _button.scss:
+ *   - Heights sm 32 / md 40 / lg 48 (xl 64 for Fab). 1px border, square corners.
+ *   - body-compact-01 (14/18, +0.16px). Padding-block = min((h - 18px) / 2 - 1px, 14px): in a taller
+ *     button the label stays at the top (lg's offset), as in Carbon's xl/2xl buttons.
+ *   - Padding-inline 15px start, 63px end (3 x 16 + 16 - 1): the trailing room is for the 16px icon,
+ *     absolutely positioned at inset-inline-end 16px. Ghost buttons hug their content (15px both,
+ *     icon inline after 8px). max-inline-size 320px.
+ *   - States: hover = *-hover token, active = *-active token, focus = border-color focus +
+ *     inset 1px focus + inset 2px focus-inset (button-theme mixin). Transition fast-01 / entrance productive.
+ *   - Tertiary hover/focus/active flip to a filled button with text-inverse; danger kinds likewise.
+ *   - Disabled: button-disabled fill, text-on-color-disabled; outline kinds go transparent with text-disabled.
+ * ContentSwitcher: _content-switcher.scss (40px, 1px border-inverse outline, selected = layer-selected-inverse
+ *   with text-inverse, 1x16px separators, focus 2px focus + 1px focus-inset). Radius left at 0 (v11 stable).
+ */
+
+/* ------------------------------------------------------------------ button */
+[data-ss-theme='carbon'] .carbon-btn {
+  --_h: var(--cds-size-md);
+  --_bg: transparent;
+  --_bg-hover: var(--_bg);
+  --_bg-active: var(--_bg);
+  --_fg: var(--cds-text-on-color);
+  --_fg-hover: var(--_fg);
+  --_fg-active: var(--_fg-hover);
+  --_bd: transparent;
+  --_bd-hover: var(--_bd);
+  --_bd-active: var(--_bd);
+  --_icon: currentColor;
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  inline-size: max-content;
+  max-inline-size: 20rem;
+  min-block-size: var(--_h);
+  margin: 0;
+  padding-block: min(calc((var(--_h) - 1.125rem) / 2 - 1px), 0.875rem);
+  padding-inline: calc(1rem - 1px) calc(4rem - 1px);
+  border: 1px solid var(--_bd);
+  border-radius: 0;
+  background: var(--_bg);
+  color: var(--_fg);
+  font: var(--cds-body-compact-01);
+  letter-spacing: var(--cds-body-compact-01-ls);
+  text-align: start;
+  text-decoration: none;
+  vertical-align: top;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--cds-duration-fast-01) var(--cds-ease-entrance-productive),
+    border-color var(--cds-duration-fast-01) var(--cds-ease-entrance-productive),
+    box-shadow var(--cds-duration-fast-01) var(--cds-ease-entrance-productive);
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='carbon'] .carbon-btn--sm {
+  --_h: var(--cds-size-sm);
+}
+[data-ss-theme='carbon'] .carbon-btn--lg {
+  --_h: var(--cds-size-lg);
+}
+[data-ss-theme='carbon'] .carbon-btn--full {
+  display: flex;
+  inline-size: 100%;
+  max-inline-size: none;
+}
+[data-ss-theme='carbon'] .carbon-btn__label {
+  min-inline-size: 0;
+}
+
+/* The icon: 16px, trailing edge, absolutely positioned (Carbon's .btn__icon). */
+[data-ss-theme='carbon'] .carbon-btn__icon {
+  position: absolute;
+  inset-inline-end: 1rem;
+  inset-block-start: min(calc((var(--_h) - 1rem) / 2 - 1px), 0.875rem);
+  display: inline-flex;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: 1px;
+  color: var(--_icon);
+}
+[data-ss-theme='carbon'] .carbon-btn__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill-opacity: 1;
+}
+
+/* ---- kinds */
+[data-ss-theme='carbon'] .carbon-btn--primary {
+  --_bg: var(--cds-button-primary);
+  --_bg-hover: var(--cds-button-primary-hover);
+  --_bg-active: var(--cds-button-primary-active);
+  --_fg: var(--cds-text-on-accent);
+}
+[data-ss-theme='carbon'] .carbon-btn--secondary {
+  --_bg: var(--cds-button-secondary);
+  --_bg-hover: var(--cds-button-secondary-hover);
+  --_bg-active: var(--cds-button-secondary-active);
+}
+[data-ss-theme='carbon'] .carbon-btn--danger {
+  --_bg: var(--cds-button-danger-primary);
+  --_bg-hover: var(--cds-button-danger-hover);
+  --_bg-active: var(--cds-button-danger-active);
+}
+[data-ss-theme='carbon'] .carbon-btn--tertiary {
+  --_bg: transparent;
+  --_bg-hover: var(--cds-button-tertiary-hover);
+  --_bg-active: var(--cds-button-tertiary-active);
+  --_fg: var(--cds-button-tertiary);
+  --_fg-hover: var(--cds-text-inverse);
+  --_bd: var(--cds-button-tertiary);
+  --_bd-hover: var(--cds-button-tertiary-hover);
+  --_bd-active: transparent;
+}
+[data-ss-theme='carbon'] .carbon-btn--danger-tertiary {
+  --_bg: transparent;
+  --_bg-hover: var(--cds-button-danger-hover);
+  --_bg-active: var(--cds-button-danger-active);
+  --_fg: var(--cds-button-danger-secondary);
+  --_fg-hover: var(--cds-text-on-color);
+  --_bd: var(--cds-button-danger-secondary);
+  --_bd-hover: var(--cds-button-danger-hover);
+  --_bd-active: var(--cds-button-danger-active);
+}
+[data-ss-theme='carbon'] :is(.carbon-btn--ghost, .carbon-btn--danger-ghost) {
+  padding-inline-end: calc(1rem - 1px);
+  --_bg: transparent;
+}
+[data-ss-theme='carbon'] .carbon-btn--ghost {
+  --_bg-hover: var(--cds-background-hover);
+  --_bg-active: var(--cds-background-active);
+  --_fg: var(--cds-link-primary);
+  --_fg-hover: var(--cds-link-primary-hover);
+  --_icon: var(--cds-icon-primary);
+}
+[data-ss-theme='carbon'] .carbon-btn--danger-ghost {
+  --_bg-hover: var(--cds-button-danger-hover);
+  --_bg-active: var(--cds-button-danger-active);
+  --_fg: var(--cds-button-danger-secondary);
+  --_fg-hover: var(--cds-text-on-color);
+}
+/* Ghost icons sit after the label, in the flow. */
+[data-ss-theme='carbon'] :is(.carbon-btn--ghost, .carbon-btn--danger-ghost):not(.carbon-btn--icon) .carbon-btn__icon {
+  position: static;
+  align-self: center;
+  margin-block-start: 0;
+  margin-inline-start: var(--cds-spacing-03);
+}
+/* Selectable button (ToggleButton): outlined, inverted when on (same inversion as ContentSwitcher). */
+[data-ss-theme='carbon'] .carbon-btn--toggle {
+  --_bg: transparent;
+  --_bg-hover: var(--cds-layer-hover);
+  --_bg-active: var(--cds-layer-active);
+  --_fg: var(--cds-text-primary);
+  --_bd: var(--cds-border-strong);
+}
+[data-ss-theme='carbon'] .carbon-btn--toggle[data-selected] {
+  --_bg: var(--cds-layer-selected-inverse);
+  --_bg-hover: var(--cds-background-inverse-hover);
+  --_bg-active: var(--cds-background-inverse);
+  --_fg: var(--cds-text-inverse);
+  --_bd: var(--cds-layer-selected-inverse);
+}
+
+/* ---- icon-only */
+[data-ss-theme='carbon'] .carbon-btn--icon {
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_h);
+  padding: 0;
+}
+[data-ss-theme='carbon'] .carbon-btn--icon .carbon-btn__icon {
+  position: static;
+  margin: 0;
+}
+[data-ss-theme='carbon'] .carbon-btn--icon.carbon-btn--ghost {
+  --_icon: var(--cds-icon-primary);
+}
+/* Selected icon button (toggle): Carbon's .btn--selected is background-selected. */
+[data-ss-theme='carbon'] .carbon-btn--icon[data-selected] {
+  --_bg: var(--cds-background-selected);
+  --_bg-hover: var(--cds-background-selected-hover);
+}
+[data-ss-theme='carbon'] .carbon-btn--icon.carbon-btn--primary[data-selected],
+[data-ss-theme='carbon'] .carbon-btn--icon.carbon-btn--secondary[data-selected],
+[data-ss-theme='carbon'] .carbon-btn--icon.carbon-btn--tertiary[data-selected] {
+  --_bg: var(--_bg-active);
+  --_bg-hover: var(--_bg-active);
+  --_fg: var(--cds-text-on-color);
+}
+
+/* ---- Fab: Carbon has none. Expressive xl primary button (64px), icon 20px, overlay shadow. */
+[data-ss-theme='carbon'] .carbon-btn--fab {
+  font: var(--cds-body-compact-02);
+  letter-spacing: var(--cds-body-compact-02-ls);
+  box-shadow: 0 2px 6px var(--cds-shadow);
+}
+[data-ss-theme='carbon'] .carbon-btn--fab-sm {
+  --_h: var(--cds-size-lg);
+}
+[data-ss-theme='carbon'] .carbon-btn--fab-md {
+  --_h: var(--cds-size-xl);
+}
+[data-ss-theme='carbon'] .carbon-btn--fab-lg {
+  --_h: var(--cds-size-2xl);
+}
+[data-ss-theme='carbon'] .carbon-btn--fab .carbon-btn__icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+[data-ss-theme='carbon'] .carbon-btn--fab-extended {
+  padding-block: calc(1rem - 1px) 0;
+}
+[data-ss-theme='carbon'] .carbon-btn--fab-extended .carbon-btn__icon {
+  inset-block-start: calc(1rem - 1px);
+}
+[data-ss-theme='carbon'] .carbon-btn--fab[data-focus-visible] {
+  box-shadow: var(--cds-focus-shadow), 0 2px 6px var(--cds-shadow);
+}
+
+/* ---- states. Hover only for a real pointer (RAC data-hovered). */
+[data-ss-theme='carbon'] .carbon-btn[data-hovered] {
+  background: var(--_bg-hover);
+  border-color: var(--_bd-hover);
+  color: var(--_fg-hover);
+}
+[data-ss-theme='carbon'] .carbon-btn[data-pressed] {
+  background: var(--_bg-active);
+  border-color: var(--_bd-active);
+  color: var(--_fg-active);
+}
+[data-ss-theme='carbon'] .carbon-btn[data-focus-visible] {
+  border-color: var(--cds-focus);
+  box-shadow: var(--cds-focus-shadow);
+  outline: none;
+}
+/* Carbon quirk kept: a focused outline button reads as filled. */
+[data-ss-theme='carbon'] .carbon-btn--tertiary[data-focus-visible] {
+  background: var(--cds-button-tertiary);
+  color: var(--cds-text-inverse);
+}
+[data-ss-theme='carbon'] .carbon-btn--danger-tertiary[data-focus-visible] {
+  background: var(--cds-button-danger-primary);
+  color: var(--cds-text-on-color);
+}
+[data-ss-theme='carbon'] .carbon-btn[data-disabled],
+[data-ss-theme='carbon'] .carbon-btn[data-disabled][data-hovered] {
+  background: var(--cds-button-disabled);
+  border-color: var(--cds-button-disabled);
+  color: var(--cds-text-on-color-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-ss-theme='carbon'] :is(.carbon-btn--tertiary, .carbon-btn--danger-tertiary, .carbon-btn--toggle)[data-disabled] {
+  background: transparent;
+  color: var(--cds-text-disabled);
+}
+[data-ss-theme='carbon'] :is(.carbon-btn--ghost, .carbon-btn--danger-ghost)[data-disabled] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--cds-text-disabled);
+  --_icon: var(--cds-icon-on-color-disabled);
+}
+[data-ss-theme='carbon'] .carbon-btn--toggle[data-disabled][data-selected] {
+  background: var(--cds-layer-selected-disabled);
+  border-color: var(--cds-layer-selected-disabled);
+  color: var(--cds-text-on-color-disabled);
+}
+/* Pending (InlineLoading): the spinner takes the icon slot and presses are blocked. */
+[data-ss-theme='carbon'] .carbon-btn[data-pending] {
+  cursor: progress;
+}
+/* Ghost with no icon slot: spinner replaces the label so the width does not change. */
+[data-ss-theme='carbon'] .carbon-btn--pending-overlay .carbon-btn__label {
+  visibility: hidden;
+}
+[data-ss-theme='carbon'] .carbon-btn--pending-overlay .carbon-btn__icon--loading {
+  position: absolute;
+  inset-inline-start: calc(50% - 0.5rem);
+  margin: 0;
+}
+
+/* ----------------------------------------------------------------- loading */
+@keyframes carbon-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+[data-ss-theme='carbon'] .carbon-loading {
+  inline-size: 1rem;
+  block-size: 1rem;
+  animation: carbon-rotate 690ms linear infinite;
+}
+[data-ss-theme='carbon'] .carbon-loading circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 16;
+  stroke-linecap: butt;
+  stroke-dasharray: 276.46 276.46; /* circumference of r=44 */
+  stroke-dashoffset: 143.76; /* loading-progress(circ, 48) */
+}
+
+/* ------------------------------------------------- ContentSwitcher (segmented) */
+[data-ss-theme='carbon'] .carbon-switcher {
+  display: inline-flex;
+  justify-content: space-evenly;
+  block-size: var(--cds-size-md);
+  max-inline-size: 100%;
+  border-radius: 0;
+  outline: 1px solid var(--cds-border-inverse);
+  outline-offset: -1px;
+}
+[data-ss-theme='carbon'] .carbon-switcher--full {
+  display: flex;
+  inline-size: 100%;
+}
+[data-ss-theme='carbon'] .carbon-switcher__item {
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--cds-spacing-03);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--cds-spacing-03) var(--cds-spacing-05);
+  border: 0;
+  border-block: 1px solid var(--cds-border-inverse);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cds-text-secondary);
+  font: var(--cds-body-compact-01);
+  letter-spacing: var(--cds-body-compact-01-ls);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--cds-duration-fast-02) var(--cds-ease-standard-productive);
+}
+[data-ss-theme='carbon'] .carbon-switcher--full .carbon-switcher__item {
+  flex: 1 1 0;
+}
+[data-ss-theme='carbon'] .carbon-switcher__item--icon {
+  flex: none;
+  justify-content: center;
+  inline-size: var(--cds-size-md);
+  padding: 0;
+}
+[data-ss-theme='carbon'] .carbon-switcher__icon {
+  display: inline-flex;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+[data-ss-theme='carbon'] .carbon-switcher__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+/* Separator: 1x16px, hidden next to hover, focus and selection. */
+[data-ss-theme='carbon'] .carbon-switcher__item::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(50% - 0.5rem);
+  inline-size: 1px;
+  block-size: 1rem;
+  background: var(--cds-border-subtle);
+}
+[data-ss-theme='carbon'] .carbon-switcher__item:first-child::before,
+[data-ss-theme='carbon'] .carbon-switcher__item[data-selected]::before,
+[data-ss-theme='carbon'] .carbon-switcher__item[data-selected] + .carbon-switcher__item::before,
+[data-ss-theme='carbon'] .carbon-switcher__item[data-hovered]::before,
+[data-ss-theme='carbon'] .carbon-switcher__item[data-hovered] + .carbon-switcher__item::before,
+[data-ss-theme='carbon'] .carbon-switcher__item[data-focus-visible]::before,
+[data-ss-theme='carbon'] .carbon-switcher__item[data-focus-visible] + .carbon-switcher__item::before {
+  background: transparent;
+}
+[data-ss-theme='carbon'] .carbon-switcher__item[data-hovered],
+[data-ss-theme='carbon'] .carbon-switcher__item[data-pressed] {
+  z-index: 3;
+  background: var(--cds-layer-hover);
+  color: var(--cds-text-primary);
+}
+[data-ss-theme='carbon'] .carbon-switcher__item[data-selected] {
+  border-block-color: var(--cds-layer-selected-inverse);
+  background: var(--cds-layer-selected-inverse);
+  color: var(--cds-text-inverse);
+}
+[data-ss-theme='carbon'] .carbon-switcher__item[data-selected][data-hovered] {
+  background: var(--cds-layer-selected-inverse);
+  color: var(--cds-text-inverse);
+}
+[data-ss-theme='carbon'] .carbon-switcher__item[data-focus-visible] {
+  z-index: 4;
+  box-shadow:
+    inset 0 0 0 2px var(--cds-focus),
+    inset 0 0 0 3px var(--cds-focus-inset);
+}
+[data-ss-theme='carbon'] .carbon-switcher__item[data-disabled] {
+  color: var(--cds-text-disabled);
+  border-block-color: var(--cds-border-disabled);
+  cursor: not-allowed;
+}

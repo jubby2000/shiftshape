@@ -1,1 +1,154 @@
-/* Linear: design tokens, fonts, base. Scope everything under [data-ss-theme='linear']. */
+/*
+ * Linear: design tokens, fonts, base. Scope everything under [data-ss-theme='linear'].
+ *
+ * SOURCES (the tags below say which kind each number is)
+ *   [measured]  read from linear.app's shipped CSS, static.linear.app/web/_next/static/css/*.css
+ *               (the marketing site renders the app's real tokens), Dec 2026.
+ *   [post]      stated in Linear's "How we redesigned the Linear UI (part II)" (linear.app/now,
+ *               Mar 2024): themes are generated in LCH from base + accent + contrast; Inter
+ *               Display for headings, Inter for the rest; neutrals keep chrome (blue) out.
+ *   [estimate]  my reading of app screenshots / not published. Adjust here, nowhere else.
+ *
+ * Palette. Neutrals (--ln-bg, --ln-panel, --ln-raised, --ln-float, --ln-sunken, --ln-fg..fg-4,
+ * --ln-fill-1..3, --ln-border-1..3, --ln-scrim) are generated in JS by lib/scheme.ts via Root,
+ * as light-dark() pairs, from base (#08090a dark / #fff light) + contrast (30). Accent roles
+ * are derived here from --ss-accent with relative color syntax, so any CSS color works.
+ *
+ * Shape: 6px control radius [estimate, Linear marketing buttons use 4, app controls look 6],
+ * 1px low-contrast borders [measured alphas], quick 100ms / 160ms ease-out-quad motion
+ * [measured: --speed-quickTransition .1s, button transitions .16s var(--ease-out-quad)].
+ */
+@import '@fontsource-variable/inter/opsz.css'; /* real Inter Display at large sizes (font-optical-sizing) */
+
+[data-ss-theme='linear'] {
+  /* ---- type [measured: --font-regular, --font-settings "cv01" "ss03", weights 400/510/590] */
+  --ln-font: 'Inter Variable', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  /* Berkeley Mono is Linear's mono and is not redistributable: system mono fallbacks. */
+  --ln-font-mono: 'Berkeley Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ss-font-display: var(--ln-font);
+  --ln-w-regular: 400;
+  --ln-w-medium: 510;
+  --ln-w-semibold: 590;
+  /* Sizes [measured: --text-micro 12/1.4, --text-mini 13/1.5 -.01em, --text-small 14/1.5 -.013em,
+     --text-regular 15/1.6 -.011em, --title-1 17, --title-2 20, --title-3 24, --title-4 32 -.022em,
+     --title-5 40, --title-6 48]. The app's base UI size is 13 (mini) [estimate]. */
+  --ln-fs-micro: 11px; /* [measured: --font-size-micro .6875rem] */
+  --ln-fs-xs: 12px;
+  --ln-fs-sm: 13px;
+  --ln-fs-md: 14px;
+  --ln-fs-lg: 15px;
+
+  /* ---- accent roles from --ss-accent [post: neutrals stay neutral, the accent carries colour] */
+  --ln-accent: var(--ss-accent, #5e6ad2); /* [measured: --color-brand-bg #5e6ad2] */
+  --ln-accent-hover: oklch(from var(--ln-accent) calc(l + 0.06) c h); /* [measured: #7170ff -> #828fff = +.068 L] */
+  --ln-accent-active: oklch(from var(--ln-accent) calc(l - 0.03) c h);
+  --ln-on-accent: oklch(from var(--ln-accent) clamp(0, calc((0.78 - l) * 1000), 1) 0 0);
+  /* Accent as text / icon / link colour: lighter on dark, deeper on light. */
+  --ln-accent-fg: light-dark(oklch(from var(--ln-accent) min(l, 0.55) c h), oklch(from var(--ln-accent) max(l, 0.74) c h));
+  --ln-accent-tint: light-dark(color-mix(in oklab, var(--ln-accent) 10%, transparent), color-mix(in oklab, var(--ln-accent) 16%, transparent));
+  --ln-accent-tint-2: light-dark(color-mix(in oklab, var(--ln-accent) 16%, transparent), color-mix(in oklab, var(--ln-accent) 26%, transparent));
+  --ln-accent-border: color-mix(in oklab, var(--ln-accent) 45%, transparent);
+
+  /* ---- status colours [measured: --color-red #eb5757, green #27a644, yellow #f0bf00, orange #fc7840, blue #4ea7fc] */
+  --ln-red: light-dark(#e5484d, #eb5757);
+  --ln-green: light-dark(#1f9d3d, #27a644);
+  --ln-yellow: light-dark(#c99700, #f0bf00);
+  --ln-orange: #fc7840;
+  --ln-blue: light-dark(#2f8fe8, #4ea7fc);
+  --ln-red-fg: light-dark(#d3363c, #f2777a);
+  --ln-red-tint: color-mix(in oklab, var(--ln-red) 14%, transparent);
+  --ln-red-hover: oklch(from var(--ln-red) calc(l + 0.05) c h);
+  --ln-red-active: oklch(from var(--ln-red) calc(l - 0.03) c h);
+
+  /* ---- shape */
+  --ln-r-control: 6px; /* [estimate] controls: buttons, fields, switch tracks use full */
+  --ln-r-tiny: 4px; /* [measured: --radius-4] checkboxes, tags */
+  --ln-r-panel: 8px; /* [estimate] cards, raised panels */
+  --ln-r-float: 12px; /* [measured: --app-radius / --card-radius 12px] popovers, command menu */
+
+  /* ---- elevation [measured: --shadow-low/medium/high, light and dark pairs] */
+  --ln-shadow-low: light-dark(0 1px 4px -1px #00000017, 0 2px 4px #0000001a);
+  --ln-shadow-medium: light-dark(0 3px 12px #00000017, 0 4px 24px #0003);
+  --ln-shadow-high: light-dark(0 7px 24px #0000000f, 0 7px 32px #00000059);
+  /* Linear's edge: a 1px inset-free ring, plus the shadow, on floating panels. */
+  --ln-shadow-float: 0 0 0 1px var(--ln-border-2), var(--ln-shadow-high);
+
+  /* ---- motion */
+  --ln-dur-quick: 100ms; /* [measured: --speed-quickTransition .1s] hover, press, colour */
+  --ln-dur: 160ms; /* [measured: .16s on button background/colour] */
+  --ln-dur-slow: 250ms; /* [measured: --speed-regularTransition .25s] overlays */
+  --ln-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* [measured: --ease-out-quad] */
+  --ln-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* [measured: --ease-out-cubic] */
+
+  /* ---- focus [measured: --focus-ring-width 2px, offset 2px, colour = indigo] */
+  --ln-focus-width: 2px;
+  --ln-focus-offset: 1px; /* [estimate] 2px offset is too airy for 24-28px controls */
+
+  /* ---- page vars used by the catalog; fallbacks are the first-paint #08090a / #fff */
+  --ss-page-bg: var(--ln-bg, light-dark(#ffffff, #08090a));
+  --ss-page-fg: var(--ln-fg, light-dark(#282a30, #f7f8f8)); /* [measured] */
+
+  color: var(--ss-page-fg);
+  font-family: var(--ln-font);
+  font-size: var(--ln-fs-sm);
+  line-height: 1.5;
+  letter-spacing: -0.01em; /* [measured: --text-mini-letter-spacing] */
+  font-weight: var(--ln-w-regular);
+  font-feature-settings: 'cv01', 'ss03'; /* [measured: --font-settings] */
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+[data-ss-theme='linear'] [data-ln-root] {
+  display: contents;
+}
+
+[data-ss-theme='linear'] ::selection {
+  background: color-mix(in lch, var(--ln-accent) 40%, transparent); /* [measured: --color-selection-bg uses color-mix in lch] */
+}
+
+/* RTL: directional chevrons mirror. */
+[data-ss-theme='linear'] .ln-icon--dir:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* ------------------------------------------------------------- shared field text */
+[data-ss-theme='linear'] .ln-label {
+  font-size: var(--ln-fs-sm);
+  font-weight: var(--ln-w-medium);
+  line-height: 1.4;
+  color: var(--ln-fg-2);
+}
+[data-ss-theme='linear'] .ln-description {
+  font-size: var(--ln-fs-xs);
+  line-height: 1.4;
+  letter-spacing: 0; /* [measured: --text-micro-letter-spacing 0] */
+  color: var(--ln-fg-3);
+}
+[data-ss-theme='linear'] .ln-error {
+  font-size: var(--ln-fs-xs);
+  line-height: 1.4;
+  color: var(--ln-red-fg);
+}
+[data-ss-theme='linear'] .ln-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Focus ring in the accent, shared by every control via :where() so groups can override. */
+[data-ss-theme='linear'] :where(.ln-focusable)[data-focus-visible] {
+  outline: var(--ln-focus-width) solid var(--ln-accent);
+  outline-offset: var(--ln-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='linear'] * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,1 +1,247 @@
-/* Fluent 2: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider */
+/*
+ * Fluent 2 selection: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider.
+ * Source: microsoft/fluentui react-switch / react-checkbox / react-radio / react-slider styles
+ * (useSwitchStyles: track 40x20, thumb 18, 1px border; useCheckboxStyles: 16px indicator, radius 2;
+ * useRadioStyles: 16px ring, dot scale 0.625; useSliderStyles: rail 4px, thumb 20px with a
+ * 20% inner ring of colorNeutralBackground1 and a 5% colorNeutralStroke1 outline).
+ */
+/* ---- fields */
+[data-ss-theme='fluent'] .fluent-field { display: flex; flex-direction: column; gap: var(--spacingXXS); min-width: 0; }
+[data-ss-theme='fluent'] .fluent-field__label { font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); color: var(--colorNeutralForeground1); padding-block: var(--spacingXXS); }
+[data-ss-theme='fluent'] .fluent-field__label[data-required]::after { content: ' *'; color: var(--colorStatusDangerForeground1); }
+[data-ss-theme='fluent'] .fluent-field__hint { display: block; font: var(--fontWeightRegular) var(--fontSizeBase200) / var(--lineHeightBase200) var(--fontFamilySmall); color: var(--colorNeutralForeground3); }
+[data-ss-theme='fluent'] .fluent-field__error { font: var(--fontWeightRegular) var(--fontSizeBase200) / var(--lineHeightBase200) var(--fontFamilySmall); color: var(--colorStatusDangerForeground1); }
+[data-ss-theme='fluent'] .fluent-field__error:empty { display: none; }
+[data-ss-theme='fluent'] .fluent-options { display: flex; flex-direction: column; align-items: flex-start; }
+[data-ss-theme='fluent'] .fluent-options[data-orientation='horizontal'] { flex-direction: row; flex-wrap: wrap; align-items: flex-start; column-gap: var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-option__hint { margin-top: 0; }
+
+/* ---- Switch */
+[data-ss-theme='fluent'] .fluent-switch {
+  --_track-bd: var(--colorNeutralStrokeAccessible);
+  --_track-bg: transparent;
+  --_thumb: var(--colorNeutralStrokeAccessible);
+  --_label: var(--colorNeutralForeground1);
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  forced-color-adjust: none;
+  cursor: pointer;
+  border-radius: var(--borderRadiusMedium);
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-switch__track {
+  box-sizing: border-box;
+  flex: none;
+  width: 40px;
+  height: 20px;
+  margin: var(--spacingS);
+  border: var(--strokeWidthThin) solid var(--_track-bd);
+  border-radius: var(--borderRadiusCircular);
+  background: var(--_track-bg);
+  transition: background var(--durationNormal) var(--curveEasyEase), border-color var(--durationNormal) var(--curveEasyEase);
+}
+/* thumb: 14px circle (v9: 18px glyph box with 2px gap, minus the 1px border = same visual), slides 20px */
+[data-ss-theme='fluent'] .fluent-switch__thumb {
+  display: block;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin: 2px;
+  border-radius: 50%;
+  background: var(--_thumb);
+  transition: transform var(--durationNormal) var(--curveEasyEase), background var(--durationNormal) var(--curveEasyEase);
+}
+[data-ss-theme='fluent'] .fluent-switch__label {
+  margin-block: calc((20px - var(--lineHeightBase300)) / 2);
+  padding: var(--spacingS) var(--spacingS) var(--spacingS) var(--spacingXS);
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  color: var(--_label);
+}
+[data-ss-theme='fluent'] .fluent-switch[data-hovered] { --_track-bd: var(--colorNeutralStrokeAccessibleHover); --_thumb: var(--colorNeutralStrokeAccessibleHover); }
+[data-ss-theme='fluent'] .fluent-switch[data-pressed] { --_track-bd: var(--colorNeutralStrokeAccessiblePressed); --_thumb: var(--colorNeutralStrokeAccessiblePressed); }
+[data-ss-theme='fluent'] .fluent-switch[data-selected] { --_track-bg: var(--colorCompoundBrandBackground); --_track-bd: var(--colorTransparentStroke); --_thumb: var(--colorNeutralForegroundInverted); }
+[data-ss-theme='fluent'] .fluent-switch[data-selected][data-hovered] { --_track-bg: var(--colorCompoundBrandBackgroundHover); --_track-bd: var(--colorTransparentStrokeInteractive); }
+[data-ss-theme='fluent'] .fluent-switch[data-selected][data-pressed] { --_track-bg: var(--colorCompoundBrandBackgroundPressed); --_track-bd: var(--colorTransparentStrokeInteractive); }
+[data-ss-theme='fluent'] .fluent-switch[data-selected] .fluent-switch__thumb { transform: translateX(20px); }
+[dir='rtl'] [data-ss-theme='fluent'] .fluent-switch[data-selected] .fluent-switch__thumb,
+[data-ss-theme='fluent'][dir='rtl'] .fluent-switch[data-selected] .fluent-switch__thumb { transform: translateX(-20px); }
+[data-ss-theme='fluent'] .fluent-switch[data-disabled] { cursor: default; --_track-bd: var(--colorNeutralStrokeDisabled); --_thumb: var(--colorNeutralForegroundDisabled); --_label: var(--colorNeutralForegroundDisabled); }
+[data-ss-theme='fluent'] .fluent-switch[data-disabled][data-selected] { --_track-bg: var(--colorNeutralBackgroundDisabled); --_track-bd: var(--colorTransparentStrokeDisabled); }
+
+/* ---- Checkbox */
+[data-ss-theme='fluent'] .fluent-checkbox {
+  --_bd: var(--colorNeutralStrokeAccessible);
+  --_bg: transparent;
+  --_fg: var(--colorNeutralForegroundInverted);
+  --_label: var(--colorNeutralForeground3);
+  position: relative;
+  display: inline-flex;
+  max-width: fit-content;
+  vertical-align: middle;
+  cursor: pointer;
+  border-radius: var(--borderRadiusMedium);
+  outline: none;
+  color: var(--_label);
+}
+[data-ss-theme='fluent'] .fluent-checkbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: var(--spacingS);
+  overflow: hidden;
+  border: var(--strokeWidthThin) solid var(--_bd);
+  border-radius: var(--borderRadiusSmall);
+  background: var(--_bg);
+  color: var(--_fg);
+  transition: background var(--durationNormal) var(--curveEasyEase), border-color var(--durationNormal) var(--curveEasyEase);
+}
+[data-ss-theme='fluent'] .fluent-checkbox__mark { display: block; }
+[data-ss-theme='fluent'] .fluent-checkbox__mixed { display: block; width: 8px; height: 8px; border-radius: 1px; background: currentColor; }
+[data-ss-theme='fluent'] .fluent-checkbox__label {
+  align-self: center;
+  margin-block: calc((16px - var(--lineHeightBase300)) / 2);
+  padding: var(--spacingS) var(--spacingS) var(--spacingS) var(--spacingXS);
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  color: inherit;
+}
+[data-ss-theme='fluent'] .fluent-checkbox[data-hovered] { --_label: var(--colorNeutralForeground2); --_bd: var(--colorNeutralStrokeAccessibleHover); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-pressed] { --_label: var(--colorNeutralForeground1); --_bd: var(--colorNeutralStrokeAccessiblePressed); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-selected] { --_label: var(--colorNeutralForeground1); --_bg: var(--colorCompoundBrandBackground); --_bd: var(--colorCompoundBrandBackground); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-selected][data-hovered] { --_bg: var(--colorCompoundBrandBackgroundHover); --_bd: var(--colorCompoundBrandBackgroundHover); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-selected][data-pressed] { --_bg: var(--colorCompoundBrandBackgroundPressed); --_bd: var(--colorCompoundBrandBackgroundPressed); }
+/* mixed: outlined box with a brand square (colorCompoundBrandStroke / Foreground1) */
+[data-ss-theme='fluent'] .fluent-checkbox[data-indeterminate] { --_label: var(--colorNeutralForeground1); --_bg: transparent; --_bd: var(--colorCompoundBrandStroke); --_fg: var(--colorCompoundBrandForeground1); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-indeterminate][data-hovered] { --_bd: var(--colorCompoundBrandStrokeHover); --_fg: var(--colorCompoundBrandForeground1Hover); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-indeterminate][data-pressed] { --_bd: var(--colorCompoundBrandStrokePressed); --_fg: var(--colorCompoundBrandForeground1Pressed); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-invalid]:not([data-selected]):not([data-indeterminate]) { --_bd: var(--colorStatusDangerBorder2); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-disabled] { cursor: default; --_label: var(--colorNeutralForegroundDisabled); --_bd: var(--colorNeutralStrokeDisabled); --_fg: var(--colorNeutralForegroundDisabled); }
+[data-ss-theme='fluent'] .fluent-checkbox[data-disabled][data-selected] { --_bg: var(--colorNeutralBackgroundDisabled); }
+
+/* ---- Radio */
+[data-ss-theme='fluent'] .fluent-radio {
+  --_bd: var(--colorNeutralStrokeAccessible);
+  --_fg: transparent;
+  --_label: var(--colorNeutralForeground3);
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+  border-radius: var(--borderRadiusMedium);
+  outline: none;
+  color: var(--_label);
+}
+[data-ss-theme='fluent'] .fluent-radio__dot {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: var(--spacingS);
+  border: var(--strokeWidthThin) solid var(--_bd);
+  border-radius: var(--borderRadiusCircular);
+  transition: border-color var(--durationNormal) var(--curveEasyEase);
+}
+[data-ss-theme='fluent'] .fluent-radio__dot::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--borderRadiusCircular);
+  background: var(--_fg);
+  transform: scale(0.625);
+  transition: background var(--durationNormal) var(--curveEasyEase);
+}
+[data-ss-theme='fluent'] .fluent-radio__label {
+  align-self: center;
+  margin-block: calc((16px - var(--lineHeightBase300)) / 2);
+  padding: var(--spacingS) var(--spacingS) var(--spacingS) var(--spacingXS);
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  color: inherit;
+}
+[data-ss-theme='fluent'] .fluent-radio[data-hovered] { --_label: var(--colorNeutralForeground2); --_bd: var(--colorNeutralStrokeAccessibleHover); }
+[data-ss-theme='fluent'] .fluent-radio[data-pressed] { --_label: var(--colorNeutralForeground1); --_bd: var(--colorNeutralStrokeAccessiblePressed); }
+[data-ss-theme='fluent'] .fluent-radio[data-selected] { --_label: var(--colorNeutralForeground1); --_bd: var(--colorCompoundBrandStroke); --_fg: var(--colorCompoundBrandForeground1); }
+[data-ss-theme='fluent'] .fluent-radio[data-selected][data-hovered] { --_bd: var(--colorCompoundBrandStrokeHover); --_fg: var(--colorCompoundBrandForeground1Hover); }
+[data-ss-theme='fluent'] .fluent-radio[data-selected][data-pressed] { --_bd: var(--colorCompoundBrandStrokePressed); --_fg: var(--colorCompoundBrandForeground1Pressed); }
+[data-ss-theme='fluent'] .fluent-radio[data-disabled] { cursor: default; --_label: var(--colorNeutralForegroundDisabled); --_bd: var(--colorNeutralStrokeDisabled); }
+[data-ss-theme='fluent'] .fluent-radio[data-disabled][data-selected] { --_fg: var(--colorNeutralForegroundDisabled); }
+
+/* ---- Slider */
+[data-ss-theme='fluent'] .fluent-slider {
+  --_thumb: 20px;
+  --_rail: 4px;
+  --_rail-bg: var(--colorNeutralStrokeAccessible);
+  --_fill: var(--colorCompoundBrandBackground);
+  --_thumb-bg: var(--colorCompoundBrandBackground);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingXXS);
+  min-width: 120px;
+  touch-action: none;
+}
+[data-ss-theme='fluent'] .fluent-slider[data-orientation='vertical'] { min-height: 120px; height: 100%; align-items: center; }
+[data-ss-theme='fluent'] .fluent-slider__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-slider__out { font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); color: var(--colorNeutralForeground2); font-variant-numeric: tabular-nums; }
+[data-ss-theme='fluent'] .fluent-slider__body { display: flex; align-items: center; gap: var(--spacingS); min-height: 32px; }
+[data-ss-theme='fluent'] .fluent-slider[data-orientation='vertical'] .fluent-slider__body { flex-direction: column-reverse; flex: 1; min-height: 0; }
+[data-ss-theme='fluent'] .fluent-slider__icon { display: inline-flex; flex: none; width: 20px; height: 20px; color: var(--colorNeutralForeground2); }
+[data-ss-theme='fluent'] .fluent-slider__track { position: relative; flex: 1; min-width: 0; height: var(--_thumb); }
+[data-ss-theme='fluent'] .fluent-slider[data-orientation='vertical'] .fluent-slider__track { width: var(--_thumb); height: auto; flex: 1; min-height: 0; }
+/* rail inset by half a thumb so thumb ends stay inside the track */
+[data-ss-theme='fluent'] .fluent-slider__rail {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: var(--_rail);
+  transform: translateY(-50%);
+  border-radius: var(--borderRadiusXLarge);
+  background: var(--_rail-bg);
+  outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+}
+[data-ss-theme='fluent'] .fluent-slider[data-orientation='vertical'] .fluent-slider__rail { top: 0; bottom: 0; left: 50%; right: auto; width: var(--_rail); height: auto; transform: translateX(-50%); }
+[data-ss-theme='fluent'] .fluent-slider__fill { position: absolute; top: 0; bottom: 0; border-radius: inherit; background: var(--_fill); }
+[data-ss-theme='fluent'] .fluent-slider[data-orientation='vertical'] .fluent-slider__fill { top: auto; bottom: auto; left: 0; right: 0; }
+/* steps are 1px gaps cut into the rail (v9 rail::before) */
+[data-ss-theme='fluent'] .fluent-slider__track[style*='--fl-slider-step'] .fluent-slider__rail::before {
+  content: '';
+  position: absolute;
+  inset: 0 -1px;
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--fl-slider-step) - 1px), var(--colorNeutralBackground1) calc(var(--fl-slider-step) - 1px), var(--colorNeutralBackground1) var(--fl-slider-step));
+}
+[data-ss-theme='fluent'] .fluent-slider[data-orientation='vertical'] .fluent-slider__track[style*='--fl-slider-step'] .fluent-slider__rail::before {
+  inset: -1px 0;
+  background-image: repeating-linear-gradient(to top, transparent 0, transparent calc(var(--fl-slider-step) - 1px), var(--colorNeutralBackground1) calc(var(--fl-slider-step) - 1px), var(--colorNeutralBackground1) var(--fl-slider-step));
+}
+/* thumb: brand disc, 20% inner ring in Background1, 5% outer outline in Stroke1 (v9 useThumbStyles) */
+[data-ss-theme='fluent'] .fluent-slider__thumb {
+  box-sizing: border-box;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  top: 50%;
+  border-radius: var(--borderRadiusCircular);
+  background: var(--_thumb-bg);
+  box-shadow: 0 0 0 calc(var(--_thumb) * 0.2) var(--colorNeutralBackground1) inset;
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-slider[data-orientation='vertical'] .fluent-slider__thumb { top: auto; left: 50%; }
+[data-ss-theme='fluent'] .fluent-slider__thumb::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border-radius: inherit; border: calc(var(--_thumb) * 0.05) solid var(--colorNeutralStroke1); }
+[data-ss-theme='fluent'] .fluent-slider:hover { --_thumb-bg: var(--colorCompoundBrandBackgroundHover); --_fill: var(--colorCompoundBrandBackgroundHover); }
+[data-ss-theme='fluent'] .fluent-slider:active { --_thumb-bg: var(--colorCompoundBrandBackgroundPressed); --_fill: var(--colorCompoundBrandBackgroundPressed); }
+[data-ss-theme='fluent'] .fluent-slider__thumb[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 1px; z-index: 1; }
+[data-ss-theme='fluent'] .fluent-slider[data-disabled] { --_rail-bg: var(--colorNeutralBackgroundDisabled); --_fill: var(--colorNeutralForegroundDisabled); --_thumb-bg: var(--colorNeutralForegroundDisabled); }
+[data-ss-theme='fluent'] .fluent-slider[data-disabled] .fluent-slider__thumb { cursor: default; }
+[data-ss-theme='fluent'] .fluent-slider[data-disabled] .fluent-slider__thumb::before { border-color: var(--colorNeutralForegroundDisabled); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='fluent'] .fluent-switch__track,
+  [data-ss-theme='fluent'] .fluent-switch__thumb,
+  [data-ss-theme='fluent'] .fluent-checkbox__box,
+  [data-ss-theme='fluent'] .fluent-radio__dot,
+  [data-ss-theme='fluent'] .fluent-radio__dot::after { transition-duration: 0.01ms; }
+}

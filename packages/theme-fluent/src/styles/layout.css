@@ -1,1 +1,133 @@
-/* Fluent 2: Surface, Text, Heading */
+/*
+ * Fluent 2: layout tokens, Surface, Text, Heading.
+ * Sources:
+ *  - Spacing: Fluent global spacing ramp, 4px base with 2/6/10 nudges (fluent2.microsoft.design/layout:
+ *    size20 2, size40 4, size80 8, size120 12, size160 16, size240 24, size320 32, size480 48, size560 56).
+ *    3xs 2, 2xs 4, xs 8, sm 12, md 16, lg 24, xl 32, 2xl 48, 3xl 56.
+ *  - Radius: tokens borderRadiusMedium 4 (controls) -> sm; XLarge 8 -> md (large components, Dialog);
+ *    2XLarge 12 -> lg (flyouts and popovers per fluent2.microsoft.design/shapes); 3XLarge 16 -> xl; circular -> full.
+ *  - Containers: Fluent breakpoints (fluent2.microsoft.design/layout): large 640, x-large 1024,
+ *    xx-large 1366, xxx-large 1920 as max widths.
+ *  - Columns (Grid minimum widths): Drawer small is 320 in v9; the others step around it.
+ *  - Border: colorNeutralStroke2 (#e0e0e0 / #525252), 1px, the divider and card edge stroke.
+ *  - Form gap 16 (spacingVerticalL, the gap Field-based forms use); actions justify defaults to flex-end
+ *    (Dialog actions are end-aligned).
+ * Layering: the page canvas is colorNeutralBackground3 (set as --ss-page-bg by the Root). A raised
+ * Surface is a Fluent Card (Background1, shadow4, 8px, edge stroke); sunken is Background5 well;
+ * floating is Acrylic with shadow16 and a 12px corner.
+ */
+[data-ss-theme='fluent'] {
+  --ss-space-3xs: 2px;
+  --ss-space-2xs: 4px;
+  --ss-space-xs: 8px;
+  --ss-space-sm: 12px;
+  --ss-space-md: 16px;
+  --ss-space-lg: 24px;
+  --ss-space-xl: 32px;
+  --ss-space-2xl: 48px;
+  --ss-space-3xl: 56px;
+
+  --ss-radius-sm: var(--borderRadiusMedium);
+  --ss-radius-md: var(--borderRadiusXLarge);
+  --ss-radius-lg: var(--borderRadius2XLarge);
+  --ss-radius-xl: var(--borderRadius3XLarge);
+  --ss-radius-full: var(--borderRadiusCircular);
+
+  --ss-container-sm: 640px;
+  --ss-container-md: 1024px;
+  --ss-container-lg: 1366px;
+  --ss-container-xl: 1920px;
+
+  --ss-column-xs: 160px;
+  --ss-column-sm: 224px;
+  --ss-column-md: 280px;
+  --ss-column-lg: 320px;
+  --ss-column-xl: 480px;
+
+  --ss-border-color: var(--colorNeutralStroke2);
+  --ss-border-width: var(--strokeWidthThin);
+  --ss-form-gap: var(--ss-space-md);
+  --ss-actions-justify: flex-end;
+}
+
+/* ---- Surface */
+[data-ss-theme='fluent'] .fluent-surface {
+  box-sizing: border-box;
+  color: var(--colorNeutralForeground1);
+  --_r: 0px;
+  border-radius: var(--ss-surface-radius, var(--_r));
+}
+/* base: a plain pane on the page canvas */
+[data-ss-theme='fluent'] .fluent-surface[data-variant='base'] { background: transparent; }
+/* raised: Fluent Card (filled-alternative look: Background1 on the canvas, edge stroke, shadow4) */
+[data-ss-theme='fluent'] .fluent-surface[data-variant='raised'] {
+  background: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow4);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  --_r: var(--borderRadiusXLarge);
+}
+/* sunken: an inset well (no shadow, Background5 fill is too heavy in dark, so Background4 + edge stroke) */
+[data-ss-theme='fluent'] .fluent-surface[data-variant='sunken'] {
+  background: var(--colorNeutralBackground4);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  --_r: var(--borderRadiusXLarge);
+}
+/* floating: Acrylic, shadow16 (callouts, flyouts, hover cards) and a Windows edge stroke */
+[data-ss-theme='fluent'] .fluent-surface[data-variant='floating'] {
+  box-shadow: var(--shadow16), 0 0 0 var(--strokeWidthThin) var(--fl-acrylic-edge);
+  --_r: var(--borderRadius2XLarge);
+}
+
+/* ---- Text and Heading */
+[data-ss-theme='fluent'] .fluent-text,
+[data-ss-theme='fluent'] .fluent-heading {
+  margin: 0;
+  min-width: 0;
+  --fl-tone: initial;
+  --fl-weight: initial;
+  color: var(--fl-tone, inherit);
+  text-align: var(--fl-align, start);
+  font-weight: var(--fl-weight, var(--_w));
+}
+[data-ss-theme='fluent'] [data-tone='muted'] { --fl-tone: var(--colorNeutralForeground2); }
+[data-ss-theme='fluent'] [data-tone='subtle'] { --fl-tone: var(--colorNeutralForeground3); }
+[data-ss-theme='fluent'] [data-tone='accent'] { --fl-tone: var(--colorBrandForeground1); }
+[data-ss-theme='fluent'] [data-tone='positive'] { --fl-tone: var(--colorStatusSuccessForeground1); }
+[data-ss-theme='fluent'] [data-tone='warning'] { --fl-tone: var(--colorStatusWarningForeground1); }
+[data-ss-theme='fluent'] [data-tone='critical'] { --fl-tone: var(--colorStatusDangerForeground1); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='caption'][data-tone='default'] { --fl-tone: var(--colorNeutralForeground3); }
+[data-ss-theme='fluent'] [data-weight='regular'] { --fl-weight: var(--fontWeightRegular); }
+[data-ss-theme='fluent'] [data-weight='medium'] { --fl-weight: var(--fontWeightMedium); }
+[data-ss-theme='fluent'] [data-weight='bold'] { --fl-weight: var(--fontWeightBold); }
+
+[data-ss-theme='fluent'] [data-truncate='1'] { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-ss-theme='fluent'] [data-truncate='n'] { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--fl-lines); line-clamp: var(--fl-lines); }
+
+/* Text roles: body = body1 (14/20) with caption1 / body2 either side; label = the Strong cut; caption =
+   caption2 / caption1 / body1... in Foreground3. Sizes sm / md / lg step through the ramp. */
+[data-ss-theme='fluent'] .fluent-text { font-family: var(--fontFamilyBase); --_w: var(--fontWeightRegular); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='body'][data-size='sm'] { font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); font-family: var(--fontFamilySmall); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='body'][data-size='md'] { font-size: var(--fontSizeBase300); line-height: var(--lineHeightBase300); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='body'][data-size='lg'] { font-size: var(--fontSizeBase400); line-height: var(--lineHeightBase400); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='label'] { --_w: var(--fontWeightSemibold); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='label'][data-size='sm'] { font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); font-family: var(--fontFamilySmall); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='label'][data-size='md'] { font-size: var(--fontSizeBase300); line-height: var(--lineHeightBase300); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='label'][data-size='lg'] { font-size: var(--fontSizeBase400); line-height: var(--lineHeightBase400); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='caption'] { font-family: var(--fontFamilySmall); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='caption'][data-size='sm'] { font-size: var(--fontSizeBase100); line-height: var(--lineHeightBase100); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='caption'][data-size='md'] { font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='caption'][data-size='lg'] { font-size: var(--fontSizeBase300); line-height: var(--lineHeightBase300); font-family: var(--fontFamilyBase); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='code'] { font-family: var(--fontFamilyMonospace); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='code'][data-size='sm'] { font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='code'][data-size='md'] { font-size: var(--fontSizeBase300); line-height: var(--lineHeightBase300); }
+[data-ss-theme='fluent'] .fluent-text[data-variant='code'][data-size='lg'] { font-size: var(--fontSizeBase400); line-height: var(--lineHeightBase400); }
+
+/* Heading sizes: display 68/92, xl largeTitle 40/52, lg title1 32/40, md title2 28/36,
+   sm title3 24/32, xs subtitle1 20/28; all semibold in the Display optical size. */
+[data-ss-theme='fluent'] .fluent-heading { font-family: var(--fontFamilyDisplay); --_w: var(--fontWeightSemibold); }
+[data-ss-theme='fluent'] .fluent-heading[data-size='display'] { font-size: var(--fontSizeHero1000); line-height: var(--lineHeightHero1000); }
+[data-ss-theme='fluent'] .fluent-heading[data-size='xl'] { font-size: var(--fontSizeHero900); line-height: var(--lineHeightHero900); }
+[data-ss-theme='fluent'] .fluent-heading[data-size='lg'] { font-size: var(--fontSizeHero800); line-height: var(--lineHeightHero800); }
+[data-ss-theme='fluent'] .fluent-heading[data-size='md'] { font-size: var(--fontSizeHero700); line-height: var(--lineHeightHero700); }
+[data-ss-theme='fluent'] .fluent-heading[data-size='sm'] { font-size: var(--fontSizeBase600); line-height: var(--lineHeightBase600); }
+[data-ss-theme='fluent'] .fluent-heading[data-size='xs'] { font-size: var(--fontSizeBase500); line-height: var(--lineHeightBase500); font-family: var(--fontFamilyBase); }

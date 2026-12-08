@@ -1,1 +1,109 @@
-/* Geist: Surface, Text, Heading */
+/*
+ * Geist layout: Surface, Text, Heading. The layout variables (--ss-space-*, --ss-radius-*, --ss-container-*,
+ * --ss-column-*, --ss-border-*, --ss-form-gap) are defined in tokens.css next to the Geist values they alias.
+ */
+
+/* ---------------------------------------------------------------- Surface */
+[data-ss-theme='geist'] .geist-surface {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--ss-surface-padding, 0);
+  color: var(--ds-gray-1000);
+}
+[data-ss-theme='geist'] .geist-surface--full { width: 100%; }
+[data-ss-theme='geist'] .geist-surface--fit { width: fit-content; }
+/* base: just the page background */
+[data-ss-theme='geist'] .geist-surface[data-variant='base'] { background: var(--ss-page-bg); padding: 0; }
+/* raised = material-medium */
+[data-ss-theme='geist'] .geist-surface[data-variant='raised'] {
+  background: var(--ds-background-100);
+  box-shadow: var(--geist-material-medium);
+}
+/* sunken: an inset well */
+[data-ss-theme='geist'] .geist-surface[data-variant='sunken'] {
+  background: var(--ds-gray-100);
+  box-shadow: var(--ds-shadow-border-inset);
+}
+/* floating = material-menu */
+[data-ss-theme='geist'] .geist-surface[data-variant='floating'] {
+  background: var(--ds-background-100);
+  box-shadow: var(--geist-material-menu);
+}
+/* A raised card nested in a raised card reads as a well on the same plane: ring only, no lift. */
+[data-ss-theme='geist'] .geist-surface[data-variant='raised'] .geist-surface[data-variant='raised'] {
+  background: var(--ds-background-100);
+  box-shadow: var(--ds-shadow-border);
+}
+
+/* ------------------------------------------------------------------ Text */
+[data-ss-theme='geist'] .geist-text {
+  margin: 0;
+  font-family: var(--geist-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: start;
+}
+/* body: copy-13 / copy-14 / copy-16 */
+[data-ss-theme='geist'] .geist-text[data-variant='body'][data-size='sm'] { font-size: 13px; line-height: 18px; }
+[data-ss-theme='geist'] .geist-text[data-variant='body'][data-size='md'] { font-size: 14px; line-height: 20px; }
+[data-ss-theme='geist'] .geist-text[data-variant='body'][data-size='lg'] { font-size: 16px; line-height: 24px; }
+/* label: label-12 / label-14 / label-16, weight 500 (the "Strong" label) */
+[data-ss-theme='geist'] .geist-text[data-variant='label'] { font-weight: 500; }
+[data-ss-theme='geist'] .geist-text[data-variant='label'][data-size='sm'] { font-size: 12px; line-height: 16px; }
+[data-ss-theme='geist'] .geist-text[data-variant='label'][data-size='md'] { font-size: 14px; line-height: 20px; }
+[data-ss-theme='geist'] .geist-text[data-variant='label'][data-size='lg'] { font-size: 16px; line-height: 20px; }
+/* caption: label-12 / copy-13 / copy-14, secondary colour unless a tone is set */
+[data-ss-theme='geist'] .geist-text[data-variant='caption'] { color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-text[data-variant='caption'][data-size='sm'] { font-size: 12px; line-height: 16px; }
+[data-ss-theme='geist'] .geist-text[data-variant='caption'][data-size='md'] { font-size: 13px; line-height: 18px; }
+[data-ss-theme='geist'] .geist-text[data-variant='caption'][data-size='lg'] { font-size: 14px; line-height: 20px; }
+/* code: Geist Mono label-12-mono / copy-13-mono / label-14-mono */
+[data-ss-theme='geist'] .geist-text[data-variant='code'] {
+  font-family: var(--geist-font-mono);
+  padding: 0 0.3em;
+  border-radius: 4px;
+  background: var(--ds-gray-alpha-200);
+}
+[data-ss-theme='geist'] .geist-text[data-variant='code'][data-size='sm'] { font-size: 12px; line-height: 16px; }
+[data-ss-theme='geist'] .geist-text[data-variant='code'][data-size='md'] { font-size: 13px; line-height: 18px; }
+[data-ss-theme='geist'] .geist-text[data-variant='code'][data-size='lg'] { font-size: 14px; line-height: 20px; }
+/* weights: regular 400, medium 500, bold 600 (Geist "Strong" is 550-600) */
+[data-ss-theme='geist'] .geist-text[data-weight='regular'] { font-weight: 400; }
+[data-ss-theme='geist'] .geist-text[data-weight='medium'] { font-weight: 500; }
+[data-ss-theme='geist'] .geist-text[data-weight='bold'] { font-weight: 600; }
+
+[data-ss-theme='geist'] .geist-text[data-align='center'],
+[data-ss-theme='geist'] .geist-heading[data-align='center'] { text-align: center; }
+[data-ss-theme='geist'] .geist-text[data-align='end'],
+[data-ss-theme='geist'] .geist-heading[data-align='end'] { text-align: end; }
+
+[data-ss-theme='geist'] [data-truncate='one'] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-ss-theme='geist'] [data-truncate='clamp'] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--geist-lines, 2);
+}
+
+/* --------------------------------------------------------------- Heading */
+[data-ss-theme='geist'] .geist-heading {
+  margin: 0;
+  font-family: var(--geist-font-sans);
+  font-weight: 600;
+  text-wrap: balance;
+  text-align: start;
+}
+/* heading-48 / 32 / 24 / 20 / 16 / 14 (size, line-height, tracking from vercel.com/geist/typography) */
+[data-ss-theme='geist'] .geist-heading[data-size='display'] { font-size: 48px; line-height: 56px; letter-spacing: -2.88px; }
+[data-ss-theme='geist'] .geist-heading[data-size='xl'] { font-size: 32px; line-height: 40px; letter-spacing: -1.28px; }
+[data-ss-theme='geist'] .geist-heading[data-size='lg'] { font-size: 24px; line-height: 32px; letter-spacing: -0.96px; }
+[data-ss-theme='geist'] .geist-heading[data-size='md'] { font-size: 20px; line-height: 26px; letter-spacing: -0.4px; }
+[data-ss-theme='geist'] .geist-heading[data-size='sm'] { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; }
+[data-ss-theme='geist'] .geist-heading[data-size='xs'] { font-size: 14px; line-height: 20px; letter-spacing: -0.28px; }

@@ -1,1 +1,213 @@
-/* Linear: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider */
+/*
+ * Linear: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider.
+ *
+ * Linear's selection controls are small and flat: a 16px rounded-square checkbox, a 28x16 switch,
+ * a 16px radio. Off = faint fill + 1px border (the overlay ramp), on = solid accent with white
+ * glyph. [estimate] for sizes (read from app screenshots, not published); [measured] for colours
+ * (the alpha ramp in lib/scheme.ts) and motion (100ms quick transition).
+ */
+
+/* ----------------------------------------------------------------- options */
+[data-ss-theme='linear'] .ln-options { display: flex; flex-direction: column; gap: 8px; }
+[data-ss-theme='linear'] .ln-options[data-orientation='horizontal'] { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+
+/* ------------------------------------------------------- Checkbox + Radio */
+[data-ss-theme='linear'] :is(.ln-check, .ln-radio) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: fit-content;
+  color: var(--ln-fg);
+  font-size: var(--ln-fs-sm);
+  line-height: 1.4;
+  cursor: default;
+  outline: none;
+}
+[data-ss-theme='linear'] .ln-check__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding-top: 0; }
+[data-ss-theme='linear'] .ln-check__label { color: var(--ln-fg); font-weight: var(--ln-w-regular); }
+
+[data-ss-theme='linear'] .ln-check__box,
+[data-ss-theme='linear'] .ln-radio__dot {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  background: var(--ln-fill-1);
+  box-shadow: inset 0 0 0 1px var(--ln-border-3);
+  color: var(--ln-on-accent);
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-check__box { border-radius: var(--ln-r-tiny); }
+[data-ss-theme='linear'] .ln-radio__dot { border-radius: 50%; }
+[data-ss-theme='linear'] .ln-check__box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Glyphs draw in: stroke-dash on the tick, an opacity pop on the dash (indeterminate). */
+[data-ss-theme='linear'] .ln-check__tick,
+[data-ss-theme='linear'] .ln-check__dash {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  transition: stroke-dashoffset var(--ln-dur) var(--ln-ease-out);
+}
+[data-ss-theme='linear'] .ln-check[data-selected] .ln-check__tick { stroke-dashoffset: 0; }
+[data-ss-theme='linear'] .ln-check[data-indeterminate] .ln-check__tick { stroke-dashoffset: 14; }
+[data-ss-theme='linear'] .ln-check[data-indeterminate] .ln-check__dash { stroke-dashoffset: 0; }
+
+[data-ss-theme='linear'] .ln-check[data-hovered] .ln-check__box,
+[data-ss-theme='linear'] .ln-radio[data-hovered] .ln-radio__dot { background: var(--ln-fill-2); box-shadow: inset 0 0 0 1px var(--ln-fg-4); }
+
+[data-ss-theme='linear'] .ln-check:is([data-selected], [data-indeterminate]) .ln-check__box,
+[data-ss-theme='linear'] .ln-radio[data-selected] .ln-radio__dot {
+  background: var(--ln-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ln-accent) 75%, black);
+}
+[data-ss-theme='linear'] .ln-check:is([data-selected], [data-indeterminate])[data-hovered] .ln-check__box,
+[data-ss-theme='linear'] .ln-radio[data-selected][data-hovered] .ln-radio__dot {
+  background: var(--ln-accent-hover);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ln-accent) 75%, black);
+}
+/* Radio centre: a 6px dot in the on-accent colour. */
+[data-ss-theme='linear'] .ln-radio__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ln-on-accent);
+  transform: scale(0);
+  transition: transform var(--ln-dur) var(--ln-ease-out);
+}
+[data-ss-theme='linear'] .ln-radio[data-selected] .ln-radio__dot::after { transform: scale(1); }
+
+[data-ss-theme='linear'] :is(.ln-check, .ln-radio)[data-invalid] :is(.ln-check__box, .ln-radio__dot) { box-shadow: inset 0 0 0 1px var(--ln-red); }
+[data-ss-theme='linear'] :is(.ln-check, .ln-radio)[data-focus-visible] :is(.ln-check__box, .ln-radio__dot) {
+  outline: var(--ln-focus-width) solid var(--ln-accent);
+  outline-offset: var(--ln-focus-offset);
+}
+[data-ss-theme='linear'] :is(.ln-check, .ln-radio, .ln-switch)[data-disabled] { opacity: 0.5; }
+/* These controls draw their own ring on the box/track, not on the whole row. */
+[data-ss-theme='linear'] :is(.ln-check, .ln-radio, .ln-switch).ln-focusable[data-focus-visible] { outline: none; }
+
+/* ------------------------------------------------------------------ Switch */
+[data-ss-theme='linear'] .ln-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: var(--ln-fg);
+  font-size: var(--ln-fs-sm);
+  line-height: 1.4;
+  cursor: default;
+  outline: none;
+}
+[data-ss-theme='linear'] .ln-switch__track {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--ln-fill-3);
+  box-shadow: inset 0 0 0 1px var(--ln-border-2);
+  transition: background-color var(--ln-dur) var(--ln-ease), box-shadow var(--ln-dur) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-switch__thumb {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: light-dark(#fff, #f7f8f8);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition: transform var(--ln-dur) var(--ln-ease-out), width var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-switch[data-hovered] .ln-switch__track { background: color-mix(in oklab, var(--ln-fill-3), var(--ln-fill-1)); box-shadow: inset 0 0 0 1px var(--ln-border-3); }
+[data-ss-theme='linear'] .ln-switch[data-selected] .ln-switch__track { background: var(--ln-accent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ln-accent) 75%, black); }
+[data-ss-theme='linear'] .ln-switch[data-selected][data-hovered] .ln-switch__track { background: var(--ln-accent-hover); }
+[data-ss-theme='linear'] .ln-switch[data-selected] .ln-switch__thumb { transform: translateX(12px); }
+[data-ss-theme='linear'] .ln-switch[data-selected] .ln-switch__thumb:dir(rtl),
+[data-ss-theme='linear'] .ln-switch:dir(rtl)[data-selected] .ln-switch__thumb { transform: translateX(-12px); }
+[data-ss-theme='linear'] .ln-switch[data-pressed] .ln-switch__thumb { width: 14px; }
+[data-ss-theme='linear'] .ln-switch[data-selected][data-pressed] .ln-switch__thumb { transform: translateX(10px); }
+[data-ss-theme='linear'] .ln-switch[data-focus-visible] .ln-switch__track { outline: var(--ln-focus-width) solid var(--ln-accent); outline-offset: var(--ln-focus-offset); }
+
+/* ------------------------------------------------------------------ Slider */
+/* 4px rail in the strong fill, accent fill, 14px white thumb with a hairline ring. */
+[data-ss-theme='linear'] .ln-slider {
+  --_t: 4px;
+  --_th: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 160px;
+  color: var(--ln-fg);
+  touch-action: none;
+}
+[data-ss-theme='linear'] .ln-slider__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+[data-ss-theme='linear'] .ln-slider__out { font-size: var(--ln-fs-xs); font-weight: var(--ln-w-medium); color: var(--ln-fg-3); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+[data-ss-theme='linear'] .ln-slider__body { display: flex; align-items: center; gap: 8px; padding-inline: calc(var(--_th) / 2); }
+[data-ss-theme='linear'] .ln-slider__icon { display: inline-flex; flex: none; margin-inline: calc(var(--_th) / -2 + 0px); color: var(--ln-fg-3); }
+[data-ss-theme='linear'] .ln-slider__icon svg { width: 16px; height: 16px; }
+[data-ss-theme='linear'] .ln-slider__main { position: relative; flex: 1 1 auto; min-width: 0; }
+[data-ss-theme='linear'] .ln-slider__track {
+  position: relative;
+  width: 100%;
+  height: var(--_t);
+  border-radius: 9999px;
+  background: var(--ln-fill-3);
+  cursor: pointer;
+}
+/* A taller invisible hit area so a 4px rail is easy to grab. */
+[data-ss-theme='linear'] .ln-slider__track::before { content: ''; position: absolute; inset: -8px 0; }
+[data-ss-theme='linear'] .ln-slider__fill {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+  background: var(--ln-accent);
+  pointer-events: none;
+}
+[data-ss-theme='linear'] .ln-slider__thumb {
+  box-sizing: border-box;
+  top: 50%; /* RAC's inline transform already centres the thumb on its point */
+  width: var(--_th);
+  height: var(--_th);
+  border-radius: 50%;
+  background: light-dark(#fff, #f7f8f8);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 1px 3px rgb(0 0 0 / 0.35);
+  cursor: grab;
+  outline: none;
+  transition: box-shadow var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-slider__thumb[data-hovered] { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 0 0 4px var(--ln-accent-tint), 0 1px 3px rgb(0 0 0 / 0.35); }
+[data-ss-theme='linear'] .ln-slider__thumb[data-dragging] { cursor: grabbing; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 0 0 5px var(--ln-accent-tint-2), 0 1px 3px rgb(0 0 0 / 0.35); }
+[data-ss-theme='linear'] .ln-slider__thumb[data-focus-visible] { outline: var(--ln-focus-width) solid var(--ln-accent); outline-offset: var(--ln-focus-offset); }
+[data-ss-theme='linear'] .ln-slider[data-disabled] { opacity: 0.5; }
+[data-ss-theme='linear'] .ln-slider[data-disabled] :is(.ln-slider__track, .ln-slider__thumb) { cursor: default; }
+
+[data-ss-theme='linear'] .ln-slider__ticks { position: relative; height: 6px; margin-top: 6px; }
+[data-ss-theme='linear'] .ln-slider__tick { position: absolute; top: 0; width: 1px; height: 4px; margin-inline-start: -0.5px; background: var(--ln-fg-4); opacity: 0.7; }
+[data-ss-theme='linear'] .ln-slider__tick--major { height: 6px; opacity: 1; }
+
+/* ---- vertical */
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] { width: auto; min-width: 0; height: 180px; align-items: flex-start; }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__body {
+  flex: 1 1 auto;
+  flex-direction: column-reverse;
+  padding-inline: 0;
+  padding-block: calc(var(--_th) / 2);
+  min-height: 0;
+}
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__icon { margin-inline: 0; margin-block: calc(var(--_th) / -2); }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__main { display: flex; flex: 1 1 auto; align-self: stretch; gap: 4px; }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__track { width: var(--_t); height: 100%; }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__track::before { inset: 0 -8px; }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__fill { inset-block: auto; inset-inline: 0; }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__thumb { top: auto; left: 50%; }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__ticks { width: 6px; height: auto; margin-top: 0; }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__tick { top: auto; inset-inline-start: 0; width: 4px; height: 1px; margin-inline-start: 0; margin-bottom: -0.5px; }
+[data-ss-theme='linear'] .ln-slider[data-orientation='vertical'] .ln-slider__tick--major { width: 6px; height: 1px; }

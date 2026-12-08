@@ -1,1 +1,427 @@
-/* Geist: design tokens, fonts, base. Scope everything under [data-ss-theme='geist']. */
+/*
+ * Geist: design values, fonts, base. Everything is scoped under [data-ss-theme='geist'].
+ *
+ * Sources (fetched 2026-12-08):
+ *   https://vercel.com/geist/colors      scales, step roles (100-1000)
+ *   https://vercel.com/geist/materials   material-* presets (radius + shadow)
+ *   https://vercel.com/geist/typography  heading/label/copy/button styles
+ *   the site's own stylesheet            exact values: --ds-*-value HSL triplets, --ds-shadow-*,
+ *                                        --ds-focus-*, --geist-space-*, --geist-radius, P3 oklch scales
+ *
+ * Vocabulary
+ *   --ds-*       Geist's own names and values (gray, gray-alpha, blue... red, backgrounds, shadows,
+ *                focus). Other groups should use these directly: var(--ds-gray-1000) etc.
+ *   --geist-*    theme internals (fonts, sizes, motion, accent source).
+ *   --ss-*       the Shapeshift contract (page, layout scales) mapped onto Geist values.
+ *
+ * Step roles (from /geist/colors): 100 default bg, 200 hover bg, 300 active bg, 400 border,
+ * 500 hover border, 600 active border, 700 high-contrast bg, 800 hover high-contrast bg,
+ * 900 secondary text/icons, 1000 primary text/icons. Backgrounds: 100 = element, 200 = page well.
+ *
+ * Accent: --ss-accent re-derives the whole blue scale (see the blue block) and is the Geist
+ * "blue" role: focus ring, links, selected controls, slider fill. The primary button stays
+ * Geist black/white, as on vercel.com.
+ */
+
+[data-ss-theme='geist'] {
+  --geist-accent: var(--ss-accent, #0070f3);
+
+  /* ---- fonts (Geist Sans / Mono) */
+  --geist-font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --geist-font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ss-font-display: var(--geist-font-sans);
+
+  /* ---- backgrounds */
+  --ds-background-100: light-dark(#ffffff, #0a0a0a);
+  --ds-background-200: light-dark(#fafafa, #000000);
+
+  /* ---- gray (solid) */
+  --ds-gray-100: light-dark(#f2f2f2, #1a1a1a);
+  --ds-gray-200: light-dark(#ebebeb, #1f1f1f);
+  --ds-gray-300: light-dark(#e6e6e6, #292929);
+  --ds-gray-400: light-dark(#ebebeb, #2e2e2e);
+  --ds-gray-500: light-dark(#c9c9c9, #454545);
+  --ds-gray-600: light-dark(#a8a8a8, #878787);
+  --ds-gray-700: light-dark(#8f8f8f, #8f8f8f);
+  --ds-gray-800: light-dark(#7d7d7d, #7d7d7d);
+  --ds-gray-900: light-dark(#4c4c4c, #a1a1a1);
+  --ds-gray-1000: light-dark(#171717, #ededed);
+  /* ---- gray-alpha (translucent; use only when the surface must show through) */
+  --ds-gray-alpha-100: light-dark(#0000000d, #ffffff0f);
+  --ds-gray-alpha-200: light-dark(#00000014, #ffffff17);
+  --ds-gray-alpha-300: light-dark(#0000001a, #ffffff21);
+  --ds-gray-alpha-400: light-dark(#00000014, #ffffff24);
+  --ds-gray-alpha-500: light-dark(#00000036, #ffffff3d);
+  --ds-gray-alpha-600: light-dark(#00000057, #ffffff82);
+  --ds-gray-alpha-700: light-dark(#00000070, #ffffff8a);
+  --ds-gray-alpha-800: light-dark(#00000082, #ffffff78);
+  --ds-gray-alpha-900: light-dark(#000000b3, #ffffff9c);
+  --ds-gray-alpha-1000: light-dark(#000000e8, #ffffffeb);
+  /* ---- blue: the accent role. Each step is the Geist blue step re-derived from --ss-accent in OKLCH (L fixed per step, chroma scaled, hue offset), so the default accent #0070F3 reproduces Geist blue exactly and another accent gives a matching scale. */
+  --ds-blue-100: light-dark(oklch(from var(--geist-accent) 0.9732 calc(c * 0.0609) calc(h + (-6.69))), oklch(from var(--geist-accent) 0.2245 calc(c * 0.1858) calc(h + (-1.50))));
+  --ds-blue-200: light-dark(oklch(from var(--geist-accent) 0.9656 calc(c * 0.0799) calc(h + (-10.24))), oklch(from var(--geist-accent) 0.2551 calc(c * 0.2582) calc(h + (-1.55))));
+  --ds-blue-300: light-dark(oklch(from var(--geist-accent) 0.9477 calc(c * 0.1235) calc(h + (-11.90))), oklch(from var(--geist-accent) 0.3056 calc(c * 0.3787) calc(h + (-2.52))));
+  --ds-blue-400: light-dark(oklch(from var(--geist-accent) 0.9138 calc(c * 0.2052) calc(h + (-10.99))), oklch(from var(--geist-accent) 0.3408 calc(c * 0.4462) calc(h + (-3.80))));
+  --ds-blue-500: light-dark(oklch(from var(--geist-accent) 0.8322 calc(c * 0.4126) calc(h + (-11.29))), oklch(from var(--geist-accent) 0.3854 calc(c * 0.5448) calc(h + (-3.53))));
+  --ds-blue-600: light-dark(oklch(from var(--geist-accent) 0.7304 calc(c * 0.6851) calc(h + (-10.32))), oklch(from var(--geist-accent) 0.6493 calc(c * 0.9000) calc(h + (-6.47))));
+  --ds-blue-700: light-dark(oklch(from var(--geist-accent) 0.5787 calc(c * 1.0007) calc(h + (-0.21))), oklch(from var(--geist-accent) 0.5787 calc(c * 1.0007) calc(h + (-0.21))));
+  --ds-blue-800: light-dark(oklch(from var(--geist-accent) 0.5172 calc(c * 0.8777) calc(h + (-0.64))), oklch(from var(--geist-accent) 0.5172 calc(c * 0.8777) calc(h + (-0.64))));
+  --ds-blue-900: light-dark(oklch(from var(--geist-accent) 0.5339 calc(c * 0.8741) calc(h + (-1.52))), oklch(from var(--geist-accent) 0.7173 calc(c * 0.7097) calc(h + (-7.25))));
+  --ds-blue-1000: light-dark(oklch(from var(--geist-accent) 0.2655 calc(c * 0.3866) calc(h + (-4.83))), oklch(from var(--geist-accent) 0.9675 calc(c * 0.0784) calc(h + (-15.82))));
+  /* ---- red */
+  --ds-red-100: light-dark(#fff0f0, #2a1314);
+  --ds-red-200: light-dark(#ffebeb, #3c1618);
+  --ds-red-300: light-dark(#ffe5e5, #561a1e);
+  --ds-red-400: light-dark(#fdd8d8, #671e21);
+  --ds-red-500: light-dark(#f8b9b9, #832126);
+  --ds-red-600: light-dark(#f87275, #e5484d);
+  --ds-red-700: light-dark(#e5484d, #e5484d);
+  --ds-red-800: light-dark(#da2f35, #d93036);
+  --ds-red-900: light-dark(#cb2a2f, #ff6166);
+  --ds-red-1000: light-dark(#391417, #feecee);
+  /* ---- amber */
+  --ds-amber-100: light-dark(#fff6e5, #291800);
+  --ds-amber-200: light-dark(#fff4d6, #331b00);
+  --ds-amber-300: light-dark(#fef0cd, #4c2a00);
+  --ds-amber-400: light-dark(#ffdd8f, #573300);
+  --ds-amber-500: light-dark(#ffc96b, #6b4105);
+  --ds-amber-600: light-dark(#f5b047, #e79d13);
+  --ds-amber-700: light-dark(#ffb224, #ffb224);
+  --ds-amber-800: light-dark(#ff990a, #ff990a);
+  --ds-amber-900: light-dark(#a35200, #f2a20d);
+  --ds-amber-1000: light-dark(#4e2009, #fef3dc);
+  /* ---- green */
+  --ds-green-100: light-dark(#effbef, #0b2212);
+  --ds-green-200: light-dark(#ebfaeb, #0f2e18);
+  --ds-green-300: light-dark(#daf6da, #12361b);
+  --ds-green-400: light-dark(#c6f1c7, #0c451b);
+  --ds-green-500: light-dark(#99e69e, #126426);
+  --ds-green-600: light-dark(#6cda75, #1a9338);
+  --ds-green-700: light-dark(#45a557, #45a557);
+  --ds-green-800: light-dark(#398e4a, #398e4a);
+  --ds-green-900: light-dark(#297a3a, #62c073);
+  --ds-green-1000: light-dark(#1b311e, #e5fbea);
+  /* ---- teal */
+  --ds-teal-100: light-dark(#eefcf9, #04201b);
+  --ds-teal-200: light-dark(#e5faf6, #062822);
+  --ds-teal-300: light-dark(#d4f7f0, #083a33);
+  --ds-teal-400: light-dark(#bef4eb, #053d35);
+  --ds-teal-500: light-dark(#86ead9, #085e53);
+  --ds-teal-600: light-dark(#45dec5, #0c9784);
+  --ds-teal-700: light-dark(#12a594, #12a594);
+  --ds-teal-800: light-dark(#0d8c7d, #0d8c7d);
+  --ds-teal-900: light-dark(#067a6e, #0ac7b4);
+  --ds-teal-1000: light-dark(#073c34, #e0faf4);
+  /* ---- purple */
+  --ds-purple-100: light-dark(#f9f0ff, #231528);
+  --ds-purple-200: light-dark(#f9f1fe, #2e1938);
+  --ds-purple-300: light-dark(#f4e8fc, #422154);
+  --ds-purple-400: light-dark(#eddcf9, #4f2768);
+  --ds-purple-500: light-dark(#d5b1f1, #5f2e85);
+  --ds-purple-600: light-dark(#bf89ec, #8e4ec6);
+  --ds-purple-700: light-dark(#8e4ec6, #8e4ec6);
+  --ds-purple-800: light-dark(#763da9, #763da9);
+  --ds-purple-900: light-dark(#7820bc, #bf7af0);
+  --ds-purple-1000: light-dark(#2e004c, #f8edfc);
+  /* ---- pink */
+  --ds-pink-100: light-dark(#ffebf5, #28151d);
+  --ds-pink-200: light-dark(#feecf2, #3a1726);
+  --ds-pink-300: light-dark(#fce3ec, #4f1c31);
+  --ds-pink-400: light-dark(#f9d7e2, #551b33);
+  --ds-pink-500: light-dark(#f5b8cc, #6c1e3e);
+  --ds-pink-600: light-dark(#ee87a7, #b31957);
+  --ds-pink-700: light-dark(#ea3e83, #ea3e83);
+  --ds-pink-800: light-dark(#df2670, #df2670);
+  --ds-pink-900: light-dark(#bd2864, #f75f8f);
+  --ds-pink-1000: light-dark(#430a23, #feecf4);
+
+  /* ---- focus (site: --ds-focus-ring, --ds-focus-color) */
+  --ds-focus-color: light-dark(var(--ds-blue-700), var(--ds-blue-900));
+  --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
+  --ds-focus-ring-outline: 2px solid var(--ds-focus-color);
+
+  /* ---- shadow building blocks. light-dark() takes colours only, so each shadow colour is a variable. */
+  --geist-line: light-dark(#00000014, #ffffff25); /* --ds-shadow-border-base */
+  --geist-line-inset: light-dark(#00000014, #ffffff1a);
+  --geist-sh-a: light-dark(#0000000a, #00000029);
+  --geist-sh-b: light-dark(#0000000a, #00000052);
+  --ds-shadow-border-base: 0 0 0 1px var(--geist-line);
+  --ds-shadow-border-inset: inset 0 0 0 1px var(--geist-line-inset);
+  --ds-shadow-background-border: 0 0 0 1px var(--ds-background-200);
+  --ds-shadow-border: var(--ds-shadow-border-base), var(--ds-shadow-background-border);
+  --ds-shadow-2xs: 0px 1px 1px var(--geist-sh-a);
+  --ds-shadow-xs: 0px 1px 2px var(--geist-sh-a);
+  --ds-shadow-small: 0px 2px 2px var(--geist-sh-a);
+  --ds-shadow-medium: 0px 2px 2px var(--geist-sh-b), 0px 8px 8px -8px var(--geist-sh-a);
+  --ds-shadow-large: 0px 2px 2px #0000000a, 0px 8px 16px -4px #0000000a;
+  --ds-shadow-border-small: var(--ds-shadow-border-base), var(--ds-shadow-small), var(--ds-shadow-background-border);
+  --ds-shadow-border-medium: var(--ds-shadow-border-base), var(--ds-shadow-medium), var(--ds-shadow-background-border);
+  --ds-shadow-border-large: var(--ds-shadow-border-base), var(--ds-shadow-large), var(--ds-shadow-background-border);
+  --ds-shadow-tooltip: var(--ds-shadow-border-base), 0px 1px 1px #00000005, 0px 4px 8px #0000000a, var(--ds-shadow-background-border);
+  --ds-shadow-menu: var(--ds-shadow-border-base), 0px 1px 1px #00000005, 0px 4px 8px -4px #0000000a, 0px 16px 24px -8px #0000000f, var(--ds-shadow-background-border);
+  --ds-shadow-modal: var(--ds-shadow-border-base), 0px 1px 1px #00000005, 0px 8px 16px -4px #0000000a, 0px 24px 32px -8px #0000000f, var(--ds-shadow-background-border);
+  --ds-shadow-fullscreen: var(--ds-shadow-modal);
+
+  /* ---- materials (/geist/materials): radius + shadow; fill is --ds-background-100 */
+  --geist-material-base-radius: 6px;
+  --geist-material-small-radius: 6px;
+  --geist-material-medium-radius: 12px;
+  --geist-material-large-radius: 12px;
+  --geist-material-tooltip-radius: 6px;
+  --geist-material-menu-radius: 12px;
+  --geist-material-modal-radius: 12px;
+  --geist-material-fullscreen-radius: 16px;
+  --geist-material-base: var(--ds-shadow-border);
+  --geist-material-small: var(--ds-shadow-border-small);
+  --geist-material-medium: var(--ds-shadow-border-medium);
+  --geist-material-large: var(--ds-shadow-border-large);
+  --geist-material-tooltip: var(--ds-shadow-tooltip);
+  --geist-material-menu: var(--ds-shadow-menu);
+  --geist-material-modal: var(--ds-shadow-modal);
+  --geist-material-fullscreen: var(--ds-shadow-fullscreen);
+
+  /* ---- control sizes: small 32, medium 40, large 48 (task brief).
+     shortcut: the site stylesheet fetched here has --ds-size-* = 32/36/40; the brief's 32/40/48 is used.
+     Change these three numbers to move every Geist control. */
+  --geist-size-sm: 32px;
+  --geist-size-md: 40px;
+  --geist-size-lg: 48px;
+  --geist-control-radius: 6px; /* --geist-radius */
+  --geist-control-radius-lg: 8px; /* large buttons: rounded-[8px] */
+
+  /* ---- motion: Geist transitions are 150ms ease-in-out (buttons) or ease-out (toggle thumb) */
+  --geist-dur-fast: 100ms;
+  --geist-dur: 150ms;
+  --geist-dur-slow: 200ms;
+  --geist-ease: ease-in-out;
+  --geist-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --geist-ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---- Shapeshift page + layout scales. Space: Geist's 4px grid (--geist-space-*). */
+  --ss-page-bg: var(--ds-background-200);
+  --ss-page-fg: var(--ds-gray-1000);
+  --ss-space-3xs: 2px;
+  --ss-space-2xs: 4px;
+  --ss-space-xs: 8px;
+  --ss-space-sm: 12px;
+  --ss-space-md: 16px;
+  --ss-space-lg: 24px;
+  --ss-space-xl: 32px;
+  --ss-space-2xl: 48px;
+  --ss-space-3xl: 64px;
+  /* Radii: 6 (controls, material-base/small) / 8 / 12 (material-medium..modal) / 16 (fullscreen) */
+  --ss-radius-sm: 6px;
+  --ss-radius-md: 8px;
+  --ss-radius-lg: 12px;
+  --ss-radius-xl: 16px;
+  --ss-radius-full: 9999px;
+  /* Containers: --geist-page-width is 1200px; the rest are Tailwind-style steps. */
+  --ss-container-sm: 640px;
+  --ss-container-md: 768px;
+  --ss-container-lg: 1200px;
+  --ss-container-xl: 1440px;
+  --ss-column-xs: 160px;
+  --ss-column-sm: 224px;
+  --ss-column-md: 288px;
+  --ss-column-lg: 352px;
+  --ss-column-xl: 416px;
+  --ss-border-color: var(--ds-gray-alpha-400);
+  --ss-border-width: 1px;
+  --ss-form-gap: 24px; /* --geist-gap */
+
+  /* ---- base */
+  color: var(--ss-page-fg);
+  font-family: var(--geist-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  accent-color: var(--ds-blue-700);
+}
+
+[data-ss-theme='geist'] ::selection {
+  background: var(--ds-gray-1000);
+  color: var(--ds-gray-100);
+}
+
+/* ---- shared field classes (labels, descriptions, errors) used by every Geist group */
+[data-ss-theme='geist'] .geist-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+[data-ss-theme='geist'] .geist-label {
+  display: block;
+  font-size: 13px; /* /geist/slider "With label": text-[13px] text-gray-900 mb-2 */
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ds-gray-900);
+  margin-bottom: 8px;
+}
+[data-ss-theme='geist'] .geist-description {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ds-gray-900);
+}
+[data-ss-theme='geist'] .geist-label + .geist-description { margin-top: -4px; margin-bottom: 8px; }
+[data-ss-theme='geist'] .geist-error {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ds-red-900);
+  margin-top: 8px;
+}
+[data-ss-theme='geist'] .geist-error:empty { display: none; }
+
+/* ---- spinner: 12 spokes fading in sequence, colour = currentColor */
+[data-ss-theme='geist'] .geist-spinner {
+  --spinner-size: 16px;
+  position: relative;
+  display: inline-block;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  flex: none;
+}
+[data-ss-theme='geist'] .geist-spinner > i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotate(calc(var(--i) * 30deg));
+}
+[data-ss-theme='geist'] .geist-spinner > i::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 12%;
+  height: 28%;
+  margin-left: -6%;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.12;
+  animation: geist-spinner 1.2s linear infinite;
+  animation-delay: calc((var(--i) - 12) * 0.1s);
+}
+@keyframes geist-spinner {
+  0% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='geist'] *,
+  [data-ss-theme='geist'] *::before,
+  [data-ss-theme='geist'] *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-ss-theme='geist'] .geist-spinner > i::before { animation-duration: 3.6s; }
+}
+
+@media (color-gamut: p3) {
+  @supports (color: oklch(0 0 0)) {
+    [data-ss-theme='geist'] {
+      /* Geist ships P3 values for the colour scales; blue stays accent-derived. */
+      --ds-blue-100: light-dark(oklch(from var(--geist-accent) 0.9732 calc(c * 0.0657) calc(h + (-6.69))), oklch(from var(--geist-accent) 0.2217 calc(c * 0.3217) calc(h + (1.64))));
+      --ds-blue-200: light-dark(oklch(from var(--geist-accent) 0.9629 calc(c * 0.0909) calc(h + (-7.66))), oklch(from var(--geist-accent) 0.2545 calc(c * 0.3781) calc(h + (-2.45))));
+      --ds-blue-300: light-dark(oklch(from var(--geist-accent) 0.9458 calc(c * 0.1366) calc(h + (-8.40))), oklch(from var(--geist-accent) 0.3086 calc(c * 0.4765) calc(h + (-3.04))));
+      --ds-blue-400: light-dark(oklch(from var(--geist-accent) 0.9158 calc(c * 0.2205) calc(h + (-13.13))), oklch(from var(--geist-accent) 0.3410 calc(c * 0.5641) calc(h + (-3.51))));
+      --ds-blue-500: light-dark(oklch(from var(--geist-accent) 0.8275 calc(c * 0.4564) calc(h + (-9.77))), oklch(from var(--geist-accent) 0.3850 calc(c * 0.6541) calc(h + (-3.85))));
+      --ds-blue-600: light-dark(oklch(from var(--geist-accent) 0.7308 calc(c * 0.7380) calc(h + (-10.11))), oklch(from var(--geist-accent) 0.6494 calc(c * 0.9240) calc(h + (-6.43))));
+      --ds-blue-700: light-dark(oklch(from var(--geist-accent) 0.5761 calc(c * 1.1692) calc(h + (-0.02))), oklch(from var(--geist-accent) 0.5761 calc(c * 1.0821) calc(h + (-0.02))));
+      --ds-blue-800: light-dark(oklch(from var(--geist-accent) 0.5151 calc(c * 1.1184) calc(h + (-0.40))), oklch(from var(--geist-accent) 0.5151 calc(c * 1.0755) calc(h + (-0.40))));
+      --ds-blue-900: light-dark(oklch(from var(--geist-accent) 0.5318 calc(c * 1.1184) calc(h + (-1.26))), oklch(from var(--geist-accent) 0.7170 calc(c * 0.7683) calc(h + (-7.45))));
+      --ds-blue-1000: light-dark(oklch(from var(--geist-accent) 0.2667 calc(c * 0.5124) calc(h + (-3.91))), oklch(from var(--geist-accent) 0.9675 calc(c * 0.0835) calc(h + (-15.82))));
+      --ds-red-100: light-dark(oklch(96.5% .0223 13.09), oklch(22.1% .0657 15.11));
+      --ds-red-200: light-dark(oklch(95.41% .0299 14.2526), oklch(25.93% .0834 19.02));
+      --ds-red-300: light-dark(oklch(94.33% .0369 15.0115), oklch(31.47% .1105 20.96));
+      --ds-red-400: light-dark(oklch(91.51% .0471 19.8), oklch(35.27% .1273 21.23));
+      --ds-red-500: light-dark(oklch(84.47% .1018 17.71), oklch(40.68% .1479 23.16));
+      --ds-red-600: light-dark(oklch(71.12% .1881 21.22), oklch(62.56% .2277 23.03));
+      --ds-red-700: light-dark(oklch(62.56% .2524 23.03), oklch(62.56% .2234 23.03));
+      --ds-red-800: light-dark(oklch(58.19% .2482 25.15), oklch(58.01% .227 25.12));
+      --ds-red-900: light-dark(oklch(54.99% .232 25.29), oklch(69.96% .2136 22.03));
+      --ds-red-1000: light-dark(oklch(24.8% .1041 18.86), oklch(95.6% .0293 6.61));
+      --ds-amber-100: light-dark(oklch(97.48% .0331 85.79), oklch(22.46% .0538 76.04));
+      --ds-amber-200: light-dark(oklch(96.81% .0495 90.2423), oklch(24.95% .0642 64.78));
+      --ds-amber-300: light-dark(oklch(95.93% .0636 90.52), oklch(32.34% .0837 63.83));
+      --ds-amber-400: light-dark(oklch(91.02% .1322 88.25), oklch(35.53% .0903 66.2971));
+      --ds-amber-500: light-dark(oklch(86.55% .1583 79.63), oklch(41.55% .1044 67.98));
+      --ds-amber-600: light-dark(oklch(80.25% .1953 73.59), oklch(75.04% .1737 74.49));
+      --ds-amber-700: light-dark(oklch(81.87% .1969 76.46), oklch(81.87% .1969 76.46));
+      --ds-amber-800: light-dark(oklch(77.21% .1991 64.28), oklch(77.21% .1991 64.28));
+      --ds-amber-900: light-dark(oklch(52.79% .1496 54.65), oklch(77.21% .1991 64.28));
+      --ds-amber-1000: light-dark(oklch(30.83% .099 45.48), oklch(96.7% .0418 84.59));
+      --ds-green-100: light-dark(oklch(97.59% .0289 145.42), oklch(23.09% .0716 149.68));
+      --ds-green-200: light-dark(oklch(96.92% .037 147.15), oklch(27.12% .0895 150.09));
+      --ds-green-300: light-dark(oklch(94.6% .0674 144.23), oklch(29.84% .096 149.25));
+      --ds-green-400: light-dark(oklch(91.49% .0976 146.24), oklch(34.39% .1039 147.78));
+      --ds-green-500: light-dark(oklch(85.45% .1627 146.3), oklch(44.19% .1484 147.2));
+      --ds-green-600: light-dark(oklch(80.25% .214 145.18), oklch(58.11% .1815 146.55));
+      --ds-green-700: light-dark(oklch(64.58% .1746 147.27), oklch(64.58% .199 147.27));
+      --ds-green-800: light-dark(oklch(57.81% .1507 147.5), oklch(57.81% .1776 147.5));
+      --ds-green-900: light-dark(oklch(51.75% .1453 147.65), oklch(73.1% .2158 148.29));
+      --ds-green-1000: light-dark(oklch(29.15% .1197 147.38), oklch(96.76% .056 154.18));
+      --ds-teal-100: light-dark(oklch(97.72% .0359 186.7), oklch(22.1% .0544 178.74));
+      --ds-teal-200: light-dark(oklch(97.06% .0347 180.66), oklch(25.06% .062 178.76));
+      --ds-teal-300: light-dark(oklch(94.92% .0478 182.07), oklch(31.5% .0767 180.99));
+      --ds-teal-400: light-dark(oklch(92.76% .0718 183.78), oklch(32.43% .0763 180.13));
+      --ds-teal-500: light-dark(oklch(86.88% .1344 182.42), oklch(43.35% .1055 180.97));
+      --ds-teal-600: light-dark(oklch(81.5% .161 178.96), oklch(60.71% .1485 180.24));
+      --ds-teal-700: light-dark(oklch(64.92% .1572 181.95), oklch(64.92% .1403 181.95));
+      --ds-teal-800: light-dark(oklch(57.53% .1392 181.66), oklch(57.53% .1392 181.66));
+      --ds-teal-900: light-dark(oklch(52.08% .1251 182.93), oklch(74.56% .1765 182.8));
+      --ds-teal-1000: light-dark(oklch(32.11% .0788 179.82), oklch(96.46% .056 180.29));
+      --ds-purple-100: light-dark(oklch(96.65% .0244 312.189), oklch(22.34% .0779 316.87));
+      --ds-purple-200: light-dark(oklch(96.73% .0228 309.8), oklch(25.91% .0921 314.41));
+      --ds-purple-300: light-dark(oklch(94.85% .0364 310.15), oklch(31.98% .1219 312.41));
+      --ds-purple-400: light-dark(oklch(91.77% .0614 312.82), oklch(35.93% .1504 309.78));
+      --ds-purple-500: light-dark(oklch(81.26% .1409 310.8), oklch(40.99% .1721 307.92));
+      --ds-purple-600: light-dark(oklch(72.07% .2083 308.19), oklch(55.5% .2191 306.12));
+      --ds-purple-700: light-dark(oklch(55.5% .3008 306.12), oklch(55.5% .2186 306.12));
+      --ds-purple-800: light-dark(oklch(48.58% .2638 305.73), oklch(48.58% .2102 305.73));
+      --ds-purple-900: light-dark(oklch(47.18% .2579 304), oklch(69.87% .2037 309.51));
+      --ds-purple-1000: light-dark(oklch(23.96% .13 305.66), oklch(96.1% .0304 316.46));
+      --ds-pink-100: light-dark(oklch(95.69% .0359 344.622), oklch(22.67% .0628 354.73));
+      --ds-pink-200: light-dark(oklch(95.71% .0321 353.14), oklch(26.2% .0859 356.68));
+      --ds-pink-300: light-dark(oklch(93.83% .0451 356.29), oklch(31.15% .1067 355.93));
+      --ds-pink-400: light-dark(oklch(91.12% .0573 358.82), oklch(32.13% .1174 356.71));
+      --ds-pink-500: light-dark(oklch(84.28% .0915 356.99), oklch(37.01% .1453 358.39));
+      --ds-pink-600: light-dark(oklch(74.33% .1547 .24), oklch(50.33% .2089 4.33));
+      --ds-pink-700: light-dark(oklch(63.52% .238 1.01), oklch(63.52% .2346 1.01));
+      --ds-pink-800: light-dark(oklch(59.51% .2339 4.21), oklch(59.51% .2429 4.21));
+      --ds-pink-900: light-dark(oklch(53.5% .2058 2.84), oklch(69.36% .2223 3.91));
+      --ds-pink-1000: light-dark(oklch(26% .0977 359), oklch(95.74% .0326 350.08));
+    }
+  }
+}
+/* ---- Type scale: one utility class per Geist style (vercel.com/geist/typography, values read from the site's text-* classes). Components may apply these or use the same numbers via the --geist-type vars below. */
+[data-ss-theme='geist'] .geist-t-heading-72 { font-family: var(--geist-font-sans); font-size: 72px; line-height: 72px; font-weight: 600; letter-spacing: -4.32px; }
+[data-ss-theme='geist'] .geist-t-heading-64 { font-family: var(--geist-font-sans); font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -3.84px; }
+[data-ss-theme='geist'] .geist-t-heading-56 { font-family: var(--geist-font-sans); font-size: 56px; line-height: 56px; font-weight: 600; letter-spacing: -3.36px; }
+[data-ss-theme='geist'] .geist-t-heading-48 { font-family: var(--geist-font-sans); font-size: 48px; line-height: 56px; font-weight: 600; letter-spacing: -2.88px; }
+[data-ss-theme='geist'] .geist-t-heading-40 { font-family: var(--geist-font-sans); font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -2.4px; }
+[data-ss-theme='geist'] .geist-t-heading-32 { font-family: var(--geist-font-sans); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -1.28px; }
+[data-ss-theme='geist'] .geist-t-heading-24 { font-family: var(--geist-font-sans); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.96px; }
+[data-ss-theme='geist'] .geist-t-heading-20 { font-family: var(--geist-font-sans); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.4px; }
+[data-ss-theme='geist'] .geist-t-heading-16 { font-family: var(--geist-font-sans); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px; }
+[data-ss-theme='geist'] .geist-t-heading-14 { font-family: var(--geist-font-sans); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.28px; }
+[data-ss-theme='geist'] .geist-t-button-16 { font-family: var(--geist-font-sans); font-size: 16px; line-height: 20px; font-weight: 500; }
+[data-ss-theme='geist'] .geist-t-button-14 { font-family: var(--geist-font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
+[data-ss-theme='geist'] .geist-t-button-12 { font-family: var(--geist-font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+[data-ss-theme='geist'] .geist-t-label-20 { font-family: var(--geist-font-sans); font-size: 20px; line-height: 32px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-label-18 { font-family: var(--geist-font-sans); font-size: 18px; line-height: 20px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-label-16 { font-family: var(--geist-font-sans); font-size: 16px; line-height: 20px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-label-14 { font-family: var(--geist-font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-label-13 { font-family: var(--geist-font-sans); font-size: 13px; line-height: 16px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-label-12 { font-family: var(--geist-font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-label-14-mono { font-family: var(--geist-font-mono); font-size: 14px; line-height: 20px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-label-13-mono { font-family: var(--geist-font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-label-12-mono { font-family: var(--geist-font-mono); font-size: 12px; line-height: 16px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-copy-24 { font-family: var(--geist-font-sans); font-size: 24px; line-height: 36px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-copy-20 { font-family: var(--geist-font-sans); font-size: 20px; line-height: 36px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-copy-18 { font-family: var(--geist-font-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-copy-16 { font-family: var(--geist-font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-copy-14 { font-family: var(--geist-font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-copy-13 { font-family: var(--geist-font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-copy-14-mono { font-family: var(--geist-font-mono); font-size: 14px; line-height: 20px; font-weight: 400; }
+[data-ss-theme='geist'] .geist-t-copy-13-mono { font-family: var(--geist-font-mono); font-size: 13px; line-height: 18px; font-weight: 400; }

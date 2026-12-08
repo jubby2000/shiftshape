@@ -1,5 +1,6 @@
 import { defineTheme } from '@shapeshift/core';
 import { icons } from './icons';
+import { Root } from './lib/root';
 import { actions } from './groups/actions';
 import { selection } from './groups/selection';
 import { textInput } from './groups/text-input';
@@ -15,5 +16,6 @@ export const linear = defineTheme({
   name: 'Linear',
   defaultAccent: '#5E6AD2',
   icons,
+  Root,
   components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout },
 });

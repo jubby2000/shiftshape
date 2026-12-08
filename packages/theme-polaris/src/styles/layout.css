@@ -1,1 +1,115 @@
-/* Polaris: Surface, Text, Heading */
+/*
+ * Polaris layout: Surface (Card / Box surfaces), Text, Heading.
+ *
+ * Surface: polaris-react Card.tsx (ShadowBevel boxShadow=100, borderRadius=300, Box bg-surface) and
+ * ShadowBevel.module.css (the bevel is an inset-shadow pseudo-element drawn over the content, z 32).
+ * Text and Heading read the Polaris text variants in tokens.css (text.ts).
+ * Nested surfaces are concentric: lib/layout-parts.ts concentric() sets --ss-surface-radius.
+ */
+
+[data-ss-theme='polaris'] .polaris-surface {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  isolation: isolate;
+}
+[data-ss-theme='polaris'] .polaris-surface[data-variant='base'] {
+  background: transparent;
+}
+[data-ss-theme='polaris'] .polaris-surface:is([data-variant='raised'], [data-variant='sunken'], [data-variant='floating']) {
+  overflow: clip;
+  overflow-clip-margin: 3px;
+}
+[data-ss-theme='polaris'] .polaris-surface[data-variant='raised'] {
+  background: var(--p-color-bg-surface);
+  box-shadow: var(--p-shadow-100);
+}
+[data-ss-theme='polaris'] .polaris-surface[data-variant='floating'] {
+  background: var(--p-color-bg-surface);
+  box-shadow: var(--p-shadow-400);
+}
+[data-ss-theme='polaris'] .polaris-surface[data-variant='sunken'] {
+  background: var(--p-color-bg-surface-secondary);
+  box-shadow: var(--p-shadow-border-inset);
+}
+/* ShadowBevel: the bevel sits above the content so it reads as the slab edge. */
+[data-ss-theme='polaris'] .polaris-surface:is([data-variant='raised'], [data-variant='floating'])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 32;
+  border-radius: inherit;
+  box-shadow: var(--p-shadow-bevel-100);
+  pointer-events: none;
+}
+
+/* ---- Text */
+[data-ss-theme='polaris'] .polaris-text {
+  font: var(--p-text-body-md);
+  color: var(--p-color-text);
+  overflow-wrap: break-word;
+}
+[data-ss-theme='polaris'] .polaris-text[data-variant='body'][data-size='sm'] { font: var(--p-text-body-sm); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='body'][data-size='md'] { font: var(--p-text-body-md); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='body'][data-size='lg'] { font: var(--p-text-body-lg); }
+/* label: the same sizes in medium weight (Polaris labels and button text are 550) */
+[data-ss-theme='polaris'] .polaris-text[data-variant='label'] { font-weight: var(--p-font-weight-medium); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='label'][data-size='sm'] { font: var(--p-text-body-sm); font-weight: var(--p-font-weight-medium); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='label'][data-size='md'] { font: var(--p-text-body-md); font-weight: var(--p-font-weight-medium); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='label'][data-size='lg'] { font: var(--p-text-body-lg); font-weight: var(--p-font-weight-medium); }
+/* caption: one step smaller, secondary colour unless a tone is set */
+[data-ss-theme='polaris'] .polaris-text[data-variant='caption'] { color: var(--p-color-text-secondary); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='caption'][data-size='sm'] { font: var(--p-text-body-xs); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='caption'][data-size='md'] { font: var(--p-text-body-sm); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='caption'][data-size='lg'] { font: var(--p-text-body-md); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='code'] {
+  font-family: var(--p-font-family-mono);
+  font-size: var(--p-font-size-300);
+  line-height: var(--p-font-line-height-400);
+  padding: 0 var(--p-space-100);
+  border-radius: var(--p-border-radius-100);
+  background: var(--p-color-bg-surface-tertiary);
+}
+[data-ss-theme='polaris'] .polaris-text[data-variant='code'][data-size='sm'] { font-size: var(--p-font-size-275); }
+[data-ss-theme='polaris'] .polaris-text[data-variant='code'][data-size='lg'] { font-size: var(--p-font-size-325); }
+[data-ss-theme='polaris'] .polaris-text[data-weight='regular'][data-size] { font-weight: var(--p-font-weight-regular); }
+[data-ss-theme='polaris'] .polaris-text[data-weight='medium'][data-size] { font-weight: var(--p-font-weight-medium); }
+[data-ss-theme='polaris'] .polaris-text[data-weight='bold'][data-size] { font-weight: var(--p-font-weight-bold); }
+
+/* ---- Heading */
+[data-ss-theme='polaris'] .polaris-heading {
+  margin: 0;
+  color: var(--p-color-text);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+[data-ss-theme='polaris'] .polaris-heading[data-size='display'] { font: var(--p-text-heading-2xl); letter-spacing: var(--p-text-heading-2xl-ls); }
+[data-ss-theme='polaris'] .polaris-heading[data-size='xl'] { font: var(--p-text-heading-xl); letter-spacing: var(--p-text-heading-xl-ls); }
+[data-ss-theme='polaris'] .polaris-heading[data-size='lg'] { font: var(--p-text-heading-lg); letter-spacing: var(--p-text-heading-lg-ls); }
+[data-ss-theme='polaris'] .polaris-heading[data-size='md'] { font: var(--p-text-heading-md); }
+[data-ss-theme='polaris'] .polaris-heading[data-size='sm'] { font: var(--p-text-heading-sm); }
+[data-ss-theme='polaris'] .polaris-heading[data-size='xs'] { font: var(--p-text-heading-xs); }
+
+/* ---- tone, align, truncate (both) */
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-tone='muted'] { color: var(--p-color-text-secondary); }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-tone='subtle'] { color: var(--p-color-icon-secondary); }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-tone='accent'] { color: var(--p-color-text-link); }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-tone='positive'] { color: var(--p-color-text-success); }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-tone='warning'] { color: var(--p-color-text-warning); }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-tone='critical'] { color: var(--p-color-text-critical); }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-align='start'] { text-align: start; }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-align='center'] { text-align: center; }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-align='end'] { text-align: end; }
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-truncate='one'] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-ss-theme='polaris'] :is(.polaris-text, .polaris-heading)[data-truncate='clamp'] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--pl-lines);
+  line-clamp: var(--pl-lines);
+  overflow: hidden;
+}

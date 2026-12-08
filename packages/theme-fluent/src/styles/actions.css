@@ -1,1 +1,255 @@
-/* Fluent 2: Button, IconButton, ToggleButton, Fab, SegmentedControl */
+/*
+ * Fluent 2 actions: Button, IconButton, ToggleButton, Fab, SegmentedControl.
+ * Source: microsoft/fluentui packages/react-components/react-button (useButtonStyles, useToggleButtonStyles)
+ * and react-tabs (useTabStyles, circular appearances). Numbers: small 24px (padding 3/8, 12/16, regular),
+ * medium 32px (5/12, 14/20, semibold, min-width 96), large 40px (8/16, 16/22, semibold), radius 4,
+ * 1px border, icon 20px (24px large), icon gap 6px (4px small).
+ */
+[data-ss-theme='fluent'] .fluent-button {
+  --_bg: var(--colorNeutralBackground1);
+  --_bd: var(--colorNeutralStroke1);
+  --_fg: var(--colorNeutralForeground1);
+  --_ic: currentColor;
+  --_bg-h: var(--colorNeutralBackground1Hover);
+  --_bd-h: var(--colorNeutralStroke1Hover);
+  --_fg-h: var(--colorNeutralForeground1Hover);
+  --_bg-p: var(--colorNeutralBackground1Pressed);
+  --_bd-p: var(--colorNeutralStroke1Pressed);
+  --_fg-p: var(--colorNeutralForeground1Pressed);
+  --_pad-y: 5px;
+  --_pad-x: var(--spacingM);
+  --_gap: var(--spacingSNudge);
+  --_icon: 20px;
+  --_radius: var(--borderRadiusMedium);
+  --_min: 96px;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0;
+  min-width: var(--_min);
+  padding: var(--_pad-y) var(--_pad-x);
+  overflow: hidden;
+  border: var(--strokeWidthThin) solid var(--_bd);
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: var(--fontWeightSemibold) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background, border, color, box-shadow;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+[data-ss-theme='fluent'] .fluent-button[data-size='sm'] {
+  --_pad-y: 3px;
+  --_pad-x: var(--spacingS);
+  --_gap: var(--spacingXS);
+  --_min: 64px;
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  font-weight: var(--fontWeightRegular);
+}
+[data-ss-theme='fluent'] .fluent-button[data-size='sm'][data-icon] { --_pad-y: 1px; }
+[data-ss-theme='fluent'] .fluent-button[data-size='lg'] {
+  --_pad-y: 8px;
+  --_pad-x: var(--spacingL);
+  --_icon: 24px;
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+[data-ss-theme='fluent'] .fluent-button[data-size='lg'][data-icon] { --_pad-y: 7px; }
+/* icon-only: square, 24 / 32 / 40 */
+[data-ss-theme='fluent'] .fluent-button[data-icononly] { padding: 1px; min-width: 24px; max-width: 24px; }
+[data-ss-theme='fluent'] .fluent-button[data-icononly][data-size='md'] { padding: 5px; min-width: 32px; max-width: 32px; }
+[data-ss-theme='fluent'] .fluent-button[data-icononly][data-size='lg'] { padding: 7px; min-width: 40px; max-width: 40px; }
+[data-ss-theme='fluent'] .fluent-button--full { display: flex; width: 100%; }
+
+[data-ss-theme='fluent'] .fluent-button__content { display: inline-flex; align-items: center; justify-content: center; min-width: 0; }
+[data-ss-theme='fluent'] .fluent-button__label { overflow: hidden; text-overflow: ellipsis; }
+[data-ss-theme='fluent'] .fluent-button__icon { display: inline-flex; flex: none; width: var(--_icon); height: var(--_icon); color: var(--_ic); }
+[data-ss-theme='fluent'] .fluent-button__icon:first-child:not(:last-child) { margin-inline-end: var(--_gap); }
+[data-ss-theme='fluent'] .fluent-button__label + .fluent-button__icon { margin-inline-start: var(--_gap); }
+[data-ss-theme='fluent'] .fluent-button[data-icononly] .fluent-button__icon { margin: 0; }
+
+/* ---- appearances */
+[data-ss-theme='fluent'] .fluent-button[data-appearance='primary'] {
+  --_bg: var(--colorBrandBackground);
+  --_bd: transparent;
+  --_fg: var(--colorNeutralForegroundOnBrand);
+  --_bg-h: var(--colorBrandBackgroundHover);
+  --_bd-h: transparent;
+  --_fg-h: var(--colorNeutralForegroundOnBrand);
+  --_bg-p: var(--colorBrandBackgroundPressed);
+  --_bd-p: transparent;
+  --_fg-p: var(--colorNeutralForegroundOnBrand);
+}
+[data-ss-theme='fluent'] .fluent-button[data-appearance='outline'] {
+  --_bg: var(--colorTransparentBackground);
+  --_bg-h: var(--colorTransparentBackgroundHover);
+  --_bg-p: var(--colorTransparentBackgroundPressed);
+}
+[data-ss-theme='fluent'] .fluent-button[data-appearance='subtle'],
+[data-ss-theme='fluent'] .fluent-button[data-appearance='transparent'] {
+  --_bg: var(--colorSubtleBackground);
+  --_bd: transparent;
+  --_fg: var(--colorNeutralForeground2);
+  --_ic: var(--colorNeutralForeground2);
+  --_bg-h: var(--colorSubtleBackgroundHover);
+  --_bd-h: transparent;
+  --_fg-h: var(--colorNeutralForeground2Hover);
+  --_bg-p: var(--colorSubtleBackgroundPressed);
+  --_bd-p: transparent;
+  --_fg-p: var(--colorNeutralForeground2Pressed);
+}
+/* subtle: the icon turns brand on hover / press (v9: colorNeutralForeground2BrandHover / Pressed) */
+[data-ss-theme='fluent'] .fluent-button[data-appearance='subtle'][data-hovered] .fluent-button__icon { color: var(--colorNeutralForeground2BrandHover); }
+[data-ss-theme='fluent'] .fluent-button[data-appearance='subtle'][data-pressed] .fluent-button__icon { color: var(--colorNeutralForeground2BrandPressed); }
+[data-ss-theme='fluent'] .fluent-button[data-elevated] { box-shadow: var(--shadow4); }
+[data-ss-theme='fluent'] .fluent-button[data-elevated][data-pressed] { box-shadow: var(--shadow2); }
+
+/* critical tone: Fluent has no destructive button; apps use the status danger tokens
+   (colorStatusDangerBackground3 + its Hover / Pressed exist for this) */
+[data-ss-theme='fluent'] .fluent-button[data-tone='critical'][data-appearance='primary'] {
+  --_bg: var(--colorStatusDangerBackground3);
+  --_bg-h: var(--colorStatusDangerBackground3Hover);
+  --_bg-p: var(--colorStatusDangerBackground3Pressed);
+}
+[data-ss-theme='fluent'] .fluent-button[data-tone='critical']:not([data-appearance='primary']) {
+  --_fg: var(--colorStatusDangerForeground1);
+  --_fg-h: var(--colorStatusDangerForeground1);
+  --_fg-p: var(--colorStatusDangerForeground1);
+  --_ic: var(--colorStatusDangerForeground1);
+}
+[data-ss-theme='fluent'] .fluent-button[data-tone='critical'][data-appearance='secondary'],
+[data-ss-theme='fluent'] .fluent-button[data-tone='critical'][data-appearance='outline'] { --_bd: var(--colorStatusDangerBorder2); }
+[data-ss-theme='fluent'] .fluent-button[data-tone='critical'][data-appearance='subtle'] { --_bg-h: var(--colorStatusDangerBackground1); --_bg-p: var(--colorStatusDangerBackground2); }
+
+/* ---- states */
+[data-ss-theme='fluent'] .fluent-button[data-hovered] { background: var(--_bg-h); border-color: var(--_bd-h); color: var(--_fg-h); }
+[data-ss-theme='fluent'] .fluent-button[data-pressed] { background: var(--_bg-p); border-color: var(--_bd-p); color: var(--_fg-p); }
+/* selected (ToggleButton / IconButton toggle). v9: secondary Background1Selected + Stroke1;
+   primary BrandBackgroundSelected; subtle SubtleBackgroundSelected. */
+[data-ss-theme='fluent'] .fluent-button[data-selected] { background: var(--colorNeutralBackground1Selected); border-color: var(--colorNeutralStroke1); color: var(--colorNeutralForeground1Selected); }
+[data-ss-theme='fluent'] .fluent-button[data-selected][data-appearance='subtle'] { background: var(--colorSubtleBackgroundSelected); border-color: transparent; color: var(--colorNeutralForeground2Selected); --_ic: var(--colorNeutralForeground2BrandSelected); }
+[data-ss-theme='fluent'] .fluent-button[data-selected][data-appearance='primary'] { background: var(--colorBrandBackgroundSelected); border-color: transparent; color: var(--colorNeutralForegroundOnBrand); }
+[data-ss-theme='fluent'] .fluent-button[data-selected][data-appearance='outline'] { background: var(--colorTransparentBackgroundSelected); border-width: var(--strokeWidthThicker); }
+[data-ss-theme='fluent'] .fluent-button[data-selected][data-hovered] { background: var(--_bg-h); }
+[data-ss-theme='fluent'] .fluent-button[data-selected][data-pressed] { background: var(--_bg-p); }
+[data-ss-theme='fluent'] .fluent-button[data-selected][data-appearance='primary'][data-hovered] { background: var(--colorBrandBackgroundHover); }
+[data-ss-theme='fluent'] .fluent-button[data-selected][data-appearance='primary'][data-pressed] { background: var(--colorBrandBackgroundPressed); }
+
+/* disabled */
+[data-ss-theme='fluent'] .fluent-button[data-disabled] {
+  cursor: not-allowed;
+  background: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+  --_ic: var(--colorNeutralForegroundDisabled);
+  box-shadow: none;
+}
+[data-ss-theme='fluent'] .fluent-button[data-disabled][data-appearance='outline'] { background: var(--colorTransparentBackground); }
+[data-ss-theme='fluent'] .fluent-button[data-disabled][data-appearance='primary'] { border-color: transparent; }
+[data-ss-theme='fluent'] .fluent-button[data-disabled][data-appearance='subtle'] { background: var(--colorTransparentBackground); border-color: transparent; }
+
+/* pending: content stays (it keeps the width); the spinner sits on top */
+[data-ss-theme='fluent'] .fluent-button[data-pending] { cursor: progress; }
+[data-ss-theme='fluent'] .fluent-button[data-pending] .fluent-button__content { visibility: hidden; }
+[data-ss-theme='fluent'] .fluent-button__spinner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+/* focus: Fluent's inset form (createCustomFocusIndicatorStyle): border and a 1px inset line in
+   colorStrokeFocus2; primary adds shadow2 and a 2px inset colorNeutralForegroundOnBrand line. */
+[data-ss-theme='fluent'] .fluent-button[data-focus-visible] {
+  border-color: var(--colorStrokeFocus2);
+  box-shadow: inset 0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2);
+  outline: var(--strokeWidthThick) solid transparent;
+  z-index: 1;
+}
+[data-ss-theme='fluent'] .fluent-button[data-focus-visible][data-appearance='primary'] {
+  box-shadow: var(--shadow2), inset 0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2), inset 0 0 0 var(--strokeWidthThick) var(--colorNeutralForegroundOnBrand);
+}
+[data-ss-theme='fluent'] .fluent-button[data-focus-visible][data-size='sm'] { border-radius: var(--borderRadiusSmall); }
+[data-ss-theme='fluent'] .fluent-button[data-focus-visible][data-size='lg'] { border-radius: var(--borderRadiusLarge); }
+
+/* ================================================= Fab (no Fluent equivalent) */
+[data-ss-theme='fluent'] .fluent-fab {
+  --_s: 48px;
+  --_i: 24px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacingS);
+  box-sizing: border-box;
+  height: var(--_s);
+  min-width: var(--_s);
+  padding: 0;
+  border: none;
+  border-radius: var(--borderRadiusCircular);
+  background: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+  box-shadow: var(--shadow8Brand);
+  font: var(--fontWeightSemibold) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  cursor: pointer;
+  outline: none;
+  transition: background var(--durationFaster) var(--curveEasyEase), box-shadow var(--durationNormal) var(--curveDecelerateMid);
+}
+[data-ss-theme='fluent'] .fluent-fab[data-size='sm'] { --_s: 40px; --_i: 20px; }
+[data-ss-theme='fluent'] .fluent-fab[data-size='lg'] { --_s: 56px; --_i: 28px; font-size: var(--fontSizeBase400); line-height: var(--lineHeightBase400); }
+[data-ss-theme='fluent'] .fluent-fab[data-extended] { padding-inline: var(--spacingXL); }
+[data-ss-theme='fluent'] .fluent-fab__icon { display: inline-flex; width: var(--_i); height: var(--_i); }
+[data-ss-theme='fluent'] .fluent-fab[data-hovered] { background: var(--colorBrandBackgroundHover); }
+[data-ss-theme='fluent'] .fluent-fab[data-pressed] { background: var(--colorBrandBackgroundPressed); box-shadow: var(--shadow2Brand); }
+[data-ss-theme='fluent'] .fluent-fab[data-focus-visible] {
+  box-shadow: var(--shadow8Brand), 0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus1), 0 0 0 4px var(--colorStrokeFocus2);
+}
+
+/* ================================================= SegmentedControl (TabList subtle-circular) */
+[data-ss-theme='fluent'] .fluent-seg { display: inline-flex; gap: var(--spacingS); align-items: stretch; flex-wrap: nowrap; }
+[data-ss-theme='fluent'] .fluent-seg--full { display: flex; width: 100%; }
+[data-ss-theme='fluent'] .fluent-seg--full .fluent-seg__item { flex: 1 1 0; justify-content: center; }
+[data-ss-theme='fluent'] .fluent-seg__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingXS);
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: calc(var(--spacingSNudge) - var(--strokeWidthThin)) var(--spacingMNudge);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusCircular);
+  background: var(--colorSubtleBackground);
+  color: var(--colorNeutralForeground2);
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  transition-property: background, border-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+[data-ss-theme='fluent'] .fluent-seg__icon { display: inline-flex; width: 20px; height: 20px; }
+[data-ss-theme='fluent'] .fluent-seg__item[data-hovered] { background: var(--colorSubtleBackgroundHover); border-color: var(--colorNeutralStroke1Hover); color: var(--colorNeutralForeground2Hover); }
+[data-ss-theme='fluent'] .fluent-seg__item[data-pressed] { background: var(--colorSubtleBackgroundPressed); border-color: var(--colorNeutralStroke1Pressed); color: var(--colorNeutralForeground2Pressed); }
+[data-ss-theme='fluent'] .fluent-seg__item[data-selected] { background: var(--colorBrandBackground2); border-color: var(--colorCompoundBrandStroke); color: var(--colorBrandForeground2); font-weight: var(--fontWeightSemibold); }
+[data-ss-theme='fluent'] .fluent-seg__item[data-selected][data-hovered] { background: var(--colorBrandBackground2Hover); border-color: var(--colorCompoundBrandStrokeHover); color: var(--colorBrandForeground2Hover); }
+[data-ss-theme='fluent'] .fluent-seg__item[data-selected][data-pressed] { background: var(--colorBrandBackground2Pressed); border-color: var(--colorCompoundBrandStrokePressed); color: var(--colorBrandForeground2Pressed); }
+[data-ss-theme='fluent'] .fluent-seg__item[data-disabled] { background: var(--colorSubtleBackground); color: var(--colorNeutralForegroundDisabled); cursor: not-allowed; }
+[data-ss-theme='fluent'] .fluent-seg__item[data-selected][data-disabled] { background: var(--colorNeutralBackgroundDisabled); border-color: var(--colorNeutralStrokeDisabled); }
+[data-ss-theme='fluent'] .fluent-seg__item[data-focus-visible] {
+  border-color: transparent;
+  outline: var(--strokeWidthThick) solid transparent;
+  box-shadow: var(--shadow4), 0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2);
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='fluent'] .fluent-button,
+  [data-ss-theme='fluent'] .fluent-fab,
+  [data-ss-theme='fluent'] .fluent-seg__item { transition-duration: 0.01ms; }
+}

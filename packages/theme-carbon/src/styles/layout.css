@@ -1,1 +1,210 @@
-/* Carbon: Surface, Text, Heading */
+/*
+ * Carbon: Surface (layers), Text, Heading. The --ss-space / --ss-radius / --ss-container / --ss-column /
+ * --ss-border-* / --ss-form-gap tokens live in tokens.css next to the Carbon tokens they alias.
+ *
+ *   --ss-space-{3xs..3xl}  = spacing-01, 02, 03, 04, 05, 06, 07, 09, 10   (2 4 8 12 16 24 32 48 64 px)
+ *   --ss-container-*       = the 2x grid breakpoints md 672, lg 1056, xlg 1312, max 1584
+ *   --ss-radius-*          = 0 (Carbon is square); full = 9999px
+ *   --ss-form-gap          = spacing-06 (24px, Carbon's form-item gap)
+ */
+
+/* ---------------------------------------------------------------- Surface */
+[data-ss-theme='carbon'] .carbon-surface {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--ss-surface-padding);
+  color: var(--cds-text-primary);
+  border-radius: var(--ss-surface-radius);
+}
+[data-ss-theme='carbon'] .carbon-surface--full {
+  inline-size: 100%;
+}
+[data-ss-theme='carbon'] .carbon-surface--fit {
+  inline-size: fit-content;
+}
+[data-ss-theme='carbon'] .carbon-surface[data-variant='base'] {
+  background: var(--cds-background);
+}
+[data-ss-theme='carbon'] .carbon-surface[data-variant='raised'] {
+  background: var(--cds-surface-n);
+}
+/* A well: one step darker than the tile on white (layer-accent), the layer beneath on g100 (the page
+   colour), with the subtle border so the edge still reads. */
+[data-ss-theme='carbon'] .carbon-surface[data-variant='sunken'] {
+  background: light-dark(var(--cds-surface-accent), var(--cds-surface-under));
+  box-shadow: inset 0 0 0 1px var(--cds-surface-border);
+}
+/* Overlay: layer colour, Carbon's popover / menu shadow. */
+[data-ss-theme='carbon'] .carbon-surface[data-variant='floating'] {
+  background: var(--cds-surface-n);
+  box-shadow: 0 2px 6px var(--cds-shadow);
+}
+
+/*
+ * Rule 12 (concentric corners). Every Surface and Card publishes --ss-surface-radius and
+ * --ss-surface-padding; a nested one with no radius prop uses max(sm, parent radius - parent padding).
+ * A custom property cannot read its own parent's value under the same name, so each nesting level
+ * publishes under its own name (three levels; deeper ones reuse level 3, where padding has already
+ * shrunk the corner to the sm floor). Carbon is square (radius 0), so this stays 0 until an app passes
+ * a radius. A radius prop sets --ss-surface-radius inline and wins.
+ */
+[data-ss-theme='carbon'] :is(.carbon-surface, .carbon-card) {
+  --ss-surface-radius: var(--ss-radius-sm);
+  --ss-surface-padding: var(--ss-space-lg);
+}
+[data-ss-theme='carbon'] :is(.carbon-surface, .carbon-card):not(:is(.carbon-surface, .carbon-card) *) {
+  --ss-inner-1: max(var(--ss-radius-sm), calc(var(--ss-surface-radius) - var(--ss-surface-padding)));
+}
+[data-ss-theme='carbon'] :is(.carbon-surface, .carbon-card) :is(.carbon-surface, .carbon-card) {
+  --ss-surface-radius: var(--ss-inner-1);
+}
+[data-ss-theme='carbon'] :is(.carbon-surface, .carbon-card) :is(.carbon-surface, .carbon-card):not(:is(.carbon-surface, .carbon-card) :is(.carbon-surface, .carbon-card) *) {
+  --ss-inner-2: max(var(--ss-radius-sm), calc(var(--ss-surface-radius) - var(--ss-surface-padding)));
+}
+[data-ss-theme='carbon'] :is(.carbon-surface, .carbon-card) :is(.carbon-surface, .carbon-card) :is(.carbon-surface, .carbon-card) {
+  --ss-surface-radius: var(--ss-inner-2);
+}
+
+/* ------------------------------------------------------------------- Text */
+[data-ss-theme='carbon'] .carbon-text {
+  margin: 0;
+  color: inherit;
+  font: var(--cds-body-01);
+  letter-spacing: var(--cds-body-01-ls);
+}
+/* body: sm label-01 (12/16), md body-01 (14/20), lg body-02 (16/24) */
+[data-ss-theme='carbon'] .carbon-text[data-variant='body'][data-size='sm'] {
+  font: var(--cds-label-01);
+  letter-spacing: var(--cds-label-01-ls);
+}
+[data-ss-theme='carbon'] .carbon-text[data-variant='body'][data-size='lg'] {
+  font: var(--cds-body-02);
+  letter-spacing: var(--cds-body-02-ls);
+}
+/* label: sm label-01, md label-02 (14/18), lg body-compact-02 (16/22); secondary text colour */
+[data-ss-theme='carbon'] .carbon-text[data-variant='label'] {
+  font: var(--cds-label-02);
+  letter-spacing: var(--cds-label-02-ls);
+}
+[data-ss-theme='carbon'] .carbon-text[data-variant='label'][data-size='sm'] {
+  font: var(--cds-label-01);
+  letter-spacing: var(--cds-label-01-ls);
+}
+[data-ss-theme='carbon'] .carbon-text[data-variant='label'][data-size='lg'] {
+  font: var(--cds-body-compact-02);
+  letter-spacing: var(--cds-body-compact-02-ls);
+}
+[data-ss-theme='carbon'] .carbon-text[data-variant='label'][data-tone='default'] {
+  color: var(--cds-text-secondary);
+}
+/* caption: helper-text-01 (12/16) for sm and md, helper-text-02 (14/18) for lg; helper colour */
+[data-ss-theme='carbon'] .carbon-text[data-variant='caption'] {
+  font: var(--cds-helper-text-01);
+  letter-spacing: var(--cds-helper-text-01-ls);
+}
+[data-ss-theme='carbon'] .carbon-text[data-variant='caption'][data-size='lg'] {
+  font: var(--cds-helper-text-02);
+  letter-spacing: var(--cds-helper-text-02-ls);
+}
+[data-ss-theme='carbon'] .carbon-text[data-variant='caption'][data-tone='default'] {
+  color: var(--cds-text-helper);
+}
+/* code: sm code-01 (12/16), md code-02 (14/20), lg code-02 at 16px */
+[data-ss-theme='carbon'] .carbon-text[data-variant='code'] {
+  font: var(--cds-code-02);
+  letter-spacing: var(--cds-code-02-ls);
+}
+[data-ss-theme='carbon'] .carbon-text[data-variant='code'][data-size='sm'] {
+  font: var(--cds-code-01);
+  letter-spacing: var(--cds-code-01-ls);
+}
+[data-ss-theme='carbon'] .carbon-text[data-variant='code'][data-size='lg'] {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+/* weights: Carbon uses 300 / 400 / 600 only, so medium and bold are both semibold. */
+[data-ss-theme='carbon'] .carbon-text[data-weight='medium'],
+[data-ss-theme='carbon'] .carbon-text[data-weight='bold'] {
+  font-weight: 600;
+}
+[data-ss-theme='carbon'] .carbon-text[data-weight='regular'] {
+  font-weight: 400;
+}
+
+/* ---------------------------------------------------------------- Heading */
+[data-ss-theme='carbon'] .carbon-heading {
+  margin: 0;
+  color: inherit;
+  font: var(--cds-heading-04);
+  letter-spacing: var(--cds-heading-04-ls);
+}
+[data-ss-theme='carbon'] .carbon-heading[data-size='display'] {
+  font: var(--cds-heading-06);
+  letter-spacing: var(--cds-heading-06-ls);
+}
+[data-ss-theme='carbon'] .carbon-heading[data-size='xl'] {
+  font: var(--cds-heading-05);
+  letter-spacing: var(--cds-heading-05-ls);
+}
+[data-ss-theme='carbon'] .carbon-heading[data-size='lg'] {
+  font: var(--cds-heading-04);
+  letter-spacing: var(--cds-heading-04-ls);
+}
+[data-ss-theme='carbon'] .carbon-heading[data-size='md'] {
+  font: var(--cds-heading-03);
+  letter-spacing: var(--cds-heading-03-ls);
+}
+[data-ss-theme='carbon'] .carbon-heading[data-size='sm'] {
+  font: var(--cds-heading-02);
+  letter-spacing: var(--cds-heading-02-ls);
+}
+[data-ss-theme='carbon'] .carbon-heading[data-size='xs'] {
+  font: var(--cds-heading-01);
+  letter-spacing: var(--cds-heading-01-ls);
+}
+
+/* ------------------------------------------------------- tone, align, clamp */
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-tone='muted'] {
+  color: var(--cds-text-secondary);
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-tone='subtle'] {
+  color: var(--cds-text-helper);
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-tone='accent'] {
+  color: var(--cds-link-primary);
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-tone='positive'] {
+  color: var(--cds-text-success);
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-tone='warning'] {
+  color: var(--cds-text-warning);
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-tone='critical'] {
+  color: var(--cds-text-error);
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-align='start'] {
+  display: block;
+  text-align: start;
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-align='center'] {
+  display: block;
+  text-align: center;
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-align='end'] {
+  display: block;
+  text-align: end;
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-truncate='one'] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
+}
+[data-ss-theme='carbon'] :is(.carbon-text, .carbon-heading)[data-truncate='clamp'] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--c-lines);
+  line-clamp: var(--c-lines);
+  overflow: hidden;
+}

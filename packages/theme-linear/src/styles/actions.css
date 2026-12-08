@@ -1,1 +1,237 @@
-/* Linear: Button, IconButton, ToggleButton, Fab, SegmentedControl */
+/*
+ * Linear: Button, IconButton, ToggleButton, Fab, SegmentedControl.
+ *
+ * Sizes 24 / 28 / 32 [estimate: Linear's marketing buttons are 24 / 32 / 40 [measured
+ * --button-height]; the app's own controls are the compact end of that]. Label 13px / weight 510
+ * (12px on sm) [measured --text-mini + --font-weight-medium]. Gap 6px (4px on sm) [measured
+ * --button-gap 4/6/8]. Hover/press only change fill and colour, 100ms ease-out [measured
+ * --speed-quickTransition]. No scale, no ripple: Linear controls do not move.
+ */
+
+[data-ss-theme='linear'] .ln-button {
+  --_h: 28px;
+  --_px: 10px;
+  --_fs: var(--ln-fs-sm);
+  --_icon: 16px;
+  --_gap: 6px;
+  --_bg: transparent;
+  --_bg-hover: var(--_bg);
+  --_bg-press: var(--_bg-hover);
+  --_fg: var(--ln-fg);
+  --_bd: transparent;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: var(--_h);
+  min-width: var(--_h);
+  padding: 0 var(--_px);
+  margin: 0;
+  border: 1px solid var(--_bd);
+  border-radius: var(--ln-r-control);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: inherit;
+  font-size: var(--_fs);
+  font-weight: var(--ln-w-medium);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease), border-color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-button--sm { --_h: 24px; --_px: 8px; --_fs: var(--ln-fs-xs); --_gap: 4px; --_icon: 14px; }
+[data-ss-theme='linear'] .ln-button--lg { --_h: 32px; --_px: 12px; --_fs: var(--ln-fs-md); }
+[data-ss-theme='linear'] .ln-button--icon { padding: 0; width: var(--_h); }
+[data-ss-theme='linear'] .ln-button--full { display: flex; width: 100%; }
+
+[data-ss-theme='linear'] .ln-button[data-hovered] { background: var(--_bg-hover); }
+[data-ss-theme='linear'] .ln-button[data-pressed] { background: var(--_bg-press); }
+[data-ss-theme='linear'] .ln-button[data-disabled] { opacity: 0.5; }
+[data-ss-theme='linear'] .ln-button[data-pending] { cursor: progress; }
+
+/* ---- content: icon + label in one flex line */
+[data-ss-theme='linear'] .ln-button__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_gap, 6px);
+  min-width: 0;
+}
+[data-ss-theme='linear'] .ln-button__label { overflow: hidden; text-overflow: ellipsis; }
+[data-ss-theme='linear'] .ln-button__icon { display: inline-flex; flex: none; color: inherit; }
+[data-ss-theme='linear'] .ln-button__icon svg,
+[data-ss-theme='linear'] .ln-seg .ln-button__icon svg { width: var(--_icon, 16px); height: var(--_icon, 16px); }
+/* Pending keeps the width: the label stays laid out but invisible, the ring sits on top. */
+[data-ss-theme='linear'] .ln-button[data-pending] .ln-button__content { visibility: hidden; }
+[data-ss-theme='linear'] .ln-button .ln-spinner { position: absolute; inset: 0; margin: auto; animation: ln-spin 0.7s linear infinite; }
+@keyframes ln-spin { to { transform: rotate(360deg); } }
+
+/* ---- primary: the accent fill. Text on it flips by lightness (white on #5e6ad2). */
+[data-ss-theme='linear'] .ln-button--primary.ln-button--accent {
+  --_bg: var(--ln-accent);
+  --_bg-hover: var(--ln-accent-hover);
+  --_bg-press: var(--ln-accent-active);
+  --_fg: var(--ln-on-accent);
+  --_bd: color-mix(in oklab, var(--ln-accent) 80%, black); /* [estimate] a hair darker rim, as Linear's */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--ln-shadow-low);
+}
+[data-ss-theme='linear'] .ln-button--primary.ln-button--critical {
+  --_bg: var(--ln-red);
+  --_bg-hover: var(--ln-red-hover);
+  --_bg-press: var(--ln-red-active);
+  --_fg: #fff;
+  --_bd: color-mix(in oklab, var(--ln-red) 80%, black);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), var(--ln-shadow-low);
+}
+
+/* ---- secondary: subtle fill, 1px low-contrast border. Linear's default button. */
+[data-ss-theme='linear'] .ln-button--secondary {
+  --_bg: var(--ln-fill-1);
+  --_bg-hover: var(--ln-fill-2);
+  --_bg-press: var(--ln-fill-3);
+  --_bd: var(--ln-border-2);
+  --_fg: var(--ln-fg);
+}
+/* ---- outline: border only */
+[data-ss-theme='linear'] .ln-button--outline {
+  --_bg: transparent;
+  --_bg-hover: var(--ln-fill-1);
+  --_bg-press: var(--ln-fill-2);
+  --_bd: var(--ln-border-2);
+  --_fg: var(--ln-fg-2);
+}
+[data-ss-theme='linear'] .ln-button--outline[data-hovered] { color: var(--ln-fg); }
+/* ---- ghost: nothing until hover. Icon buttons and toolbar actions. */
+[data-ss-theme='linear'] .ln-button--ghost {
+  --_bg: transparent;
+  --_bg-hover: var(--ln-fill-2);
+  --_bg-press: var(--ln-fill-3);
+  --_fg: var(--ln-fg-2);
+}
+[data-ss-theme='linear'] .ln-button--ghost[data-hovered] { color: var(--ln-fg); }
+/* ---- elevated: a lifted panel-coloured button */
+[data-ss-theme='linear'] .ln-button--elevated {
+  --_bg: var(--ln-float);
+  --_bg-hover: color-mix(in oklab, var(--ln-float), var(--ln-fill-2));
+  --_bg-press: color-mix(in oklab, var(--ln-float), var(--ln-fill-3));
+  --_bd: var(--ln-border-2);
+  --_fg: var(--ln-fg);
+  box-shadow: var(--ln-shadow-medium);
+}
+
+/* ---- critical tone on the quiet variants: red text, red tint on hover */
+[data-ss-theme='linear'] .ln-button--critical:is(.ln-button--secondary, .ln-button--outline, .ln-button--ghost, .ln-button--elevated) {
+  --_fg: var(--ln-red-fg);
+  --_bg-hover: var(--ln-red-tint);
+  --_bg-press: color-mix(in oklab, var(--ln-red) 24%, transparent);
+}
+[data-ss-theme='linear'] .ln-button--critical:is(.ln-button--secondary, .ln-button--outline)[data-hovered] { --_bd: color-mix(in oklab, var(--ln-red) 45%, transparent); }
+[data-ss-theme='linear'] .ln-button--critical:is(.ln-button--ghost)[data-hovered] { color: var(--ln-red-fg); }
+
+/* ---- toggle / selected: the pressed-in state is a stronger fill and primary text */
+[data-ss-theme='linear'] .ln-button[data-selected]:not(.ln-button--primary) {
+  --_bg: var(--ln-fill-3);
+  --_bg-hover: var(--ln-fill-3);
+  --_bd: var(--ln-border-3);
+  --_fg: var(--ln-fg);
+}
+[data-ss-theme='linear'] .ln-button--ghost[data-selected] { --_bd: transparent; }
+[data-ss-theme='linear'] .ln-button--primary[data-selected] { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
+[data-ss-theme='linear'] .ln-toggle[data-selected] .ln-button__icon { color: var(--ln-accent-fg); }
+
+/* ------------------------------------------------------------------- Fab */
+/* No FAB in Linear. A compact floating accent button: 32 / 40 / 48, 10px corner (a circle only
+   when it is icon-only and large would look foreign in this system), high shadow + 1px ring. */
+[data-ss-theme='linear'] .ln-fab {
+  --_s: 40px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--_s);
+  min-width: var(--_s);
+  padding: 0;
+  border: 1px solid color-mix(in oklab, var(--ln-accent) 80%, black);
+  border-radius: 10px;
+  background: var(--ln-accent);
+  color: var(--ln-on-accent);
+  font: inherit;
+  font-size: var(--ln-fs-sm);
+  font-weight: var(--ln-w-medium);
+  letter-spacing: -0.01em;
+  cursor: default;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), var(--ln-shadow-high);
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-fab--sm { --_s: 32px; border-radius: 8px; }
+[data-ss-theme='linear'] .ln-fab--lg { --_s: 48px; border-radius: 12px; }
+[data-ss-theme='linear'] .ln-fab--extended { padding: 0 14px 0 12px; }
+[data-ss-theme='linear'] .ln-fab__icon { display: inline-flex; }
+[data-ss-theme='linear'] .ln-fab__icon svg { width: 16px; height: 16px; }
+[data-ss-theme='linear'] .ln-fab--lg .ln-fab__icon svg { width: 20px; height: 20px; }
+[data-ss-theme='linear'] .ln-fab[data-hovered] { background: var(--ln-accent-hover); }
+[data-ss-theme='linear'] .ln-fab[data-pressed] { background: var(--ln-accent-active); }
+
+/* ------------------------------------------------------- SegmentedControl */
+/* Linear's view switcher: a track tinted with the faint fill, 28px tall with 2px padding; the
+   selected item is a 24px pill in the stronger fill with a hairline ring and primary text, the
+   others are tertiary grey text that brightens on hover. 100ms colour change, no slide. */
+[data-ss-theme='linear'] .ln-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 2px;
+  border-radius: var(--ln-r-control);
+  background: var(--ln-fill-1);
+  box-shadow: inset 0 0 0 1px var(--ln-border-1);
+}
+[data-ss-theme='linear'] .ln-seg--full { display: flex; width: 100%; }
+[data-ss-theme='linear'] .ln-seg__item {
+  --_icon: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ln-fg-3);
+  font: inherit;
+  font-size: var(--ln-fs-xs);
+  font-weight: var(--ln-w-medium);
+  letter-spacing: 0;
+  cursor: default;
+  outline: none;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-seg__item[data-hovered] { color: var(--ln-fg-2); background: var(--ln-fill-1); }
+[data-ss-theme='linear'] .ln-seg__item[data-selected] {
+  color: var(--ln-fg);
+  background: var(--ln-fill-3);
+  box-shadow: 0 0 0 1px var(--ln-border-2), var(--ln-shadow-low);
+}
+[data-ss-theme='linear'] .ln-seg__item[data-disabled] { opacity: 0.45; }
+[data-ss-theme='linear'] .ln-seg__item[data-focus-visible] { outline: var(--ln-focus-width) solid var(--ln-accent); outline-offset: 0; }
+[data-ss-theme='linear'] .ln-seg__label { white-space: nowrap; }
+
+/* Reduced motion: the global rule in tokens.css shortens transitions; keep the pending ring
+   visible as a slow opacity pulse instead of a freeze. */
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='linear'] .ln-button .ln-spinner { animation: ln-pulse 1.4s ease-in-out infinite !important; animation-duration: 1.4s !important; animation-iteration-count: infinite !important; }
+  @keyframes ln-pulse { 50% { opacity: 0.35; } }
+}

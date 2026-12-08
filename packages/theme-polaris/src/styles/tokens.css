@@ -1,1 +1,556 @@
-/* Polaris: design tokens, fonts, base. Scope everything under [data-ss-theme='polaris']. */
+/*
+ * Polaris (Shopify admin) design tokens, fonts, base. Everything is scoped to
+ * [data-ss-theme='polaris'].
+ *
+ * Sources (read from the live repo / site):
+ *   - Shopify/polaris, polaris-tokens/src: colors.ts (ramps), themes/base/{color,border,
+ *     breakpoints,font,height,motion,shadow,space,text,width,zIndex}.ts, themes/dark.ts,
+ *     themes/light-mobile.ts. https://github.com/Shopify/polaris/tree/main/polaris-tokens/src
+ *   - Shopify/polaris, polaris-react/src/components/{Button,Checkbox,RadioButton,Choice,
+ *     RangeSlider,ButtonGroup,Card,ShadowBevel,Spinner}. Numbers cited per rule.
+ *   - https://polaris.shopify.com/design/{colors,space,shape,typography,motion}
+ *
+ * Names are the real Polaris ones with the --p- prefix (--p-color-bg-surface, --p-space-400,
+ * --p-border-radius-300, --p-shadow-bevel-100, --p-font-size-325 ...). Other groups should read
+ * these and never hard-code a value.
+ *
+ * COLOUR. Every --p-color-* line below is generated from color.ts: the light value is the
+ * Polaris value resolved from its ramp. The dark value is one of:
+ *   dark.ts   Polaris' own dark theme, which exists but is partial (about 40 tokens: bg,
+ *             surface, fill, text, icon, brand);
+ *   derived   everything dark.ts leaves out, because the light value would be wrong on a dark
+ *             page (text-critical would be dark red on near black). Semantic text/icon/border
+ *             tokens read the mirrored ramp step (17 - n). Semantic surfaces and secondary
+ *             fills are ramp step 11 mixed into the surface (14-30%). Solid semantic fills
+ *             (bg-fill-critical...) and every text-*-on-bg-fill keep their light value.
+ *             Neutral input, nav, border and link tokens use hand-picked gray / whiteAlpha
+ *             steps.
+ * Dark is faithful for neutrals and brand, and derived (but ramp-based) for semantic tones.
+ *
+ * ACCENT. Polaris' brand fill is near-black (#303030, gray 15) and stays the default accent.
+ * --ss-accent replaces it wherever Polaris uses bg-fill-brand: primary buttons, checked
+ * checkboxes / radios / switches, slider fill. Hover is 0.1 darker in OKLCH lightness; text on
+ * the accent flips black / white. In dark mode Polaris' brand fill is white (gray 1): a neutral
+ * accent (chroma < 0.03) goes to white, a chromatic one is lifted to at least L 0.72.
+ */
+
+@import '@fontsource-variable/inter';
+
+[data-ss-theme='polaris'] {
+  /* ================================================================ colour */
+  --p-color-bg: light-dark(#f1f1f1, #1a1a1a);
+  --p-color-bg-inverse: light-dark(#1a1a1a, #ffffff);
+  --p-color-bg-surface: light-dark(#ffffff, #303030);
+  --p-color-bg-surface-hover: light-dark(#f7f7f7, #4a4a4a);
+  --p-color-bg-surface-active: light-dark(#f3f3f3, #616161);
+  --p-color-bg-surface-selected: light-dark(#f1f1f1, #616161);
+  --p-color-bg-surface-disabled: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.05));
+  --p-color-bg-surface-secondary: light-dark(#f7f7f7, rgb(255 255 255 / 0.04));
+  --p-color-bg-surface-secondary-hover: light-dark(#f1f1f1, rgb(255 255 255 / 0.06));
+  --p-color-bg-surface-secondary-active: light-dark(#ebebeb, rgb(255 255 255 / 0.14));
+  --p-color-bg-surface-secondary-selected: light-dark(#ebebeb, rgb(255 255 255 / 0.17));
+  --p-color-bg-surface-tertiary: light-dark(#f3f3f3, rgb(255 255 255 / 0.08));
+  --p-color-bg-surface-tertiary-hover: light-dark(#ebebeb, rgb(255 255 255 / 0.11));
+  --p-color-bg-surface-tertiary-active: light-dark(#e3e3e3, rgb(255 255 255 / 0.14));
+  --p-color-bg-surface-brand: light-dark(#e3e3e3, #4a4a4a);
+  --p-color-bg-surface-brand-hover: light-dark(#ebebeb, #616161);
+  --p-color-bg-surface-brand-active: light-dark(#f1f1f1, #8a8a8a);
+  --p-color-bg-surface-brand-selected: light-dark(#f1f1f1, #4a4a4a);
+  --p-color-bg-surface-info: light-dark(#eaf4ff, color-mix(in oklab, #0094d5 14%, #303030));
+  --p-color-bg-surface-info-hover: light-dark(#e0f0ff, color-mix(in oklab, #0094d5 20%, #303030));
+  --p-color-bg-surface-info-active: light-dark(#cae6ff, color-mix(in oklab, #0094d5 26%, #303030));
+  --p-color-bg-surface-success: light-dark(#cdfed4, color-mix(in oklab, #0d9c6a 14%, #303030));
+  --p-color-bg-surface-success-hover: light-dark(#affebf, color-mix(in oklab, #0d9c6a 20%, #303030));
+  --p-color-bg-surface-success-active: light-dark(#92fcac, color-mix(in oklab, #0d9c6a 26%, #303030));
+  --p-color-bg-surface-caution: light-dark(#fff8db, color-mix(in oklab, #998a00 14%, #303030));
+  --p-color-bg-surface-caution-hover: light-dark(#fff4bf, color-mix(in oklab, #998a00 20%, #303030));
+  --p-color-bg-surface-caution-active: light-dark(#ffef9d, color-mix(in oklab, #998a00 26%, #303030));
+  --p-color-bg-surface-warning: light-dark(#fff1e3, color-mix(in oklab, #b28400 14%, #303030));
+  --p-color-bg-surface-warning-hover: light-dark(#ffebd5, color-mix(in oklab, #b28400 20%, #303030));
+  --p-color-bg-surface-warning-active: light-dark(#ffe4c6, color-mix(in oklab, #b28400 26%, #303030));
+  --p-color-bg-surface-critical: light-dark(#fee8eb, color-mix(in oklab, #e22c38 14%, #303030));
+  --p-color-bg-surface-critical-hover: light-dark(#fee1e6, color-mix(in oklab, #e22c38 20%, #303030));
+  --p-color-bg-surface-critical-active: light-dark(#fed9df, color-mix(in oklab, #e22c38 26%, #303030));
+  --p-color-bg-surface-emphasis: light-dark(#f0f2ff, color-mix(in oklab, #4188ff 14%, #303030));
+  --p-color-bg-surface-emphasis-hover: light-dark(#eaedff, color-mix(in oklab, #4188ff 20%, #303030));
+  --p-color-bg-surface-emphasis-active: light-dark(#e2e7ff, color-mix(in oklab, #4188ff 26%, #303030));
+  --p-color-bg-surface-magic: light-dark(#f8f7ff, color-mix(in oklab, #9474ff 14%, #303030));
+  --p-color-bg-surface-magic-hover: light-dark(#f3f1ff, color-mix(in oklab, #9474ff 20%, #303030));
+  --p-color-bg-surface-magic-active: light-dark(#e9e5ff, color-mix(in oklab, #9474ff 26%, #303030));
+  --p-color-bg-surface-inverse: light-dark(#303030, #fdfdfd);
+  --p-color-bg-surface-transparent: light-dark(rgb(0 0 0 / 0), rgb(255 255 255 / 0.01));
+  --p-color-bg-fill: light-dark(#ffffff, #303030);
+  --p-color-bg-fill-hover: light-dark(#fafafa, rgb(255 255 255 / 0.05));
+  --p-color-bg-fill-active: light-dark(#f7f7f7, #616161);
+  --p-color-bg-fill-selected: light-dark(#cccccc, #616161);
+  --p-color-bg-fill-disabled: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.05));
+  --p-color-bg-fill-secondary: light-dark(#f1f1f1, rgb(255 255 255 / 0.08));
+  --p-color-bg-fill-secondary-hover: light-dark(#ebebeb, rgb(255 255 255 / 0.11));
+  --p-color-bg-fill-secondary-active: light-dark(#e3e3e3, rgb(255 255 255 / 0.14));
+  --p-color-bg-fill-secondary-selected: light-dark(#e3e3e3, rgb(255 255 255 / 0.17));
+  --p-color-bg-fill-tertiary: light-dark(#e3e3e3, #303030);
+  --p-color-bg-fill-tertiary-hover: light-dark(#d4d4d4, #4a4a4a);
+  --p-color-bg-fill-tertiary-active: light-dark(#cccccc, #616161);
+  --p-color-bg-fill-brand-disabled: light-dark(rgb(0 0 0 / 0.17), rgb(255 255 255 / 0.22));
+  --p-color-bg-fill-info: #91d0ff;
+  --p-color-bg-fill-info-hover: #51c0ff;
+  --p-color-bg-fill-info-active: #0094d5;
+  --p-color-bg-fill-info-secondary: light-dark(#d5ebff, color-mix(in oklab, #0094d5 30%, #303030));
+  --p-color-bg-fill-success: #047b5d;
+  --p-color-bg-fill-success-hover: #035e4c;
+  --p-color-bg-fill-success-active: #014b40;
+  --p-color-bg-fill-success-secondary: light-dark(#affebf, color-mix(in oklab, #0d9c6a 30%, #303030));
+  --p-color-bg-fill-warning: #ffb800;
+  --p-color-bg-fill-warning-hover: #e5a500;
+  --p-color-bg-fill-warning-active: #b28400;
+  --p-color-bg-fill-warning-secondary: light-dark(#ffd6a4, color-mix(in oklab, #b28400 30%, #303030));
+  --p-color-bg-fill-caution: #ffe600;
+  --p-color-bg-fill-caution-hover: #ead300;
+  --p-color-bg-fill-caution-active: #e1cb00;
+  --p-color-bg-fill-caution-secondary: light-dark(#ffeb78, color-mix(in oklab, #998a00 30%, #303030));
+  --p-color-bg-fill-critical: #c70a24;
+  --p-color-bg-fill-critical-hover: #a30a24;
+  --p-color-bg-fill-critical-active: #8e0b21;
+  --p-color-bg-fill-critical-selected: #8e0b21;
+  --p-color-bg-fill-critical-secondary: light-dark(#fed1d7, color-mix(in oklab, #e22c38 30%, #303030));
+  --p-color-bg-fill-emphasis: #005bd3;
+  --p-color-bg-fill-emphasis-hover: #004299;
+  --p-color-bg-fill-emphasis-active: #002e6a;
+  --p-color-bg-fill-magic: #8051ff;
+  --p-color-bg-fill-magic-secondary: light-dark(#e9e5ff, color-mix(in oklab, #9474ff 30%, #303030));
+  --p-color-bg-fill-magic-secondary-hover: #e4deff;
+  --p-color-bg-fill-magic-secondary-active: #dfd9ff;
+  --p-color-bg-fill-inverse: light-dark(#303030, #fdfdfd);
+  --p-color-bg-fill-inverse-hover: light-dark(#4a4a4a, #f7f7f7);
+  --p-color-bg-fill-inverse-active: light-dark(#616161, #f1f1f1);
+  --p-color-bg-fill-transparent: light-dark(rgb(0 0 0 / 0.02), rgb(255 255 255 / 0.11));
+  --p-color-bg-fill-transparent-hover: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.14));
+  --p-color-bg-fill-transparent-active: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.17));
+  --p-color-bg-fill-transparent-selected: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.22));
+  --p-color-bg-fill-transparent-secondary: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+  --p-color-bg-fill-transparent-secondary-hover: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.11));
+  --p-color-bg-fill-transparent-secondary-active: light-dark(rgb(0 0 0 / 0.11), rgb(255 255 255 / 0.14));
+  --p-color-text: light-dark(#303030, #e3e3e3);
+  --p-color-text-secondary: light-dark(#616161, #b5b5b5);
+  --p-color-text-disabled: light-dark(#b5b5b5, #4a4a4a);
+  --p-color-text-link: light-dark(#005bd3, #eaedff);
+  --p-color-text-link-hover: light-dark(#004299, #f0f2ff);
+  --p-color-text-link-active: light-dark(#002e6a, #f6f8ff);
+  --p-color-text-brand: light-dark(#4a4a4a, #e3e3e3);
+  --p-color-text-brand-hover: light-dark(#303030, #f3f3f3);
+  --p-color-text-brand-on-bg-fill-disabled: light-dark(#ffffff, #8a8a8a);
+  --p-color-text-info: light-dark(#003a5a, #f2f9ff);
+  --p-color-text-info-hover: light-dark(#003a5a, #f2f9ff);
+  --p-color-text-info-active: light-dark(#002133, #fbfdff);
+  --p-color-text-info-secondary: light-dark(#007cb4, #d5ebff);
+  --p-color-text-info-on-bg-fill: #002133;
+  --p-color-text-success: light-dark(#014b40, #cdfed4);
+  --p-color-text-success-hover: light-dark(#073630, #e6feea);
+  --p-color-text-success-active: light-dark(#022622, #fafffb);
+  --p-color-text-success-secondary: light-dark(#047b5d, #92fcac);
+  --p-color-text-success-on-bg-fill: #fafffb;
+  --p-color-text-caution: light-dark(#4f4700, #fff4bf);
+  --p-color-text-caution-hover: light-dark(#332e00, #fff8db);
+  --p-color-text-caution-active: light-dark(#1f1c00, #fffdf6);
+  --p-color-text-caution-secondary: light-dark(#827500, #ffeb78);
+  --p-color-text-caution-on-bg-fill: #332e00;
+  --p-color-text-warning: light-dark(#5e4200, #fff1e3);
+  --p-color-text-warning-hover: light-dark(#412d00, #fff7ee);
+  --p-color-text-warning-active: light-dark(#251a00, #fffdfa);
+  --p-color-text-warning-secondary: light-dark(#956f00, #ffe4c6);
+  --p-color-text-warning-on-bg-fill: #251a00;
+  --p-color-text-critical: light-dark(#8e0b21, #ffecef);
+  --p-color-text-critical-hover: light-dark(#5f0716, #fff6f8);
+  --p-color-text-critical-active: light-dark(#2f040b, #fffafb);
+  --p-color-text-critical-secondary: light-dark(#c70a24, #fee1e6);
+  --p-color-text-critical-on-bg-fill: #fffafb;
+  --p-color-text-emphasis: light-dark(#005bd3, #eaedff);
+  --p-color-text-emphasis-hover: light-dark(#004299, #f0f2ff);
+  --p-color-text-emphasis-active: light-dark(#002e6a, #f6f8ff);
+  --p-color-text-emphasis-on-bg-fill: #fcfdff;
+  --p-color-text-emphasis-on-bg-fill-hover: #e2e7ff;
+  --p-color-text-emphasis-on-bg-fill-active: #d5dcff;
+  --p-color-text-magic: light-dark(#5700d1, #f3f1ff);
+  --p-color-text-magic-secondary: light-dark(#7126ff, #efecff);
+  --p-color-text-magic-on-bg-fill: #fdfdff;
+  --p-color-text-inverse: light-dark(#e3e3e3, #303030);
+  --p-color-text-inverse-secondary: light-dark(#b5b5b5, #616161);
+  --p-color-text-link-inverse: light-dark(#c5d0ff, #005bd3);
+  --p-color-border: light-dark(#e3e3e3, #616161);
+  --p-color-border-hover: light-dark(#cccccc, #8a8a8a);
+  --p-color-border-disabled: light-dark(#ebebeb, #303030);
+  --p-color-border-secondary: light-dark(#ebebeb, #4a4a4a);
+  --p-color-border-tertiary: light-dark(#cccccc, #8a8a8a);
+  --p-color-border-focus: light-dark(#005bd3, #97adff);
+  --p-color-border-brand: light-dark(#e3e3e3, #616161);
+  --p-color-border-info: light-dark(#a8d8ff, #91d0ff);
+  --p-color-border-success: light-dark(#92fcac, #047b5d);
+  --p-color-border-caution: light-dark(#ffeb78, #827500);
+  --p-color-border-warning: light-dark(#ffc879, #ffb800);
+  --p-color-border-critical: light-dark(#fec1c7, #fdacb1);
+  --p-color-border-critical-secondary: light-dark(#8e0b21, #ffecef);
+  --p-color-border-emphasis: light-dark(#005bd3, #eaedff);
+  --p-color-border-emphasis-hover: light-dark(#004299, #f0f2ff);
+  --p-color-border-emphasis-active: light-dark(#002e6a, #f6f8ff);
+  --p-color-border-magic: light-dark(#e4deff, #9474ff);
+  --p-color-border-magic-secondary: light-dark(#9474ff, #e4deff);
+  --p-color-border-magic-secondary-hover: light-dark(#8051ff, #e9e5ff);
+  --p-color-border-inverse: light-dark(#616161, #e3e3e3);
+  --p-color-border-inverse-hover: #cccccc;
+  --p-color-border-inverse-active: light-dark(#e3e3e3, #616161);
+  --p-color-tooltip-tail-down-border: light-dark(#d4d4d4, rgba(60, 60, 60, 1));
+  --p-color-tooltip-tail-up-border: light-dark(#e3e3e3, rgba(71, 71, 71, 1));
+  --p-color-icon: light-dark(#4a4a4a, #e3e3e3);
+  --p-color-icon-hover: light-dark(#303030, #f3f3f3);
+  --p-color-icon-active: light-dark(#1a1a1a, #fdfdfd);
+  --p-color-icon-disabled: light-dark(#cccccc, #4a4a4a);
+  --p-color-icon-secondary: light-dark(#8a8a8a, #b5b5b5);
+  --p-color-icon-secondary-hover: light-dark(#616161, #e3e3e3);
+  --p-color-icon-secondary-active: light-dark(#4a4a4a, #f3f3f3);
+  --p-color-icon-brand: light-dark(#1a1a1a, #4a4a4a);
+  --p-color-icon-info: light-dark(#0094d5, #cae6ff);
+  --p-color-icon-success: light-dark(#047b5d, #92fcac);
+  --p-color-icon-caution: light-dark(#998a00, #ffe600);
+  --p-color-icon-warning: light-dark(#b28400, #ffddb6);
+  --p-color-icon-critical: light-dark(#e22c38, #fed9df);
+  --p-color-icon-emphasis: light-dark(#005bd3, #eaedff);
+  --p-color-icon-emphasis-hover: light-dark(#004299, #f0f2ff);
+  --p-color-icon-emphasis-active: light-dark(#002e6a, #f6f8ff);
+  --p-color-icon-magic: light-dark(#8051ff, #e9e5ff);
+  --p-color-icon-inverse: light-dark(#e3e3e3, #303030);
+  --p-color-avatar-bg-fill: #b5b5b5;
+  --p-color-avatar-five-bg-fill: #fd4b92;
+  --p-color-avatar-five-text-on-bg-fill: #fff6f8;
+  --p-color-avatar-four-bg-fill: #51c0ff;
+  --p-color-avatar-four-text-on-bg-fill: #002133;
+  --p-color-avatar-one-bg-fill: #c530c5;
+  --p-color-avatar-one-text-on-bg-fill: #fdeffd;
+  --p-color-avatar-seven-bg-fill: #9474ff;
+  --p-color-avatar-seven-text-on-bg-fill: #f8f7ff;
+  --p-color-avatar-six-bg-fill: #25e82b;
+  --p-color-avatar-six-text-on-bg-fill: #033d05;
+  --p-color-avatar-text-on-bg-fill: #ffffff;
+  --p-color-avatar-three-bg-fill: #2ce0d4;
+  --p-color-avatar-three-text-on-bg-fill: #033c39;
+  --p-color-avatar-two-bg-fill: #52f490;
+  --p-color-avatar-two-text-on-bg-fill: #014b40;
+  --p-color-backdrop-bg: rgb(0 0 0 / 0.71);
+  --p-color-button-gradient-bg-fill: linear-gradient(180deg, rgba(48, 48, 48, 0) 63.53%, rgba(255, 255, 255, 0.15) 100%);
+  --p-color-checkbox-bg-surface-disabled: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.11));
+  --p-color-checkbox-icon-disabled: light-dark(#ffffff, #616161);
+  --p-color-input-bg-surface: light-dark(#fdfdfd, rgb(255 255 255 / 0.03));
+  --p-color-input-bg-surface-hover: light-dark(#fafafa, rgb(255 255 255 / 0.05));
+  --p-color-input-bg-surface-active: light-dark(#f7f7f7, rgb(255 255 255 / 0.06));
+  --p-color-input-border: #8a8a8a;
+  --p-color-input-border-hover: light-dark(#616161, #cccccc);
+  --p-color-input-border-active: light-dark(#1a1a1a, #f7f7f7);
+  --p-color-nav-bg: light-dark(#ebebeb, #1a1a1a);
+  --p-color-nav-bg-surface: light-dark(rgb(0 0 0 / 0.02), rgb(255 255 255 / 0.01));
+  --p-color-nav-bg-surface-hover: light-dark(#f1f1f1, rgb(255 255 255 / 0.05));
+  --p-color-nav-bg-surface-active: light-dark(#fafafa, rgb(255 255 255 / 0.08));
+  --p-color-nav-bg-surface-selected: light-dark(#fafafa, rgb(255 255 255 / 0.08));
+  --p-color-radio-button-bg-surface-disabled: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.11));
+  --p-color-radio-button-icon-disabled: light-dark(#ffffff, #616161);
+  --p-color-video-thumbnail-play-button-bg-fill-hover: rgb(0 0 0 / 0.81);
+  --p-color-video-thumbnail-play-button-bg-fill: rgb(0 0 0 / 0.71);
+  --p-color-video-thumbnail-play-button-text-on-bg-fill: #ffffff;
+  --p-color-scrollbar-thumb-bg-hover: light-dark(#8a8a8a, #b5b5b5);
+  --p-color-scrollbar-thumb-bg: light-dark(#b5b5b5, #616161);
+
+  /* ---- brand fill from --ss-accent (replaces the generated gray-15 / gray-1 brand lines) */
+  --pl-accent: var(--ss-accent, #303030);
+  --pl-accent-dark: oklch(from var(--pl-accent) max(l, calc(0.72 + 0.27 * clamp(0, calc((0.03 - c) * 40), 1))) c h);
+  --p-color-bg-fill-brand: light-dark(var(--pl-accent), var(--pl-accent-dark));
+  --p-color-bg-fill-brand-hover: light-dark(oklch(from var(--pl-accent) calc(l - 0.1) c h), oklch(from var(--pl-accent-dark) calc(l - 0.05) c h));
+  --p-color-bg-fill-brand-active: var(--p-color-bg-fill-brand-hover);
+  --p-color-bg-fill-brand-selected: light-dark(var(--pl-accent), oklch(from var(--pl-accent-dark) calc(l - 0.1) c h));
+  --p-color-text-brand-on-bg-fill: oklch(from var(--p-color-bg-fill-brand) clamp(0.32, calc((0.62 - l) * 1000), 1) 0 0);
+  --p-color-text-brand-on-bg-fill-hover: oklch(from var(--p-color-text-brand-on-bg-fill) calc(l - 0.1) 0 0);
+  --p-color-text-brand-on-bg-fill-active: oklch(from var(--p-color-text-brand-on-bg-fill) calc(l - 0.2) 0 0);
+
+  /* ================================================================ space (size.ts, 4px base) */
+  --p-space-0: 0px;
+  --p-space-025: 1px;
+  --p-space-050: 2px;
+  --p-space-100: 4px;
+  --p-space-150: 6px;
+  --p-space-200: 8px;
+  --p-space-300: 12px;
+  --p-space-400: 16px;
+  --p-space-500: 20px;
+  --p-space-600: 24px;
+  --p-space-800: 32px;
+  --p-space-1000: 40px;
+  --p-space-1200: 48px;
+  --p-space-1600: 64px;
+  --p-space-2000: 80px;
+  --p-space-2400: 96px;
+  --p-space-2800: 112px;
+  --p-space-3200: 128px;
+  --p-space-button-group-gap: var(--p-space-200);
+  --p-space-card-gap: var(--p-space-400);
+  --p-space-card-padding: var(--p-space-400);
+  --p-space-table-cell-padding: var(--p-space-150);
+
+  /* ================================================================ shape (border.ts) */
+  --p-border-radius-0: 0px;
+  --p-border-radius-050: 2px;
+  --p-border-radius-100: 4px;
+  --p-border-radius-150: 6px;
+  --p-border-radius-200: 8px;
+  --p-border-radius-300: 12px;
+  --p-border-radius-400: 16px;
+  --p-border-radius-500: 20px;
+  --p-border-radius-750: 30px;
+  --p-border-radius-full: 9999px;
+  --p-border-width-0: 0px;
+  --p-border-width-0165: 0.66px;
+  --p-border-width-025: 1px;
+  --p-border-width-050: 2px;
+  --p-border-width-100: 4px;
+
+  /* ================================================================ height / width (height.ts, width.ts) */
+  --p-height-100: 4px;
+  --p-height-200: 8px;
+  --p-height-300: 12px;
+  --p-height-400: 16px;
+  --p-height-500: 20px;
+  --p-height-600: 24px;
+  --p-height-700: 28px;
+  --p-height-800: 32px;
+  --p-height-900: 36px;
+  --p-height-1000: 40px;
+  --p-width-500: 20px;
+  --p-width-600: 24px;
+  --p-width-700: 28px;
+  --p-width-800: 32px;
+  --p-width-900: 36px;
+
+  /* ================================================================ breakpoints, z-index (breakpoints.ts, zIndex.ts) */
+  --p-breakpoints-sm: 490px;
+  --p-breakpoints-md: 768px;
+  --p-breakpoints-lg: 1040px;
+  --p-breakpoints-xl: 1440px;
+  --p-z-index-1: 100;
+  --p-z-index-2: 400;
+  --p-z-index-3: 510;
+  --p-z-index-4: 512;
+  --p-z-index-5: 513;
+  --p-z-index-6: 514;
+  --p-z-index-7: 515;
+  --p-z-index-8: 516;
+  --p-z-index-9: 517;
+  --p-z-index-10: 518;
+  --p-z-index-11: 519;
+  --p-z-index-12: 520;
+
+  /* ================================================================ type (font.ts, text.ts) */
+  --p-font-family-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'San Francisco', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --p-font-family-mono: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+  --p-font-size-275: 11px;
+  --p-font-size-300: 12px;
+  --p-font-size-325: 13px;
+  --p-font-size-350: 14px;
+  --p-font-size-400: 16px;
+  --p-font-size-450: 18px;
+  --p-font-size-500: 20px;
+  --p-font-size-550: 22px;
+  --p-font-size-600: 24px;
+  --p-font-size-750: 30px;
+  --p-font-size-800: 32px;
+  --p-font-size-900: 36px;
+  --p-font-size-1000: 40px;
+  --p-font-line-height-300: 12px;
+  --p-font-line-height-400: 16px;
+  --p-font-line-height-500: 20px;
+  --p-font-line-height-600: 24px;
+  --p-font-line-height-700: 28px;
+  --p-font-line-height-800: 32px;
+  --p-font-line-height-1000: 40px;
+  --p-font-line-height-1200: 48px;
+  --p-font-letter-spacing-densest: -0.54px;
+  --p-font-letter-spacing-denser: -0.3px;
+  --p-font-letter-spacing-dense: -0.2px;
+  --p-font-letter-spacing-normal: 0px;
+  /* Polaris weights are 450 / 550 / 650 / 700; Inter Variable has every step. */
+  --p-font-weight-regular: 450;
+  --p-font-weight-medium: 550;
+  --p-font-weight-semibold: 650;
+  --p-font-weight-bold: 700;
+
+  /* heading-3xl .. body-xs as weight size / line-height family (text.ts). Tracking is separate:
+     --p-text-heading-*-ls below. */
+  --p-text-heading-3xl: var(--p-font-weight-bold) var(--p-font-size-900) / var(--p-font-line-height-1200) var(--p-font-family-sans);
+  --p-text-heading-2xl: var(--p-font-weight-bold) var(--p-font-size-750) / var(--p-font-line-height-1000) var(--p-font-family-sans);
+  --p-text-heading-xl: var(--p-font-weight-bold) var(--p-font-size-600) / var(--p-font-line-height-800) var(--p-font-family-sans);
+  --p-text-heading-lg: var(--p-font-weight-semibold) var(--p-font-size-500) / var(--p-font-line-height-600) var(--p-font-family-sans);
+  --p-text-heading-md: var(--p-font-weight-semibold) var(--p-font-size-350) / var(--p-font-line-height-500) var(--p-font-family-sans);
+  --p-text-heading-sm: var(--p-font-weight-semibold) var(--p-font-size-325) / var(--p-font-line-height-500) var(--p-font-family-sans);
+  --p-text-heading-xs: var(--p-font-weight-semibold) var(--p-font-size-300) / var(--p-font-line-height-400) var(--p-font-family-sans);
+  --p-text-body-lg: var(--p-font-weight-regular) var(--p-font-size-350) / var(--p-font-line-height-500) var(--p-font-family-sans);
+  --p-text-body-md: var(--p-font-weight-regular) var(--p-font-size-325) / var(--p-font-line-height-500) var(--p-font-family-sans);
+  --p-text-body-sm: var(--p-font-weight-regular) var(--p-font-size-300) / var(--p-font-line-height-400) var(--p-font-family-sans);
+  --p-text-body-xs: var(--p-font-weight-regular) var(--p-font-size-275) / var(--p-font-line-height-300) var(--p-font-family-sans);
+  --p-text-heading-3xl-ls: var(--p-font-letter-spacing-densest);
+  --p-text-heading-2xl-ls: var(--p-font-letter-spacing-denser);
+  --p-text-heading-xl-ls: var(--p-font-letter-spacing-dense);
+  --p-text-heading-lg-ls: var(--p-font-letter-spacing-dense);
+
+  /* ================================================================ motion (motion.ts) */
+  --p-motion-duration-0: 0ms;
+  --p-motion-duration-50: 50ms;
+  --p-motion-duration-100: 100ms;
+  --p-motion-duration-150: 150ms;
+  --p-motion-duration-200: 200ms;
+  --p-motion-duration-250: 250ms;
+  --p-motion-duration-300: 300ms;
+  --p-motion-duration-350: 350ms;
+  --p-motion-duration-400: 400ms;
+  --p-motion-duration-450: 450ms;
+  --p-motion-duration-500: 500ms;
+  --p-motion-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --p-motion-ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --p-motion-ease-out: cubic-bezier(0.19, 0.91, 0.38, 1);
+  --p-motion-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --p-motion-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* ================================================================ shadow (shadow.ts)
+     Light values are the published ones. Dark: Polaris' dark.ts only overrides the bevel; the
+     rest is derived (drop shadows go to black, button highlights to white alpha). Only a colour
+     changes, so each shade is a light-dark() piece. */
+  --pl-ink-100: light-dark(rgb(26 26 26 / 0.07), rgb(0 0 0 / 0.3));
+  --pl-ink-300: light-dark(rgb(26 26 26 / 0.2), rgb(0 0 0 / 0.5));
+  --pl-ink-400: light-dark(rgb(26 26 26 / 0.22), rgb(0 0 0 / 0.55));
+  --pl-ink-500: light-dark(rgb(26 26 26 / 0.24), rgb(0 0 0 / 0.6));
+  --pl-ink-600: light-dark(rgb(26 26 26 / 0.28), rgb(0 0 0 / 0.65));
+  --p-shadow-0: none;
+  --p-shadow-100: 0px 1px 0px 0px var(--pl-ink-100);
+  --p-shadow-200: 0px 3px 1px -1px var(--pl-ink-100);
+  --p-shadow-300: 0px 4px 6px -2px var(--pl-ink-300);
+  --p-shadow-400: 0px 8px 16px -4px var(--pl-ink-400);
+  --p-shadow-500: 0px 12px 20px -8px var(--pl-ink-500);
+  --p-shadow-600: 0px 20px 20px -8px var(--pl-ink-600);
+
+  /* bevel-100: the 1px inset edge that makes a card read as a lit slab (dark.ts values in dark) */
+  --pl-bevel-side: light-dark(rgb(0 0 0 / 0.13), rgb(204 204 204 / 0.08));
+  --pl-bevel-bottom: light-dark(rgb(0 0 0 / 0.17), rgb(204 204 204 / 0.08));
+  --pl-bevel-top: light-dark(rgb(204 204 204 / 0.5), rgb(204 204 204 / 0.16));
+  --p-shadow-bevel-100: 1px 0 0 0 var(--pl-bevel-side) inset, -1px 0 0 0 var(--pl-bevel-side) inset, 0 -1px 0 0 var(--pl-bevel-bottom) inset, 0 1px 0 0 var(--pl-bevel-top) inset;
+  --pl-inset-ink: light-dark(rgb(26 26 26 / 0.15), rgb(0 0 0 / 0.45));
+  --p-shadow-inset-100: 0 1px 2px 0 var(--pl-inset-ink) inset, 0 1px 1px 0 var(--pl-inset-ink) inset;
+  --p-shadow-inset-200: 0 2px 1px 0 light-dark(rgb(26 26 26 / 0.2), rgb(0 0 0 / 0.5)) inset, 1px 0 1px 0 var(--pl-inset-ink) inset, -1px 0 1px 0 var(--pl-inset-ink) inset;
+  --p-shadow-border-inset: 0 0 0 1px light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1)) inset;
+
+  /* secondary button: -1px bottom edge, 1px outline, 1.5px top lip (light: #b5b5b5 / rgba(0,0,0,.1) / #fff) */
+  --pl-sb-edge: light-dark(#b5b5b5, rgb(0 0 0 / 0.5));
+  --pl-sb-line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  --pl-sb-lip: light-dark(#ffffff, rgb(255 255 255 / 0.08));
+  --pl-sbh-hi: light-dark(#ebebeb, rgb(255 255 255 / 0.1));
+  --pl-sbh-lo: light-dark(#cccccc, rgb(0 0 0 / 0.6));
+  --pl-sbi-side: light-dark(rgb(26 26 26 / 0.122), rgb(0 0 0 / 0.4));
+  --pl-sbi-top: light-dark(rgb(26 26 26 / 0.2), rgb(0 0 0 / 0.55));
+  --p-shadow-button: 0 -1px 0 0 var(--pl-sb-edge) inset, 0 0 0 1px var(--pl-sb-line) inset, 0 0.5px 0 1.5px var(--pl-sb-lip) inset;
+  --p-shadow-button-hover: 0 1px 0 0 var(--pl-sbh-hi) inset, -1px 0 0 0 var(--pl-sbh-hi) inset, 1px 0 0 0 var(--pl-sbh-hi) inset, 0 -1px 0 0 var(--pl-sbh-lo) inset;
+  --p-shadow-button-inset: -1px 0 1px 0 var(--pl-sbi-side) inset, 1px 0 1px 0 var(--pl-sbi-side) inset, 0 2px 1px 0 var(--pl-sbi-top) inset;
+
+  /* primary button (light: 1px black .8 bottom edge, 1px brand ring, 1.5px white .25 lip). The ring takes the accent. */
+  --pl-pb-edge: light-dark(rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.28));
+  --pl-pb-lip: light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.75));
+  --pl-pbh-hi: light-dark(rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.6));
+  --pl-pbh-side: light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.4));
+  --pl-pbh-lo: light-dark(#000000, rgb(0 0 0 / 0.25));
+  --pl-pbi: light-dark(#000000, rgb(0 0 0 / 0.3));
+  --p-shadow-button-primary: 0 -1px 0 1px var(--pl-pb-edge) inset, 0 0 0 1px var(--p-color-bg-fill-brand) inset, 0 0.5px 0 1.5px var(--pl-pb-lip) inset;
+  --p-shadow-button-primary-hover: 0 1px 0 0 var(--pl-pbh-hi) inset, 1px 0 0 0 var(--pl-pbh-side) inset, -1px 0 0 0 var(--pl-pbh-side) inset, 0 -1px 0 0 var(--pl-pbh-lo) inset, 0 -1px 0 1px var(--p-color-bg-fill-brand-hover);
+  --p-shadow-button-primary-inset: 0 3px 0 0 var(--pl-pbi) inset;
+  --p-shadow-button-primary-critical: 0 -1px 0 1px rgb(142 31 11 / 0.8) inset, 0 0 0 1px rgb(181 38 11 / 0.8) inset, 0 0.5px 0 1.5px rgb(255 255 255 / 0.349) inset;
+  --p-shadow-button-primary-critical-hover: 0 1px 0 0 rgb(255 255 255 / 0.48) inset, 1px 0 0 0 rgb(255 255 255 / 0.2) inset, -1px 0 0 0 rgb(255 255 255 / 0.2) inset, 0 -1.5px 0 0 rgb(0 0 0 / 0.25) inset;
+  --p-shadow-button-primary-critical-inset: -1px 0 1px 0 rgb(0 0 0 / 0.2) inset, 1px 0 1px 0 rgb(0 0 0 / 0.2) inset, 0 2px 0 0 rgb(0 0 0 / 0.6) inset;
+
+  /* ================================================================ shapeshift contract (docs/THEME-AUTHORING.md)
+     space: Polaris scale, 3xs..3xl = 2 4 8 12 16 20 24 32 48 (space-050 .. 1200). Surface padding
+       lg 20 (Card padding on sm+ is space-500), nested md 16 (space-card-padding), then sm 12.
+     radius: border-radius-100 / 200 / 300 / 400. Card = 300 (Card.tsx), Button = 200 (Button.css);
+       sm (4px) is the floor concentric nesting never goes under.
+     container: Page narrow 662 / default 998 (polaris-react Page), then the lg and xl breakpoints.
+     column: Layout section minimums (oneThird is about 240). */
+  --ss-space-3xs: var(--p-space-050);
+  --ss-space-2xs: var(--p-space-100);
+  --ss-space-xs: var(--p-space-200);
+  --ss-space-sm: var(--p-space-300);
+  --ss-space-md: var(--p-space-400);
+  --ss-space-lg: var(--p-space-500);
+  --ss-space-xl: var(--p-space-600);
+  --ss-space-2xl: var(--p-space-800);
+  --ss-space-3xl: var(--p-space-1200);
+  --ss-radius-sm: var(--p-border-radius-100);
+  --ss-radius-md: var(--p-border-radius-200);
+  --ss-radius-lg: var(--p-border-radius-300);
+  --ss-radius-xl: var(--p-border-radius-400);
+  --ss-radius-full: var(--p-border-radius-full);
+  --ss-container-sm: 662px;
+  --ss-container-md: 998px;
+  --ss-container-lg: 1040px;
+  --ss-container-xl: 1440px;
+  --ss-column-xs: 140px;
+  --ss-column-sm: 200px;
+  --ss-column-md: 240px;
+  --ss-column-lg: 320px;
+  --ss-column-xl: 400px;
+  --ss-border-color: var(--p-color-border-secondary);
+  --ss-border-width: var(--p-border-width-025);
+  --ss-form-gap: var(--p-space-400);
+  --ss-actions-justify: flex-end;
+
+  --ss-page-bg: var(--p-color-bg);
+  --ss-page-fg: var(--p-color-text);
+  --ss-font-display: var(--p-font-family-sans);
+
+  font: var(--p-text-body-md);
+  font-feature-settings: 'calt' 0;
+  color: var(--p-color-text);
+  background-color: var(--p-color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus: 2px border-focus outline offset 1px (Button.css :focus-visible). */
+[data-ss-theme='polaris'] :where([data-focus-visible], :focus-visible) {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+
+/* Touch: Polaris' mobile theme (light-mobile.ts) drops bevels and card shadows for flat borders. */
+@media (pointer: coarse) {
+  [data-ss-theme='polaris'] {
+    --p-shadow-100: none;
+    --p-shadow-bevel-100: none;
+  }
+}
+
+/* ---- shared field chrome (labels, help text, errors). Other groups: use these classes. */
+[data-ss-theme='polaris'] .polaris-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--p-space-100);
+  font: var(--p-text-body-md);
+  color: var(--p-color-text);
+}
+[data-ss-theme='polaris'] .polaris-label {
+  font: var(--p-text-body-md);
+  color: var(--p-color-text);
+}
+/* HelpText: bodyMd in text-secondary. */
+[data-ss-theme='polaris'] .polaris-description {
+  font: var(--p-text-body-md);
+  color: var(--p-color-text-secondary);
+}
+/* InlineError: bodyMd in text-critical. */
+[data-ss-theme='polaris'] .polaris-error {
+  font: var(--p-text-body-md);
+  color: var(--p-color-text-critical);
+}
+[data-ss-theme='polaris'] .polaris-error:empty {
+  display: none;
+}

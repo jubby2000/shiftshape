@@ -1,1 +1,290 @@
-/* Polaris: Button, IconButton, ToggleButton, Fab, SegmentedControl */
+/*
+ * Polaris actions: Button, IconButton, ToggleButton, Fab, SegmentedControl, Spinner.
+ *
+ * Ported from polaris-react/src/components/Button/Button.module.css (read from main): the
+ * --pc-button-* state variables, the bevel shadows (shadow-button, -hover, -inset and the
+ * primary / critical sets), 8px radius, focus-visible outline, the 1px content shift on press,
+ * sizes (micro 24 / medium 28 / large 32 on desktop; ButtonGroup segmented rules; Spinner.module.css).
+ * Mobile / touch heights follow the same file (+4px).
+ */
+
+[data-ss-theme='polaris'] .polaris-button {
+  --pc-button-bg: transparent;
+  --pc-button-bg_hover: var(--pc-button-bg);
+  --pc-button-bg_active: var(--pc-button-bg);
+  --pc-button-bg_pressed: var(--pc-button-bg_active);
+  --pc-button-bg_disabled: var(--p-color-bg-fill-disabled);
+  --pc-button-color: inherit;
+  --pc-button-color_hover: var(--pc-button-color);
+  --pc-button-color_active: var(--pc-button-color);
+  --pc-button-color_disabled: var(--p-color-text-disabled);
+  --pc-button-shadow: none;
+  --pc-button-shadow_hover: var(--pc-button-shadow);
+  --pc-button-shadow_active: var(--pc-button-shadow);
+  --pc-button-shadow_pressed: var(--pc-button-shadow_active);
+  --pc-button-icon: currentColor;
+  --pc-button-icon_disabled: var(--p-color-icon-disabled);
+  --pc-button-pad-block: var(--p-space-150);
+  --pc-button-pad-inline: var(--p-space-300);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pc-button-pad-block) var(--pc-button-pad-inline);
+  min-height: var(--p-height-700);
+  min-width: var(--p-width-700);
+  background: var(--pc-button-bg);
+  border: none;
+  border-radius: var(--p-border-radius-200);
+  box-shadow: var(--pc-button-shadow);
+  color: var(--pc-button-color);
+  font: var(--p-font-weight-medium) var(--p-font-size-300) / var(--p-font-line-height-400) var(--p-font-family-sans);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--p-motion-duration-100) var(--p-motion-ease), color var(--p-motion-duration-100) var(--p-motion-ease);
+}
+
+[data-ss-theme='polaris'] .polaris-button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-space-050);
+  min-width: 0;
+}
+[data-ss-theme='polaris'] .polaris-button__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-ss-theme='polaris'] .polaris-button__icon {
+  display: inline-flex;
+  flex: none;
+  margin: calc(-1 * var(--p-space-050)) 0;
+  color: var(--pc-button-icon);
+}
+/* Icon beside text: Polaris halves the padding on the icon's side (.iconWithText). */
+[data-ss-theme='polaris'] .polaris-button:has(.polaris-button__icon):has(.polaris-button__label) {
+  padding-inline-start: calc(var(--pc-button-pad-inline) * 0.5);
+}
+
+[data-ss-theme='polaris'] .polaris-button[data-hovered] {
+  background: var(--pc-button-bg_hover);
+  color: var(--pc-button-color_hover);
+  box-shadow: var(--pc-button-shadow_hover);
+}
+[data-ss-theme='polaris'] .polaris-button[data-pressed] {
+  background: var(--pc-button-bg_active);
+  color: var(--pc-button-color_active);
+  box-shadow: var(--pc-button-shadow_active);
+}
+/* Pressed content moves down 1px on every kind but tertiary (.pressable:active > *). */
+[data-ss-theme='polaris'] .polaris-button[data-pressed]:not(.polaris-button--ghost) > .polaris-button__content {
+  transform: translate3d(0, 1px, 0);
+}
+[data-ss-theme='polaris'] .polaris-button[data-selected],
+[data-ss-theme='polaris'] .polaris-button[data-selected][data-hovered],
+[data-ss-theme='polaris'] .polaris-button[data-selected][data-pressed] {
+  background: var(--pc-button-bg_pressed);
+  color: var(--pc-button-color);
+  box-shadow: var(--pc-button-shadow_pressed);
+}
+[data-ss-theme='polaris'] .polaris-button[data-focus-visible] {
+  background: var(--pc-button-bg_hover);
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-button[data-disabled] {
+  background: var(--pc-button-bg_disabled);
+  color: var(--pc-button-color_disabled);
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+[data-ss-theme='polaris'] .polaris-button[data-disabled] .polaris-button__icon {
+  color: var(--pc-button-icon_disabled);
+}
+
+/* ---- kinds */
+[data-ss-theme='polaris'] .polaris-button--primary {
+  --pc-button-bg: var(--p-color-button-gradient-bg-fill), var(--p-color-bg-fill-brand);
+  --pc-button-bg_hover: var(--p-color-button-gradient-bg-fill), var(--p-color-bg-fill-brand-hover);
+  --pc-button-bg_active: var(--p-color-button-gradient-bg-fill), var(--p-color-bg-fill-brand-active);
+  --pc-button-bg_pressed: var(--p-color-bg-fill-brand-selected);
+  --pc-button-bg_disabled: var(--p-color-bg-fill-brand-disabled);
+  --pc-button-color: var(--p-color-text-brand-on-bg-fill);
+  --pc-button-color_disabled: var(--p-color-text-brand-on-bg-fill-disabled);
+  --pc-button-icon_disabled: var(--p-color-text-brand-on-bg-fill-disabled);
+  --pc-button-shadow: var(--p-shadow-button-primary);
+  --pc-button-shadow_hover: var(--p-shadow-button-primary-hover);
+  --pc-button-shadow_active: var(--p-shadow-button-primary-inset);
+}
+[data-ss-theme='polaris'] .polaris-button--primary.polaris-button--critical {
+  --pc-button-bg: var(--p-color-bg-fill-critical);
+  --pc-button-bg_hover: var(--p-color-bg-fill-critical-hover);
+  --pc-button-bg_active: var(--p-color-bg-fill-critical-active);
+  --pc-button-bg_pressed: var(--p-color-bg-fill-critical-selected);
+  --pc-button-color: var(--p-color-text-critical-on-bg-fill);
+  --pc-button-shadow: var(--p-shadow-button-primary-critical);
+  --pc-button-shadow_hover: var(--p-shadow-button-primary-critical-hover);
+  --pc-button-shadow_active: var(--p-shadow-button-primary-critical-inset);
+}
+
+[data-ss-theme='polaris'] :is(.polaris-button--secondary, .polaris-button--elevated, .polaris-button--outline) {
+  --pc-button-bg: var(--p-color-bg-fill);
+  --pc-button-bg_hover: var(--p-color-bg-fill-hover);
+  --pc-button-bg_active: var(--p-color-bg-fill-active);
+  --pc-button-bg_pressed: var(--p-color-bg-fill-selected);
+  --pc-button-color: var(--p-color-text);
+  --pc-button-icon: var(--p-color-icon);
+  --pc-button-shadow: var(--p-shadow-button);
+  --pc-button-shadow_hover: var(--p-shadow-button-hover);
+  --pc-button-shadow_active: var(--p-shadow-button-inset);
+  --pc-button-shadow_pressed: var(--p-shadow-button-inset);
+}
+/* elevated: the same slab with a drop shadow under it */
+[data-ss-theme='polaris'] .polaris-button--elevated {
+  --pc-button-shadow: var(--p-shadow-button), var(--p-shadow-200);
+}
+/* outline: Polaris' flat bordered button (light-mobile.ts: 0 0 0 1px border inset), no bevel */
+[data-ss-theme='polaris'] .polaris-button--outline {
+  --pc-button-bg: transparent;
+  --pc-button-shadow: 0 0 0 var(--p-border-width-025) var(--p-color-border) inset;
+  --pc-button-shadow_hover: 0 0 0 var(--p-border-width-025) var(--p-color-border-hover) inset;
+}
+
+[data-ss-theme='polaris'] .polaris-button--ghost {
+  --pc-button-bg_hover: var(--p-color-bg-fill-transparent-hover);
+  --pc-button-bg_active: var(--p-color-bg-fill-transparent-active);
+  --pc-button-bg_pressed: var(--p-color-bg-fill-transparent-selected);
+  --pc-button-bg_disabled: transparent;
+  --pc-button-color: var(--p-color-text);
+  --pc-button-icon: var(--p-color-icon);
+}
+
+/* critical tone on the non-primary kinds: text and icon turn critical (Button.css .toneCritical) */
+[data-ss-theme='polaris'] :is(.polaris-button--secondary, .polaris-button--elevated, .polaris-button--outline, .polaris-button--ghost).polaris-button--critical {
+  --pc-button-color: var(--p-color-text-critical);
+  --pc-button-color_hover: var(--p-color-text-critical-hover);
+  --pc-button-color_active: var(--p-color-text-critical-active);
+  --pc-button-icon: currentColor;
+}
+
+/* icon-only buttons: padding 4 (Button.css .iconOnly); ghost icons use icon-secondary */
+[data-ss-theme='polaris'] .polaris-button--icon {
+  --pc-button-pad-block: var(--p-space-100);
+  --pc-button-pad-inline: var(--p-space-100);
+}
+[data-ss-theme='polaris'] .polaris-button--icon.polaris-button--ghost:not(.polaris-button--critical) {
+  --pc-button-icon: var(--p-color-icon-secondary);
+}
+[data-ss-theme='polaris'] .polaris-button--icon.polaris-button--ghost[data-hovered] .polaris-button__icon {
+  color: var(--p-color-icon-secondary-hover);
+}
+[data-ss-theme='polaris'] .polaris-button--icon .polaris-button__icon {
+  margin: 0;
+}
+
+/* ---- sizes: sm = micro 24, md = medium 28, lg = large 32 (desktop heights of Button.css) */
+[data-ss-theme='polaris'] .polaris-button--sm {
+  --pc-button-pad-block: var(--p-space-100);
+  --pc-button-pad-inline: var(--p-space-200);
+  min-height: var(--p-height-600);
+  min-width: var(--p-width-600);
+}
+[data-ss-theme='polaris'] .polaris-button--lg {
+  font: var(--p-font-weight-medium) var(--p-font-size-325) / var(--p-font-line-height-500) var(--p-font-family-sans);
+  min-height: var(--p-height-800);
+  min-width: var(--p-width-800);
+}
+[data-ss-theme='polaris'] .polaris-button--icon.polaris-button--sm {
+  --pc-button-pad-block: var(--p-space-050);
+  --pc-button-pad-inline: var(--p-space-050);
+}
+[data-ss-theme='polaris'] .polaris-button--icon.polaris-button--lg {
+  --pc-button-pad-block: var(--p-space-150);
+  --pc-button-pad-inline: var(--p-space-150);
+}
+@media (pointer: coarse) {
+  [data-ss-theme='polaris'] .polaris-button--sm { min-height: var(--p-height-700); min-width: var(--p-width-700); }
+  [data-ss-theme='polaris'] .polaris-button--md { min-height: var(--p-height-800); min-width: var(--p-width-800); }
+  [data-ss-theme='polaris'] .polaris-button--lg { min-height: var(--p-height-900); min-width: var(--p-width-900); }
+}
+[data-ss-theme='polaris'] .polaris-button--full {
+  display: flex;
+  width: 100%;
+}
+
+/* ---- pending: label hidden, spinner centered, width kept (Button.css .loading + .Spinner) */
+[data-ss-theme='polaris'] .polaris-button[data-pending] {
+  color: transparent;
+  pointer-events: none;
+}
+[data-ss-theme='polaris'] .polaris-button[data-pending] .polaris-button__icon {
+  color: transparent;
+}
+[data-ss-theme='polaris'] .polaris-button[data-pending] .polaris-spinner {
+  color: var(--pc-button-spinner, var(--p-color-icon-disabled));
+}
+[data-ss-theme='polaris'] .polaris-button--primary[data-pending] {
+  --pc-button-spinner: var(--p-color-text-brand-on-bg-fill-disabled);
+}
+[data-ss-theme='polaris'] .polaris-button[data-pending] .polaris-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -10px 0 0 -10px;
+}
+[data-ss-theme='polaris'] .polaris-spinner {
+  display: inline-flex;
+}
+[data-ss-theme='polaris'] .polaris-spinner svg {
+  animation: polaris-spin var(--p-motion-duration-500) var(--p-motion-linear) infinite;
+}
+@keyframes polaris-spin {
+  to { transform: rotate(1turn); }
+}
+
+/* ---- Fab: no Polaris equivalent. Primary button, round, lifted by shadow-400. */
+[data-ss-theme='polaris'] .polaris-fab {
+  --pc-button-pad-block: var(--p-space-300);
+  --pc-button-pad-inline: var(--p-space-300);
+  min-height: var(--p-height-1000);
+  min-width: var(--p-height-1000);
+  border-radius: var(--p-border-radius-full);
+  font: var(--p-font-weight-medium) var(--p-font-size-325) / var(--p-font-line-height-500) var(--p-font-family-sans);
+  filter: drop-shadow(0 8px 8px var(--pl-ink-400));
+}
+[data-ss-theme='polaris'] .polaris-fab--sm { --pc-button-pad-block: var(--p-space-200); --pc-button-pad-inline: var(--p-space-200); min-height: var(--p-height-900); min-width: var(--p-height-900); }
+[data-ss-theme='polaris'] .polaris-fab--lg { --pc-button-pad-block: var(--p-space-400); --pc-button-pad-inline: var(--p-space-400); min-height: 52px; min-width: 52px; }
+[data-ss-theme='polaris'] .polaris-fab--extended { --pc-button-pad-inline: var(--p-space-500); }
+[data-ss-theme='polaris'] .polaris-fab .polaris-button__icon { margin: 0; }
+
+/* ---- SegmentedControl: ButtonGroup variant="segmented" (ButtonGroup.module.css, Button.css) */
+[data-ss-theme='polaris'] .polaris-seg {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+[data-ss-theme='polaris'] .polaris-seg--full { display: flex; width: 100%; }
+[data-ss-theme='polaris'] .polaris-seg--full .polaris-seg__item { flex: 1 1 auto; }
+[data-ss-theme='polaris'] .polaris-seg__item:not(:first-child) {
+  margin-inline-start: calc(-1 * var(--p-space-025));
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+[data-ss-theme='polaris'] .polaris-seg__item:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+[data-ss-theme='polaris'] .polaris-seg__item[data-selected] { z-index: 10; }
+[data-ss-theme='polaris'] .polaris-seg__item[data-focus-visible] { z-index: 20; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='polaris'] .polaris-button { transition: none; }
+  [data-ss-theme='polaris'] .polaris-spinner svg { animation-duration: 1.5s; }
+}

@@ -1,1 +1,243 @@
-/* Geist: Button, IconButton, ToggleButton, Fab, SegmentedControl */
+/*
+ * Geist actions: Button, IconButton, ToggleButton, Fab, SegmentedControl.
+ *
+ * Sources: vercel.com/geist/button and /geist/switch, read from the rendered markup + the site's CSS.
+ *   - sizes small/medium/large: height 32/40/48 (--geist-size-*), inner x-padding 6/10/14 + a 6px
+ *     label inset, text 14/14/16px weight 500 (text-button-14/16), radius 6/6/8, transition 150ms ease-in-out.
+ *   - primary: bg gray-1000, text bg-100, hover hsl(0 0% 22%) light / hsl(0 0% 80%) dark.
+ *   - secondary: bg bg-100, text gray-1000, 1px gray-400 ring, hover bg gray-100 (light) / gray-200 (dark).
+ *   - tertiary: transparent, hover gray-alpha-200.
+ *   - disabled: bg gray-100, text gray-700, 1px gray-400 ring.
+ *   - focus: 0 0 0 1px border, 0 0 0 2px bg-100, 0 0 0 4px focus-color, no transition.
+ *   - error: red-800 fill (hover red-900), white text.   - warning: amber-800 fill, hover amber-700, dark text.
+ */
+
+[data-ss-theme='geist'] .geist-button {
+  --themed-bg: var(--ds-gray-1000);
+  --themed-fg: var(--ds-background-100);
+  --themed-hover-bg: light-dark(hsl(0 0% 22%), hsl(0 0% 80%));
+  --themed-border: transparent;
+  --x-padding: 10px;
+  --height: var(--geist-size-md);
+  --radius: var(--geist-control-radius);
+  --spinner-size: 16px;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--height);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 var(--x-padding);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--themed-bg);
+  color: var(--themed-fg);
+  box-shadow: 0 0 0 1px var(--themed-border);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--geist-dur) var(--geist-ease),
+    color var(--geist-dur) var(--geist-ease),
+    box-shadow var(--geist-dur) var(--geist-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='geist'] .geist-button--sm { --height: var(--geist-size-sm); --x-padding: 6px; }
+[data-ss-theme='geist'] .geist-button--lg {
+  --height: var(--geist-size-lg);
+  --x-padding: 14px;
+  --radius: var(--geist-control-radius-lg);
+  font-size: 16px;
+}
+
+[data-ss-theme='geist'] .geist-button__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 6px;
+}
+[data-ss-theme='geist'] .geist-button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-ss-theme='geist'] .geist-button__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+[data-ss-theme='geist'] .geist-button__icon > svg { width: 16px; height: 16px; }
+
+/* ---- types */
+[data-ss-theme='geist'] .geist-button--primary[data-hovered],
+[data-ss-theme='geist'] .geist-button--primary[data-pressed] {
+  background: var(--themed-hover-bg);
+  box-shadow: 0 0 0 1px var(--themed-hover-bg);
+}
+
+[data-ss-theme='geist'] .geist-button--secondary,
+[data-ss-theme='geist'] .geist-button--elevated,
+[data-ss-theme='geist'] .geist-button--outline {
+  --themed-bg: var(--ds-background-100);
+  --themed-fg: var(--ds-gray-1000);
+  --themed-border: var(--ds-gray-400);
+  --themed-hover-bg: light-dark(var(--ds-gray-100), var(--ds-gray-200));
+}
+[data-ss-theme='geist'] .geist-button--outline {
+  --themed-bg: transparent;
+  --themed-hover-bg: var(--ds-gray-alpha-200);
+}
+[data-ss-theme='geist'] .geist-button--elevated {
+  box-shadow: var(--ds-shadow-border-small);
+}
+[data-ss-theme='geist'] .geist-button--secondary[data-hovered],
+[data-ss-theme='geist'] .geist-button--secondary[data-pressed],
+[data-ss-theme='geist'] .geist-button--outline[data-hovered],
+[data-ss-theme='geist'] .geist-button--outline[data-pressed],
+[data-ss-theme='geist'] .geist-button--elevated[data-hovered],
+[data-ss-theme='geist'] .geist-button--elevated[data-pressed] {
+  background: var(--themed-hover-bg);
+}
+[data-ss-theme='geist'] .geist-button--secondary[data-pressed],
+[data-ss-theme='geist'] .geist-button--outline[data-pressed] { --themed-border: var(--ds-gray-500); }
+
+/* tertiary = contract "ghost" */
+[data-ss-theme='geist'] .geist-button--ghost {
+  --themed-bg: transparent;
+  --themed-fg: var(--ds-gray-1000);
+  --themed-hover-bg: var(--ds-gray-alpha-200);
+  --themed-border: transparent;
+}
+[data-ss-theme='geist'] .geist-button--ghost[data-hovered],
+[data-ss-theme='geist'] .geist-button--ghost[data-pressed] {
+  background: var(--themed-hover-bg);
+  box-shadow: 0 0 0 1px var(--ds-gray-alpha-200);
+}
+
+/* critical tone: primary = Geist "error"; the others keep their shape with red text */
+[data-ss-theme='geist'] .geist-button--primary.geist-button--critical {
+  --themed-bg: var(--ds-red-800);
+  --themed-fg: #ffffff;
+  --themed-hover-bg: var(--ds-red-900);
+}
+[data-ss-theme='geist'] .geist-button--secondary.geist-button--critical,
+[data-ss-theme='geist'] .geist-button--outline.geist-button--critical,
+[data-ss-theme='geist'] .geist-button--elevated.geist-button--critical {
+  --themed-fg: var(--ds-red-900);
+  --themed-border: var(--ds-red-400);
+  --themed-hover-bg: var(--ds-red-100);
+}
+[data-ss-theme='geist'] .geist-button--ghost.geist-button--critical {
+  --themed-fg: var(--ds-red-900);
+  --themed-hover-bg: var(--ds-red-200);
+}
+
+/* warning: available to other groups (class only; no contract prop maps to it) */
+[data-ss-theme='geist'] .geist-button--warning {
+  --themed-bg: var(--ds-amber-800);
+  --themed-fg: #171717;
+  --themed-hover-bg: var(--ds-amber-700);
+}
+
+/* ---- shapes */
+[data-ss-theme='geist'] .geist-button--square {
+  width: var(--height);
+  padding: 0;
+}
+[data-ss-theme='geist'] .geist-button--square .geist-button__content { padding: 0; }
+[data-ss-theme='geist'] .geist-button--full { display: flex; width: 100%; }
+
+/* ---- states */
+[data-ss-theme='geist'] .geist-button[data-focus-visible] {
+  box-shadow: 0 0 0 1px var(--themed-border), var(--ds-focus-ring);
+  transition: none;
+}
+[data-ss-theme='geist'] .geist-button[data-disabled] {
+  --themed-bg: var(--ds-gray-100);
+  --themed-fg: var(--ds-gray-700);
+  --themed-border: var(--ds-gray-400);
+  background: var(--themed-bg);
+  box-shadow: 0 0 0 1px var(--themed-border);
+  cursor: not-allowed;
+}
+[data-ss-theme='geist'] .geist-button--ghost[data-disabled] { --themed-border: transparent; background: transparent; }
+[data-ss-theme='geist'] .geist-button[data-pending] { cursor: default; }
+[data-ss-theme='geist'] .geist-button[data-pending] .geist-button__content { visibility: hidden; }
+[data-ss-theme='geist'] .geist-button__spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- toggle button: selected = filled ring */
+[data-ss-theme='geist'] .geist-button[data-selected]:not([data-disabled]) {
+  --themed-bg: var(--ds-gray-alpha-200);
+  --themed-border: var(--ds-gray-500);
+  --themed-fg: var(--ds-gray-1000);
+  background: var(--themed-bg);
+}
+[data-ss-theme='geist'] .geist-button--ghost[data-selected]:not([data-disabled]) { --themed-border: transparent; }
+
+/* ---- Fab: Geist "rounded" shape with the `shadow` treatment */
+[data-ss-theme='geist'] .geist-fab {
+  --radius: 9999px;
+  box-shadow: var(--ds-shadow-medium), 0 0 0 1px var(--ds-gray-alpha-400);
+}
+[data-ss-theme='geist'] .geist-fab--extended { padding: 0 var(--x-padding); }
+[data-ss-theme='geist'] .geist-fab.geist-button--md { --height: var(--geist-size-lg); --x-padding: 14px; }
+[data-ss-theme='geist'] .geist-fab.geist-button--sm { --height: var(--geist-size-md); }
+[data-ss-theme='geist'] .geist-fab.geist-button--lg { --height: 56px; --x-padding: 18px; }
+[data-ss-theme='geist'] .geist-fab[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
+
+/* ---- Switch (segmented control) */
+[data-ss-theme='geist'] .geist-seg {
+  box-sizing: border-box;
+  display: inline-flex;
+  height: var(--geist-size-md);
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--ds-background-100);
+  box-shadow: 0 0 0 1px var(--ds-gray-alpha-400);
+}
+[data-ss-theme='geist'] .geist-seg--full { display: flex; width: 100%; }
+[data-ss-theme='geist'] .geist-seg__item {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ds-gray-900);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color var(--geist-dur) var(--geist-ease), background-color var(--geist-dur) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-seg--full .geist-seg__item { flex: 1 1 0; }
+[data-ss-theme='geist'] .geist-seg__item[data-hovered] { color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-seg__item[data-selected] { color: var(--ds-gray-1000); background: var(--ds-gray-100); }
+[data-ss-theme='geist'] .geist-seg__item[data-focus-visible] { box-shadow: var(--ds-focus-ring); transition: none; }
+[data-ss-theme='geist'] .geist-seg__item[data-disabled] { color: var(--ds-gray-800); cursor: not-allowed; }
