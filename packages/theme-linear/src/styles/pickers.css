@@ -1,1 +1,212 @@
-/* Linear: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker */
+/*
+ * Linear: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker.
+ * Field chrome (.ln-box, .ln-input) is in text-input.css.
+ *
+ * Popover: --ln-float surface, 8px corner, 1px border-2 ring + --shadow-high [measured shadow
+ * tokens; ring and corner estimated from the property dropdowns in app screenshots], 4px inner
+ * padding. Options: 28px tall, 6px corner, 13px, hover / focus = --ln-fill-2, a check on the
+ * right of the selected one (Linear's property pickers). Enter 100ms fade + 0.98 scale from the
+ * trigger side, exit 80ms.
+ * Calendar: 7 columns of 32 x 28 cells, 12px day names in fg-3, selected day = accent fill,
+ * month title left with chevrons right (Linear's due-date picker).
+ * Colour picker: 20px round swatches in an 8-up grid [estimate], selected = 2px gap ring.
+ */
+
+[data-ss-theme='linear'] .ln-select { position: relative; }
+[data-ss-theme='linear'] .ln-select__btn { cursor: default; justify-content: space-between; }
+[data-ss-theme='linear'] .ln-select__value { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+[data-ss-theme='linear'] .ln-select__value { display: flex; align-items: center; gap: 8px; }
+[data-ss-theme='linear'] .ln-select__value > * { min-width: 0; }
+[data-ss-theme='linear'] .ln-select__value .ln-pk-item__text { padding: 0; }
+[data-ss-theme='linear'] .ln-select__value :is(.ln-pk-item__desc, .ln-pk-item__check) { display: none; }
+[data-ss-theme='linear'] .ln-select__value[data-placeholder] { color: var(--ln-fg-4); }
+
+/* ---- popover + list */
+[data-ss-theme='linear'] .ln-pk-pop {
+  box-sizing: border-box;
+  min-width: max(var(--trigger-width, 0px), 180px);
+  max-width: 360px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--ln-float);
+  box-shadow: var(--ln-shadow-float);
+  color: var(--ln-fg);
+  font-size: var(--ln-fs-sm);
+  outline: none;
+  transform-origin: var(--trigger-anchor-point, top);
+}
+[data-ss-theme='linear'] .ln-pk-pop[data-entering] { animation: ln-pk-in var(--ln-dur-quick) var(--ln-ease-out); }
+[data-ss-theme='linear'] .ln-pk-pop[data-exiting] { animation: ln-pk-in 80ms var(--ln-ease) reverse; }
+@keyframes ln-pk-in { from { opacity: 0; transform: scale(0.98); } }
+[data-ss-theme='linear'] .ln-pk-list { max-height: min(320px, var(--radix-max, 320px)); overflow: auto; outline: none; }
+[data-ss-theme='linear'] .ln-pk-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--ln-fg-2);
+  cursor: default;
+  outline: none;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-pk-item[data-focused],
+[data-ss-theme='linear'] .ln-pk-item[data-hovered] { background: var(--ln-fill-2); color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-pk-item[data-selected] { color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-pk-item[data-disabled] { opacity: 0.45; }
+[data-ss-theme='linear'] .ln-pk-item__icon { display: inline-flex; flex: none; color: var(--ln-fg-3); }
+[data-ss-theme='linear'] .ln-pk-item__icon svg { width: 16px; height: 16px; }
+[data-ss-theme='linear'] .ln-pk-item__text { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; padding: 3px 0; }
+[data-ss-theme='linear'] .ln-pk-item__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--ln-w-medium); }
+[data-ss-theme='linear'] .ln-pk-item__desc { font-size: var(--ln-fs-xs); letter-spacing: 0; color: var(--ln-fg-3); }
+[data-ss-theme='linear'] .ln-pk-item__check { display: none; flex: none; color: var(--ln-fg-2); }
+[data-ss-theme='linear'] .ln-pk-item[data-selected] .ln-pk-item__check { display: inline-flex; }
+[data-ss-theme='linear'] .ln-pk-head { padding: 6px 8px 2px; font-size: var(--ln-fs-xs); font-weight: var(--ln-w-medium); letter-spacing: 0; color: var(--ln-fg-3); }
+[data-ss-theme='linear'] .ln-pk-sep { height: 1px; margin: 4px -4px; background: var(--ln-border-1); }
+[data-ss-theme='linear'] .ln-pk-empty { padding: 6px 8px; color: var(--ln-fg-3); }
+
+/* ---- date / time fields */
+[data-ss-theme='linear'] .ln-dateinput { display: flex; flex: 1 1 auto; align-items: center; min-width: 0; white-space: nowrap; }
+[data-ss-theme='linear'] .ln-seg-date {
+  padding: 1px 2px;
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  caret-color: transparent;
+}
+[data-ss-theme='linear'] .ln-seg-date[data-placeholder] { color: var(--ln-fg-4); }
+[data-ss-theme='linear'] .ln-seg-date[data-type='literal'] { padding: 0; color: var(--ln-fg-3); }
+[data-ss-theme='linear'] .ln-seg-date[data-focused] { background: var(--ln-accent); color: var(--ln-on-accent); }
+[data-ss-theme='linear'] .ln-daterange__sep { color: var(--ln-fg-3); }
+[data-ss-theme='linear'] .ln-daterange .ln-dateinput { flex: 0 0 auto; }
+[data-ss-theme='linear'] .ln-daterange .ln-box__btn { margin-inline-start: auto; }
+
+/* ---- calendar */
+[data-ss-theme='linear'] .ln-pk-pop--cal { padding: 0; }
+[data-ss-theme='linear'] .ln-cal-dialog { padding: 4px; outline: none; }
+[data-ss-theme='linear'] .ln-cal { box-sizing: border-box; width: 252px; padding: 4px; color: var(--ln-fg); font-size: var(--ln-fs-sm); }
+[data-ss-theme='linear'] .ln-cal--standalone {
+  width: 268px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--ln-panel);
+  box-shadow: 0 0 0 1px var(--ln-border-2);
+}
+[data-ss-theme='linear'] .ln-cal__head { display: flex; align-items: center; gap: 2px; height: 28px; margin-bottom: 4px; }
+[data-ss-theme='linear'] .ln-cal__title { flex: 1 1 auto; margin: 0; padding: 0 4px; font-size: var(--ln-fs-sm); font-weight: var(--ln-w-medium); line-height: 28px; }
+[data-ss-theme='linear'] .ln-cal__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ln-fg-3);
+  outline: none;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-cal__nav[data-hovered] { background: var(--ln-fill-2); color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-cal__nav[data-disabled] { opacity: 0.35; }
+[data-ss-theme='linear'] .ln-cal__nav[data-focus-visible] { outline: var(--ln-focus-width) solid var(--ln-accent); outline-offset: 0; }
+[data-ss-theme='linear'] .ln-cal__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+[data-ss-theme='linear'] .ln-cal__dow { height: 24px; font-size: var(--ln-fs-xs); font-weight: var(--ln-w-medium); letter-spacing: 0; color: var(--ln-fg-3); text-align: center; }
+[data-ss-theme='linear'] .ln-cal__grid td { padding: 1px 0; text-align: center; }
+[data-ss-theme='linear'] .ln-cal__cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--ln-fg-2);
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+  outline: none;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-cal__cell[data-outside-month] { display: none; }
+[data-ss-theme='linear'] .ln-cal__cell[data-hovered]:not([data-selected]) { background: var(--ln-fill-2); color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-cal__cell[data-focus-visible] { outline: var(--ln-focus-width) solid var(--ln-accent); outline-offset: -1px; }
+[data-ss-theme='linear'] .ln-cal__cell:is([data-disabled], [data-unavailable]) { opacity: 0.35; }
+[data-ss-theme='linear'] .ln-cal__cell[data-unavailable] { text-decoration: line-through; }
+[data-ss-theme='linear'] .ln-cal__cell[data-selected] { background: var(--ln-accent); color: var(--ln-on-accent); font-weight: var(--ln-w-medium); }
+/* range: middle days are an accent tint, ends are solid and round only on the outside */
+[data-ss-theme='linear'] .ln-cal--range .ln-cal__cell[data-selected] { background: var(--ln-accent-tint-2); color: var(--ln-fg); border-radius: 0; width: 100%; }
+[data-ss-theme='linear'] .ln-cal--range .ln-cal__cell[data-selection-start] { background: var(--ln-accent); color: var(--ln-on-accent); border-start-start-radius: 6px; border-end-start-radius: 6px; }
+[data-ss-theme='linear'] .ln-cal--range .ln-cal__cell[data-selection-end] { background: var(--ln-accent); color: var(--ln-on-accent); border-start-end-radius: 6px; border-end-end-radius: 6px; }
+
+/* due-date shortcuts */
+[data-ss-theme='linear'] .ln-cal-presets { display: flex; flex-direction: column; padding: 0 0 4px; margin-bottom: 4px; border-bottom: 1px solid var(--ln-border-1); }
+[data-ss-theme='linear'] .ln-cal-preset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ln-fg-2);
+  font: inherit;
+  font-weight: var(--ln-w-medium);
+  text-align: start;
+  cursor: default;
+  outline: none;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-cal-preset[data-hovered] { background: var(--ln-fill-2); color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-cal-preset[data-focus-visible] { outline: var(--ln-focus-width) solid var(--ln-accent); outline-offset: -1px; }
+[data-ss-theme='linear'] .ln-cal-preset__hint { font-size: var(--ln-fs-xs); font-weight: var(--ln-w-regular); letter-spacing: 0; color: var(--ln-fg-3); }
+
+/* ---- colour picker */
+[data-ss-theme='linear'] .ln-color { display: flex; flex-direction: column; gap: 4px; width: 232px; }
+[data-ss-theme='linear'] .ln-color__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--ln-float);
+  box-shadow: var(--ln-shadow-float);
+}
+[data-ss-theme='linear'] .ln-color__swatches { display: grid; grid-template-columns: repeat(8, 20px); gap: 4px; justify-content: space-between; }
+[data-ss-theme='linear'] .ln-color__sw { display: block; width: 20px; height: 20px; border-radius: 50%; outline: none; cursor: default; transition: box-shadow var(--ln-dur-quick) var(--ln-ease), transform var(--ln-dur-quick) var(--ln-ease); }
+[data-ss-theme='linear'] .ln-color__sw-fill { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+[data-ss-theme='linear'] .ln-color__sw[data-hovered] { transform: scale(1.1); }
+[data-ss-theme='linear'] .ln-color__sw[data-selected] { box-shadow: 0 0 0 2px var(--ln-float), 0 0 0 4px var(--ln-fg-3); transform: none; }
+[data-ss-theme='linear'] .ln-color__sw[data-focus-visible] { box-shadow: 0 0 0 2px var(--ln-float), 0 0 0 4px var(--ln-accent); }
+[data-ss-theme='linear'] .ln-color__custom { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--ln-border-1); }
+[data-ss-theme='linear'] .ln-color__area { position: relative; width: 100%; height: 104px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+[data-ss-theme='linear'] .ln-color__slider { width: 100%; }
+[data-ss-theme='linear'] .ln-color__track { position: relative; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+[data-ss-theme='linear'] .ln-color__thumb {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+[data-ss-theme='linear'] .ln-color__thumb--bar { top: 50%; }
+[data-ss-theme='linear'] .ln-color__thumb[data-focus-visible] { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 0 0 3px var(--ln-accent); }
+[data-ss-theme='linear'] .ln-color__hex { display: flex; align-items: center; gap: 8px; }
+[data-ss-theme='linear'] .ln-color__now { flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+[data-ss-theme='linear'] .ln-color__field { flex: 1 1 auto; min-width: 0; }
+[data-ss-theme='linear'] .ln-color__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--ln-border-2);
+  border-radius: var(--ln-r-control);
+  background: var(--ln-fill-1);
+  font-family: var(--ln-font-mono);
+  font-size: var(--ln-fs-xs);
+  text-transform: uppercase;
+}
+[data-ss-theme='linear'] .ln-color__input:focus { border-color: var(--ln-accent); box-shadow: 0 0 0 3px var(--ln-accent-tint); }

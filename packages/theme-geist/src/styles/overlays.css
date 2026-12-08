@@ -1,1 +1,424 @@
-/* Geist: Dialog, Sheet, Popover, Tooltip, Menu, ContextMenu, CommandPalette */
+/*
+ * Geist: Dialog, Sheet, Popover, Tooltip, Menu, ContextMenu, CommandPalette.
+ *
+ * Floating surfaces use the Geist materials (vercel.com/geist/materials, tokens in tokens.css):
+ *   Dialog / Sheet / CommandPalette  material-modal    12px radius, ring + 24px/32px lift
+ *   Menu / Popover                   material-menu     12px radius, ring + 16px/24px lift
+ *   Tooltip                          material-tooltip  6px radius, ring + 8px lift
+ * All of them are filled with --ds-background-100 and rely on the shadow's 1px ring (no border).
+ * Motion: 150ms ease-out, scale .96 -> 1 + fade for modals, 4px slide for popovers, edge slide for
+ * sheets. Reduced motion drops it. The scrim is a flat dim, no blur (Geist modal backdrop).
+ */
+
+/* ------------------------------------------------------------------ scrim */
+[data-ss-theme='geist'] .geist-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: var(--visual-viewport-height, 100vh);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px;
+  background: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.6));
+}
+[data-ss-theme='geist'] .geist-scrim[data-entering] { animation: geist-fade 150ms var(--geist-ease-out) both; }
+[data-ss-theme='geist'] .geist-scrim[data-exiting] { animation: geist-fade 100ms var(--geist-ease-in) reverse both; }
+@keyframes geist-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes geist-pop-in { from { opacity: 0; transform: scale(0.96) translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes geist-pop-out { to { opacity: 0; transform: scale(0.98); } }
+
+/* ----------------------------------------------------------------- Dialog */
+[data-ss-theme='geist'] .geist-dialog {
+  box-sizing: border-box;
+  display: flex;
+  width: min(420px, 100%);
+  max-height: 100%;
+  background: var(--ds-background-100);
+  color: var(--ds-gray-1000);
+  border-radius: var(--geist-material-modal-radius);
+  box-shadow: var(--geist-material-modal);
+  outline: none;
+  overflow: hidden;
+}
+[data-ss-theme='geist'] .geist-dialog--sm { width: min(360px, 100%); }
+[data-ss-theme='geist'] .geist-dialog--lg { width: min(640px, 100%); }
+[data-ss-theme='geist'] .geist-dialog--fullscreen {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--geist-material-fullscreen-radius);
+  box-shadow: var(--geist-material-fullscreen);
+}
+[data-ss-theme='geist'] .geist-dialog[data-entering] { animation: geist-pop-in 150ms var(--geist-ease-out) both; }
+[data-ss-theme='geist'] .geist-dialog[data-exiting] { animation: geist-pop-out 100ms var(--geist-ease-in) both; }
+[data-ss-theme='geist'] .geist-dialog__frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  outline: none;
+}
+[data-ss-theme='geist'] .geist-dialog__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+[data-ss-theme='geist'] .geist-dialog__head { display: flex; align-items: flex-start; gap: 12px; }
+[data-ss-theme='geist'] .geist-dialog__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--ds-gray-1000);
+  box-shadow: var(--ds-shadow-border-base);
+}
+[data-ss-theme='geist'] .geist-dialog__title,
+[data-ss-theme='geist'] .geist-sheet__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 20px; /* heading-20 */
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  color: var(--ds-gray-1000);
+}
+[data-ss-theme='geist'] .geist-dialog__icon + .geist-dialog__title { font-size: 16px; line-height: 32px; letter-spacing: -0.32px; }
+[data-ss-theme='geist'] .geist-dialog__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ds-gray-900);
+}
+[data-ss-theme='geist'] .geist-dialog__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -2px -6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ds-gray-900);
+  cursor: pointer;
+  outline: none;
+  transition: background var(--geist-dur) var(--geist-ease), color var(--geist-dur) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-dialog__close[data-hovered] { background: var(--ds-gray-alpha-200); color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-dialog__close[data-pressed] { background: var(--ds-gray-alpha-300); }
+[data-ss-theme='geist'] .geist-dialog__close[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
+/* footer: background-200 well with a hairline above, actions at the end (Geist modal footer) */
+[data-ss-theme='geist'] .geist-dialog__foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  background: var(--ds-background-200);
+  border-top: 1px solid var(--ds-gray-alpha-400);
+}
+
+/* ------------------------------------------------------------------ Sheet */
+[data-ss-theme='geist'] .geist-scrim--sheet { padding: 0; }
+[data-ss-theme='geist'] .geist-scrim--bottom { align-items: flex-end; justify-content: center; }
+[data-ss-theme='geist'] .geist-scrim--start { align-items: stretch; justify-content: flex-start; }
+[data-ss-theme='geist'] .geist-scrim--end { align-items: stretch; justify-content: flex-end; }
+[data-ss-theme='geist'] .geist-sheet {
+  box-sizing: border-box;
+  display: flex;
+  background: var(--ds-background-100);
+  color: var(--ds-gray-1000);
+  box-shadow: var(--geist-material-modal);
+  outline: none;
+}
+[data-ss-theme='geist'] .geist-sheet--bottom {
+  width: min(720px, 100%);
+  min-height: var(--sheet-min, 0);
+  max-height: var(--sheet-max, 85%);
+  border-radius: 12px 12px 0 0;
+}
+[data-ss-theme='geist'] .geist-sheet--start,
+[data-ss-theme='geist'] .geist-sheet--end { width: min(420px, 92%); height: 100%; }
+[data-ss-theme='geist'] .geist-sheet--start { border-radius: 0 12px 12px 0; }
+[data-ss-theme='geist'] .geist-sheet--end { border-radius: 12px 0 0 12px; }
+[data-ss-theme='geist'] .geist-sheet--start:dir(rtl) { border-radius: 12px 0 0 12px; }
+[data-ss-theme='geist'] .geist-sheet--end:dir(rtl) { border-radius: 0 12px 12px 0; }
+[data-ss-theme='geist'] .geist-sheet--bottom[data-entering] { animation: geist-from-bottom 200ms var(--geist-ease-out) both; }
+[data-ss-theme='geist'] .geist-sheet--bottom[data-exiting] { animation: geist-to-bottom 150ms var(--geist-ease-in) both; }
+[data-ss-theme='geist'] .geist-sheet--start[data-entering] { animation: geist-from-start 200ms var(--geist-ease-out) both; }
+[data-ss-theme='geist'] .geist-sheet--start[data-exiting] { animation: geist-to-start 150ms var(--geist-ease-in) both; }
+[data-ss-theme='geist'] .geist-sheet--end[data-entering] { animation: geist-from-end 200ms var(--geist-ease-out) both; }
+[data-ss-theme='geist'] .geist-sheet--end[data-exiting] { animation: geist-to-end 150ms var(--geist-ease-in) both; }
+[data-ss-theme='geist'] .geist-sheet--start:dir(rtl)[data-entering] { animation-name: geist-from-end; }
+[data-ss-theme='geist'] .geist-sheet--start:dir(rtl)[data-exiting] { animation-name: geist-to-end; }
+[data-ss-theme='geist'] .geist-sheet--end:dir(rtl)[data-entering] { animation-name: geist-from-start; }
+[data-ss-theme='geist'] .geist-sheet--end:dir(rtl)[data-exiting] { animation-name: geist-to-start; }
+@keyframes geist-from-bottom { from { transform: translateY(100%); } }
+@keyframes geist-to-bottom { to { transform: translateY(100%); } }
+@keyframes geist-from-start { from { transform: translateX(-100%); } }
+@keyframes geist-to-start { to { transform: translateX(-100%); } }
+@keyframes geist-from-end { from { transform: translateX(100%); } }
+@keyframes geist-to-end { to { transform: translateX(100%); } }
+[data-ss-theme='geist'] .geist-sheet__frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  outline: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+[data-ss-theme='geist'] .geist-sheet__handle {
+  flex: none;
+  width: 36px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 999px;
+  background: var(--ds-gray-alpha-500);
+}
+[data-ss-theme='geist'] .geist-sheet__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px 24px;
+  border-bottom: 1px solid var(--ds-gray-alpha-400);
+}
+[data-ss-theme='geist'] .geist-sheet__head .geist-dialog__close { margin: 0; }
+[data-ss-theme='geist'] .geist-sheet__title { font-size: 16px; line-height: 24px; letter-spacing: -0.32px; }
+[data-ss-theme='geist'] .geist-sheet__body { flex: 1; min-height: 0; overflow: auto; padding: 24px; }
+
+/* ---------------------------------------------------------------- Popover */
+[data-ss-theme='geist'] .geist-popover {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: min(360px, calc(100vw - 16px));
+  background: var(--ds-background-100);
+  color: var(--ds-gray-1000);
+  border-radius: var(--geist-material-menu-radius);
+  box-shadow: var(--geist-material-menu);
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+}
+[data-ss-theme='geist'] .geist-popover[data-entering] { animation: geist-slide-in 150ms var(--geist-ease-out) both; }
+[data-ss-theme='geist'] .geist-popover[data-exiting] { animation: geist-fade 100ms var(--geist-ease-in) reverse both; }
+[data-ss-theme='geist'] .geist-popover[data-placement='top'] { --geist-from: 4px; }
+[data-ss-theme='geist'] .geist-popover[data-placement='bottom'] { --geist-from: -4px; }
+@keyframes geist-slide-in { from { opacity: 0; transform: translateY(var(--geist-from, -4px)) scale(0.98); } to { opacity: 1; transform: none; } }
+[data-ss-theme='geist'] .geist-popover__frame { padding: 16px; outline: none; display: flex; flex-direction: column; gap: 8px; }
+[data-ss-theme='geist'] .geist-popover__title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.28px; }
+[data-ss-theme='geist'] .geist-popover--menu { border-radius: 12px; }
+[data-ss-theme='geist'] .geist-arrow svg { display: block; fill: var(--ds-background-100); stroke: var(--geist-line); stroke-width: 1px; }
+[data-ss-theme='geist'] .geist-popover[data-placement='top'] .geist-arrow svg { transform: rotate(180deg); }
+[data-ss-theme='geist'] .geist-popover[data-placement='start'] .geist-arrow svg { transform: rotate(-90deg); }
+[data-ss-theme='geist'] .geist-popover[data-placement='end'] .geist-arrow svg { transform: rotate(90deg); }
+[data-ss-theme='geist'] .geist-popover[data-placement='bottom'] .geist-arrow svg { margin-bottom: -1px; }
+
+/* ---------------------------------------------------------------- Tooltip */
+[data-ss-theme='geist'] .geist-tooltip-anchor { display: inline-flex; }
+[data-ss-theme='geist'] .geist-tooltip {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: var(--geist-material-tooltip-radius);
+  background: var(--ds-background-100);
+  color: var(--ds-gray-1000);
+  box-shadow: var(--geist-material-tooltip);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  outline: none;
+}
+[data-ss-theme='geist'] .geist-tooltip[data-entering] { animation: geist-fade 100ms var(--geist-ease-out) both; }
+[data-ss-theme='geist'] .geist-tooltip[data-exiting] { animation: geist-fade 80ms var(--geist-ease-in) reverse both; }
+[data-ss-theme='geist'] .geist-tooltip__title { font-weight: 600; }
+[data-ss-theme='geist'] .geist-tooltip__action {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-blue-900);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='geist'] .geist-tooltip__action[data-hovered] { text-decoration: underline; }
+[data-ss-theme='geist'] .geist-tooltip__action[data-focus-visible] { box-shadow: var(--ds-focus-ring); border-radius: 2px; }
+
+/* ------------------------------------------------------------------- Menu */
+[data-ss-theme='geist'] .geist-menu {
+  box-sizing: border-box;
+  min-width: 200px;
+  max-height: inherit;
+  overflow: auto;
+  padding: 4px;
+  outline: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+[data-ss-theme='geist'] .geist-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--ds-gray-1000);
+  cursor: default;
+  outline: none;
+  user-select: none;
+  forced-color-adjust: none;
+}
+[data-ss-theme='geist'] .geist-menu__item[data-focused],
+[data-ss-theme='geist'] .geist-menu__item[data-open],
+[data-ss-theme='geist'] .geist-menu__item[data-hovered] { background: var(--ds-gray-alpha-200); }
+[data-ss-theme='geist'] .geist-menu__item[data-pressed] { background: var(--ds-gray-alpha-300); }
+[data-ss-theme='geist'] .geist-menu__item[data-disabled] { color: var(--ds-gray-700); pointer-events: none; }
+[data-ss-theme='geist'] .geist-menu__item[data-focus-visible] { box-shadow: inset 0 0 0 2px var(--ds-focus-color); }
+[data-ss-theme='geist'] .geist-menu__item--destructive { color: var(--ds-red-900); }
+[data-ss-theme='geist'] .geist-menu__item--destructive[data-focused],
+[data-ss-theme='geist'] .geist-menu__item--destructive[data-hovered],
+[data-ss-theme='geist'] .geist-menu__item--destructive[data-open] { background: var(--ds-red-200); }
+[data-ss-theme='geist'] .geist-menu__check,
+[data-ss-theme='geist'] .geist-menu__icon,
+[data-ss-theme='geist'] .geist-menu__sub {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--ds-gray-900);
+}
+[data-ss-theme='geist'] .geist-menu__check { color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-menu__item--destructive .geist-menu__icon { color: inherit; }
+[data-ss-theme='geist'] .geist-menu__sub { margin-inline-start: auto; }
+[data-ss-theme='geist'] .geist-menu__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+[data-ss-theme='geist'] .geist-menu__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-ss-theme='geist'] .geist-menu__desc { font-size: 13px; line-height: 18px; color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-menu__sep { height: 1px; margin: 4px -4px; border: 0; background: var(--ds-gray-alpha-400); }
+[data-ss-theme='geist'] .geist-kbd {
+  flex: none;
+  margin-inline-start: auto;
+  padding: 0 6px;
+  min-width: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  border-radius: 4px;
+  box-shadow: var(--ds-shadow-border-base);
+  background: var(--ds-gray-100);
+  color: var(--ds-gray-900);
+  font: 400 12px / 20px var(--geist-font-sans);
+}
+[data-ss-theme='geist'] .geist-menu__item--destructive .geist-kbd { color: var(--ds-red-900); }
+
+/* ------------------------------------------------------------ ContextMenu */
+[data-ss-theme='geist'] .geist-ctx { display: contents; }
+[data-ss-theme='geist'] .geist-ctx__anchor {
+  position: fixed;
+  width: 0;
+  height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------- CommandPalette */
+/* Geist command menu (vercel.com/geist/command-menu): 16px search row over a hairline, 40px rows,
+   12px uppercase-free group headings in gray-900, selected row = gray-alpha-100, keys footer. */
+[data-ss-theme='geist'] .geist-scrim--palette { align-items: flex-start; padding-top: min(14vh, 120px); }
+[data-ss-theme='geist'] .geist-palette {
+  box-sizing: border-box;
+  display: flex;
+  width: min(640px, 100%);
+  max-height: min(480px, 100%);
+  background: var(--ds-background-100);
+  color: var(--ds-gray-1000);
+  border-radius: var(--geist-material-modal-radius);
+  box-shadow: var(--geist-material-modal);
+  outline: none;
+  overflow: hidden;
+}
+[data-ss-theme='geist'] .geist-palette[data-entering] { animation: geist-pop-in 150ms var(--geist-ease-out) both; }
+[data-ss-theme='geist'] .geist-palette[data-exiting] { animation: geist-pop-out 100ms var(--geist-ease-in) both; }
+[data-ss-theme='geist'] .geist-palette__frame { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; outline: none; }
+[data-ss-theme='geist'] .geist-palette__search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ds-gray-alpha-400);
+}
+[data-ss-theme='geist'] .geist-palette__glyph { flex: none; display: inline-flex; color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-palette__input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ds-gray-1000);
+  font: 400 16px / 24px var(--geist-font-sans);
+  outline: none;
+}
+[data-ss-theme='geist'] .geist-palette__input::placeholder { color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-palette__input::-webkit-search-cancel-button { display: none; }
+[data-ss-theme='geist'] .geist-palette__list { flex: 1; min-height: 0; overflow: auto; padding: 8px; outline: none; }
+[data-ss-theme='geist'] .geist-palette__item { min-height: 40px; padding: 8px; }
+[data-ss-theme='geist'] .geist-palette__item[data-focused],
+[data-ss-theme='geist'] .geist-palette__item[data-hovered] { background: var(--ds-gray-alpha-100); }
+[data-ss-theme='geist'] .geist-palette__item.geist-menu__item--destructive[data-focused] { background: var(--ds-red-200); }
+[data-ss-theme='geist'] .geist-palette__section + .geist-palette__section { margin-top: 8px; }
+[data-ss-theme='geist'] .geist-palette__head {
+  padding: 8px 8px 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ds-gray-900);
+}
+[data-ss-theme='geist'] .geist-palette__empty { padding: 32px 16px; text-align: center; font-size: 14px; line-height: 20px; color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-palette__foot {
+  flex: none;
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--ds-background-200);
+  border-top: 1px solid var(--ds-gray-alpha-400);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ds-gray-900);
+}
+[data-ss-theme='geist'] .geist-palette__foot .geist-kbd { margin-inline: 0 4px; }
+
+/* ---------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='geist'] :is(.geist-dialog, .geist-sheet, .geist-popover, .geist-palette)[data-entering] { animation: geist-fade 100ms linear both !important; }
+  [data-ss-theme='geist'] :is(.geist-dialog, .geist-sheet, .geist-popover, .geist-palette)[data-exiting] { animation: none !important; }
+}

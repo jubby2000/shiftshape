@@ -1,1 +1,234 @@
-/* Polaris: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState */
+/*
+ * Polaris: Toast, Banner, ProgressBar (+ Meter as its tones), Spinner, Skeleton*, EmptyState.
+ * Values follow polaris-react Toast (Frame), Banner, ProgressBar, Spinner, SkeletonBodyText /
+ * SkeletonThumbnail and EmptyState. Everything reads the --p-* tokens in tokens.css.
+ */
+
+/* ================================================================ Toast
+   Frame/Toast: inverse surface, radius 200, shadow-400, bodyMd medium, bottom centre, 16px from the edge. */
+[data-ss-theme='polaris'] .polaris-toasts {
+  position: fixed;
+  z-index: var(--p-z-index-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-200);
+  inset-inline: var(--p-space-400);
+  align-items: center;
+  pointer-events: none;
+  outline: none;
+}
+[data-ss-theme='polaris'] .polaris-toasts--bottom { bottom: var(--p-space-400); }
+[data-ss-theme='polaris'] .polaris-toasts--top { top: var(--p-space-400); flex-direction: column-reverse; }
+[data-ss-theme='polaris'] .polaris-toasts--bottom-end { bottom: var(--p-space-400); align-items: flex-end; }
+[data-ss-theme='polaris'] .polaris-toasts--top-end { top: var(--p-space-400); align-items: flex-end; flex-direction: column-reverse; }
+[data-ss-theme='polaris'] .polaris-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-300);
+  min-width: 20rem;
+  max-width: min(100%, 36rem);
+  padding: var(--p-space-300) var(--p-space-300) var(--p-space-300) var(--p-space-400);
+  border-radius: var(--p-border-radius-200);
+  background: var(--p-color-bg-surface-inverse);
+  color: var(--p-color-text-inverse);
+  box-shadow: var(--p-shadow-400);
+  font: var(--p-text-body-md);
+  font-weight: var(--p-font-weight-medium);
+  outline: none;
+}
+[data-ss-theme='polaris'] .polaris-toast--critical { background: var(--p-color-bg-fill-critical); color: var(--p-color-text-critical-on-bg-fill); }
+[data-ss-theme='polaris'] .polaris-toast__body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+[data-ss-theme='polaris'] .polaris-toast__title { font: inherit; }
+[data-ss-theme='polaris'] .polaris-toast__desc { font-weight: var(--p-font-weight-regular); opacity: 0.8; }
+[data-ss-theme='polaris'] .polaris-toast__icon { display: inline-flex; flex: none; margin-inline-end: calc(var(--p-space-100) * -1); }
+[data-ss-theme='polaris'] .polaris-toast__icon--positive { color: light-dark(#92fcac, #047b5d); }
+[data-ss-theme='polaris'] .polaris-toast__icon--warning { color: light-dark(#ffb800, #b28400); }
+[data-ss-theme='polaris'] .polaris-toast__icon--accent { color: var(--p-color-text-link-inverse); }
+/* the action is a plain-button in the inverse link colour (Toast.module.css .Action) */
+[data-ss-theme='polaris'] .polaris-toast__action {
+  flex: none;
+  padding: var(--p-space-100) var(--p-space-200);
+  border: 0;
+  border-radius: var(--p-border-radius-200);
+  background: transparent;
+  color: var(--p-color-text-link-inverse);
+  font: inherit;
+  cursor: pointer;
+}
+[data-ss-theme='polaris'] .polaris-toast--critical .polaris-toast__action { color: inherit; text-decoration: underline; }
+[data-ss-theme='polaris'] .polaris-toast__action[data-hovered] { background: light-dark(rgb(255 255 255 / 0.1), rgb(0 0 0 / 0.08)); }
+[data-ss-theme='polaris'] .polaris-toast__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--p-height-600);
+  height: var(--p-height-600);
+  padding: 0;
+  border: 0;
+  border-radius: var(--p-border-radius-200);
+  background: transparent;
+  color: var(--p-color-icon-inverse);
+  cursor: pointer;
+}
+[data-ss-theme='polaris'] .polaris-toast--critical .polaris-toast__close { color: inherit; }
+[data-ss-theme='polaris'] .polaris-toast__close[data-hovered] { background: light-dark(rgb(255 255 255 / 0.1), rgb(0 0 0 / 0.08)); }
+[data-ss-theme='polaris'] .polaris-toast[data-focus-visible],
+[data-ss-theme='polaris'] .polaris-toast__close[data-focus-visible],
+[data-ss-theme='polaris'] .polaris-toast__action[data-focus-visible] { outline-color: var(--p-color-border-focus); }
+::view-transition-group(*) { animation-duration: var(--p-motion-duration-200, 200ms); }
+
+/* ================================================================ Banner (Banner.module.css)
+   radius 300 (12), 12px padding, 8px gap; tone surface + 1px tone border; title heading-sm in the tone text colour. */
+[data-ss-theme='polaris'] .polaris-banner {
+  --pl-banner-bg: var(--p-color-bg-surface-info);
+  --pl-banner-border: var(--p-color-border-info);
+  --pl-banner-text: var(--p-color-text-info);
+  --pl-banner-icon: light-dark(#007cb4, #91d0ff);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--p-space-200);
+  padding: var(--p-space-300);
+  border-radius: var(--p-border-radius-300);
+  background: var(--pl-banner-bg);
+  color: var(--pl-banner-text);
+  box-shadow: 0 0 0 var(--p-border-width-025) var(--pl-banner-border) inset;
+  font: var(--p-text-body-md);
+}
+[data-ss-theme='polaris'] .polaris-banner--neutral {
+  --pl-banner-bg: var(--p-color-bg-surface-secondary);
+  --pl-banner-border: var(--p-color-border-secondary);
+  --pl-banner-text: var(--p-color-text);
+  --pl-banner-icon: var(--p-color-icon);
+}
+[data-ss-theme='polaris'] .polaris-banner--success {
+  --pl-banner-bg: var(--p-color-bg-surface-success);
+  --pl-banner-border: var(--p-color-border-success);
+  --pl-banner-text: var(--p-color-text-success);
+  --pl-banner-icon: light-dark(#047b5d, #92fcac);
+}
+[data-ss-theme='polaris'] .polaris-banner--warning {
+  --pl-banner-bg: var(--p-color-bg-surface-warning);
+  --pl-banner-border: var(--p-color-border-warning);
+  --pl-banner-text: var(--p-color-text-warning);
+  --pl-banner-icon: light-dark(#b28400, #ffb800);
+}
+[data-ss-theme='polaris'] .polaris-banner--critical {
+  --pl-banner-bg: var(--p-color-bg-surface-critical);
+  --pl-banner-border: var(--p-color-border-critical);
+  --pl-banner-text: var(--p-color-text-critical);
+  --pl-banner-icon: light-dark(#e22c38, #fdacb1);
+}
+[data-ss-theme='polaris'] .polaris-banner__icon { display: inline-flex; flex: none; color: var(--pl-banner-icon); }
+[data-ss-theme='polaris'] .polaris-banner__body { display: flex; flex-direction: column; gap: var(--p-space-100); flex: 1; min-width: 0; }
+[data-ss-theme='polaris'] .polaris-banner__title { font: var(--p-text-heading-sm); color: var(--pl-banner-text); padding-block: 0; }
+[data-ss-theme='polaris'] .polaris-banner__text { font: var(--p-text-body-md); color: var(--pl-banner-text); }
+[data-ss-theme='polaris'] .polaris-banner__actions { display: flex; gap: var(--p-space-200); margin-top: var(--p-space-200); }
+[data-ss-theme='polaris'] .polaris-banner__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--p-height-500);
+  height: var(--p-height-500);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--p-border-radius-100);
+  background: transparent;
+  color: var(--pl-banner-icon);
+  cursor: pointer;
+}
+[data-ss-theme='polaris'] .polaris-banner__close[data-hovered] { background: var(--p-color-bg-fill-transparent-hover); }
+[data-ss-theme='polaris'] .polaris-banner__close[data-pressed] { background: var(--p-color-bg-fill-transparent-active); }
+
+/* ================================================================ ProgressBar (ProgressBar.module.css)
+   16px track (small 8px), radius full, track bg-fill-tertiary, indicator inverse fill (brand accent), 500ms width ease. */
+[data-ss-theme='polaris'] .polaris-pbar {
+  --pl-pbar-h: var(--p-height-400);
+  --pl-pbar-fill: var(--p-color-bg-fill-brand);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-100);
+  width: 100%;
+  font: var(--p-text-body-md);
+  color: var(--p-color-text);
+}
+[data-ss-theme='polaris'] .polaris-pbar--small { --pl-pbar-h: var(--p-height-200); }
+[data-ss-theme='polaris'] .polaris-pbar--success { --pl-pbar-fill: var(--p-color-bg-fill-success); }
+[data-ss-theme='polaris'] .polaris-pbar--warning { --pl-pbar-fill: var(--p-color-bg-fill-warning); }
+[data-ss-theme='polaris'] .polaris-pbar--critical { --pl-pbar-fill: var(--p-color-bg-fill-critical); }
+[data-ss-theme='polaris'] .polaris-pbar__head { display: flex; justify-content: space-between; gap: var(--p-space-200); }
+[data-ss-theme='polaris'] .polaris-pbar__value { color: var(--p-color-text-secondary); font-variant-numeric: tabular-nums; }
+[data-ss-theme='polaris'] .polaris-pbar__track {
+  position: relative;
+  height: var(--pl-pbar-h);
+  overflow: hidden;
+  border-radius: var(--p-border-radius-full);
+  background: var(--p-color-bg-fill-tertiary);
+  box-shadow: var(--p-shadow-border-inset);
+}
+[data-ss-theme='polaris'] .polaris-pbar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pl-pbar-fill);
+  transition: width var(--p-motion-duration-500) var(--p-motion-ease);
+}
+[data-ss-theme='polaris'] .polaris-pbar:not([aria-valuenow]) .polaris-pbar__fill {
+  width: 40%;
+  animation: polaris-pbar-slide 1.2s var(--p-motion-ease-in-out) infinite;
+}
+@keyframes polaris-pbar-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+/* ================================================================ Spinner / ProgressCircle */
+[data-ss-theme='polaris'] .polaris-pcircle { display: inline-flex; color: var(--p-color-icon-secondary); }
+[data-ss-theme='polaris'] .polaris-pcircle__track { stroke: currentColor; stroke-opacity: 0.25; }
+[data-ss-theme='polaris'] .polaris-pcircle__arc { stroke: var(--p-color-bg-fill-brand); transition: stroke-dashoffset var(--p-motion-duration-300) var(--p-motion-ease); }
+
+/* ================================================================ Skeleton (SkeletonBodyText, SkeletonThumbnail)
+   Lines 8px high, radius 100, 12px apart, last line 80%; fill bg-fill-tertiary with a soft pulse. */
+[data-ss-theme='polaris'] .polaris-skel-lines { display: flex; flex-direction: column; gap: var(--p-space-300); width: 100%; }
+[data-ss-theme='polaris'] .polaris-skel { display: block; background: var(--p-color-bg-fill-tertiary); animation: polaris-skel-pulse 1.6s var(--p-motion-ease-in-out) infinite; }
+[data-ss-theme='polaris'] .polaris-skel--line { height: var(--p-space-200); border-radius: var(--p-border-radius-100); }
+[data-ss-theme='polaris'] .polaris-skel--block { border-radius: var(--p-border-radius-200); }
+[data-ss-theme='polaris'] .polaris-skel--circle { border-radius: var(--p-border-radius-full); flex: none; }
+@keyframes polaris-skel-pulse { 50% { opacity: 0.55; } }
+
+/* ================================================================ EmptyState (EmptyState.module.css)
+   Centred column, 64px block padding, heading-lg title, bodyMd secondary text, actions below. */
+[data-ss-theme='polaris'] .polaris-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--p-space-200);
+  max-width: 400px;
+  margin-inline: auto;
+  padding: var(--p-space-1000) var(--p-space-400);
+  text-align: center;
+  color: var(--p-color-text);
+}
+[data-ss-theme='polaris'] .polaris-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--p-height-1200, 48px);
+  height: var(--p-height-1200, 48px);
+  margin-bottom: var(--p-space-200);
+  border-radius: var(--p-border-radius-300);
+  background: var(--p-color-bg-surface-secondary);
+  box-shadow: var(--p-shadow-bevel-100);
+  color: var(--p-color-icon-secondary);
+}
+[data-ss-theme='polaris'] .polaris-empty__title { margin: 0; font: var(--p-text-heading-lg); letter-spacing: var(--p-text-heading-lg-ls); }
+[data-ss-theme='polaris'] .polaris-empty__desc { margin: 0; font: var(--p-text-body-md); color: var(--p-color-text-secondary); }
+[data-ss-theme='polaris'] .polaris-empty__action { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--p-space-200); margin-top: var(--p-space-400); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='polaris'] .polaris-skel { animation: none; }
+  [data-ss-theme='polaris'] .polaris-pbar__fill { transition: none; }
+  [data-ss-theme='polaris'] .polaris-pbar:not([aria-valuenow]) .polaris-pbar__fill { animation-duration: 3s; }
+}

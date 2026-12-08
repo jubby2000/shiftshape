@@ -1,1 +1,238 @@
-/* Geist: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState */
+/*
+ * Geist: ToastRegion, Alert (Note), ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState.
+ *
+ * Tone -> Geist scale: neutral = gray, accent = blue, positive = green, warning = amber, critical = red.
+ * Each tone sets --_bg (100), --_ring (400), --_fg (900 text/icon) and --_solid (700/800 fill).
+ * Sources: vercel.com/geist/note (fill 100, ring 400, text 900, 6px radius, 14px copy),
+ * /geist/toast (material-menu surface, 12px radius), /geist/progress, /geist/spinner, /geist/skeleton,
+ * /geist/empty-state.
+ */
+
+/* ------------------------------------------------------------------ tones */
+[data-ss-theme='geist'] .geist-tone--neutral { --_bg: var(--ds-background-100); --_ring: var(--ds-gray-400); --_fg: var(--ds-gray-900); --_text: var(--ds-gray-1000); --_solid: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-tone--accent { --_bg: var(--ds-blue-100); --_ring: var(--ds-blue-400); --_fg: var(--ds-blue-900); --_text: var(--ds-blue-900); --_solid: var(--ds-blue-700); }
+[data-ss-theme='geist'] .geist-tone--positive { --_bg: var(--ds-green-100); --_ring: var(--ds-green-400); --_fg: var(--ds-green-900); --_text: var(--ds-green-900); --_solid: var(--ds-green-700); }
+[data-ss-theme='geist'] .geist-tone--warning { --_bg: var(--ds-amber-100); --_ring: var(--ds-amber-400); --_fg: var(--ds-amber-900); --_text: var(--ds-amber-900); --_solid: var(--ds-amber-700); }
+[data-ss-theme='geist'] .geist-tone--critical { --_bg: var(--ds-red-100); --_ring: var(--ds-red-400); --_fg: var(--ds-red-900); --_text: var(--ds-red-900); --_solid: var(--ds-red-700); }
+
+/* ------------------------------------------------------------------ Toast */
+[data-ss-theme='geist'] .geist-toasts {
+  position: fixed;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(380px, 100vw);
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  list-style: none;
+  outline: none;
+  pointer-events: none;
+}
+[data-ss-theme='geist'] .geist-toasts > * { pointer-events: auto; }
+[data-ss-theme='geist'] .geist-toasts--bottom-end { bottom: 0; inset-inline-end: 0; }
+[data-ss-theme='geist'] .geist-toasts--top-end { top: 0; inset-inline-end: 0; flex-direction: column-reverse; }
+[data-ss-theme='geist'] .geist-toasts--bottom { bottom: 0; left: 50%; translate: -50% 0; }
+[data-ss-theme='geist'] .geist-toasts--top { top: 0; left: 50%; translate: -50% 0; flex-direction: column-reverse; }
+[data-ss-theme='geist'] .geist-toasts:not(:has(*)) { display: none; }
+
+[data-ss-theme='geist'] .geist-toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 12px 12px 12px 16px;
+  border-radius: var(--geist-material-menu-radius);
+  background: var(--ds-background-100);
+  color: var(--ds-gray-1000);
+  box-shadow: var(--geist-material-menu);
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  view-transition-class: geist-vt;
+}
+[data-ss-theme='geist'] .geist-toast[data-focus-visible] { box-shadow: var(--geist-material-menu), var(--ds-focus-ring); }
+[data-ss-theme='geist'] .geist-toast__icon { flex: none; display: inline-flex; color: var(--_solid); margin-block: 2px; align-self: flex-start; }
+[data-ss-theme='geist'] .geist-tone--critical > .geist-toast__icon { color: var(--ds-red-900); }
+[data-ss-theme='geist'] .geist-toast__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+[data-ss-theme='geist'] .geist-toast__title { font-weight: 500; color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-toast__desc { color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-toast__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ds-gray-900);
+  cursor: pointer;
+  outline: none;
+  transition: background var(--geist-dur) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-toast__close[data-hovered] { background: var(--ds-gray-alpha-200); color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-toast__close[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
+
+::view-transition-group(*.geist-vt) { animation-duration: 200ms; animation-timing-function: var(--geist-ease-out, ease-out); }
+::view-transition-old(*.geist-vt) { animation: geist-vt-out 150ms ease-in both; }
+::view-transition-new(*.geist-vt) { animation: geist-vt-in 200ms cubic-bezier(0, 0, 0.2, 1) both; }
+::view-transition-new(*.geist-vt-top) { animation-name: geist-vt-in-top; }
+::view-transition-new(*.geist-vt-end) { animation-name: geist-vt-in-x; }
+::view-transition-old(*.geist-vt-end) { animation-name: geist-vt-out-x; }
+@keyframes geist-vt-in { from { transform: translateY(16px); opacity: 0; } }
+@keyframes geist-vt-in-top { from { transform: translateY(-16px); opacity: 0; } }
+@keyframes geist-vt-in-x { from { transform: translateX(24px); opacity: 0; } }
+@keyframes geist-vt-out { to { transform: scale(0.96); opacity: 0; } }
+@keyframes geist-vt-out-x { to { transform: translateX(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*.geist-vt), ::view-transition-old(*.geist-vt), ::view-transition-new(*.geist-vt) { animation: none; }
+}
+
+/* ------------------------------------------------------------- Alert (Note) */
+[data-ss-theme='geist'] .geist-note {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--_bg);
+  color: var(--_text);
+  box-shadow: inset 0 0 0 1px var(--_ring);
+  font-size: 14px;
+  line-height: 20px;
+}
+[data-ss-theme='geist'] .geist-note.geist-tone--neutral { color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-note__icon { flex: none; display: inline-flex; align-self: flex-start; margin-block: 2px; color: var(--_fg); }
+[data-ss-theme='geist'] .geist-note.geist-tone--neutral .geist-note__icon { color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-note__body { flex: 1; min-width: 0; }
+[data-ss-theme='geist'] .geist-note__title { font-weight: 500; }
+[data-ss-theme='geist'] .geist-note__text { font-weight: 400; color: var(--_text); opacity: 0.9; }
+[data-ss-theme='geist'] .geist-note.geist-tone--neutral .geist-note__text { color: var(--ds-gray-900); opacity: 1; }
+[data-ss-theme='geist'] .geist-note__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  opacity: 0.8;
+}
+[data-ss-theme='geist'] .geist-note__close[data-hovered] { background: var(--ds-gray-alpha-200); opacity: 1; }
+[data-ss-theme='geist'] .geist-note__close[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
+
+/* ------------------------------------------------------------- ProgressBar */
+[data-ss-theme='geist'] .geist-pbar,
+[data-ss-theme='geist'] .geist-meter { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; }
+[data-ss-theme='geist'] .geist-pbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+[data-ss-theme='geist'] .geist-pbar__label { margin: 0; }
+[data-ss-theme='geist'] .geist-pbar__value {
+  margin-inline-start: auto;
+  font: 400 13px / 16px var(--geist-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-gray-900);
+}
+[data-ss-theme='geist'] .geist-pbar__track,
+[data-ss-theme='geist'] .geist-meter__track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ds-gray-alpha-400);
+  overflow: hidden;
+}
+[data-ss-theme='geist'] .geist-pbar__fill,
+[data-ss-theme='geist'] .geist-meter__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ds-gray-1000);
+  transition: width 300ms var(--geist-ease-out);
+}
+[data-ss-theme='geist'] .geist-pbar[aria-valuenow] .geist-pbar__fill { min-width: 0; }
+[data-ss-theme='geist'] .geist-pbar:not([aria-valuenow]) .geist-pbar__fill {
+  position: absolute;
+  width: 40%;
+  animation: geist-indeterminate 1.4s var(--geist-ease) infinite;
+}
+@keyframes geist-indeterminate {
+  from { inset-inline-start: -40%; }
+  to { inset-inline-start: 100%; }
+}
+[data-ss-theme='geist'] .geist-meter__fill { background: var(--_solid); }
+[data-ss-theme='geist'] .geist-meter.geist-tone--neutral .geist-meter__fill { background: var(--ds-blue-700); }
+[data-ss-theme='geist'] .geist-meter.geist-tone--critical .geist-meter__fill { background: var(--ds-red-800); }
+[data-ss-theme='geist'] .geist-meter.geist-tone--positive .geist-meter__fill { background: var(--ds-green-700); }
+
+/* ----------------------------------------------------------- ProgressCircle */
+[data-ss-theme='geist'] .geist-pcircle {
+  display: inline-flex;
+  width: var(--pc-size, 24px);
+  height: var(--pc-size, 24px);
+  flex: none;
+  color: var(--ds-gray-1000);
+}
+[data-ss-theme='geist'] .geist-pcircle svg { width: 100%; height: 100%; display: block; }
+[data-ss-theme='geist'] .geist-pcircle__track,
+[data-ss-theme='geist'] .geist-pcircle__fill { fill: none; stroke-width: 2.5; }
+[data-ss-theme='geist'] .geist-pcircle__track { stroke: var(--ds-gray-alpha-400); }
+[data-ss-theme='geist'] .geist-pcircle__fill { stroke: var(--ds-gray-1000); stroke-linecap: round; transition: stroke-dashoffset 300ms var(--geist-ease-out); }
+
+/* ---------------------------------------------------------------- Skeleton */
+[data-ss-theme='geist'] .geist-skel-lines { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
+[data-ss-theme='geist'] .geist-skel {
+  display: block;
+  height: 14px;
+  border-radius: 6px;
+  background-color: var(--ds-gray-alpha-200);
+  background-image: linear-gradient(90deg, transparent 0%, light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.08)) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: geist-shimmer 1.6s ease-in-out infinite;
+}
+[data-ss-theme='geist'] .geist-skel--block { flex: none; border-radius: 8px; }
+[data-ss-theme='geist'] .geist-skel--circle { border-radius: 50%; }
+@keyframes geist-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='geist'] .geist-skel { animation: none; background-image: none; }
+  [data-ss-theme='geist'] .geist-pbar:not([aria-valuenow]) .geist-pbar__fill { animation-duration: 3.6s; }
+}
+
+/* -------------------------------------------------------------- EmptyState */
+[data-ss-theme='geist'] .geist-empty {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 48px 24px;
+  text-align: center;
+}
+[data-ss-theme='geist'] .geist-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: var(--ds-background-100);
+  box-shadow: var(--ds-shadow-border-small);
+  color: var(--ds-gray-900);
+}
+[data-ss-theme='geist'] .geist-empty__title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px; color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-empty__desc { margin: 0; max-width: 360px; font-size: 14px; line-height: 20px; color: var(--ds-gray-900); }
+[data-ss-theme='geist'] .geist-empty__action { margin-top: 16px; display: flex; gap: 8px; justify-content: center; }

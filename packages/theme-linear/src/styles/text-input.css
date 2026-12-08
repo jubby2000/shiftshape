@@ -1,1 +1,191 @@
-/* Linear: TextField, SearchField, NumberField, OtpField, TagField */
+/*
+ * Linear: TextField, SearchField, NumberField, OtpField, TagField.
+ *
+ * Field box: 32px tall, 6px corner, 1px --ln-border-2, faint --ln-fill-1 fill, 13px text with the
+ * -0.01em tracking [estimate from Linear's settings forms and the issue-create modal; filter and
+ * search bars use the 28px `--sm` row]. Hover brightens the border one step (border-3). Focus:
+ * accent border + a 3px accent-tint halo [estimate]; Linear uses no thick outline on inputs.
+ * Placeholder = --ln-fg-4 [measured text ramp]. Chips (label picker): 22px pill, 1px border-2,
+ * 12px text at 510, 8px colour dot [estimate from the label picker]. All motion 100ms.
+ * Shared by pickers.css (.ln-box, .ln-input, .ln-foot).
+ */
+
+[data-ss-theme='linear'] .ln-tf { width: 100%; }
+
+[data-ss-theme='linear'] .ln-box {
+  --_h: 32px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--_h);
+  padding: 0 8px;
+  border: 1px solid var(--ln-border-2);
+  border-radius: var(--ln-r-control);
+  background: var(--ln-fill-1);
+  color: var(--ln-fg);
+  font: inherit;
+  font-size: var(--ln-fs-sm);
+  text-align: start;
+  outline: none;
+  cursor: text;
+  transition: border-color var(--ln-dur-quick) var(--ln-ease), background-color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-box--search { --_h: 28px; }
+[data-ss-theme='linear'] .ln-box:is(:hover, [data-hovered]) { border-color: var(--ln-border-3); }
+[data-ss-theme='linear'] .ln-box:is(:focus-within, [data-focus-visible], [data-focused], [data-pressed][data-focus-visible]) {
+  border-color: var(--ln-accent);
+  box-shadow: 0 0 0 3px var(--ln-accent-tint);
+}
+/* A button used as the box (Select) keeps focus on itself, so show the ring only for the keyboard. */
+[data-ss-theme='linear'] .ln-select__btn:focus:not([data-focus-visible]) { border-color: var(--ln-border-2); box-shadow: none; }
+[data-ss-theme='linear'] .ln-select__btn[data-pressed],
+[data-ss-theme='linear'] .ln-select__btn[aria-expanded='true'] { border-color: var(--ln-border-3); background: var(--ln-fill-2); }
+[data-ss-theme='linear'] :is(.ln-field)[data-invalid] .ln-box { border-color: var(--ln-red); }
+[data-ss-theme='linear'] :is(.ln-field)[data-invalid] .ln-box:focus-within { box-shadow: 0 0 0 3px var(--ln-red-tint); }
+[data-ss-theme='linear'] :is(.ln-field)[data-disabled] .ln-box { opacity: 0.5; cursor: default; }
+[data-ss-theme='linear'] :is(.ln-field)[data-readonly] .ln-box { background: transparent; }
+
+[data-ss-theme='linear'] .ln-input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  height: calc(var(--_h, 32px) - 2px);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+}
+[data-ss-theme='linear'] .ln-input::placeholder { color: var(--ln-fg-4); opacity: 1; }
+[data-ss-theme='linear'] .ln-box--multi { align-items: flex-start; padding: 0 8px; }
+[data-ss-theme='linear'] .ln-input--multi { height: auto; min-height: 60px; padding: 6px 0; line-height: 1.5; resize: vertical; field-sizing: content; }
+[data-ss-theme='linear'] .ln-input--num { font-variant-numeric: tabular-nums; }
+
+[data-ss-theme='linear'] .ln-box__icon,
+[data-ss-theme='linear'] .ln-box__chev { display: inline-flex; flex: none; color: var(--ln-fg-3); }
+[data-ss-theme='linear'] .ln-box__text { flex: none; color: var(--ln-fg-3); user-select: none; }
+[data-ss-theme='linear'] .ln-box__clear,
+[data-ss-theme='linear'] .ln-box__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ln-fg-3);
+  cursor: default;
+  outline: none;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-box__clear[data-hovered],
+[data-ss-theme='linear'] .ln-box__btn[data-hovered] { background: var(--ln-fill-2); color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-box__clear[data-focus-visible],
+[data-ss-theme='linear'] .ln-box__btn[data-focus-visible] { outline: var(--ln-focus-width) solid var(--ln-accent); outline-offset: 0; }
+[data-ss-theme='linear'] .ln-search:not([data-empty]) .ln-box__clear { display: inline-flex; }
+[data-ss-theme='linear'] .ln-search[data-empty] .ln-box__clear { display: none; }
+[data-ss-theme='linear'] .ln-input[type='search']::-webkit-search-cancel-button { display: none; }
+
+[data-ss-theme='linear'] .ln-foot { display: flex; justify-content: space-between; gap: 8px; }
+[data-ss-theme='linear'] .ln-count { font-size: var(--ln-fs-xs); color: var(--ln-fg-3); font-variant-numeric: tabular-nums; }
+[data-ss-theme='linear'] .ln-count[data-full] { color: var(--ln-red-fg); }
+
+/* ---- NumberField: a stacked 12px chevron pair at the end, shown on hover / focus */
+[data-ss-theme='linear'] .ln-num__steps { display: flex; flex-direction: column; flex: none; margin-inline-end: -4px; opacity: 0; transition: opacity var(--ln-dur-quick) var(--ln-ease); }
+[data-ss-theme='linear'] .ln-box:is(:hover, :focus-within) .ln-num__steps { opacity: 1; }
+[data-ss-theme='linear'] .ln-num__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ln-fg-3);
+  outline: none;
+}
+[data-ss-theme='linear'] .ln-num__btn[data-hovered] { background: var(--ln-fill-2); color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-num__btn[data-disabled] { opacity: 0.35; }
+
+/* ---- OtpField: separate cells over one real input. 36 x 44, 8px corner [estimate from Linear's
+   email-code login screen], 18px digits, active cell gets the accent border + halo. */
+[data-ss-theme='linear'] .ln-otp__cells { position: relative; display: inline-flex; gap: 8px; align-self: flex-start; }
+[data-ss-theme='linear'] .ln-otp__cell {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 44px;
+  border: 1px solid var(--ln-border-2);
+  border-radius: 8px;
+  background: var(--ln-fill-1);
+  color: var(--ln-fg);
+  font-size: 18px;
+  font-weight: var(--ln-w-medium);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-otp__cell[data-filled] { border-color: var(--ln-border-3); }
+[data-ss-theme='linear'] .ln-otp__cell[data-active] { border-color: var(--ln-accent); box-shadow: 0 0 0 3px var(--ln-accent-tint); }
+[data-ss-theme='linear'] .ln-otp__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: text; }
+[data-ss-theme='linear'] .ln-otp[data-invalid] .ln-otp__cell { border-color: var(--ln-red); }
+[data-ss-theme='linear'] .ln-otp[data-disabled] .ln-otp__cell { opacity: 0.5; }
+
+/* ---- TagField: Linear's label picker */
+[data-ss-theme='linear'] .ln-box--tags { flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 6px; cursor: text; }
+[data-ss-theme='linear'] .ln-taggroup { display: contents; }
+[data-ss-theme='linear'] .ln-taglist { display: contents; }
+[data-ss-theme='linear'] .ln-input--tags { flex: 1 1 80px; width: auto; min-width: 80px; height: 22px; }
+[data-ss-theme='linear'] .ln-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 4px 0 8px;
+  border: 1px solid var(--ln-border-2);
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ln-fg-2);
+  font-size: var(--ln-fs-xs);
+  font-weight: var(--ln-w-medium);
+  letter-spacing: 0;
+  line-height: 1;
+  cursor: default;
+  outline: none;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), border-color var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-chip[data-hovered] { background: var(--ln-fill-1); border-color: var(--ln-border-3); }
+[data-ss-theme='linear'] .ln-chip[data-focus-visible] { outline: var(--ln-focus-width) solid var(--ln-accent); outline-offset: 1px; }
+[data-ss-theme='linear'] .ln-chip__text { white-space: nowrap; }
+[data-ss-theme='linear'] .ln-chip:not(:has(.ln-chip__x)) { padding-inline-end: 8px; }
+[data-ss-theme='linear'] .ln-chip__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ln-fg-3);
+  outline: none;
+}
+[data-ss-theme='linear'] .ln-chip__x[data-hovered] { background: var(--ln-fill-3); color: var(--ln-fg); }
+/* The colour dot: 8px circle [estimate], used by chips and label suggestions. */
+[data-ss-theme='linear'] .ln-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; }

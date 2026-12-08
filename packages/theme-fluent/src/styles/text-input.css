@@ -1,1 +1,343 @@
-/* Fluent 2: TextField, SearchField, NumberField, OtpField, TagField */
+/*
+ * Fluent 2 text input: TextField, SearchField, NumberField, OtpField, TagField.
+ * Source: microsoft/fluentui packages/react-components
+ *   react-input useInputStyles   (outline appearance, medium: min-height 32, radius 4, 1px Stroke1 with an
+ *                                 accessible bottom stroke, 2px brand focus underline that scales in from
+ *                                 the center over 200ms decelerate-mid and out over 50ms, body1 type)
+ *   react-textarea               (min-height 52, padding 6/12, body1)
+ *   react-search useSearchBoxStyles, react-spinbutton useSpinButtonStyles (24px stacked buttons, 16px each)
+ *   react-tag-picker / react-tags (control min-height 32, small 24px filled Tags)
+ *   react-field useFieldStyles   (label / validation message / hint; the base .fluent-field* rules live in
+ *                                 selection.css, this file adds the error glyph and the counter row).
+ * `.fluent-ctl` is the shared control box; pickers.css reuses it for Dropdown, Combobox, DatePicker, TimePicker.
+ * States only change --_bd / --_bdb so the box (or ::before on SpinButton) draws them.
+ */
+[data-ss-theme='fluent'] .fluent-ctl {
+  --_bg: var(--colorNeutralBackground1);
+  --_bd: var(--colorNeutralStroke1);
+  --_bdb: var(--colorNeutralStrokeAccessible);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  column-gap: var(--spacingXXS);
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 0;
+  border: var(--strokeWidthThin) solid var(--_bd);
+  border-bottom-color: var(--_bdb);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--_bg);
+  color: var(--colorNeutralForeground1);
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  vertical-align: middle;
+}
+[data-ss-theme='fluent'] .fluent-ctl:focus-within { outline: 2px solid transparent; }
+
+/* the focus underline: 2px flat, matching the bottom corner radius (see useInputStyles ::after) */
+[data-ss-theme='fluent'] .fluent-ctl::after,
+[data-ss-theme='fluent'] .fluent-otp__cell::after {
+  box-sizing: border-box;
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: max(2px, var(--borderRadiusMedium));
+  border-bottom: var(--strokeWidthThick) solid var(--colorCompoundBrandStroke);
+  border-bottom-left-radius: var(--borderRadiusMedium);
+  border-bottom-right-radius: var(--borderRadiusMedium);
+  clip-path: inset(calc(100% - 2px) 0 0 0);
+  pointer-events: none;
+  transform: scaleX(0);
+  transition: transform var(--durationUltraFast) var(--curveAccelerateMid);
+}
+[data-ss-theme='fluent'] .fluent-ctl:focus-within::after,
+[data-ss-theme='fluent'] .fluent-ctl[aria-expanded='true']::after,
+[data-ss-theme='fluent'] .fluent-ctl:has([aria-expanded='true'])::after,
+[data-ss-theme='fluent'] .fluent-otp__cell[data-active]::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+}
+[data-ss-theme='fluent'] .fluent-ctl:focus-within:active::after { border-bottom-color: var(--colorCompoundBrandStrokePressed); }
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='fluent'] .fluent-ctl::after,
+  [data-ss-theme='fluent'] .fluent-otp__cell::after { transition-duration: 0.01ms !important; }
+}
+
+/* interaction strokes (outlineInteractive), then invalid, then disabled; later rules win at equal weight */
+[data-ss-theme='fluent'] .fluent-tf:not([data-disabled]) .fluent-ctl:hover {
+  --_bd: var(--colorNeutralStroke1Hover);
+  --_bdb: var(--colorNeutralStrokeAccessibleHover);
+}
+[data-ss-theme='fluent'] .fluent-tf:not([data-disabled]) .fluent-ctl:active,
+[data-ss-theme='fluent'] .fluent-tf:not([data-disabled]) .fluent-ctl:focus-within,
+[data-ss-theme='fluent'] .fluent-tf:not([data-disabled]) .fluent-ctl[aria-expanded='true'],
+[data-ss-theme='fluent'] .fluent-tf:not([data-disabled]) .fluent-ctl:has([aria-expanded='true']) {
+  --_bd: var(--colorNeutralStroke1Pressed);
+  --_bdb: var(--colorNeutralStrokeAccessiblePressed);
+}
+[data-ss-theme='fluent'] .fluent-tf[data-invalid]:not([data-disabled]) .fluent-ctl:not(:focus-within):not([aria-expanded='true']):not(:has([aria-expanded='true'])) {
+  --_bd: var(--colorPaletteRedBorder2);
+  --_bdb: var(--colorPaletteRedBorder2);
+}
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl {
+  --_bg: var(--colorTransparentBackground);
+  --_bd: var(--colorNeutralStrokeDisabled);
+  --_bdb: var(--colorNeutralStrokeDisabled);
+  cursor: not-allowed;
+}
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl::after { content: none; }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl:focus-within { outline-style: none; }
+
+/* ---- the native input / textarea */
+[data-ss-theme='fluent'] .fluent-ctl__input {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--spacingM);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--colorNeutralForeground1);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+[data-ss-theme='fluent'] .fluent-ctl__input::placeholder { color: var(--colorNeutralForeground4); opacity: 1; }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl__input { color: var(--colorNeutralForegroundDisabled); cursor: not-allowed; }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl__input::placeholder { color: var(--colorNeutralForegroundDisabled); }
+
+/* contentBefore / contentAfter: root takes the outer padding, the input only 2px next to the content */
+[data-ss-theme='fluent'] .fluent-ctl[data-before] { padding-inline-start: var(--spacingMNudge); }
+[data-ss-theme='fluent'] .fluent-ctl[data-after] { padding-inline-end: var(--spacingMNudge); }
+[data-ss-theme='fluent'] .fluent-ctl[data-before] > .fluent-ctl__input { padding-inline-start: var(--spacingXXS); }
+[data-ss-theme='fluent'] .fluent-ctl[data-after] > .fluent-ctl__input { padding-inline-end: var(--spacingXXS); }
+[data-ss-theme='fluent'] .fluent-ctl__content {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: var(--colorNeutralForeground3);
+}
+[data-ss-theme='fluent'] .fluent-ctl__content.fluent-icon { width: 20px; height: 20px; }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl__content { color: var(--colorNeutralForegroundDisabled); }
+[data-ss-theme='fluent'] .fluent-ctl__affix { white-space: nowrap; }
+
+/* buttons that live inside a control (clear, calendar, expand, remove): bare, icon-colored */
+[data-ss-theme='fluent'] .fluent-ctl__dismiss,
+[data-ss-theme='fluent'] .fluent-ctl__action,
+[data-ss-theme='fluent'] .fluent-ctl__expand,
+[data-ss-theme='fluent'] .fluent-tpk-tag__dismiss {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-ctl__action[data-hovered] { color: var(--colorNeutralForeground3Hover); }
+[data-ss-theme='fluent'] .fluent-ctl__action[data-pressed] { color: var(--colorNeutralForeground3Pressed); }
+[data-ss-theme='fluent'] .fluent-ctl__action[data-focus-visible],
+[data-ss-theme='fluent'] .fluent-ctl__dismiss[data-focus-visible] {
+  border-radius: var(--borderRadiusMedium);
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+[data-ss-theme='fluent'] .fluent-ctl__action[data-disabled],
+[data-ss-theme='fluent'] .fluent-ctl__dismiss[data-disabled] { cursor: not-allowed; color: var(--colorNeutralForegroundDisabled); }
+/* expand icon (Dropdown / Combobox / TagPicker): colorNeutralStrokeAccessible, 20px (16px in TagPicker) */
+[data-ss-theme='fluent'] .fluent-ctl__expand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-inline-start: var(--spacingXXS);
+  color: var(--colorNeutralStrokeAccessible);
+}
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl__expand { color: var(--colorNeutralForegroundDisabled); cursor: not-allowed; }
+
+/* ---- field footer: counter and validation message */
+[data-ss-theme='fluent'] .fluent-tf__foot { display: flex; align-items: flex-start; justify-content: space-between; column-gap: var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-tf__count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+[data-ss-theme='fluent'] .fluent-tf__count[data-full] { color: var(--colorPaletteRedForeground1); }
+[data-ss-theme='fluent'] .fluent-tf__error { display: block; padding-inline-start: calc(12px + var(--spacingXS)); color: var(--colorPaletteRedForeground1); }
+[data-ss-theme='fluent'] .fluent-tf__error-icon {
+  display: inline-block;
+  margin-inline: calc(-12px - var(--spacingXS)) var(--spacingXS);
+  line-height: 0;
+  vertical-align: -1px;
+}
+
+/* ---- TextField multiline (Textarea): grows with content, min-height from rows, max 260 */
+[data-ss-theme='fluent'] .fluent-ctl[data-multiline] { align-items: stretch; }
+[data-ss-theme='fluent'] .fluent-ctl[data-multiline] > .fluent-ctl__input {
+  min-height: calc(var(--fl-rows, 3) * var(--lineHeightBase300) + 2 * var(--spacingSNudge));
+  max-height: 260px;
+  padding-block: var(--spacingSNudge);
+  padding-inline: calc(var(--spacingMNudge) + var(--spacingXXS));
+  field-sizing: content;
+  resize: vertical;
+  overflow-y: auto;
+}
+[data-ss-theme='fluent'] .fluent-ctl[data-multiline] > .fluent-ctl__content { padding-top: var(--spacingSNudge); align-items: flex-start; }
+[data-ss-theme='fluent'] .fluent-ctl[data-multiline] > .fluent-ctl__content.fluent-icon { height: auto; }
+
+/* ---- SearchField (SearchBox): icon 10px from the edge, 6px to the text, max-width 468 */
+[data-ss-theme='fluent'] .fluent-search { max-width: 468px; }
+[data-ss-theme='fluent'] .fluent-search .fluent-ctl { column-gap: 0; padding-inline: var(--spacingMNudge) var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-search .fluent-ctl__input { padding-inline: var(--spacingSNudge) var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-search .fluent-ctl__input::-webkit-search-decoration,
+[data-ss-theme='fluent'] .fluent-search .fluent-ctl__input::-webkit-search-cancel-button { display: none; }
+[data-ss-theme='fluent'] .fluent-search[data-empty] .fluent-ctl__dismiss,
+[data-ss-theme='fluent'] .fluent-search[data-disabled] .fluent-ctl__dismiss { display: none; }
+
+/* ---- NumberField (SpinButton): grid 1fr 24px x 2 rows, border drawn on ::before above the buttons */
+[data-ss-theme='fluent'] .fluent-spin {
+  display: grid;
+  grid-template-columns: 1fr 24px;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--spacingXS);
+  row-gap: 0;
+  isolation: isolate;
+  padding: 0 0 0 var(--spacingMNudge);
+  border: 0;
+}
+[data-ss-theme='fluent'] .fluent-spin::before {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  border: var(--strokeWidthThin) solid var(--_bd);
+  border-bottom-color: var(--_bdb);
+  border-radius: var(--borderRadiusMedium);
+}
+[data-ss-theme='fluent'] .fluent-spin::after { left: 0; right: 0; bottom: 0; z-index: 20; }
+[data-ss-theme='fluent'] .fluent-spin > .fluent-ctl__input { grid-column: 1; grid-row: 1 / 3; width: 100%; padding: 0; }
+[data-ss-theme='fluent'] .fluent-spin__btn {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  grid-column: 2;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 5px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--colorNeutralForeground3);
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-spin__btn svg { display: block; flex: none; width: 12px; height: 12px; }
+[data-ss-theme='fluent'] .fluent-spin__btn[slot='increment'] { grid-row: 1; border-top-right-radius: var(--borderRadiusMedium); padding-top: 3px; padding-bottom: 1px; align-self: end; }
+[data-ss-theme='fluent'] .fluent-spin__btn[slot='decrement'] { grid-row: 2; border-bottom-right-radius: var(--borderRadiusMedium); padding-top: 1px; padding-bottom: 3px; align-self: start; }
+[data-ss-theme='fluent'] .fluent-spin__btn[data-hovered] { cursor: pointer; color: var(--colorNeutralForeground3Hover); background: var(--colorSubtleBackgroundHover); }
+[data-ss-theme='fluent'] .fluent-spin__btn[data-pressed] { color: var(--colorNeutralForeground3Pressed); background: var(--colorSubtleBackgroundPressed); }
+[data-ss-theme='fluent'] .fluent-spin__btn[data-disabled] { cursor: not-allowed; color: var(--colorNeutralForegroundDisabled); background: transparent; }
+[data-ss-theme='fluent'] .fluent-spin__btn[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: -2px; }
+
+/* ---- OtpField: five-to-eight 40px Input boxes (large size) with the Input focus underline */
+[data-ss-theme='fluent'] .fluent-otp__cells { position: relative; display: inline-flex; align-self: flex-start; column-gap: var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-otp__cell {
+  --_bd: var(--colorNeutralStroke1);
+  --_bdb: var(--colorNeutralStrokeAccessible);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: var(--strokeWidthThin) solid var(--_bd);
+  border-bottom-color: var(--_bdb);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font: var(--fontWeightRegular) var(--fontSizeBase400) / var(--lineHeightBase400) var(--fontFamilyBase);
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-theme='fluent'] .fluent-otp:not([data-disabled]) .fluent-otp__cells:hover .fluent-otp__cell { --_bd: var(--colorNeutralStroke1Hover); --_bdb: var(--colorNeutralStrokeAccessibleHover); }
+[data-ss-theme='fluent'] .fluent-otp:not([data-disabled]) .fluent-otp__cell[data-active] { --_bd: var(--colorNeutralStroke1Pressed); --_bdb: var(--colorNeutralStrokeAccessiblePressed); }
+[data-ss-theme='fluent'] .fluent-otp[data-invalid]:not([data-disabled]) .fluent-otp__cell:not([data-active]) { --_bd: var(--colorPaletteRedBorder2); --_bdb: var(--colorPaletteRedBorder2); }
+[data-ss-theme='fluent'] .fluent-otp[data-disabled] .fluent-otp__cell {
+  --_bd: var(--colorNeutralStrokeDisabled);
+  --_bdb: var(--colorNeutralStrokeDisabled);
+  background: var(--colorTransparentBackground);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+[data-ss-theme='fluent'] .fluent-otp[data-disabled] .fluent-otp__cell::after { content: none; }
+[data-ss-theme='fluent'] .fluent-otp__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: text;
+  caret-color: transparent;
+}
+
+/* ---- TagField (TagPicker control): tags flow inline with the input; 24px filled Tags */
+[data-ss-theme='fluent'] .fluent-ctl--tags { flex-wrap: wrap; column-gap: var(--spacingXS); row-gap: 0; min-width: min(250px, 100%); padding-inline: var(--spacingM); }
+[data-ss-theme='fluent'] .fluent-tpk__group,
+[data-ss-theme='fluent'] .fluent-tpk__list { display: contents; }
+[data-ss-theme='fluent'] .fluent-tpk__input {
+  box-sizing: border-box;
+  flex: 1 1 24px;
+  align-self: center;
+  min-width: 24px;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--colorNeutralForeground1);
+  font: inherit;
+}
+[data-ss-theme='fluent'] .fluent-tpk__input::placeholder { color: var(--colorNeutralForeground4); opacity: 1; }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-tpk__input { color: var(--colorNeutralForegroundDisabled); cursor: not-allowed; }
+[data-ss-theme='fluent'] .fluent-ctl--tags .fluent-ctl__expand { align-self: flex-start; margin-block: 5px; margin-inline-start: auto; }
+[data-ss-theme='fluent'] .fluent-tpk-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  margin-block: 3px;
+  padding: 0 5px;
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground2);
+  font: var(--fontWeightRegular) var(--fontSizeBase200) / var(--lineHeightBase200) var(--fontFamilySmall);
+  cursor: default;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-tpk-tag[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); }
+[data-ss-theme='fluent'] .fluent-tpk-tag__text { padding-inline: var(--spacingXXS); white-space: nowrap; }
+[data-ss-theme='fluent'] .fluent-tpk-tag__dismiss { display: flex; width: 14px; height: 14px; margin-inline-start: var(--spacingXXS); color: inherit; }
+[data-ss-theme='fluent'] .fluent-tpk-tag__dismiss[data-hovered] { color: var(--colorCompoundBrandForeground1Hover); }
+[data-ss-theme='fluent'] .fluent-tpk-tag__dismiss[data-pressed] { color: var(--colorCompoundBrandForeground1Pressed); }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-tpk-tag {
+  background: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorTransparentStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}

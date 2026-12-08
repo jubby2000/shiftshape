@@ -1,1 +1,450 @@
-/* Polaris: TextField, SearchField, NumberField, OtpField, TagField */
+/*
+ * Polaris text input: TextField, SearchField, NumberField, OtpField, TagField, and the field
+ * chrome the pickers group reuses (.polaris-tf*).
+ *
+ * Ported from polaris-react/src/components/TextField/TextField.module.css (main): Backdrop
+ * (0.66px --p-color-input-border, #898f94 top edge, radius 8, input surface), hover / focus /
+ * error / readOnly / disabled backdrops, 12px input padding, Prefix / Suffix / PrefixIcon margins,
+ * CharacterCount, ClearButton (shown while focused), Spinner (22px, tertiary segments),
+ * VerticalContent (tags). Tag.module.css for TagField chips.
+ * Control height is --pg-control-height: 32px with 13/20 type on desktop; touch gets 40px with
+ * 16/24 type (the mobile branch of the same file).
+ */
+
+[data-ss-theme='polaris'] {
+  --pl-control-height: var(--p-height-800);
+  --pl-control-font: var(--p-font-weight-regular) var(--p-font-size-325) / var(--p-font-line-height-500) var(--p-font-family-sans);
+}
+@media (pointer: coarse) {
+  [data-ss-theme='polaris'] {
+    --pl-control-height: var(--p-height-1000);
+    --pl-control-font: var(--p-font-weight-regular) var(--p-font-size-400) / var(--p-font-line-height-600) var(--p-font-family-sans);
+  }
+}
+
+[data-ss-theme='polaris'] .polaris-tf {
+  align-items: stretch;
+  width: 100%;
+}
+
+/* ---- control row: .TextField */
+[data-ss-theme='polaris'] .polaris-tf__control {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: var(--pl-control-height);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--p-color-text);
+  font: var(--pl-control-font);
+  letter-spacing: normal;
+  text-align: start;
+  cursor: text;
+}
+[data-ss-theme='polaris'] .polaris-tf__control--multi {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+[data-ss-theme='polaris'] .polaris-tf__control--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+[data-ss-theme='polaris'] .polaris-tf__input {
+  position: relative;
+  z-index: 20;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--pl-control-height);
+  margin: 0;
+  padding: var(--p-space-150) var(--p-space-300);
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  appearance: none;
+  color: var(--p-color-text);
+  caret-color: var(--p-color-text);
+  font: var(--pl-control-font);
+  letter-spacing: normal;
+  text-overflow: ellipsis;
+}
+[data-ss-theme='polaris'] .polaris-tf__input::placeholder {
+  color: var(--p-color-text-secondary);
+  opacity: 1;
+}
+[data-ss-theme='polaris'] .polaris-tf__input:disabled {
+  color: var(--p-color-text-disabled);
+  -webkit-text-fill-color: var(--p-color-text-disabled);
+  background: none;
+  opacity: 1;
+}
+/* multiline: padding 6px 12px, grows with content (field-sizing), never resizes by hand */
+[data-ss-theme='polaris'] textarea.polaris-tf__input {
+  display: block;
+  flex: 1 1 100%;
+  align-items: stretch;
+  resize: none;
+  overflow: auto;
+  field-sizing: content;
+  min-height: calc(var(--pl-rows, 3) * var(--p-font-line-height-500) + 2 * var(--p-space-150));
+  max-height: 328px;
+}
+/* prefix / icon in front: the input drops its left padding */
+[data-ss-theme='polaris'] :is(.polaris-tf__prefix, .polaris-tf__icon) + .polaris-tf__input {
+  padding-inline-start: 0;
+}
+[data-ss-theme='polaris'] .polaris-tf__input:has(+ .polaris-tf__suffix) {
+  padding-inline-end: 0;
+}
+
+/* ---- Backdrop (border + surface), under the contents */
+[data-ss-theme='polaris'] .polaris-tf__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  background-color: var(--p-color-input-bg-surface);
+  border: var(--p-border-width-0165) solid var(--p-color-input-border);
+  border-top-color: light-dark(#898f94, var(--p-color-input-border));
+  border-radius: var(--p-border-radius-200);
+  pointer-events: none;
+}
+[data-ss-theme='polaris'] .polaris-tf:not([data-disabled], [data-invalid], [data-readonly]) .polaris-tf__control:hover > .polaris-tf__backdrop {
+  border-color: var(--p-color-input-border-hover);
+  background-color: var(--p-color-input-bg-surface-hover);
+}
+[data-ss-theme='polaris'] .polaris-tf:not([data-disabled], [data-readonly]) .polaris-tf__control:is(:focus-within, [data-focus-visible], [data-pressed]) > .polaris-tf__backdrop {
+  border-color: var(--p-color-input-border-active);
+  border-width: var(--p-border-width-025);
+  background-color: var(--p-color-input-bg-surface-active);
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+/* error */
+[data-ss-theme='polaris'] .polaris-tf[data-invalid] .polaris-tf__backdrop {
+  background-color: var(--p-color-bg-surface-critical);
+  border-color: var(--p-color-border-critical-secondary);
+}
+[data-ss-theme='polaris'] .polaris-tf[data-invalid] .polaris-tf__control:is(:hover, :focus-within, [data-focus-visible]) > .polaris-tf__backdrop {
+  background-color: var(--p-color-bg-surface-critical);
+  border-color: var(--p-color-border-critical-secondary);
+}
+/* readOnly */
+[data-ss-theme='polaris'] .polaris-tf[data-readonly] .polaris-tf__input {
+  color: var(--p-color-text-secondary);
+}
+[data-ss-theme='polaris'] .polaris-tf[data-readonly] .polaris-tf__backdrop {
+  background-color: var(--p-color-bg-surface-disabled);
+  border-color: transparent;
+}
+/* disabled */
+[data-ss-theme='polaris'] .polaris-tf[data-disabled] .polaris-tf__control {
+  color: var(--p-color-text-disabled);
+  cursor: default;
+}
+[data-ss-theme='polaris'] .polaris-tf[data-disabled] .polaris-tf__backdrop {
+  border: none;
+  background-color: var(--p-color-bg-surface-disabled);
+}
+[data-ss-theme='polaris'] .polaris-tf[data-disabled] :is(.polaris-tf__icon, .polaris-tf__affix, .polaris-tf__count, .polaris-tf__caret, .polaris-tf__suffix-btn) {
+  color: var(--p-color-icon-disabled);
+}
+[data-ss-theme='polaris'] .polaris-tf[data-disabled] .polaris-label {
+  color: var(--p-color-text-disabled);
+}
+
+/* ---- prefix icon, prefix / suffix text, count */
+[data-ss-theme='polaris'] .polaris-tf__icon,
+[data-ss-theme='polaris'] .polaris-tf__affix,
+[data-ss-theme='polaris'] .polaris-tf__count {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  user-select: none;
+}
+[data-ss-theme='polaris'] .polaris-tf__icon {
+  display: inline-flex;
+  margin-inline: var(--p-space-200) var(--p-space-100);
+  color: var(--p-color-icon-secondary);
+}
+[data-ss-theme='polaris'] .polaris-tf__affix {
+  color: var(--p-color-text-secondary);
+}
+[data-ss-theme='polaris'] .polaris-tf__prefix {
+  margin-inline: var(--p-space-300) var(--p-space-150);
+}
+[data-ss-theme='polaris'] .polaris-tf__suffix {
+  margin-inline: var(--p-space-100) var(--p-space-300);
+}
+[data-ss-theme='polaris'] .polaris-tf__count {
+  margin: 0 var(--p-space-300) 0 var(--p-space-100);
+  color: var(--p-color-text-secondary);
+  text-align: right;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-theme='polaris'] .polaris-tf__control--multi .polaris-tf__count {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 0 var(--p-space-300) var(--p-space-200);
+}
+
+/* ---- suffix icon buttons (calendar, combobox caret) */
+[data-ss-theme='polaris'] .polaris-tf__suffix-btn {
+  position: relative;
+  z-index: 20;
+  display: inline-flex;
+  flex: none;
+  margin: 0 var(--p-space-300) 0 var(--p-space-100);
+  padding: 0;
+  border: 0;
+  border-radius: var(--p-border-radius-100);
+  background: none;
+  color: var(--p-color-icon-secondary);
+  cursor: pointer;
+}
+[data-ss-theme='polaris'] .polaris-tf__suffix-btn[data-hovered] {
+  color: var(--p-color-icon-secondary-hover);
+}
+[data-ss-theme='polaris'] .polaris-combo .polaris-tf__suffix-btn {
+  margin-inline-end: var(--p-space-200);
+}
+[data-ss-theme='polaris'] .polaris-tf__caret {
+  flex: none;
+  color: var(--p-color-icon-secondary);
+}
+
+/* ---- SearchField clear button: visible only while focused and not empty */
+[data-ss-theme='polaris'] .polaris-tf__clear {
+  position: relative;
+  z-index: 20;
+  display: inline-flex;
+  flex: none;
+  margin: 0 var(--p-space-300) 0 var(--p-space-100);
+  padding: 0;
+  border: 0;
+  border-radius: var(--p-border-radius-full);
+  background: none;
+  color: var(--p-color-icon-secondary);
+  cursor: pointer;
+  transition: opacity var(--p-motion-duration-100) var(--p-motion-ease-out), visibility var(--p-motion-duration-100) var(--p-motion-ease-out);
+}
+[data-ss-theme='polaris'] .polaris-tf__clear[data-hovered] {
+  color: var(--p-color-icon-secondary-hover);
+}
+[data-ss-theme='polaris'] .polaris-search:is([data-empty], [data-disabled], [data-readonly]) .polaris-tf__clear,
+[data-ss-theme='polaris'] .polaris-search .polaris-tf__control:not(:focus-within) .polaris-tf__clear {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+}
+[data-ss-theme='polaris'] .polaris-tf__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* ---- NumberField spinner: 22px column of two tertiary segments, shown on hover / focus */
+[data-ss-theme='polaris'] .polaris-tf__spinner {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  flex: none;
+  width: 22px;
+  margin: var(--p-space-100);
+  visibility: hidden;
+  color: var(--p-color-icon);
+}
+[data-ss-theme='polaris'] .polaris-tf__control:is(:hover, :focus-within) > .polaris-tf__spinner {
+  visibility: visible;
+}
+[data-ss-theme='polaris'] .polaris-tf[data-disabled] .polaris-tf__spinner,
+[data-ss-theme='polaris'] .polaris-tf[data-readonly] .polaris-tf__spinner {
+  visibility: hidden;
+}
+[data-ss-theme='polaris'] .polaris-tf__segment {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--p-border-radius-100);
+  background: var(--p-color-bg-fill-tertiary);
+  color: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+[data-ss-theme='polaris'] .polaris-tf__segment[data-hovered] {
+  background: var(--p-color-bg-fill-tertiary-hover);
+}
+[data-ss-theme='polaris'] .polaris-tf__segment[data-pressed] {
+  background: var(--p-color-bg-fill-tertiary-active);
+}
+[data-ss-theme='polaris'] .polaris-tf__segment[data-disabled] {
+  color: var(--p-color-icon-disabled);
+  cursor: default;
+}
+[data-ss-theme='polaris'] .polaris-tf__segment:first-child {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+[data-ss-theme='polaris'] .polaris-tf__segment:last-child {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+[data-ss-theme='polaris'] .polaris-tf__spin-icon {
+  flex: none;
+  overflow: visible;
+}
+
+/* ---- TagField: Tag.module.css; chips live in VerticalContent above the input */
+[data-ss-theme='polaris'] .polaris-tf__vertical {
+  position: relative;
+  z-index: 20;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 140px;
+  overflow: auto;
+  padding: var(--p-space-200) var(--p-space-200) 0;
+  color: var(--p-color-text-secondary);
+}
+[data-ss-theme='polaris'] .polaris-tf__taglist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--p-space-100);
+}
+[data-ss-theme='polaris'] .polaris-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding-inline: calc(var(--p-space-100) + var(--p-space-050));
+  background-color: var(--p-color-bg-fill-tertiary);
+  border-radius: var(--p-border-radius-200);
+  color: var(--p-color-text);
+  font: var(--p-font-weight-regular) var(--p-font-size-300) / var(--p-font-line-height-500) var(--p-font-family-sans);
+  outline: none;
+  cursor: default;
+}
+[data-ss-theme='polaris'] .polaris-tag[data-allows-removing] {
+  padding-inline-end: 0;
+}
+[data-ss-theme='polaris'] .polaris-tag__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-ss-theme='polaris'] .polaris-tag[data-focus-visible] {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-tag__remove {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: var(--p-space-025);
+  margin-inline-start: var(--p-space-050);
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--p-color-icon-secondary);
+  cursor: pointer;
+}
+[data-ss-theme='polaris'] .polaris-tag__remove[data-hovered],
+[data-ss-theme='polaris'] .polaris-tag__remove[data-focus-visible] {
+  background: var(--p-color-bg-fill-tertiary-hover);
+  color: var(--p-color-icon-hover);
+}
+[data-ss-theme='polaris'] .polaris-tag__remove[data-pressed] {
+  background: var(--p-color-bg-fill-tertiary-active);
+}
+[data-ss-theme='polaris'] .polaris-tf[data-disabled] .polaris-tag {
+  background: var(--p-color-bg-fill-disabled);
+  color: var(--p-color-text-disabled);
+}
+
+/* ---- OtpField: no Polaris component. Cells use the TextField backdrop at 36 x 40. */
+[data-ss-theme='polaris'] .polaris-otp__cells {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  gap: var(--p-space-200);
+}
+[data-ss-theme='polaris'] .polaris-otp__cell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--p-width-900);
+  height: var(--p-height-1000);
+  background-color: var(--p-color-input-bg-surface);
+  border: var(--p-border-width-0165) solid var(--p-color-input-border);
+  border-top-color: light-dark(#898f94, var(--p-color-input-border));
+  border-radius: var(--p-border-radius-200);
+  color: var(--p-color-text);
+  font: var(--p-font-weight-medium) var(--p-font-size-450) / var(--p-font-line-height-600) var(--p-font-family-sans);
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-theme='polaris'] .polaris-otp__cells:hover .polaris-otp__cell:not([data-active]) {
+  border-color: var(--p-color-input-border-hover);
+  background-color: var(--p-color-input-bg-surface-hover);
+}
+[data-ss-theme='polaris'] .polaris-otp__cell[data-active] {
+  border-color: var(--p-color-input-border-active);
+  border-width: var(--p-border-width-025);
+  background-color: var(--p-color-input-bg-surface-active);
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-otp__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  caret-color: transparent;
+  opacity: 0;
+  outline: none;
+  cursor: text;
+}
+[data-ss-theme='polaris'] .polaris-tf[data-invalid] .polaris-otp__cell {
+  background-color: var(--p-color-bg-surface-critical);
+  border-color: var(--p-color-border-critical-secondary);
+}
+[data-ss-theme='polaris'] .polaris-tf[data-disabled] .polaris-otp__cell {
+  border: none;
+  background-color: var(--p-color-bg-surface-disabled);
+  color: var(--p-color-text-disabled);
+}
+[data-ss-theme='polaris'] .polaris-tf[data-disabled] .polaris-otp__input {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='polaris'] .polaris-tf__clear {
+    transition: none;
+  }
+}

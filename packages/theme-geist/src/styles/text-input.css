@@ -1,1 +1,256 @@
-/* Geist: TextField, SearchField, NumberField, OtpField, TagField */
+/*
+ * Geist text-input: TextField, SearchField, NumberField, OtpField, TagField.
+ * Also defines the shared field chrome (.geist-box, .geist-cell, .geist-input) that pickers.css reuses.
+ *
+ * Sources: vercel.com/geist/input (fetched 2026-12-08): sizes small / default / large = 32 / 40 / 48
+ * (the field uses 32 and 40; Shapeshift has no size prop, compact regions get 32), prefix / suffix
+ * containers, search with clear, error ring + message, "Label" layout, copy rules (sentence-case helper,
+ * example placeholders). Ring, hover, focus and disabled use the --ds-* tokens from tokens.css:
+ *   rest     1px ring gray-alpha-400          hover  ring gray-alpha-500
+ *   focus    ring gray-alpha-600 + 4px halo gray-alpha-400 (Geist inputs focus gray, not blue)
+ *   error    ring red-700, focus halo red-700 at 20%
+ *   disabled bg gray-100, text gray-700
+ * shortcut: Geist's pixel values for number / OTP / tag fields are not published (no pages); they reuse the Input chrome.
+ */
+
+[data-ss-theme='geist'] .geist-tf {
+  --h: var(--geist-size-md);
+  --box-radius: var(--geist-control-radius);
+  --ring: var(--ds-gray-alpha-400);
+  --ring-hover: var(--ds-gray-alpha-500);
+  --ring-focus: var(--ds-gray-alpha-600);
+  --halo: var(--ds-gray-alpha-400);
+  width: 100%;
+  max-width: 100%;
+}
+[data-ss-theme='geist'] .geist-tf[data-size='sm'] { --h: var(--geist-size-sm); }
+[data-ss-theme='geist'] .geist-tf[data-invalid] {
+  --ring: var(--ds-red-700);
+  --ring-hover: var(--ds-red-700);
+  --ring-focus: var(--ds-red-700);
+  --halo: color-mix(in srgb, var(--ds-red-700) 20%, transparent);
+}
+
+/* ---- the box */
+[data-ss-theme='geist'] .geist-box {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  height: var(--h);
+  border-radius: var(--box-radius);
+  background: var(--ds-background-100);
+  color: var(--ds-gray-1000);
+  box-shadow: 0 0 0 1px var(--ring);
+  transition: box-shadow var(--geist-dur) var(--geist-ease), background-color var(--geist-dur) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-box[data-hovered] { box-shadow: 0 0 0 1px var(--ring-hover); }
+[data-ss-theme='geist'] .geist-box[data-focus-within],
+[data-ss-theme='geist'] .geist-box[data-focus-visible],
+[data-ss-theme='geist'] .geist-box[data-pressed],
+[data-ss-theme='geist'] .geist-box[aria-expanded='true'] {
+  box-shadow: 0 0 0 1px var(--ring-focus), 0 0 0 4px var(--halo);
+}
+[data-ss-theme='geist'] .geist-box[data-disabled],
+[data-ss-theme='geist'] .geist-tf[data-disabled] .geist-box {
+  background: var(--ds-gray-100);
+  box-shadow: 0 0 0 1px var(--ds-gray-400);
+  color: var(--ds-gray-700);
+  cursor: not-allowed;
+}
+[data-ss-theme='geist'] .geist-box--multi { height: auto; align-items: stretch; }
+
+/* ---- native input / textarea */
+[data-ss-theme='geist'] .geist-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+}
+[data-ss-theme='geist'] .geist-input::placeholder { color: var(--ds-gray-700); opacity: 1; }
+[data-ss-theme='geist'] .geist-input:disabled { cursor: not-allowed; }
+[data-ss-theme='geist'] .geist-input--multi {
+  height: auto;
+  min-height: 80px;
+  padding: 10px 12px;
+  resize: vertical;
+  field-sizing: content; /* growing textarea where supported; rows= sets the floor elsewhere */
+}
+[data-ss-theme='geist'] .geist-input--num { font-variant-numeric: tabular-nums; padding: 0 8px; }
+[data-ss-theme='geist'] .geist-input[type='search']::-webkit-search-cancel-button { display: none; }
+
+/* ---- prefix / suffix cells. Text adornments sit in a bg-200 container with a divider (Geist
+   "prefix and suffix"); icons are bare gray-900. */
+[data-ss-theme='geist'] .geist-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  align-self: stretch;
+  box-sizing: border-box;
+  color: var(--ds-gray-900);
+  font-size: 14px;
+}
+[data-ss-theme='geist'] .geist-cell--icon { padding-left: 12px; }
+[data-ss-theme='geist'] .geist-cell--icon + .geist-input { padding-left: 8px; }
+[data-ss-theme='geist'] .geist-cell--text {
+  padding: 0 12px;
+  background: var(--ds-background-200);
+  box-shadow: inset 0 0 0 0 transparent;
+}
+[data-ss-theme='geist'] .geist-cell--start {
+  border-radius: var(--box-radius) 0 0 var(--box-radius);
+  border-right: 1px solid var(--ds-gray-alpha-400);
+}
+[data-ss-theme='geist'] .geist-cell--end {
+  border-radius: 0 var(--box-radius) var(--box-radius) 0;
+  border-left: 1px solid var(--ds-gray-alpha-400);
+}
+/* number steppers */
+[data-ss-theme='geist'] .geist-cell--btn {
+  width: var(--h);
+  padding: 0;
+  border-top: 0;
+  border-bottom: 0;
+  background: var(--ds-background-200);
+  cursor: pointer;
+  outline: 0;
+  transition: background-color var(--geist-dur) var(--geist-ease), color var(--geist-dur) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-cell--btn[data-hovered] { background: var(--ds-gray-100); color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-cell--btn[data-pressed] { background: var(--ds-gray-200); }
+[data-ss-theme='geist'] .geist-cell--btn[data-disabled] { color: var(--ds-gray-700); cursor: not-allowed; background: var(--ds-background-200); }
+[data-ss-theme='geist'] .geist-cell--btn[data-focus-visible] { box-shadow: inset 0 0 0 2px var(--ds-focus-color); }
+[data-ss-theme='geist'] .geist-box[data-disabled] .geist-cell--text,
+[data-ss-theme='geist'] .geist-tf[data-disabled] .geist-cell--text { background: transparent; }
+
+/* ---- search clear button: hidden while empty */
+[data-ss-theme='geist'] .geist-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ds-gray-alpha-200);
+  color: var(--ds-gray-900);
+  cursor: pointer;
+  outline: 0;
+  transition: background-color var(--geist-dur) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-clear[data-hovered] { background: var(--ds-gray-alpha-300); color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-clear[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
+[data-ss-theme='geist'] .geist-search[data-empty] .geist-clear,
+[data-ss-theme='geist'] .geist-search[data-disabled] .geist-clear { display: none; }
+
+/* ---- character count */
+[data-ss-theme='geist'] .geist-count {
+  align-self: flex-end;
+  margin-top: 8px;
+  font-family: var(--geist-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ds-gray-900);
+}
+[data-ss-theme='geist'] .geist-count[data-full] { color: var(--ds-red-900); }
+
+/* ---- OTP: N cells, one invisible input on top */
+[data-ss-theme='geist'] .geist-otp__cells {
+  position: relative;
+  display: inline-flex;
+  gap: 8px;
+  align-self: flex-start;
+}
+[data-ss-theme='geist'] .geist-otp__cell {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--h);
+  height: calc(var(--h) + 8px);
+  border-radius: var(--box-radius);
+  background: var(--ds-background-100);
+  box-shadow: 0 0 0 1px var(--ring);
+  color: var(--ds-gray-1000);
+  font-family: var(--geist-font-mono);
+  font-size: 18px;
+  line-height: 24px;
+  transition: box-shadow var(--geist-dur) var(--geist-ease);
+}
+[data-ss-theme='geist'] .geist-otp__cell[data-active] { box-shadow: 0 0 0 1px var(--ring-focus), 0 0 0 4px var(--halo); }
+[data-ss-theme='geist'] .geist-otp[data-disabled] .geist-otp__cell { background: var(--ds-gray-100); box-shadow: 0 0 0 1px var(--ds-gray-400); color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-otp__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px; /* keeps iOS from zooming */
+}
+
+/* ---- tag field */
+[data-ss-theme='geist'] .geist-box--tags {
+  height: auto;
+  min-height: var(--h);
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 4px 4px 4px;
+}
+[data-ss-theme='geist'] .geist-taggroup { display: contents; }
+[data-ss-theme='geist'] .geist-taglist { display: contents; }
+[data-ss-theme='geist'] .geist-input--tags { flex: 1 1 80px; min-width: 80px; height: 24px; padding: 0 8px; }
+[data-ss-theme='geist'] .geist-box--tags:has(.geist-chip) .geist-input--tags { padding-left: 4px; }
+[data-ss-theme='geist'] .geist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 4px 0 8px;
+  border-radius: 4px;
+  background: var(--ds-gray-alpha-200);
+  color: var(--ds-gray-1000);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  outline: 0;
+  cursor: default;
+}
+[data-ss-theme='geist'] .geist-chip[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
+[data-ss-theme='geist'] .geist-chip__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ds-gray-900);
+  cursor: pointer;
+  outline: 0;
+}
+[data-ss-theme='geist'] .geist-chip__x[data-hovered] { background: var(--ds-gray-alpha-300); color: var(--ds-gray-1000); }
+[data-ss-theme='geist'] .geist-tf[data-disabled] .geist-chip { color: var(--ds-gray-700); }

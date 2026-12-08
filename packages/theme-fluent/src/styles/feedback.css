@@ -1,1 +1,197 @@
-/* Fluent 2: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState */
+/*
+ * Fluent 2 feedback: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState.
+ * Sources: microsoft/fluentui packages/react-components
+ *   react-toast         useToastStyles / useToastTitleStyles / useToastBodyStyles / useToasterStyles (Background1,
+ *                       4px corner, shadow8, 12px padding, 292..520 wide, 16px between toasts and from the edge,
+ *                       title and body 14/20, title semibold, intent icon 16px)
+ *   react-message-bar   useMessageBarStyles (min-height 36, 12px side padding, 4px corner, 1px border; info
+ *                       Background3, success / warning (dark orange) / error use the palette Background1 + Border1)
+ *   react-progress      useProgressBarStyles (track Background6, bar CompoundBrandBackground, 2px medium / 4px large,
+ *                       4px corner, width transition 300ms curveEasyEase, indeterminate 33% gradient bar, 3s)
+ *   react-spinner       lib/spinner.tsx (determinate ring below uses the same sizes, strokes and colors)
+ *   react-skeleton      useSkeletonItemStyles (Stencil1 / Stencil2 wave gradient, 3s linear, 4px corner, 16px lines)
+ * Fluent has no Meter or EmptyState. Meter is a large ProgressBar with the validation bar colors; EmptyState follows
+ * the Fluent 2 empty-state pattern: centered icon, subtitle1 title, body text, one action.
+ */
+
+/* ================================================================== Toast */
+[data-ss-theme='fluent'] .fluent-toaster {
+  position: fixed;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingL);
+  padding: var(--spacingL);
+  max-width: 100vw;
+  box-sizing: border-box;
+  pointer-events: none;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-toaster--bottom { inset-block-end: 0; inset-inline: 0; align-items: center; flex-direction: column-reverse; }
+[data-ss-theme='fluent'] .fluent-toaster--bottom-end { inset-block-end: 0; inset-inline-end: 0; flex-direction: column-reverse; }
+[data-ss-theme='fluent'] .fluent-toaster--top { inset-block-start: 0; inset-inline: 0; align-items: center; }
+[data-ss-theme='fluent'] .fluent-toaster--top-end { inset-block-start: 0; inset-inline-end: 0; }
+[data-ss-theme='fluent'] .fluent-toast {
+  --_icon: var(--colorNeutralForeground1);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  column-gap: var(--spacingS);
+  min-width: 292px;
+  max-width: 520px;
+  padding: var(--spacingM);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  box-shadow: var(--shadow8);
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  pointer-events: auto;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-toast[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 2px; }
+[data-ss-theme='fluent'] .fluent-toast[data-tone='accent'] { --_icon: var(--colorBrandForeground1); }
+[data-ss-theme='fluent'] .fluent-toast[data-tone='positive'] { --_icon: var(--colorPaletteGreenForeground1); }
+[data-ss-theme='fluent'] .fluent-toast[data-tone='warning'] { --_icon: var(--colorPaletteDarkOrangeForeground1); }
+[data-ss-theme='fluent'] .fluent-toast[data-tone='critical'] { --_icon: var(--colorPaletteRedForeground1); }
+[data-ss-theme='fluent'] .fluent-toast__icon { grid-column: 1; width: 20px; height: 20px; color: var(--_icon); }
+[data-ss-theme='fluent'] .fluent-toast__content { grid-column: 2; display: flex; flex-direction: column; min-width: 0; }
+[data-ss-theme='fluent'] .fluent-toast:not(:has(.fluent-toast__icon)) .fluent-toast__content { grid-column: 1 / 3; }
+[data-ss-theme='fluent'] .fluent-toast__title { font-weight: var(--fontWeightSemibold); }
+[data-ss-theme='fluent'] .fluent-toast__body { padding-block-start: 6px; }
+[data-ss-theme='fluent'] .fluent-toast__action {
+  align-self: flex-start;
+  margin: var(--spacingL) 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--colorBrandForeground1);
+  font: inherit;
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-toast__action[data-hovered] { color: var(--colorBrandForeground2Hover); text-decoration: underline; }
+[data-ss-theme='fluent'] .fluent-toast__action[data-pressed] { color: var(--colorBrandForeground2Pressed); }
+[data-ss-theme='fluent'] .fluent-toast__action[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 1px; border-radius: var(--borderRadiusSmall); }
+[data-ss-theme='fluent'] .fluent-toast > .fluent-button { grid-column: 3; margin: -2px -4px -2px 0; }
+
+/* ============================================================== MessageBar */
+[data-ss-theme='fluent'] .fluent-messagebar {
+  --_bg: var(--colorNeutralBackground3);
+  --_bd: var(--colorNeutralStroke1);
+  --_icon: var(--colorNeutralForeground3);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--spacingS);
+  min-height: 36px;
+  padding: 0 var(--spacingM);
+  border: var(--strokeWidthThin) solid var(--_bd);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--_bg);
+  color: var(--colorNeutralForeground1);
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+}
+[data-ss-theme='fluent'] .fluent-messagebar[data-tone='accent'] { --_icon: var(--colorBrandForeground1); }
+[data-ss-theme='fluent'] .fluent-messagebar[data-tone='positive'] { --_bg: var(--colorPaletteGreenBackground1); --_bd: var(--colorPaletteGreenBorder1); --_icon: var(--colorPaletteGreenForeground1); }
+[data-ss-theme='fluent'] .fluent-messagebar[data-tone='warning'] { --_bg: var(--colorPaletteDarkOrangeBackground1); --_bd: var(--colorPaletteDarkOrangeBorder1); --_icon: var(--colorPaletteDarkOrangeForeground1); }
+[data-ss-theme='fluent'] .fluent-messagebar[data-tone='critical'] { --_bg: var(--colorPaletteRedBackground1); --_bd: var(--colorPaletteRedBorder1); --_icon: var(--colorPaletteRedForeground1); }
+[data-ss-theme='fluent'] .fluent-messagebar__icon { width: 20px; height: 20px; color: var(--_icon); align-self: start; margin-block-start: 7px; }
+[data-ss-theme='fluent'] .fluent-messagebar__body { padding-block: 8px; min-width: 0; }
+[data-ss-theme='fluent'] .fluent-messagebar__title { font-weight: var(--fontWeightSemibold); margin-inline-end: var(--spacingXS); }
+[data-ss-theme='fluent'] .fluent-messagebar__text { color: var(--colorNeutralForeground1); }
+[data-ss-theme='fluent'] .fluent-messagebar__actions { display: flex; align-items: center; gap: var(--spacingS); margin-inline-start: var(--spacingS); }
+
+/* =============================================================== ProgressBar */
+[data-ss-theme='fluent'] .fluent-progress {
+  --_h: 2px;
+  --_fill: var(--colorCompoundBrandBackground);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingS);
+  width: 100%;
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+  color: var(--colorNeutralForeground1);
+}
+[data-ss-theme='fluent'] .fluent-meter { --_h: 4px; }
+[data-ss-theme='fluent'] .fluent-meter[data-validation='warning'] { --_fill: var(--colorPaletteDarkOrangeBackground3); }
+[data-ss-theme='fluent'] .fluent-meter[data-validation='error'] { --_fill: var(--colorPaletteRedBackground3); }
+[data-ss-theme='fluent'] .fluent-progress__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacingM); }
+[data-ss-theme='fluent'] .fluent-progress__label { font-weight: var(--fontWeightRegular); color: var(--colorNeutralForeground1); }
+[data-ss-theme='fluent'] .fluent-progress__value { color: var(--colorNeutralForeground2); font-variant-numeric: tabular-nums; }
+[data-ss-theme='fluent'] .fluent-progress__track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: var(--_h);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground6);
+}
+[data-ss-theme='fluent'] .fluent-progress__bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--_fill);
+  transition: width var(--durationSlow) var(--curveEasyEase);
+}
+[data-ss-theme='fluent'] .fluent-progress[aria-valuenow='0'] .fluent-progress__bar { background: transparent; }
+[data-ss-theme='fluent'] .fluent-progress:not([aria-valuenow]) .fluent-progress__bar {
+  position: absolute;
+  width: 33%;
+  max-width: 33%;
+  background-color: var(--colorNeutralBackground6);
+  background-image: linear-gradient(to right, var(--colorNeutralBackground6) 0%, var(--_fill) 50%, var(--colorNeutralBackground6) 100%);
+  animation: fl-progress-indeterminate 3s var(--curveEasyEase) infinite;
+  transition: none;
+}
+@keyframes fl-progress-indeterminate { from { left: -33%; } to { left: 100%; } }
+
+/* ============================================================ ProgressCircle */
+[data-ss-theme='fluent'] .fluent-progress-circle { display: inline-flex; flex: none; }
+[data-ss-theme='fluent'] .fluent-progress-circle svg { display: block; }
+[data-ss-theme='fluent'] .fluent-progress-circle__track { stroke: var(--colorBrandStroke2Contrast); }
+[data-ss-theme='fluent'] .fluent-progress-circle__arc { stroke: var(--colorBrandStroke1); transition: stroke-dashoffset var(--durationSlow) var(--curveEasyEase); }
+
+/* ================================================================ Skeleton */
+[data-ss-theme='fluent'] .fluent-skeleton {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 16px;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralStencil1);
+  background-image: linear-gradient(to right, var(--colorNeutralStencil1) 0%, var(--colorNeutralStencil2) 50%, var(--colorNeutralStencil1) 100%);
+  background-size: 300% 100%;
+  background-attachment: fixed;
+  animation: fl-skeleton-wave 3s linear infinite;
+}
+[data-ss-theme='fluent'] .fluent-skeleton[data-shape='rect'] { height: 80px; }
+[data-ss-theme='fluent'] .fluent-skeleton[data-shape='circle'] { border-radius: var(--borderRadiusCircular); flex: none; }
+[data-ss-theme='fluent'] .fluent-skeleton-text { display: flex; flex-direction: column; gap: var(--spacingS); }
+@keyframes fl-skeleton-wave { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
+
+/* =============================================================== EmptyState */
+[data-ss-theme='fluent'] .fluent-empty {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 360px;
+  margin-inline: auto;
+  padding: var(--spacingXXXL) var(--spacingL);
+  text-align: center;
+}
+[data-ss-theme='fluent'] .fluent-empty__icon { width: 48px; height: 48px; margin-block-end: var(--spacingL); color: var(--colorNeutralForeground3); }
+[data-ss-theme='fluent'] .fluent-empty__title { margin: 0; font: var(--fontWeightSemibold) var(--fontSizeBase500) / var(--lineHeightBase500) var(--fontFamilyBase); color: var(--colorNeutralForeground1); }
+[data-ss-theme='fluent'] .fluent-empty__description { margin: var(--spacingS) 0 0; font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); color: var(--colorNeutralForeground2); }
+[data-ss-theme='fluent'] .fluent-empty__action { margin-block-start: var(--spacingXL); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='fluent'] .fluent-skeleton { animation: none; background-image: none; }
+  [data-ss-theme='fluent'] .fluent-progress:not([aria-valuenow]) .fluent-progress__bar { animation: none; position: static; width: 100%; max-width: none; opacity: 0.5; }
+  [data-ss-theme='fluent'] .fluent-progress__bar,
+  [data-ss-theme='fluent'] .fluent-progress-circle__arc { transition: none; }
+}

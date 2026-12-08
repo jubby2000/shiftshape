@@ -1,1 +1,488 @@
-/* Polaris: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker */
+/*
+ * Polaris pickers: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker.
+ * Field chrome (.polaris-tf*) is in text-input.css.
+ *
+ * Ported from polaris-react/src/components (main): Select.module.css (content padding 6 8 6 12,
+ * pressed inset-200 shadow), Popover.module.css (shadow-300 + bevel, radius 12, 100ms fade with a
+ * 5px slide), Listbox/TextOption.module.css (margin 4 8 0, padding 6 12, radius 8, secondary
+ * hover / selected fills, semibold when selected), DatePicker.module.css (230px months, 16px
+ * gap, 8px day padding, brand fills, range radii), ColorPicker.module.css (160px area, 24px hue
+ * bar, 18px dragger with a 4px surface ring).
+ */
+
+/* ---- Popover shell: Popover.module.css */
+[data-ss-theme='polaris'] .polaris-pk-pop {
+  box-sizing: border-box;
+  min-width: var(--trigger-width, 0px);
+  max-width: calc(100vw - var(--p-space-800));
+  background: var(--p-color-bg-surface);
+  border-radius: var(--p-border-radius-300);
+  box-shadow: var(--p-shadow-300);
+  color: var(--p-color-text);
+  font: var(--p-text-body-md);
+  outline: none;
+  z-index: var(--p-z-index-2);
+  transition: opacity var(--p-motion-duration-100) var(--p-motion-ease), transform var(--p-motion-duration-100) var(--p-motion-ease);
+}
+[data-ss-theme='polaris'] .polaris-pk-pop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 32;
+  border-radius: inherit;
+  box-shadow: var(--p-shadow-bevel-100);
+  pointer-events: none;
+}
+[data-ss-theme='polaris'] .polaris-pk-pop[data-entering] {
+  animation: polaris-pk-in var(--p-motion-duration-100) var(--p-motion-ease);
+}
+[data-ss-theme='polaris'] .polaris-pk-pop[data-exiting] {
+  opacity: 0;
+}
+@keyframes polaris-pk-in {
+  from { opacity: 0; transform: translateY(-5px); }
+}
+[data-ss-theme='polaris'] .polaris-pk-pop[data-placement='top'][data-entering] {
+  animation-name: polaris-pk-in-up;
+}
+@keyframes polaris-pk-in-up {
+  from { opacity: 0; transform: translateY(5px); }
+}
+
+/* ---- Listbox + TextOption */
+[data-ss-theme='polaris'] .polaris-pk-list {
+  box-sizing: border-box;
+  max-height: inherit;
+  padding: var(--p-space-200) 0;
+  overflow: auto;
+  border-radius: var(--p-border-radius-300);
+  outline: none;
+}
+[data-ss-theme='polaris'] .polaris-pk-section {
+  margin: 0;
+  padding: 0;
+}
+[data-ss-theme='polaris'] .polaris-pk-head {
+  padding: var(--p-space-200) var(--p-space-400) var(--p-space-100);
+  color: var(--p-color-text-secondary);
+  font: var(--p-text-heading-xs);
+}
+[data-ss-theme='polaris'] .polaris-pk-sep {
+  height: 0;
+  margin: var(--p-space-200) 0 var(--p-space-100);
+  border: 0;
+  border-top: var(--p-border-width-025) solid var(--p-color-border-secondary);
+}
+[data-ss-theme='polaris'] .polaris-pk-item {
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-200);
+  margin: var(--p-space-100) var(--p-space-200) 0;
+  padding: var(--p-space-150) var(--p-space-300);
+  border-radius: var(--p-border-radius-200);
+  color: var(--p-color-text);
+  font: var(--p-text-body-md);
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='polaris'] .polaris-pk-item:first-child {
+  margin-top: 0;
+}
+[data-ss-theme='polaris'] .polaris-pk-item[data-hovered] {
+  background-color: var(--p-color-bg-surface-secondary-hover);
+}
+[data-ss-theme='polaris'] .polaris-pk-item[data-pressed] {
+  background-color: var(--p-color-bg-surface-secondary-active);
+}
+[data-ss-theme='polaris'] .polaris-pk-item[data-focus-visible] {
+  background-color: var(--p-color-bg-surface-secondary-selected);
+  outline: none;
+}
+[data-ss-theme='polaris'] .polaris-pk-item[data-selected] {
+  background-color: var(--p-color-bg-surface-secondary-selected);
+  font-weight: var(--p-font-weight-semibold);
+}
+[data-ss-theme='polaris'] .polaris-pk-item[data-disabled] {
+  background-color: transparent;
+  color: var(--p-color-text-disabled);
+  cursor: default;
+}
+[data-ss-theme='polaris'] .polaris-pk-item__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--p-color-icon-secondary);
+}
+[data-ss-theme='polaris'] .polaris-pk-item__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+[data-ss-theme='polaris'] .polaris-pk-item__desc {
+  color: var(--p-color-text-secondary);
+  font: var(--p-text-body-sm);
+  font-weight: var(--p-font-weight-regular);
+}
+[data-ss-theme='polaris'] .polaris-pk-item[data-disabled] .polaris-pk-item__desc {
+  color: var(--p-color-text-disabled);
+}
+[data-ss-theme='polaris'] .polaris-pk-empty {
+  padding: var(--p-space-200) var(--p-space-400);
+  color: var(--p-color-text-secondary);
+}
+
+/* ---- Select: Select.module.css */
+[data-ss-theme='polaris'] .polaris-select__btn {
+  padding: var(--p-space-150) var(--p-space-200) var(--p-space-150) var(--p-space-300);
+  cursor: pointer;
+  font: var(--pl-control-font);
+}
+[data-ss-theme='polaris'] .polaris-select__value {
+  position: relative;
+  z-index: 20;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-ss-theme='polaris'] .polaris-select__value[data-placeholder] {
+  color: var(--p-color-text-secondary);
+}
+[data-ss-theme='polaris'] .polaris-select__icon {
+  position: relative;
+  z-index: 20;
+  display: inline-flex;
+  flex: none;
+}
+[data-ss-theme='polaris'] .polaris-select:not([data-disabled], [data-invalid]) .polaris-select__btn[data-pressed] > .polaris-tf__backdrop {
+  border-color: transparent;
+  box-shadow: var(--p-shadow-inset-200);
+  background-color: var(--p-color-input-bg-surface-active);
+}
+[data-ss-theme='polaris'] .polaris-select[data-disabled] .polaris-select__btn {
+  cursor: default;
+}
+[data-ss-theme='polaris'] .polaris-select[data-disabled] .polaris-select__value {
+  color: var(--p-color-text-disabled);
+}
+
+/* ---- date / time segments inside the field */
+[data-ss-theme='polaris'] .polaris-dateinput {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--pl-control-height);
+  padding: var(--p-space-150) 0 var(--p-space-150) var(--p-space-300);
+  white-space: nowrap;
+  font: var(--pl-control-font);
+}
+[data-ss-theme='polaris'] .polaris-tf__icon + .polaris-dateinput {
+  padding-inline-start: 0;
+}
+[data-ss-theme='polaris'] .polaris-dateseg {
+  box-sizing: content-box;
+  padding: 0 var(--p-space-050);
+  border-radius: var(--p-border-radius-100);
+  color: var(--p-color-text);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  caret-color: transparent;
+}
+[data-ss-theme='polaris'] .polaris-dateseg[data-type='literal'] {
+  padding: 0;
+  color: var(--p-color-text-secondary);
+}
+[data-ss-theme='polaris'] .polaris-dateseg[data-placeholder] {
+  color: var(--p-color-text-secondary);
+}
+[data-ss-theme='polaris'] .polaris-dateseg[data-focused] {
+  background: var(--p-color-bg-fill-brand);
+  color: var(--p-color-text-brand-on-bg-fill);
+}
+[data-ss-theme='polaris'] .polaris-dateseg[data-disabled] {
+  color: var(--p-color-text-disabled);
+}
+[data-ss-theme='polaris'] .polaris-daterange .polaris-dateinput {
+  flex: 0 0 auto;
+}
+[data-ss-theme='polaris'] .polaris-daterange .polaris-dateinput + .polaris-daterange__sep + .polaris-dateinput {
+  flex: 1 1 auto;
+  padding-inline-start: 0;
+}
+[data-ss-theme='polaris'] .polaris-daterange__sep {
+  position: relative;
+  z-index: 20;
+  padding: 0 var(--p-space-100);
+  color: var(--p-color-text-secondary);
+}
+[data-ss-theme='polaris'] .polaris-tf[data-invalid] .polaris-dateseg[data-focused] {
+  background: var(--p-color-bg-fill-critical);
+  color: var(--p-color-text-critical-on-bg-fill);
+}
+
+/* ---- calendar popover and the DatePicker month grid */
+[data-ss-theme='polaris'] .polaris-pk-pop--cal {
+  max-width: none;
+}
+[data-ss-theme='polaris'] .polaris-cal-dialog {
+  box-sizing: border-box;
+  padding: var(--p-space-400);
+  outline: none;
+}
+[data-ss-theme='polaris'] .polaris-cal {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: var(--p-color-text);
+  font: var(--p-text-body-md);
+}
+[data-ss-theme='polaris'] .polaris-cal__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* prev / next sit over the first title row, as in DatePicker's Header */
+[data-ss-theme='polaris'] .polaris-cal__nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+[data-ss-theme='polaris'] .polaris-cal__nav > * {
+  pointer-events: auto;
+}
+[data-ss-theme='polaris'] .polaris-cal__months {
+  display: flex;
+  gap: var(--p-space-400);
+}
+[data-ss-theme='polaris'] .polaris-cal__month {
+  flex: 1 1 230px;
+  min-width: 230px;
+}
+[data-ss-theme='polaris'] .polaris-cal__title {
+  padding-bottom: var(--p-space-100);
+  text-align: center;
+  font: var(--p-text-heading-sm);
+  line-height: var(--p-height-700);
+  padding-bottom: 0;
+  height: var(--p-height-700);
+  margin-bottom: var(--p-space-100);
+}
+[data-ss-theme='polaris'] .polaris-cal__grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+[data-ss-theme='polaris'] .polaris-cal__dow {
+  padding: var(--p-space-200);
+  background: transparent;
+  color: var(--p-color-text-secondary);
+  font: var(--p-font-weight-medium) var(--p-font-size-300) / var(--p-font-line-height-400) var(--p-font-family-sans);
+  text-align: center;
+}
+[data-ss-theme='polaris'] .polaris-cal__grid td {
+  width: calc(100% / 7);
+  margin: 0;
+  padding: 0 0 var(--p-space-050);
+}
+[data-ss-theme='polaris'] .polaris-cal__day {
+  box-sizing: border-box;
+  display: block;
+  height: 100%;
+  margin: 0;
+  padding: var(--p-space-200);
+  background: transparent;
+  border-radius: var(--p-border-radius-200);
+  color: var(--p-color-text);
+  font: var(--p-text-body-md);
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  forced-color-adjust: none;
+}
+[data-ss-theme='polaris'] .polaris-cal__day[data-outside-month] {
+  visibility: hidden;
+}
+[data-ss-theme='polaris'] .polaris-cal__day[data-hovered] {
+  background: var(--p-color-bg-fill-brand-hover);
+  color: var(--p-color-text-brand-on-bg-fill);
+}
+[data-ss-theme='polaris'] .polaris-cal__day[data-focus-visible] {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-cal__day[data-selected] {
+  background: var(--p-color-bg-fill-brand-selected);
+  color: var(--p-color-text-brand-on-bg-fill);
+}
+[data-ss-theme='polaris'] .polaris-cal__day[data-selected][data-hovered] {
+  background: var(--p-color-bg-fill-brand-hover);
+}
+[data-ss-theme='polaris'] .polaris-cal__day[data-disabled],
+[data-ss-theme='polaris'] .polaris-cal__day[data-unavailable] {
+  background: transparent;
+  color: var(--p-color-text-disabled);
+  cursor: default;
+}
+[data-ss-theme='polaris'] .polaris-cal__day[data-unavailable] {
+  text-decoration: line-through;
+}
+/* range: the span is a lighter brand surface, the two ends are brand fills */
+[data-ss-theme='polaris'] .polaris-cal--range .polaris-cal__day[data-selected] {
+  background: var(--p-color-bg-surface-brand-selected);
+  color: var(--p-color-text);
+  border-radius: 0;
+}
+[data-ss-theme='polaris'] .polaris-cal--range .polaris-cal__day[data-selected][data-hovered] {
+  background: var(--p-color-bg-fill-brand-hover);
+  color: var(--p-color-text-brand-on-bg-fill);
+}
+[data-ss-theme='polaris'] .polaris-cal--range .polaris-cal__day[data-selection-start],
+[data-ss-theme='polaris'] .polaris-cal--range .polaris-cal__day[data-selection-end] {
+  background: var(--p-color-bg-fill-brand-selected);
+  color: var(--p-color-text-brand-on-bg-fill);
+}
+[data-ss-theme='polaris'] .polaris-cal--range .polaris-cal__day[data-selection-start] {
+  border-radius: var(--p-border-radius-200) 0 0 var(--p-border-radius-200);
+}
+[data-ss-theme='polaris'] .polaris-cal--range .polaris-cal__day[data-selection-end] {
+  border-radius: 0 var(--p-border-radius-200) var(--p-border-radius-200) 0;
+}
+[data-ss-theme='polaris'] .polaris-cal--range .polaris-cal__day[data-selection-start][data-selection-end] {
+  border-radius: var(--p-border-radius-200);
+}
+[data-ss-theme='polaris'] .polaris-cal--range td:first-child .polaris-cal__day[data-selected]:not([data-selection-start]) {
+  border-radius: var(--p-border-radius-100) 0 0 var(--p-border-radius-100);
+}
+[data-ss-theme='polaris'] .polaris-cal--range td:last-child .polaris-cal__day[data-selected]:not([data-selection-end]) {
+  border-radius: 0 var(--p-border-radius-100) var(--p-border-radius-100) 0;
+}
+/* today: no fill in Polaris' CSS, so the cue is weight */
+[data-ss-theme='polaris'] .polaris-cal__day[data-today] {
+  font-weight: var(--p-font-weight-semibold);
+}
+
+/* ---- ColorPicker: ColorPicker.module.css */
+[data-ss-theme='polaris'] .polaris-color {
+  --pc-color-picker-size: 160px;
+  --pc-color-picker-dragger-size: 18px;
+  --pc-color-picker-inner-shadow: inset 0 0 2px 0 rgb(0 0 0 / 0.5);
+  --pc-color-picker-dragger-shadow: inset 0 1px 2px 0 rgb(33 43 54 / 0.32), 0 1px 2px 0 rgb(33 43 54 / 0.32);
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--p-space-200);
+  width: calc(var(--pc-color-picker-size) + var(--p-space-200) + var(--p-space-600));
+  user-select: none;
+  font: var(--p-text-body-md);
+  color: var(--p-color-text);
+}
+[data-ss-theme='polaris'] .polaris-color__pick {
+  display: flex;
+}
+[data-ss-theme='polaris'] .polaris-color__area {
+  position: relative;
+  flex: none;
+  width: var(--pc-color-picker-size);
+  height: var(--pc-color-picker-size);
+  border-radius: var(--p-border-radius-100);
+  cursor: pointer;
+  overflow: visible;
+}
+[data-ss-theme='polaris'] .polaris-color__area::after,
+[data-ss-theme='polaris'] .polaris-color__track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--pc-color-picker-inner-shadow);
+  pointer-events: none;
+}
+[data-ss-theme='polaris'] .polaris-color__hue {
+  flex: none;
+  width: var(--p-space-600);
+  height: var(--pc-color-picker-size);
+  margin-inline-start: var(--p-space-200);
+}
+[data-ss-theme='polaris'] .polaris-color__track {
+  position: relative;
+  width: var(--p-space-600);
+  height: var(--pc-color-picker-size);
+  border-radius: calc(var(--pc-color-picker-size) * 0.5);
+  cursor: pointer;
+}
+[data-ss-theme='polaris'] .polaris-color__thumb {
+  box-sizing: border-box;
+  width: var(--pc-color-picker-dragger-size);
+  height: var(--pc-color-picker-dragger-size);
+  border: var(--p-border-radius-100) solid var(--p-color-bg-surface);
+  border-radius: var(--p-border-radius-full);
+  box-shadow: var(--pc-color-picker-dragger-shadow);
+  z-index: 30;
+}
+[data-ss-theme='polaris'] .polaris-color__thumb[data-focus-visible] {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+[data-ss-theme='polaris'] .polaris-color__now {
+  position: relative;
+  z-index: 20;
+  flex: none;
+  width: var(--p-width-500);
+  height: var(--p-height-500);
+  margin-inline: var(--p-space-200) var(--p-space-100);
+  border-radius: var(--p-border-radius-100);
+  box-shadow: var(--p-shadow-border-inset);
+}
+[data-ss-theme='polaris'] .polaris-color__hex .polaris-tf__input {
+  padding-inline-start: var(--p-space-100);
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-theme='polaris'] .polaris-color__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--p-space-200);
+}
+[data-ss-theme='polaris'] .polaris-color__sw {
+  display: block;
+  width: var(--p-width-600);
+  height: var(--p-height-600);
+  border-radius: var(--p-border-radius-150);
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='polaris'] .polaris-color__sw-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: var(--p-shadow-border-inset);
+}
+[data-ss-theme='polaris'] .polaris-color__sw[data-selected] {
+  box-shadow: 0 0 0 2px var(--p-color-bg-surface), 0 0 0 4px var(--p-color-text);
+}
+[data-ss-theme='polaris'] .polaris-color__sw[data-focus-visible] {
+  outline: var(--p-border-width-050) solid var(--p-color-border-focus);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='polaris'] .polaris-pk-pop[data-entering] {
+    animation-name: polaris-pk-fade;
+  }
+  @keyframes polaris-pk-fade {
+    from { opacity: 0; }
+  }
+}

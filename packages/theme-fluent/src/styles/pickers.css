@@ -1,1 +1,288 @@
-/* Fluent 2: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker */
+/*
+ * Fluent 2 pickers: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker.
+ * Source: microsoft/fluentui packages/react-components
+ *   react-combobox  useDropdownStyles / useComboboxStyles (32px control, padding 5/10/5/12, 20px expand icon in
+ *                   colorNeutralStrokeAccessible, min-width 250), useListboxStyles (Background1, padding 4, row gap 2,
+ *                   min-width 160, shadow16, radius 4, 1px transparent outline), useOptionStyles (padding 6/8,
+ *                   radius 4, 14/20, leading 16px check, hover Background1Hover, 2px focus ring), useOptionGroupStyles
+ *   react-calendar-compat  useCalendarDayStyles / useCalendarDayGridStyles (196px grid of 28px rows, 24px day
+ *                   buttons, selected = BrandBackgroundInvertedSelected + 1px BrandStroke1, today = 20px brand disc)
+ *   react-color-picker  ColorArea / ColorSlider / ColorPicker (20px thumbs with a 2px Background1 ring and shadow4,
+ *                   20px rail, 4px gap)
+ * The field box (.fluent-ctl) and its states are in text-input.css.
+ */
+
+/* ---- Select (Dropdown button) and ComboBox */
+[data-ss-theme='fluent'] .fluent-ctl--btn {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-width: min(250px, 100%);
+  padding: 5px var(--spacingMNudge) 5px calc(var(--spacingMNudge) + var(--spacingXXS));
+  font-family: var(--fontFamilyBase);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-ctl__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-ss-theme='fluent'] .fluent-ctl__value[data-placeholder] { color: var(--colorNeutralForeground4); }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl--btn { color: var(--colorNeutralForegroundDisabled); }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-ctl__value[data-placeholder] { color: var(--colorNeutralForegroundDisabled); }
+/* the button itself is the field, so its keyboard focus uses the field's focus underline only */
+[data-ss-theme='fluent'] .fluent-ctl--combo { min-width: min(250px, 100%); padding-inline-end: var(--spacingMNudge); }
+[data-ss-theme='fluent'] .fluent-ctl--combo > .fluent-ctl__input { padding: 0 0 0 calc(var(--spacingMNudge) + var(--spacingXXS)); }
+
+/* ---- Popover + Listbox + Option */
+[data-ss-theme='fluent'] .fluent-pop {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--trigger-width, 160px);
+  max-height: 80vh;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow16);
+  outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  color: var(--colorNeutralForeground1);
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+}
+[data-ss-theme='fluent'] .fluent-pop[data-entering] { animation: fluent-pop-in var(--durationFast) var(--curveDecelerateMid); }
+[data-ss-theme='fluent'] .fluent-pop[data-exiting] { animation: fluent-pop-in var(--durationFaster) var(--curveAccelerateMid) reverse forwards; }
+@keyframes fluent-pop-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='fluent'] .fluent-pop[data-entering],
+  [data-ss-theme='fluent'] .fluent-pop[data-exiting] { animation: none; }
+}
+[data-ss-theme='fluent'] .fluent-listbox {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacingXXS);
+  min-width: 160px;
+  max-height: inherit;
+  padding: var(--spacingXS);
+  overflow-y: auto;
+  border-radius: var(--borderRadiusMedium);
+  outline: none;
+}
+/* TimePicker: min(80vh, 416px), the height of 12 options */
+[data-ss-theme='fluent'] .fluent-listbox--time { max-height: min(80vh, 416px); }
+[data-ss-theme='fluent'] .fluent-listbox__empty { padding: var(--spacingSNudge) var(--spacingS); color: var(--colorNeutralForeground3); }
+
+[data-ss-theme='fluent'] .fluent-opt {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  column-gap: var(--spacingXS);
+  padding: var(--spacingSNudge) var(--spacingS);
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground1);
+  cursor: pointer;
+  outline: none;
+  forced-color-adjust: none;
+}
+[data-ss-theme='fluent'] .fluent-opt[data-hovered] { background: var(--colorNeutralBackground1Hover); color: var(--colorNeutralForeground1Hover); }
+[data-ss-theme='fluent'] .fluent-opt[data-pressed] { background: var(--colorNeutralBackground1Pressed); color: var(--colorNeutralForeground1Pressed); }
+[data-ss-theme='fluent'] .fluent-opt[data-focus-visible]::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: 1;
+  pointer-events: none;
+  border: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  border-radius: var(--borderRadiusMedium);
+}
+[data-ss-theme='fluent'] .fluent-opt[data-disabled] { color: var(--colorNeutralForegroundDisabled); cursor: default; background: transparent; }
+[data-ss-theme='fluent'] .fluent-opt__check {
+  flex: none;
+  display: block;
+  margin-inline: calc(var(--spacingXXS) * -1) var(--spacingXXS);
+  visibility: hidden;
+}
+[data-ss-theme='fluent'] .fluent-opt[data-selected] .fluent-opt__check { visibility: visible; }
+[data-ss-theme='fluent'] .fluent-opt[data-disabled] .fluent-opt__check { color: var(--colorNeutralForegroundDisabled); }
+[data-ss-theme='fluent'] .fluent-opt__icon { display: flex; flex: none; width: 20px; height: 20px; }
+[data-ss-theme='fluent'] .fluent-opt__text { display: flex; flex-direction: column; min-width: 0; }
+[data-ss-theme='fluent'] .fluent-opt__label { display: block; }
+[data-ss-theme='fluent'] .fluent-opt__desc { display: block; color: var(--colorNeutralForeground3); font: var(--fontWeightRegular) var(--fontSizeBase200) / var(--lineHeightBase200) var(--fontFamilySmall); }
+[data-ss-theme='fluent'] .fluent-opt[data-disabled] .fluent-opt__desc { color: var(--colorNeutralForegroundDisabled); }
+
+[data-ss-theme='fluent'] .fluent-optgroup { display: flex; flex-direction: column; row-gap: var(--spacingXXS); }
+[data-ss-theme='fluent'] .fluent-optgroup:not(:last-child)::after {
+  content: '';
+  display: block;
+  margin: 0 calc(var(--spacingXS) * -1) var(--spacingXS);
+  padding-bottom: var(--spacingXS);
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+[data-ss-theme='fluent'] .fluent-optgroup__label {
+  display: block;
+  padding: var(--spacingS) var(--spacingSNudge);
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+}
+[data-ss-theme='fluent'] .fluent-opt-sep { height: 0; margin: var(--spacingXXS) calc(var(--spacingXS) * -1); border: 0; border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke2); }
+
+/* ---- DatePicker / DateRangePicker / TimeField: the field is an Input whose content is typed segments */
+[data-ss-theme='fluent'] .fluent-ctl--date { padding: 0 var(--spacingMNudge) 0 var(--spacingM); }
+[data-ss-theme='fluent'] .fluent-dateinput { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+[data-ss-theme='fluent'] .fluent-dateinput__sep { padding-inline: var(--spacingXS); color: var(--colorNeutralForeground3); }
+[data-ss-theme='fluent'] .fluent-dseg {
+  box-sizing: content-box;
+  padding: 0 1px;
+  white-space: pre;
+  border-radius: var(--borderRadiusSmall);
+  caret-color: transparent;
+  color: var(--colorNeutralForeground1);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-dseg[data-type='literal'] { padding-inline: 0; color: var(--colorNeutralForeground3); }
+[data-ss-theme='fluent'] .fluent-dseg[data-placeholder] { color: var(--colorNeutralForeground4); }
+[data-ss-theme='fluent'] .fluent-dseg[data-focused] { background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); }
+[data-ss-theme='fluent'] .fluent-tf[data-disabled] .fluent-dseg { color: var(--colorNeutralForegroundDisabled); }
+[data-ss-theme='fluent'] .fluent-ctl--date { column-gap: var(--spacingXS); }
+[data-ss-theme='fluent'] .fluent-ctl--date .fluent-ctl__action { margin-inline-start: auto; }
+[data-ss-theme='fluent'] .fluent-pop--cal { min-width: 0; }
+[data-ss-theme='fluent'] .fluent-cal-dialog { outline: none; }
+
+/* ---- Calendar (react-calendar-compat) */
+[data-ss-theme='fluent'] .fluent-cal {
+  box-sizing: content-box;
+  width: 196px;
+  padding: 12px;
+  color: var(--colorNeutralForeground1);
+  font: var(--fontWeightRegular) var(--fontSizeBase200) / var(--lineHeightBase200) var(--fontFamilyBase);
+}
+[data-ss-theme='fluent'] .fluent-cal__head { display: flex; align-items: center; height: 28px; }
+[data-ss-theme='fluent'] .fluent-cal__title {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0 4px 0 10px;
+  overflow: hidden;
+  font: var(--fontWeightSemibold) var(--fontSizeBase300) / 28px var(--fontFamilyBase);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-ss-theme='fluent'] .fluent-cal__nav {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: var(--colorNeutralForeground3);
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='fluent'] .fluent-cal__nav > svg { width: 16px; height: 16px; }
+[data-ss-theme='fluent'] .fluent-cal__nav[data-hovered] { background: var(--colorBrandBackgroundInvertedHover); color: var(--colorBrandForegroundOnLightHover); outline: var(--strokeWidthThin) solid var(--colorTransparentStroke); }
+[data-ss-theme='fluent'] .fluent-cal__nav[data-pressed] { background: var(--colorBrandBackgroundInvertedPressed); color: var(--colorBrandForegroundOnLightPressed); }
+[data-ss-theme='fluent'] .fluent-cal__nav[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); }
+[data-ss-theme='fluent'] .fluent-cal__nav[data-disabled] { background: transparent; color: var(--colorNeutralForegroundDisabled); cursor: default; pointer-events: none; }
+
+[data-ss-theme='fluent'] .fluent-cal__grid { width: 196px; margin-top: 4px; border-collapse: collapse; border-spacing: 0; table-layout: fixed; text-align: center; }
+[data-ss-theme='fluent'] .fluent-cal__dow { height: 28px; padding: 0; font-weight: var(--fontWeightRegular); user-select: none; }
+[data-ss-theme='fluent'] .fluent-cal__grid td { width: 28px; padding: 2px; }
+[data-ss-theme='fluent'] .fluent-cal__cell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+  border: var(--strokeWidthThin) solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground1);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+[data-ss-theme='fluent'] .fluent-cal__cell[data-hovered] { background: var(--colorBrandBackgroundInvertedHover); color: var(--colorNeutralForeground1Static); }
+[data-ss-theme='fluent'] .fluent-cal__cell[data-pressed] { background: var(--colorBrandBackgroundInvertedPressed); color: var(--colorNeutralForeground1Static); }
+[data-ss-theme='fluent'] .fluent-cal__cell[data-selected] { background: var(--colorBrandBackgroundInvertedSelected); border-color: var(--colorBrandStroke1); color: var(--colorNeutralForeground1Static); }
+[data-ss-theme='fluent'] .fluent-cal__cell[data-outside-month] { color: var(--colorNeutralForeground4); }
+[data-ss-theme='fluent'] .fluent-cal__cell[data-disabled],
+[data-ss-theme='fluent'] .fluent-cal__cell[data-unavailable] { background: transparent; color: var(--colorNeutralForegroundDisabled); cursor: default; pointer-events: none; }
+[data-ss-theme='fluent'] .fluent-cal__cell[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 0; }
+[data-ss-theme='fluent'] .fluent-cal__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 100%;
+}
+[data-ss-theme='fluent'] .fluent-cal__num[data-today] { background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: var(--fontWeightSemibold); }
+/* range: selected days join into a 28px band; the ends and the week edges take the 4px radius */
+[data-ss-theme='fluent'] .fluent-cal--range .fluent-cal__grid td { padding: 2px 0; }
+[data-ss-theme='fluent'] .fluent-cal--range .fluent-cal__cell { width: 28px; border-color: transparent; border-radius: 0; }
+[data-ss-theme='fluent'] .fluent-cal--range .fluent-cal__cell[data-selected] { border-color: transparent; }
+[data-ss-theme='fluent'] .fluent-cal--range td:first-child > .fluent-cal__cell,
+[data-ss-theme='fluent'] .fluent-cal--range .fluent-cal__cell[data-selection-start] { border-start-start-radius: var(--borderRadiusMedium); border-end-start-radius: var(--borderRadiusMedium); }
+[data-ss-theme='fluent'] .fluent-cal--range td:last-child > .fluent-cal__cell,
+[data-ss-theme='fluent'] .fluent-cal--range .fluent-cal__cell[data-selection-end] { border-start-end-radius: var(--borderRadiusMedium); border-end-end-radius: var(--borderRadiusMedium); }
+[data-ss-theme='fluent'] .fluent-cal--range .fluent-cal__cell[data-hovered]:not([data-selected]) { border-radius: var(--borderRadiusMedium); }
+
+/* ---- ColorPicker */
+[data-ss-theme='fluent'] .fluent-color { display: flex; flex-direction: column; row-gap: var(--spacingXS); width: 300px; max-width: 100%; }
+[data-ss-theme='fluent'] .fluent-color__area {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 300px;
+  margin-bottom: var(--spacingSNudge);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  forced-color-adjust: none;
+}
+[data-ss-theme='fluent'] .fluent-color__slider { display: block; width: 100%; padding-block: 6px; }
+[data-ss-theme='fluent'] .fluent-color__track {
+  height: 20px;
+  border-radius: var(--borderRadiusMedium);
+  outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  forced-color-adjust: none;
+}
+[data-ss-theme='fluent'] .fluent-color__thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: var(--strokeWidthThin) solid var(--colorNeutralForeground4);
+  border-radius: var(--borderRadiusCircular);
+  box-shadow: var(--shadow4);
+  forced-color-adjust: none;
+}
+[data-ss-theme='fluent'] .fluent-color__thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: var(--strokeWidthThick) solid var(--colorNeutralBackground1);
+  border-radius: var(--borderRadiusCircular);
+}
+[data-ss-theme='fluent'] .fluent-color__thumb[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 1px; }
+[data-ss-theme='fluent'] .fluent-color__row { display: flex; align-items: flex-end; column-gap: var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-color__now {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--borderRadiusMedium);
+  box-shadow: inset 0 0 0 1px var(--colorNeutralStroke1);
+}
+[data-ss-theme='fluent'] .fluent-color__hex { flex: 1 1 auto; }
+[data-ss-theme='fluent'] .fluent-color__swatches { display: flex; flex-wrap: wrap; gap: var(--spacingXS); margin-top: var(--spacingXS); }
+[data-ss-theme='fluent'] .fluent-color__sw { width: 28px; height: 28px; border-radius: var(--borderRadiusMedium); cursor: pointer; outline: none; }
+[data-ss-theme='fluent'] .fluent-color__sw-fill { width: 100%; height: 100%; border-radius: var(--borderRadiusMedium); box-shadow: inset 0 0 0 1px var(--colorNeutralStrokeAlpha); }
+[data-ss-theme='fluent'] .fluent-color__sw[data-selected] { outline: var(--strokeWidthThick) solid var(--colorCompoundBrandStroke); outline-offset: 1px; }
+[data-ss-theme='fluent'] .fluent-color__sw[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 1px; }
