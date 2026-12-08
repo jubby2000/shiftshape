@@ -523,7 +523,7 @@
     color: var(--gl-text);
   }
   .glass-toolbar[aria-orientation='vertical'] { flex-direction: column; align-items: stretch; width: auto; }
-  .glass-toolbar.gl-glass { padding: 2px; gap: 0; }
+  .glass-toolbar.gl-glass { --tb-pad: 4px; --tb-h: var(--gl-on-mac, 32px) var(--gl-on-ios, 24px); padding: var(--tb-pad); gap: 2px; }
   /* iOS capsule that is not Liquid Glass (frosted): keep the hairline material but flatter */
   &[data-ss-platform='ios']:not([data-ss-glass='liquid']) .glass-toolbar.gl-glass { box-shadow: inset 0 0 0 0.5px var(--gl-hairline), 0 1px 3px rgb(0 0 0 / 0.08); }
   /* macOS toolbar items: label-colored, borderless, a rounded gray hover (NSToolbarItem) */
@@ -536,7 +536,16 @@
   .glass-toolbar .glass-icon-button--ghost[data-selected] { --b-bg: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, var(--b-tint)); --b-fg: var(--gl-on-mac, var(--gl-text)) var(--gl-on-ios, var(--b-c)); }
   .glass-toolbar .glass-icon-button { --b-h: var(--gl-on-mac, var(--gl-h-md)) var(--gl-on-ios, 26px); --b-icon: var(--gl-on-mac, var(--gl-icon-md)) var(--gl-on-ios, 16px); }
   /* every item in a capsule gets a capsule end, so a filled item (Share) never squares off against the rim */
-  .glass-toolbar.gl-glass button { --b-r: 999px; }
+  /* Capsule: items are inset by --tb-pad and every kind of item is one fixed height (--tb-h), so the
+     capsule is --tb-h + 2 * --tb-pad tall and each item's pill end (r = --tb-h / 2) is concentric with the
+     capsule's (r = --tb-h / 2 + --tb-pad). Overrides size variants (sm/lg) on purpose. */
+  .glass-toolbar.gl-glass :is(.glass-button, .glass-icon-button, .glass-toggle) {
+    --b-h: var(--tb-h);
+    --b-r: 999px;
+    --b-px: var(--gl-on-mac, 14px) var(--gl-on-ios, 10px);
+    --b-icon: var(--gl-on-mac, 18px) var(--gl-on-ios, var(--gl-icon-md));
+  }
+  .glass-toolbar.gl-glass .glass-select__btn { height: var(--tb-h); border-radius: 999px; }
   .glass-toolbar > [role='separator'],
   .glass-toolbar > .glass-sep { align-self: stretch; margin: var(--gl-on-mac, 8px 2px) var(--gl-on-ios, 4px 3px); }
 

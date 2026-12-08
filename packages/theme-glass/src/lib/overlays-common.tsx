@@ -62,13 +62,10 @@ export function SearchGlyph() {
 /**
  * Popover arrow: UIPopoverPresentationController / NSPopover use a ~20 x 10 tip
  * with a softly rounded apex. Drawn pointing up; CSS rotates it per placement.
- * It is flat-filled (--gl-arrow-fill): a backdrop-filter inside an element that
- * already has one cannot see the page, so the arrow cannot blur on its own.
+ * It is its own sibling glass layer (same material, blur and saturation as the
+ * body, clipped to the tip). The body surface is a sibling too, not the parent: a
+ * backdrop-filter inside an element that already has one cannot see the page.
  */
-export function PopoverArrow() {
-  return (
-    <svg className="glass-popover__arrow" width="22" height="11" viewBox="0 0 22 11" aria-hidden focusable="false">
-      <path d="M0 11 L8.6 1.9 Q11 -0.4 13.4 1.9 L22 11 Z" />
-    </svg>
-  );
+export function PopoverArrow({ material }: { material: 'regular' | 'thick' }) {
+  return <div className={`glass-popover__arrow gl-m-${material}`} aria-hidden />;
 }

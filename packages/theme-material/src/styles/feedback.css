@@ -166,16 +166,6 @@
     background: var(--md-sys-color-primary);
     transition: width var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
   }
-  .material-progress__stop {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    width: 4px;
-    height: 4px;
-    translate: 0 -50%;
-    border-radius: 50%;
-    background: var(--md-sys-color-primary);
-  }
   .material-progress__active--a,
   .material-progress__active--b { width: auto; transition: none; }
   .material-progress__active--a { animation: md-linear-a 2s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite; }
@@ -189,7 +179,6 @@
   .material-progress__wavy { display: block; width: 100%; height: 10px; overflow: visible; }
   .material-progress__wavy-track { stroke: var(--md-sys-color-secondary-container); }
   .material-progress__wavy-active { stroke: var(--md-sys-color-primary); }
-  .material-progress__wavy-stop { fill: var(--md-sys-color-primary); }
 
   /* -------------------------------------------------------------- circular */
   .material-progress-circle { display: inline-flex; flex: none; color: var(--md-sys-color-primary); }
@@ -197,6 +186,7 @@
   .material-progress-circle__track { stroke: var(--md-sys-color-secondary-container); }
   .material-progress-circle__active { stroke: var(--md-sys-color-primary); }
   .material-progress-circle__dash { stroke: var(--md-sys-color-primary); }
+  .material-progress-circle__wavy-spin { transform-box: view-box; transform-origin: 50% 50%; animation: md-circle-spin-3 6s linear infinite; }
   .material-progress-circle__spin { animation: md-circle-spin 1.4s linear infinite; }
   .material-progress-circle__dash { animation: md-circle-dash 1.4s ease-in-out infinite; }
 
@@ -278,6 +268,7 @@
 @keyframes md-toast-fade { from { opacity: 0; } }
 @keyframes md-linear-a { 0% { left: -35%; right: 100%; } 60%, 100% { left: 100%; right: -90%; } }
 @keyframes md-linear-b { 0% { left: -200%; right: 100%; } 60%, 100% { left: 107%; right: -8%; } }
+@keyframes md-circle-spin-3 { to { transform: rotate(3turn); } }
 @keyframes md-circle-spin { to { transform: rotate(1turn); } }
 @keyframes md-circle-dash {
   0% { stroke-dasharray: 4 96; stroke-dashoffset: 0; }
@@ -293,6 +284,7 @@
     .material-progress__active--a.material-progress__active--a { left: 0; right: 40%; }
     .material-progress__active--b.material-progress__active--b { display: none; }
     .material-progress-circle__spin { animation-duration: 4s; }
+    .material-progress-circle__wavy-spin { animation-duration: 18s; }
     .material-skeleton { animation: none; }
   }
 }

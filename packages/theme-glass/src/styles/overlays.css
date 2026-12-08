@@ -48,7 +48,6 @@
   --gl-dim: light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.4));
   /* Liquid glass is clear on purpose; text-bearing overlays add a soft scrim for legibility. */
   --gl-scrim: light-dark(rgb(255 255 255 / 0.38), rgb(28 28 30 / 0.42));
-  --gl-arrow-fill: light-dark(rgb(246 246 246 / 0.9), rgb(44 44 46 / 0.9));
 
   /* ------------------------------------------------------------ overlay (dim + placement) */
   .glass-ov {
@@ -360,12 +359,40 @@
   .glass-popover--ios .glass-popover__body { padding: 14px 16px; font-size: var(--gl-fs-subhead); line-height: var(--gl-lh-subhead); letter-spacing: var(--gl-tr-subhead); }
   .glass-popover__title { margin: 0 0 6px; font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font); letter-spacing: var(--gl-tr-headline); }
   .glass-popover__body p { margin: 0; }
-  .glass-popover__arrow-wrap { line-height: 0; }
-  .glass-popover__arrow { display: block; fill: var(--gl-mat); }
-  .glass-popover[data-placement='bottom'] .glass-popover__arrow-wrap { margin-top: -10.5px; top: 0; bottom: auto; }
-  .glass-popover[data-placement='top'] .glass-popover__arrow { transform: rotate(180deg); }
-  .glass-popover[data-placement='left'] .glass-popover__arrow { transform: rotate(90deg) translate(0, 0); }
-  .glass-popover[data-placement='right'] .glass-popover__arrow { transform: rotate(-90deg); }
+  /* RAC places the arrow wrap flush outside the body (top/bottom/left/right: 100% on the popover's
+     placement side) and sets the cross-axis offset. The wrap is exactly the tip box (22 x 11, swapped for
+     left/right) plus 1px that tucks under the body edge, so the base sits at 0px gap and covers the
+     body's hairline. The tip is a sibling glass layer clipped to the triangle. */
+  .glass-popover__surface { border-radius: inherit; }
+  .glass-popover--ios .glass-popover__surface { border-radius: 14px; }
+  .glass-popover--mac .glass-popover__surface { border-radius: 10px; }
+  /* Body and tip share one denser material (0.92) so the tip, which samples a different patch of
+     backdrop than the large body, still reads as the same surface. */
+  .glass-popover :is(.glass-popover__surface, .glass-popover__arrow) { --gl-mat: light-dark(rgb(246 246 246 / 0.92), rgb(34 34 36 / 0.92)); }
+  .glass-popover__arrow-wrap { line-height: 0; pointer-events: none; }
+  .glass-popover__arrow {
+    position: absolute;
+    width: 22px;
+    height: 12px;
+    left: 50%;
+    top: 50%;
+    margin: -6px 0 0 -11px;
+    background: var(--gl-mat);
+    -webkit-backdrop-filter: blur(var(--gl-mat-blur)) saturate(1.8);
+    backdrop-filter: blur(var(--gl-mat-blur)) saturate(1.8);
+    clip-path: path('M0 12 L0 11 L8.6 1.9 Q11 0 13.4 1.9 L22 11 L22 12 Z');
+  }
+  .glass-popover__arrow-wrap[data-placement='bottom'] { width: 22px; height: 12px; margin-bottom: -1px; }
+  .glass-popover__arrow-wrap[data-placement='top'] { width: 22px; height: 12px; margin-top: -1px; }
+  .glass-popover__arrow-wrap[data-placement='top'] .glass-popover__arrow { rotate: 180deg; }
+  .glass-popover__arrow-wrap[data-placement='left'] { width: 12px; height: 22px; margin-left: -1px; }
+  .glass-popover__arrow-wrap[data-placement='left'] .glass-popover__arrow { rotate: 90deg; }
+  .glass-popover__arrow-wrap[data-placement='right'] { width: 12px; height: 22px; margin-right: -1px; }
+  .glass-popover__arrow-wrap[data-placement='right'] .glass-popover__arrow { rotate: -90deg; }
+  @media (prefers-reduced-transparency: reduce) {
+    &:not([data-ss-transparency='full']) .glass-popover__arrow { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-m-chrome); }
+  }
+  &[data-ss-transparency='reduced'] .glass-popover__arrow { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-m-chrome); }
 
   /* ------------------------------------------------------------ Tooltip (NSView help tag) */
   .glass-tooltip {

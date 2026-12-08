@@ -16,8 +16,8 @@ import { useEffect, useRef } from 'react';
  *   progress changes tween 500 ms linear (ProgressAnimationSpec)
  *   linear indeterminate: 1750 ms cycle, head/tail of two lines, easing emphasized-accelerate (0.3,0,0.8,0.15):
  *            line 1 head 0..1000, tail 250..1250; line 2 head 650..1500, tail 900..1750
- *   circular indeterminate: 6000 ms cycle, global rotation 1080 deg linear, extra rotation of 90 deg per 1500 ms
- *            (300 ms emphasized-decelerate (0.05,0.7,0.1,1)), sweep 0.1 -> 0.87 (standard (0.2,0,0,1)) at 3000 ms, back to 0.1 at 6000 ms
+ *   circular indeterminate: 6000 ms cycle, global rotation 1080 deg linear (CSS animation on the group; the stepped
+ *            90 deg extra rotation of Compose was dropped, it read as jerks), sweep 0.1 -> 0.87 (standard (0.2,0,0,1)) at 3000 ms, back to 0.1 at 6000 ms
  * shortcut: cubic-bezier easing solved by bisection; paths are polylines sampled about every 1.5 px.
  */
 
@@ -38,7 +38,6 @@ const bezier = (x1: number, y1: number, x2: number, y2: number) => (x: number) =
 };
 const STANDARD = bezier(0.2, 0, 0, 1);
 const ACCELERATE = bezier(0.3, 0, 0.8, 0.15);
-const DECELERATE = bezier(0.05, 0.7, 0.1, 1);
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const f = (n: number) => Math.round(n * 100) / 100;
 
@@ -98,7 +97,7 @@ function useFrames(draw: (ms: number, w: number) => void, svgRef: React.RefObjec
 
 /* ------------------------------------------------------------------ linear */
 
-const L = { stroke: 4, amp: 3, waveDet: 40, waveInd: 20, height: 10, gap: 4, stop: 4, cap: 2, cycle: 1750 };
+const L = { stroke: 4, amp: 3, waveDet: 40, waveInd: 20, height: 10, gap: 4, cap: 2, cycle: 1750 };
 const MID = L.height / 2;
 
 /** Polyline of a sine wave from x0 to x1 (path ends, i.e. cap centres). */
@@ -122,7 +121,6 @@ export function WavyLinear({ value, indeterminate }: { value: number; indetermin
   const svg = useRef<SVGSVGElement>(null);
   const active = [useRef<SVGPathElement>(null), useRef<SVGPathElement>(null)];
   const track = [useRef<SVGPathElement>(null), useRef<SVGPathElement>(null), useRef<SVGPathElement>(null)];
-  const stop = useRef<SVGCircleElement>(null);
   const tweens = useRef({ p: new Tween(value, 500, (x) => x), amp: new Tween(ampTarget(value), 500, STANDARD) });
   const valueRef = useRef(value);
   valueRef.current = value;
@@ -150,7 +148,6 @@ export function WavyLinear({ value, indeterminate }: { value: number; indetermin
         if (x < W) pieces.push([x, W]);
         const shown = pieces.filter(([a, b]) => b - a >= L.stroke);
         track.forEach((r, i) => set(r, shown[i] ? flat(shown[i][0] + L.cap, shown[i][1] - L.cap) : ''));
-        stop.current?.setAttribute('r', '0');
         return;
       }
       const p = clamp01(tweens.current.p.value(ms, clamp01(valueRef.current)));
@@ -164,12 +161,6 @@ export function WavyLinear({ value, indeterminate }: { value: number; indetermin
       set(track[0], p < 1 && W - t0 >= L.stroke ? flat(t0 + L.cap, W - L.cap) : '');
       set(track[1], '');
       set(track[2], '');
-      // Stop indicator: size 4, offset (height - stop) / 2 = 3 from the end (ProgressIndicator.kt drawStopIndicator).
-      const s = stop.current;
-      if (s) {
-        s.setAttribute('r', String(L.stop / 2));
-        s.setAttribute('cx', String(f(W - L.stop / 2 - (L.height - L.stop) / 2)));
-      }
     },
     svg,
     [indeterminate],
@@ -179,7 +170,6 @@ export function WavyLinear({ value, indeterminate }: { value: number; indetermin
     <svg ref={svg} className="material-progress__wavy" height={L.height} aria-hidden>
       {track.map((r, i) => <path key={`t${i}`} ref={r} className="material-progress__wavy-track" fill="none" strokeWidth={L.stroke} strokeLinecap="round" />)}
       {active.map((r, i) => <path key={`a${i}`} ref={r} className="material-progress__wavy-active" fill="none" strokeWidth={L.stroke} strokeLinecap="round" strokeLinejoin="round" />)}
-      <circle ref={stop} className="material-progress__wavy-stop" cy={MID} r={0} />
     </svg>
   );
 }
@@ -188,18 +178,8 @@ export function WavyLinear({ value, indeterminate }: { value: number; indetermin
 
 const C = { stroke: 4, amp: 1.6, wavelength: 15, gap: 4, cap: 2 };
 
-/** Extra rotation keyframes (degrees) of the indeterminate circle, ProgressIndicator.kt circularIndeterminateRotationAnimationSpec. */
-function extraRotation(tm: number): number {
-  const step = Math.floor(tm / 1500);
-  if (step >= 4) return 360;
-  const k = (tm - step * 1500) / 300;
-  const e = step === 0 ? DECELERATE(clamp01(k)) : clamp01(k);
-  return 90 * step + 90 * e;
-}
-
 export function WavyCircle({ size, value, indeterminate }: { size: number; value: number; indeterminate: boolean }) {
   const svg = useRef<SVGSVGElement>(null);
-  const g = useRef<SVGGElement>(null);
   const active = useRef<SVGPathElement>(null);
   const track = useRef<SVGPathElement>(null);
   const tweens = useRef({ p: new Tween(value, 500, (x) => x), amp: new Tween(ampTarget(value), 500, STANDARD) });
@@ -238,8 +218,6 @@ export function WavyCircle({ size, value, indeterminate }: { size: number; value
       if (indeterminate) {
         const tm = ms % 6000;
         const prog = tm < 3000 ? 0.1 + 0.77 * STANDARD(tm / 3000) : 0.87 - 0.77 * ((tm - 3000) / 3000);
-        const rot = (tm / 6000) * 1080 + extraRotation(tm);
-        g.current?.setAttribute('transform', `rotate(${f(rot)} ${c} ${c})`);
         const sweep = prog * TAU;
         active.current?.setAttribute('d', capped(0, sweep, (a, b) => wavy(a, b, C.amp, phase)));
         const t0 = sweep + gapA;
@@ -262,7 +240,7 @@ export function WavyCircle({ size, value, indeterminate }: { size: number; value
 
   return (
     <svg ref={svg} width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
-      <g ref={g}>
+      <g className={indeterminate ? 'material-progress-circle__wavy-spin' : undefined}>
         <path ref={track} className="material-progress-circle__track" fill="none" strokeWidth={C.stroke} strokeLinecap="round" />
         <path ref={active} className="material-progress-circle__active" fill="none" strokeWidth={C.stroke} strokeLinecap="round" strokeLinejoin="round" />
       </g>

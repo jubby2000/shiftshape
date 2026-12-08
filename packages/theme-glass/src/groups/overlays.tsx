@@ -329,29 +329,32 @@ const Popover: ThemeComponents['Popover'] = ({ trigger, children, title, placeme
   // NSPopover and frosted UIPopover point at their anchor. iOS 26 Liquid Glass popovers have no arrow
   // (a separate triangle cannot refract with the body), so liquid mode drops it.
   const arrow = showArrow !== false && glass !== 'liquid';
+  const dialog = (
+    <RACDialog className="glass-popover__body" aria-label={title ? undefined : 'Popover'}>
+      {title && (
+        <Heading slot="title" className="glass-popover__title">
+          {title}
+        </Heading>
+      )}
+      {children}
+    </RACDialog>
+  );
   return (
     <DialogTrigger>
       {trigger}
       <RACPopover
-        ref={g.ref}
-        style={g.style}
-        className={cx(g.className, 'glass-popover', ios ? 'glass-popover--ios' : 'glass-popover--mac')}
+        ref={arrow ? undefined : g.ref}
+        style={arrow ? undefined : g.style}
+        className={cx(!arrow && g.className, 'glass-popover', ios ? 'glass-popover--ios' : 'glass-popover--mac')}
         placement={placement}
         offset={arrow ? 12 : 8}
       >
         {arrow && (
           <OverlayArrow className="glass-popover__arrow-wrap">
-            <PopoverArrow />
+            <PopoverArrow material={ios ? 'regular' : 'thick'} />
           </OverlayArrow>
         )}
-        <RACDialog className="glass-popover__body" aria-label={title ? undefined : 'Popover'}>
-          {title && (
-            <Heading slot="title" className="glass-popover__title">
-              {title}
-            </Heading>
-          )}
-          {children}
-        </RACDialog>
+        {arrow ? <div ref={g.ref} style={g.style} className={cx(g.className, 'glass-popover__surface')}>{dialog}</div> : dialog}
       </RACPopover>
     </DialogTrigger>
   );

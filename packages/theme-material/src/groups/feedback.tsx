@@ -151,7 +151,6 @@ const ProgressBar: ThemeComponents['ProgressBar'] = ({ label, value, showValue, 
             <>
               <span className="material-progress__track" />
               <span className="material-progress__active" />
-              <span className="material-progress__stop" />
             </>
           )}
         </div>

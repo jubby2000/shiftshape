@@ -497,11 +497,14 @@
     outline: none;
   }
   .material-search-view[data-entering] {
+    /* Calm open: fade + scale from 0.96 + 6px rise, no overshoot. Explicit M3 curve (0.2, 0, 0, 1): Root swaps the
+       spatial/effects easing vars for overshooting springs. */
     animation:
-      md-fade-in var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing),
-      md-search-expand 280ms var(--md-sys-motion-spatial-fast-easing);
+      md-fade-in 220ms cubic-bezier(0.2, 0, 0, 1),
+      md-search-in 220ms cubic-bezier(0.2, 0, 0, 1);
   }
-  .material-search-view[data-exiting] { animation: md-fade-out 120ms linear forwards; }
+  .material-scrim--top[data-entering] { animation-duration: 220ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  .material-search-view[data-exiting] { animation: md-fade-out 150ms linear forwards; }
   .material-search-view__dialog {
     width: 100%;
     min-height: 0;
@@ -579,11 +582,7 @@
 @keyframes md-menu-in { from { transform: scale(0.92, 0.7); } }
 @keyframes md-slide-up { from { transform: translateY(48px); } }
 @keyframes md-sheet-scrim { from { opacity: 0; } to { opacity: 1; } }
-/* The search bar (56dp) grows into the docked list: clip from the bar height down to the full surface. */
-@keyframes md-search-expand {
-  from { clip-path: inset(0 0 calc(100% - 56px) 0 round 28px); }
-  to { clip-path: inset(-24px -24px -24px -24px round 28px); }
-}
+@keyframes md-search-in { from { transform: translateY(6px) scale(0.96); } }
 
 @media (prefers-reduced-motion: reduce) {
   [data-ss-theme='material'] {
