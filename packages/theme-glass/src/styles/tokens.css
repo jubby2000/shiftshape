@@ -268,13 +268,24 @@
 [data-ss-theme='glass'] .gl-t-caption2 { font: 400 var(--gl-fs-caption2) / var(--gl-lh-caption2) var(--ss-font); letter-spacing: var(--gl-tr-caption2); }
 
 /* ------------------------------------------------- continuous corners
- * iOS "continuous" corners are a superellipse-like curve (n ~ 5 in Bezier
- * terms). corner-shape: squircle is the closest CSS keyword; browsers without
- * it keep the circular border-radius. Usage: class gl-squircle + border-radius. */
+ * Apple's continuous corner of radius r starts curving ~1.528 r from the edge (the iOS 7+
+ * curve is longer than a circle's). CSS corner-shape: squircle (= superellipse(2)) with
+ * border-radius R starts at R, so with the quoted r it looks tighter. Where corner-shape
+ * exists, --gl-k = 1.528 scales every squircle radius: use calc(<quoted r> * var(--gl-k, 1)).
+ * Without support --gl-k is unset (= 1) and the plain circular border-radius keeps the quoted
+ * value. Capsules (999px / 9999px) stay capsules: the browser clamps to half the short side.
+ * Radius sources that apply it: .gl-glass (--gl-r, below), --ss-radius-* (layout.css), the
+ * Card and inset List rules here. Small controls (macOS buttons, segmented) keep the quoted
+ * value. useGlass refraction maps keep the quoted (visual) radius.
+ * Usage: class gl-squircle + border-radius. */
 @supports (corner-shape: squircle) {
-  [data-ss-theme='glass'] { --gl-corner: squircle; }
+  [data-ss-theme='glass'] { --gl-corner: squircle; --gl-k: 1.528; }
   [data-ss-theme='glass'] .gl-squircle,
   [data-ss-theme='glass'] .gl-glass { corner-shape: squircle; }
+  /* Card: iOS 22 / macOS 12 (data-display.css has the plain values for the fallback) */
+  [data-ss-theme='glass'] .glass-card { corner-shape: squircle; border-radius: calc((12px + var(--gl-ios) * 10px) * var(--gl-k)); }
+  /* iOS inset grouped list: 10pt group (macOS box 8) */
+  [data-ss-theme='glass'] .glass-list--inset .glass-list__box { corner-shape: squircle; border-radius: calc((8px + var(--gl-ios) * 2px) * var(--gl-k)); }
 }
 
 /* ------------------------------------------------- materials
@@ -305,7 +316,7 @@
   --gl-mat: var(--gl-m-regular);
   --gl-mat-blur: var(--gl-mb-regular);
   position: relative;
-  border-radius: var(--gl-r, 16px);
+  border-radius: calc(var(--gl-r, 16px) * var(--gl-k, 1));
   background:
     linear-gradient(var(--gl-glass-tint, transparent), var(--gl-glass-tint, transparent)),
     var(--gl-mat);

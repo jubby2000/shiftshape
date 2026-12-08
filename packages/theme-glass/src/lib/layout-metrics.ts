@@ -1,7 +1,7 @@
 /**
  * Layout metrics shared by groups/layout.tsx and styles/layout.css.
  * radiusPx mirrors the --ss-radius-* values in layout.css (macOS, iOS) because
- * useGlass needs a number for its refraction map. Keep the two in sync.
+ * useGlass needs a number (the quoted visual radius; CSS multiplies by --gl-k for squircles) for its refraction map. Keep the two in sync.
  */
 import type { Radius } from '@shapeshift/core';
 

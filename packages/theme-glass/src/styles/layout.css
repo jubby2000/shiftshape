@@ -27,10 +27,10 @@
   --ss-space-2xl: calc(40px + var(--gl-ios) * 8px);  /* 40 / 48 */
   --ss-space-3xl: calc(56px + var(--gl-ios) * 8px);  /* 56 / 64 */
 
-  --ss-radius-sm: 6px;
-  --ss-radius-md: var(--gl-r-group);                 /* 8 / 10 */
-  --ss-radius-lg: calc(13px + var(--gl-ios) * 3px);  /* 13 / 16 */
-  --ss-radius-xl: calc(18px + var(--gl-ios) * 4px);  /* 18 / 22 */
+  --ss-radius-sm: calc(6px * var(--gl-k, 1));  /* --gl-k: squircle scale, tokens.css */
+  --ss-radius-md: calc(var(--gl-r-group) * var(--gl-k, 1));                /* 8 / 10 */
+  --ss-radius-lg: calc((13px + var(--gl-ios) * 3px) * var(--gl-k, 1));  /* 13 / 16 */
+  --ss-radius-xl: calc((18px + var(--gl-ios) * 4px) * var(--gl-k, 1));  /* 18 / 22 */
   --ss-radius-full: 9999px;
 
   --ss-container-sm: 480px;

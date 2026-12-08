@@ -26,6 +26,9 @@
  *       ResizeObserver (4px buckets) and sets `--gl-refract: url(#id)`.
  *     * Anywhere else (Safari, Firefox, no Root) liquid falls back to a
  *       frosted look; no JS check is needed in component code.
+ *   - radius is the QUOTED (visual) radius. CSS scales it by --gl-k (1.528 where corner-shape
+ *     exists, tokens.css) so the squircle matches Apple's continuous corner; the refraction map
+ *     keeps the quoted radius (it models the visual corner).
  *   - style sets `--gl-r` (the radius) which the CSS also uses for the rim.
  *   - Plain CSS alternative, when the radius is static and refraction is not
  *     needed: just add the classes `gl-glass gl-m-regular` and set `--gl-r`.
