@@ -1,1 +1,136 @@
-/* Layout tokens (--ss-space-*, --ss-radius-*, --ss-container-*, --ss-column-*, --ss-border-*) and Surface, Text, Heading. */
+/* Layout tokens (--ss-space-*, --ss-radius-*, --ss-container-*, --ss-column-*, --ss-border-*) and Surface, Text, Heading.
+ *
+ * SOURCES
+ *  - Space: Apple's 4/8pt rhythm. iOS values follow UIKit layout margins (16pt compact
+ *    standard margin, 20pt regular width) and the 35pt grouped-table section gap; macOS
+ *    follows AppKit's 8pt control gap and 20pt window content inset (HIG Layout, Spacing).
+ *    Each step is `macOS + --gl-ios * delta`, so one declaration serves both platforms.
+ *  - Radius: continuous corners. 6 (small control), 8/10 (--gl-r-group: macOS box, iOS
+ *    inset-grouped card), 13/16 (macOS sheet/popover, iOS large card), 18/22 (macOS window
+ *    panel, iOS 22 = Liquid Glass / widget-scale panel), full = capsule.
+ *    lib/layout-metrics.ts mirrors these as numbers for useGlass.
+ *  - Container: 672 = iPad readableContentGuide max width; 480 = single form column;
+ *    960 / 1280 = typical macOS window content widths.
+ *  - Column: Grid minimum widths; 120/160 = SwiftUI GridItem(.adaptive) icon/photo tiles,
+ *    240 = iPad two-up card, 320 ~ medium widget (329x155), 400 = wide card.
+ *  - Border: separator color (iOS separator / NSColor.separatorColor alphas, in tokens.css);
+ *    0.5px on 2x displays (Apple hairline), 1px otherwise.
+ */
+[data-ss-theme='glass'] {
+  --ss-space-3xs: calc(2px + var(--gl-ios) * 2px);   /* 2 / 4 */
+  --ss-space-2xs: calc(4px + var(--gl-ios) * 4px);   /* 4 / 8 */
+  --ss-space-xs: calc(8px + var(--gl-ios) * 4px);    /* 8 / 12 */
+  --ss-space-sm: calc(12px + var(--gl-ios) * 4px);   /* 12 / 16 (iOS standard margin) */
+  --ss-space-md: calc(16px + var(--gl-ios) * 4px);   /* 16 / 20 */
+  --ss-space-lg: calc(20px + var(--gl-ios) * 4px);   /* 20 (macOS content inset) / 24 */
+  --ss-space-xl: calc(32px + var(--gl-ios) * 3px);   /* 32 / 35 (iOS section spacing) */
+  --ss-space-2xl: calc(40px + var(--gl-ios) * 8px);  /* 40 / 48 */
+  --ss-space-3xl: calc(56px + var(--gl-ios) * 8px);  /* 56 / 64 */
+
+  --ss-radius-sm: 6px;
+  --ss-radius-md: var(--gl-r-group);                 /* 8 / 10 */
+  --ss-radius-lg: calc(13px + var(--gl-ios) * 3px);  /* 13 / 16 */
+  --ss-radius-xl: calc(18px + var(--gl-ios) * 4px);  /* 18 / 22 */
+  --ss-radius-full: 9999px;
+
+  --ss-container-sm: 480px;
+  --ss-container-md: 672px;
+  --ss-container-lg: 960px;
+  --ss-container-xl: 1280px;
+
+  --ss-column-xs: 120px;
+  --ss-column-sm: 160px;
+  --ss-column-md: 240px;
+  --ss-column-lg: 320px;
+  --ss-column-xl: 400px;
+
+  --ss-border-color: var(--gl-sep);
+  --ss-border-width: 1px;
+}
+@media (min-resolution: 2dppx) {
+  [data-ss-theme='glass'] { --ss-border-width: 0.5px; }
+}
+
+/* ------------------------------------------------- Surface */
+[data-ss-theme='glass'] .glass-surface {
+  box-sizing: border-box;
+  color: var(--gl-text);
+  min-width: 0;
+}
+/* base = systemBackground (iOS); macOS window background */
+[data-ss-theme='glass'] .glass-surface[data-variant='base'] {
+  background: var(--gl-on-mac, var(--gl-system-bg)) var(--gl-on-ios, var(--gl-bg));
+}
+/* raised = secondarySystemGroupedBackground card (iOS); controlBackgroundColor + hairline (macOS) */
+[data-ss-theme='glass'] .glass-surface[data-variant='raised'] {
+  background: var(--gl-surface);
+  box-shadow:
+    var(--gl-on-mac, 0 0 #0000) var(--gl-on-ios, inset 0 0 0 var(--ss-border-width) var(--gl-mac-separator)),
+    var(--gl-on-mac, 0 0 #0000) var(--gl-on-ios, var(--gl-mac-btn-shadow));
+}
+/* sunken = tertiarySystemFill well */
+[data-ss-theme='glass'] .glass-surface[data-variant='sunken'] {
+  background: var(--gl-fill-3);
+}
+/* floating = glass (class gl-glass from useGlass), shadow from tokens.css */
+
+/* ------------------------------------------------- Text */
+[data-ss-theme='glass'] .glass-text {
+  margin: 0;
+  font-family: var(--ss-font);
+  font-size: var(--t-fs);
+  line-height: var(--t-lh);
+  letter-spacing: var(--t-tr);
+  font-weight: var(--t-w, 400);
+  color: var(--t-c, var(--gl-text));
+}
+/* variant x size -> Apple text style */
+[data-ss-theme='glass'] .glass-text[data-variant='body'][data-size='sm'] { --t-fs: var(--gl-fs-callout); --t-lh: var(--gl-lh-callout); --t-tr: var(--gl-tr-callout); }
+[data-ss-theme='glass'] .glass-text[data-variant='body'][data-size='md'] { --t-fs: var(--gl-fs-body); --t-lh: var(--gl-lh-body); --t-tr: var(--gl-tr-body); }
+[data-ss-theme='glass'] .glass-text[data-variant='body'][data-size='lg'] { --t-fs: var(--gl-fs-title3); --t-lh: var(--gl-lh-title3); --t-tr: var(--gl-tr-title3); }
+[data-ss-theme='glass'] .glass-text[data-variant='label'] { --t-w: 500; }
+[data-ss-theme='glass'] .glass-text[data-variant='label'][data-size='sm'] { --t-fs: var(--gl-fs-footnote); --t-lh: var(--gl-lh-footnote); --t-tr: var(--gl-tr-footnote); }
+[data-ss-theme='glass'] .glass-text[data-variant='label'][data-size='md'] { --t-fs: var(--gl-fs-subhead); --t-lh: var(--gl-lh-subhead); --t-tr: var(--gl-tr-subhead); }
+[data-ss-theme='glass'] .glass-text[data-variant='label'][data-size='lg'] { --t-fs: var(--gl-fs-headline); --t-lh: var(--gl-lh-headline); --t-tr: var(--gl-tr-headline); --t-w: 600; }
+[data-ss-theme='glass'] .glass-text[data-variant='caption'][data-size='sm'] { --t-fs: var(--gl-fs-caption2); --t-lh: var(--gl-lh-caption2); --t-tr: var(--gl-tr-caption2); }
+[data-ss-theme='glass'] .glass-text[data-variant='caption'][data-size='md'] { --t-fs: var(--gl-fs-caption1); --t-lh: var(--gl-lh-caption1); --t-tr: var(--gl-tr-caption1); }
+[data-ss-theme='glass'] .glass-text[data-variant='caption'][data-size='lg'] { --t-fs: var(--gl-fs-footnote); --t-lh: var(--gl-lh-footnote); --t-tr: var(--gl-tr-footnote); }
+[data-ss-theme='glass'] .glass-text[data-variant='code'] { font-family: var(--ss-font-mono); --t-tr: 0px; font-variant-ligatures: none; }
+[data-ss-theme='glass'] .glass-text[data-variant='code'][data-size='sm'] { --t-fs: var(--gl-fs-footnote); --t-lh: var(--gl-lh-footnote); }
+[data-ss-theme='glass'] .glass-text[data-variant='code'][data-size='md'] { --t-fs: var(--gl-fs-callout); --t-lh: var(--gl-lh-callout); }
+[data-ss-theme='glass'] .glass-text[data-variant='code'][data-size='lg'] { --t-fs: var(--gl-fs-body); --t-lh: var(--gl-lh-body); }
+[data-ss-theme='glass'] .glass-text[data-weight='regular'] { --t-w: 400; }
+[data-ss-theme='glass'] .glass-text[data-weight='medium'] { --t-w: 500; }
+[data-ss-theme='glass'] .glass-text[data-weight='bold'] { --t-w: 700; }
+
+/* ------------------------------------------------- Heading */
+[data-ss-theme='glass'] .glass-heading {
+  margin: 0;
+  font-family: var(--ss-font-display);
+  font-size: var(--h-fs);
+  line-height: var(--h-lh);
+  letter-spacing: var(--h-tr);
+  font-weight: var(--h-w);
+  color: var(--t-c, var(--gl-text));
+}
+[data-ss-theme='glass'] .glass-heading[data-size='display'] { --h-fs: var(--gl-fs-largetitle); --h-lh: var(--gl-lh-largetitle); --h-tr: var(--gl-tr-largetitle); --h-w: 700; }
+[data-ss-theme='glass'] .glass-heading[data-size='xl'] { --h-fs: var(--gl-fs-title1); --h-lh: var(--gl-lh-title1); --h-tr: var(--gl-tr-title1); --h-w: 700; }
+/* SF Pro Display only from 20pt: title2/title3 are Text-cut on macOS (17 / 15). */
+[data-ss-theme='glass'] .glass-heading[data-size='lg'] { --h-fs: var(--gl-fs-title2); --h-lh: var(--gl-lh-title2); --h-tr: var(--gl-tr-title2); --h-w: 700; font-family: var(--gl-on-mac, var(--ss-font-display)) var(--gl-on-ios, var(--ss-font)); }
+[data-ss-theme='glass'] .glass-heading[data-size='md'] { --h-fs: var(--gl-fs-title3); --h-lh: var(--gl-lh-title3); --h-tr: var(--gl-tr-title3); --h-w: 600; font-family: var(--gl-on-mac, var(--ss-font-display)) var(--gl-on-ios, var(--ss-font)); }
+[data-ss-theme='glass'] .glass-heading[data-size='sm'] { --h-fs: var(--gl-fs-headline); --h-lh: var(--gl-lh-headline); --h-tr: var(--gl-tr-headline); --h-w: 600; font-family: var(--ss-font); }
+[data-ss-theme='glass'] .glass-heading[data-size='xs'] { --h-fs: var(--gl-fs-subhead); --h-lh: var(--gl-lh-subhead); --h-tr: var(--gl-tr-subhead); --h-w: 600; font-family: var(--ss-font); }
+
+/* ------------------------------------------------- shared: tone, align, truncate */
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-tone='muted'] { --t-c: var(--gl-text-2); }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-tone='subtle'] { --t-c: var(--gl-text-3); }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-tone='accent'] { --t-c: var(--gl-accent); }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-tone='positive'] { --t-c: var(--gl-green); }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-tone='warning'] { --t-c: var(--gl-orange); }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-tone='critical'] { --t-c: var(--gl-red); }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-align] { display: block; }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-align='start'] { text-align: start; }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-align='center'] { text-align: center; }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-align='end'] { text-align: end; }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-truncate='line'] { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-ss-theme='glass'] :is(.glass-text, .glass-heading)[data-truncate='lines'] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--gl-lines); overflow: hidden; }

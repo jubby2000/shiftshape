@@ -1,1 +1,119 @@
-/* Layout tokens (--ss-space-*, --ss-radius-*, --ss-container-*, --ss-column-*, --ss-border-*) and Surface, Text, Heading. */
+/*
+ * Material 3 Expressive: layout tokens, Surface, Text, Heading.
+ * Sources:
+ *  - Spacing: M3 4dp baseline grid; documented steps 4, 8, 12, 16, 24, 32, 48, 64
+ *    (m3.material.io/foundations/layout/understanding-layout/spacing). 3xs = 2dp is the half step M3
+ *    components use for hairline gaps (e.g. between button-group items); 2xs = 4dp.
+ *  - Radius: shape scale (m3.material.io/styles/shape/corner-radius-scale): small 8, medium 12,
+ *    large 16, extra-large 28, full. Extra-small (4) stays reachable as --md-sys-shape-corner-extra-small.
+ *    Aliased to the existing --md-sys-shape-corner-* tokens so components and layout share one scale.
+ *  - Containers: window size classes (m3.material.io/foundations/layout/applying-layout/window-size-classes):
+ *    compact <600, medium 600-839, expanded 840-1199, large 1200-1599, extra-large 1600+.
+ *    sm 600, md 840, lg 1200, xl 1600 are the class lower bounds.
+ *  - Columns (Grid minimum widths): xs 144, sm 200, md 280 are card/list-item widths;
+ *    lg 360 = M3 fixed supporting-pane width; xl 412 = M3 list-detail list-pane width
+ *    (m3.material.io/foundations/layout/canonical-layouts).
+ *  - Border: outline-variant, 1dp (M3 outlined card / divider).
+ */
+[data-ss-theme='material'] {
+  --ss-space-3xs: 2px;
+  --ss-space-2xs: 4px;
+  --ss-space-xs: 8px;
+  --ss-space-sm: 12px;
+  --ss-space-md: 16px;
+  --ss-space-lg: 24px;
+  --ss-space-xl: 32px;
+  --ss-space-2xl: 48px;
+  --ss-space-3xl: 64px;
+
+  --ss-radius-sm: var(--md-sys-shape-corner-small);
+  --ss-radius-md: var(--md-sys-shape-corner-medium);
+  --ss-radius-lg: var(--md-sys-shape-corner-large);
+  --ss-radius-xl: var(--md-sys-shape-corner-extra-large);
+  --ss-radius-full: var(--md-sys-shape-corner-full);
+
+  --ss-container-sm: 600px;
+  --ss-container-md: 840px;
+  --ss-container-lg: 1200px;
+  --ss-container-xl: 1600px;
+
+  --ss-column-xs: 144px;
+  --ss-column-sm: 200px;
+  --ss-column-md: 280px;
+  --ss-column-lg: 360px;
+  --ss-column-xl: 412px;
+
+  --ss-border-color: var(--md-sys-color-outline-variant);
+  --ss-border-width: 1px;
+
+  /* Expressive emphasized weights absent from tokens.css (Compose type tokens: Medium / Bold). */
+  --md-sys-typescale-headline-medium-emphasized-weight: 500;
+  --md-ref-typeface-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---- Surface */
+[data-ss-theme='material'] .material-surface {
+  box-sizing: border-box;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface);
+  border-radius: 0;
+}
+[data-ss-theme='material'] .material-surface--raised {
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-sys-elevation-level1);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+[data-ss-theme='material'] .material-surface--sunken {
+  background: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+[data-ss-theme='material'] .material-surface--floating {
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-sys-elevation-level3);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+
+/* ---- Text and Heading */
+[data-ss-theme='material'] .material-text,
+[data-ss-theme='material'] .material-heading {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--md-ref-typeface-plain);
+  font-size: var(--md-role-size);
+  line-height: var(--md-role-lh);
+  letter-spacing: var(--md-role-tracking);
+  font-weight: var(--md-weight, var(--md-role-weight));
+  color: var(--md-tone, inherit);
+  text-align: var(--md-align, start);
+}
+[data-ss-theme='material'] .material-text[data-variant='code'] { font-family: var(--md-ref-typeface-mono); }
+
+[data-ss-theme='material'] [data-tone='muted'] { --md-tone: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] [data-tone='subtle'] { --md-tone: var(--md-sys-color-outline); }
+[data-ss-theme='material'] [data-tone='accent'] { --md-tone: var(--md-sys-color-primary); }
+[data-ss-theme='material'] [data-tone='positive'] { --md-tone: var(--md-ext-color-success); }
+[data-ss-theme='material'] [data-tone='warning'] { --md-tone: var(--md-ext-color-warning); }
+[data-ss-theme='material'] [data-tone='critical'] { --md-tone: var(--md-sys-color-error); }
+/* Caption is body-small in on-surface-variant unless a tone is set. */
+[data-ss-theme='material'] .material-text[data-variant='caption'][data-tone='default'] { --md-tone: var(--md-sys-color-on-surface-variant); }
+
+[data-ss-theme='material'] [data-weight='regular'] { --md-weight: 400; }
+[data-ss-theme='material'] [data-weight='medium'] { --md-weight: 500; }
+[data-ss-theme='material'] [data-weight='bold'] { --md-weight: 700; }
+
+[data-ss-theme='material'] [data-truncate='1'] { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-ss-theme='material'] [data-truncate='n'] { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--md-lines); line-clamp: var(--md-lines); }
+
+/* Type roles: the component sets data-md-role; these map it to the M3 tokens. */
+[data-ss-theme='material'] [data-md-role='display-medium'] { --md-role-size: var(--md-sys-typescale-display-medium-size); --md-role-lh: var(--md-sys-typescale-display-medium-line-height); --md-role-tracking: var(--md-sys-typescale-display-medium-tracking); --md-role-weight: var(--md-sys-typescale-display-medium-weight); }
+[data-ss-theme='material'] [data-md-role='headline-large'] { --md-role-size: var(--md-sys-typescale-headline-large-size); --md-role-lh: var(--md-sys-typescale-headline-large-line-height); --md-role-tracking: var(--md-sys-typescale-headline-large-tracking); --md-role-weight: var(--md-sys-typescale-headline-large-emphasized-weight); }
+[data-ss-theme='material'] [data-md-role='headline-medium'] { --md-role-size: var(--md-sys-typescale-headline-medium-size); --md-role-lh: var(--md-sys-typescale-headline-medium-line-height); --md-role-tracking: var(--md-sys-typescale-headline-medium-tracking); --md-role-weight: var(--md-sys-typescale-headline-medium-emphasized-weight); }
+[data-ss-theme='material'] [data-md-role='headline-small'] { --md-role-size: var(--md-sys-typescale-headline-small-size); --md-role-lh: var(--md-sys-typescale-headline-small-line-height); --md-role-tracking: var(--md-sys-typescale-headline-small-tracking); --md-role-weight: var(--md-sys-typescale-headline-small-emphasized-weight); }
+[data-ss-theme='material'] [data-md-role='title-medium'] { --md-role-size: var(--md-sys-typescale-title-medium-size); --md-role-lh: var(--md-sys-typescale-title-medium-line-height); --md-role-tracking: var(--md-sys-typescale-title-medium-tracking); --md-role-weight: var(--md-sys-typescale-title-medium-weight); }
+[data-ss-theme='material'] [data-md-role='title-small'] { --md-role-size: var(--md-sys-typescale-title-small-size); --md-role-lh: var(--md-sys-typescale-title-small-line-height); --md-role-tracking: var(--md-sys-typescale-title-small-tracking); --md-role-weight: var(--md-sys-typescale-title-small-weight); }
+[data-ss-theme='material'] [data-md-role='body-large'] { --md-role-size: var(--md-sys-typescale-body-large-size); --md-role-lh: var(--md-sys-typescale-body-large-line-height); --md-role-tracking: var(--md-sys-typescale-body-large-tracking); --md-role-weight: var(--md-sys-typescale-body-large-weight); }
+[data-ss-theme='material'] [data-md-role='body-medium'] { --md-role-size: var(--md-sys-typescale-body-medium-size); --md-role-lh: var(--md-sys-typescale-body-medium-line-height); --md-role-tracking: var(--md-sys-typescale-body-medium-tracking); --md-role-weight: var(--md-sys-typescale-body-medium-weight); }
+[data-ss-theme='material'] [data-md-role='body-small'] { --md-role-size: var(--md-sys-typescale-body-small-size); --md-role-lh: var(--md-sys-typescale-body-small-line-height); --md-role-tracking: var(--md-sys-typescale-body-small-tracking); --md-role-weight: var(--md-sys-typescale-body-small-weight); }
+[data-ss-theme='material'] [data-md-role='label-large'] { --md-role-size: var(--md-sys-typescale-label-large-size); --md-role-lh: var(--md-sys-typescale-label-large-line-height); --md-role-tracking: var(--md-sys-typescale-label-large-tracking); --md-role-weight: var(--md-sys-typescale-label-large-weight); }
+[data-ss-theme='material'] [data-md-role='label-medium'] { --md-role-size: var(--md-sys-typescale-label-medium-size); --md-role-lh: var(--md-sys-typescale-label-medium-line-height); --md-role-tracking: var(--md-sys-typescale-label-medium-tracking); --md-role-weight: var(--md-sys-typescale-label-medium-weight); }
+[data-ss-theme='material'] [data-md-role='label-small'] { --md-role-size: var(--md-sys-typescale-label-small-size); --md-role-lh: var(--md-sys-typescale-label-small-line-height); --md-role-tracking: var(--md-sys-typescale-label-small-tracking); --md-role-weight: var(--md-sys-typescale-label-small-weight); }

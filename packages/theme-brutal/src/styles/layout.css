@@ -1,1 +1,179 @@
 /* Layout tokens (--ss-space-*, --ss-radius-*, --ss-container-*, --ss-column-*, --ss-border-*) and Surface, Text, Heading. */
+
+[data-ss-theme='brutal'] {
+  /* Space: the 4px grid, alias of --b-*. Steps widen toward the top (24, 32, 48, 64, 96). */
+  --ss-space-3xs: var(--b-1); /* 4 */
+  --ss-space-2xs: var(--b-2); /* 8 */
+  --ss-space-xs: var(--b-3); /* 12 */
+  --ss-space-sm: var(--b-4); /* 16 */
+  --ss-space-md: var(--b-5); /* 24 */
+  --ss-space-lg: var(--b-6); /* 32 */
+  --ss-space-xl: var(--b-7); /* 48 */
+  --ss-space-2xl: var(--b-8); /* 64 */
+  --ss-space-3xl: calc(var(--b-8) * 1.5); /* 96 */
+
+  /* Radius: square by design. Only the opt-in sizes above md get a 4/8px nick. */
+  --ss-radius-sm: 0px;
+  --ss-radius-md: 0px;
+  --ss-radius-lg: 4px;
+  --ss-radius-xl: 8px;
+  --ss-radius-full: 9999px; /* pills and avatars stay round on request */
+
+  --ss-container-sm: 640px;
+  --ss-container-md: 880px;
+  --ss-container-lg: 1120px;
+  --ss-container-xl: 1360px;
+
+  --ss-column-xs: 160px;
+  --ss-column-sm: 220px;
+  --ss-column-md: 280px;
+  --ss-column-lg: 360px;
+  --ss-column-xl: 440px;
+
+  --ss-border-color: var(--b-ink);
+  --ss-border-width: var(--b-bw);
+
+  /* Tone inks: readable on paper in both schemes (fills are too light for text in light). */
+  --b-accent-ink: light-dark(oklch(from var(--b-accent) min(l, 0.5) c h), var(--b-accent));
+  --b-positive-ink: light-dark(oklch(0.48 0.15 150), oklch(0.8 0.18 150));
+  --b-warning-ink: light-dark(oklch(0.5 0.12 65), oklch(0.84 0.16 75));
+  --b-critical-ink: light-dark(oklch(0.52 0.21 27), oklch(0.74 0.17 27));
+}
+
+/* ---------------------------------------------------------------- Surface */
+[data-ss-theme='brutal'] .brutal-surface {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--b-4);
+  color: var(--b-ink);
+  border: 0 solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-surface--full { width: 100%; }
+[data-ss-theme='brutal'] .brutal-surface--fit { width: fit-content; }
+
+[data-ss-theme='brutal'] .brutal-surface[data-variant='base'] {
+  background: var(--b-paper);
+}
+[data-ss-theme='brutal'] .brutal-surface[data-variant='raised'] {
+  background: var(--b-surface);
+  border-width: var(--b-bw-lg);
+  box-shadow: var(--b-off-4) var(--b-off-4) 0 0 var(--b-ink);
+}
+/* Sunken: tinted well, 2px border, hard shadow pushed inside from the top-left. */
+[data-ss-theme='brutal'] .brutal-surface[data-variant='sunken'] {
+  background: var(--b-surface-2);
+  border-width: var(--b-bw);
+  box-shadow: inset var(--b-off-2) var(--b-off-2) 0 0 color-mix(in oklab, var(--b-ink) 22%, transparent);
+}
+/* Floating: heavier frame, bigger offset, accent-tinted fill. */
+[data-ss-theme='brutal'] .brutal-surface[data-variant='floating'] {
+  background: var(--b-accent-tint);
+  border-width: var(--b-bw-xl);
+  box-shadow: var(--b-off-6) var(--b-off-6) 0 0 var(--b-ink);
+}
+
+/* ------------------------------------------------------------------- Text */
+[data-ss-theme='brutal'] .brutal-text {
+  margin: 0;
+  font-family: var(--b-font-body);
+  font-size: var(--b-fs-md);
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--b-ink);
+}
+/* Sizes per variant: sm / md / lg. */
+[data-ss-theme='brutal'] .brutal-text[data-variant='body'][data-size='sm'] { font-size: var(--b-fs-sm); line-height: 1.4; }
+[data-ss-theme='brutal'] .brutal-text[data-variant='body'][data-size='md'] { font-size: var(--b-fs-md); }
+[data-ss-theme='brutal'] .brutal-text[data-variant='body'][data-size='lg'] { font-size: var(--b-fs-lg); line-height: 1.4; }
+
+[data-ss-theme='brutal'] .brutal-text[data-variant='label'] {
+  font-family: var(--b-font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  font-size: var(--b-fs-xs);
+}
+[data-ss-theme='brutal'] .brutal-text[data-variant='label'][data-size='sm'] { font-size: var(--b-fs-2xs); }
+[data-ss-theme='brutal'] .brutal-text[data-variant='label'][data-size='lg'] { font-size: var(--b-fs-sm); }
+
+[data-ss-theme='brutal'] .brutal-text[data-variant='caption'] {
+  font-size: var(--b-fs-sm);
+  line-height: 1.35;
+}
+[data-ss-theme='brutal'] .brutal-text[data-variant='caption'][data-size='sm'] { font-size: var(--b-fs-xs); }
+[data-ss-theme='brutal'] .brutal-text[data-variant='caption'][data-size='lg'] { font-size: var(--b-fs-md); }
+
+[data-ss-theme='brutal'] .brutal-text[data-variant='code'] {
+  font-family: var(--b-font-mono);
+  font-size: var(--b-fs-sm);
+  line-height: 1.5;
+}
+[data-ss-theme='brutal'] .brutal-text[data-variant='code'][data-size='sm'] { font-size: var(--b-fs-xs); }
+[data-ss-theme='brutal'] .brutal-text[data-variant='code'][data-size='lg'] { font-size: var(--b-fs-md); }
+
+/* Weights (label and code keep their own default unless set). */
+[data-ss-theme='brutal'] .brutal-text[data-weight='regular'] { font-weight: 400; }
+[data-ss-theme='brutal'] .brutal-text[data-weight='medium'] { font-weight: 500; }
+[data-ss-theme='brutal'] .brutal-text[data-weight='bold'] { font-weight: 700; }
+
+/* Tones, shared with Heading. */
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-tone='muted'] { color: var(--b-muted); }
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-tone='subtle'] { color: color-mix(in oklab, var(--b-muted) 70%, var(--b-paper)); }
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-tone='accent'] { color: var(--b-accent-ink); }
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-tone='positive'] { color: var(--b-positive-ink); }
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-tone='warning'] { color: var(--b-warning-ink); }
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-tone='critical'] { color: var(--b-critical-ink); }
+
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-align='start'] { text-align: start; }
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-align='center'] { text-align: center; }
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-align='end'] { text-align: end; }
+
+/* Truncate: one line, or clamp to --b-lines. Spans need a block box to clip. */
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-truncate='one'] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-ss-theme='brutal'] :is(.brutal-text, .brutal-heading)[data-truncate='clamp'] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--b-lines);
+  line-clamp: var(--b-lines);
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- Heading */
+[data-ss-theme='brutal'] .brutal-heading {
+  margin: 0;
+  font-family: var(--ss-font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--b-ink);
+  text-wrap: balance;
+}
+[data-ss-theme='brutal'] .brutal-heading[data-size='xs'] { font-size: var(--b-fs-md); line-height: 1.25; letter-spacing: -0.005em; }
+[data-ss-theme='brutal'] .brutal-heading[data-size='sm'] { font-size: var(--b-fs-lg); line-height: 1.2; letter-spacing: -0.01em; }
+[data-ss-theme='brutal'] .brutal-heading[data-size='md'] { font-size: var(--b-fs-xl); letter-spacing: -0.015em; }
+[data-ss-theme='brutal'] .brutal-heading[data-size='lg'] { font-size: var(--b-fs-2xl); }
+[data-ss-theme='brutal'] .brutal-heading[data-size='xl'] { font-size: var(--b-fs-3xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+/* Display: 72px, accent highlighter bar under the lower half of the text. */
+[data-ss-theme='brutal'] .brutal-heading[data-size='display'] {
+  font-size: clamp(var(--b-fs-3xl), 9vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: none;
+  width: fit-content;
+  max-width: 100%;
+  background: linear-gradient(to top, var(--b-accent) 0.2em, transparent 0.2em);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+[data-ss-theme='brutal'] .brutal-heading[data-size='display'][data-align='center'] { margin-inline: auto; }
+[data-ss-theme='brutal'] .brutal-heading[data-size='display'][data-align='end'] { margin-inline-start: auto; }
+/* On a tone other than default, the highlight is dropped so the colour stays readable. */
+[data-ss-theme='brutal'] .brutal-heading[data-size='display']:not([data-tone='default']) { background: none; }
+
