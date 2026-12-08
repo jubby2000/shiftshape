@@ -1,1 +1,312 @@
-/* Material 3 Expressive: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState */
+/*
+ * Material 3 Expressive: Feedback group (ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState).
+ *
+ * Sources (dp = px here):
+ *  Snackbar     Compose tokens/SnackbarTokens.kt: container inverse-surface, CornerExtraSmall (4), elevation level3,
+ *               text body-medium in inverse-on-surface, action label-large in inverse-primary, icon 24 in
+ *               inverse-on-surface, height 48 (single line) / 68 (two lines). Width 344..672 and the 16 / 8 side
+ *               padding follow m3.material.io/components/snackbar. Enter from below with the spatial/default spring.
+ *  Alert        No M3 component. Built from M3 cards and tonal containers: container roles
+ *               (secondary/primary/error)-container + on-*-container; success and warning use the theme's extended
+ *               colors (--md-ext-color-*, scheme.ts). CornerLarge (16), 16 padding, 24 icon.
+ *  Linear       Compose tokens/LinearProgressIndicatorTokens.kt: active + track thickness 4, track-active gap 4
+ *               (TrackActiveSpace = Space50), stop dot 4 with 0 trailing space, wave amplitude 3 / wavelength 40
+ *               (determinate) or 20 (indeterminate), wavy height 10. ProgressIndicatorTokens.kt: active = primary,
+ *               track = secondary-container, stop = primary, all CornerFull. Wavy is Expressive only; baseline
+ *               (data-ss-expressiveness='baseline') draws the flat 4dp bar.
+ *  Circular     CircularProgressIndicatorTokens.kt: size 40, large (wavy) 48, thickness 4, wave amplitude 1.6 /
+ *               wavelength 15, track-active gap 4. LoadingIndicatorTokens.kt for the morphing shape (48 container).
+ *  Meter        No M3 component. The linear indicator's flat 8dp variant: secondary-container track, primary fill,
+ *               ext-warning and error for thresholds.
+ *  Skeleton     surface-container-high base with a surface-container-highest highlight sweeping across.
+ */
+
+[data-ss-theme='material'] {
+  /* ----------------------------------------------------------------- toast */
+  .material-toast-region {
+    position: fixed;
+    z-index: 110;
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    box-sizing: border-box;
+    pointer-events: none;
+    outline: none;
+  }
+  .material-toast-region--bottom { inset: auto 0 0 0; flex-direction: column-reverse; align-items: center; }
+  .material-toast-region--top { inset: 0 0 auto 0; flex-direction: column; align-items: center; }
+  .material-toast-region--bottom-end { inset: auto 0 0 auto; flex-direction: column-reverse; align-items: flex-end; }
+  .material-toast-region--top-end { inset: 0 0 auto auto; flex-direction: column; align-items: flex-end; }
+
+  .material-snackbar {
+    pointer-events: auto;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: min(344px, calc(100vw - 32px));
+    max-width: min(672px, calc(100vw - 32px));
+    min-height: 48px;
+    padding: 4px 8px 4px 16px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    box-shadow: var(--md-sys-elevation-level3);
+    font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size) / var(--md-sys-typescale-body-medium-line-height) var(--md-ref-typeface-plain);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    outline: none;
+  }
+  .material-snackbar[data-focus-visible] {
+    outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+    outline-offset: 2px;
+  }
+  .material-snackbar--two-line { min-height: 68px; padding-block: 8px; }
+  .material-snackbar__content { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-block: 8px; }
+  .material-snackbar--two-line .material-snackbar__content { padding-block: 0; }
+  .material-snackbar__title { display: block; }
+  .material-snackbar--two-line .material-snackbar__title { font-weight: 500; }
+  .material-snackbar__description { display: block; opacity: 0.85; }
+  .material-snackbar__icon { flex: none; display: inline-flex; margin-inline-end: 4px; }
+  /* Tone icons sit on the inverse surface, so they resolve their light-dark() roles in the opposite scheme. */
+  .material-snackbar__icon { color-scheme: dark; }
+  &[data-ss-scheme='dark'] .material-snackbar__icon { color-scheme: light; }
+  .material-snackbar--accent .material-snackbar__icon { color: var(--md-sys-color-primary); }
+  .material-snackbar--positive .material-snackbar__icon { color: var(--md-ext-color-success); }
+  .material-snackbar--warning .material-snackbar__icon { color: var(--md-ext-color-warning); }
+  .material-snackbar--critical .material-snackbar__icon { color: var(--md-sys-color-error); }
+  .material-snackbar__action,
+  .material-snackbar__close {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+  }
+  .material-snackbar__action {
+    padding: 0 12px;
+    color: var(--md-sys-color-inverse-primary);
+    font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  }
+  .material-snackbar__close { width: 40px; padding: 0; color: var(--md-sys-color-inverse-on-surface); }
+  .material-snackbar__action[data-focus-visible],
+  .material-snackbar__close[data-focus-visible] {
+    outline: var(--md-sys-focus-ring-width) solid var(--md-sys-color-inverse-primary);
+    outline-offset: 0;
+  }
+  @supports not (view-transition-name: none) {
+    .material-snackbar { animation: md-toast-in var(--md-sys-motion-spatial-default-duration) var(--md-sys-motion-spatial-default-easing) both; }
+  }
+
+  /* ----------------------------------------------------------------- alert */
+  .material-alert {
+    --alert-bg: var(--md-sys-color-surface-container-high);
+    --alert-fg: var(--md-sys-color-on-surface);
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--alert-bg);
+    color: var(--alert-fg);
+    font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size) / var(--md-sys-typescale-body-medium-line-height) var(--md-ref-typeface-plain);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  }
+  .material-alert--accent { --alert-bg: var(--md-sys-color-primary-container); --alert-fg: var(--md-sys-color-on-primary-container); }
+  .material-alert--positive { --alert-bg: color-mix(in srgb, var(--md-ext-color-success-container) 55%, var(--md-sys-color-surface-container-low)); --alert-fg: var(--md-ext-color-on-success-container); }
+  .material-alert--warning { --alert-bg: color-mix(in srgb, var(--md-ext-color-warning-container) 55%, var(--md-sys-color-surface-container-low)); --alert-fg: var(--md-ext-color-on-warning-container); }
+  .material-alert--critical { --alert-bg: var(--md-sys-color-error-container); --alert-fg: var(--md-sys-color-on-error-container); }
+  .material-alert__icon { flex: none; display: inline-flex; }
+  .material-alert__content { flex: 1; min-width: 0; }
+  .material-alert__title {
+    font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  }
+  .material-alert__text { margin-block-start: 4px; }
+  .material-alert__actions { display: flex; margin: 8px 0 -8px -12px; }
+  .material-alert .material-text-button,
+  .material-alert .material-overlay-close { color: inherit; }
+  .material-alert .material-overlay-close { margin: -8px -8px -8px 0; }
+
+  /* ----------------------------------------------------------- linear bars */
+  .material-progress { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; color: var(--md-sys-color-on-surface); }
+  .material-progress__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  }
+  .material-progress__value { color: var(--md-sys-color-on-surface-variant); font-variant-numeric: tabular-nums; }
+  .material-progress__bar { position: relative; height: 4px; overflow: hidden; }
+  .material-progress__track,
+  .material-progress__active {
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    translate: 0 -50%;
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+  .material-progress__track {
+    left: calc(var(--md-p, 0%) + var(--md-gap, 4px));
+    right: 0;
+    background: var(--md-sys-color-secondary-container);
+  }
+  .material-progress__active {
+    left: 0;
+    width: var(--md-p, 0%);
+    background: var(--md-sys-color-primary);
+    transition: width var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+  }
+  .material-progress__stop {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: var(--md-sys-color-primary);
+  }
+  .material-progress__active--a,
+  .material-progress__active--b { width: auto; transition: none; }
+  .material-progress__active--a { animation: md-linear-a 2s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite; }
+  .material-progress__active--b { animation: md-linear-b 2s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite; }
+  .material-progress__track:only-child { left: 0; }
+  /* Indeterminate: a plain track behind two bars (no gap, no stop dot). */
+  .material-progress__bar:has(.material-progress__active--a) .material-progress__track { left: 0; }
+
+  /* Expressive: the active indicator is wavy (a repeating sine mask that scrolls with time). */
+  &[data-ss-expressiveness='expressive'] {
+    .material-progress__bar { height: 10px; }
+    .material-progress__active {
+      top: 0;
+      height: 10px;
+      translate: none;
+      border-radius: 0;
+      -webkit-mask-image: var(--md-wave-mask);
+      mask-image: var(--md-wave-mask);
+      -webkit-mask-repeat: repeat-x;
+      mask-repeat: repeat-x;
+      -webkit-mask-size: var(--md-wave-w, 40px) 10px;
+      mask-size: var(--md-wave-w, 40px) 10px;
+      animation: md-wave-shift 1s linear infinite;
+    }
+    .material-progress__active--a { animation: md-wave-shift 0.5s linear infinite, md-linear-a 2s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite; }
+    .material-progress__active--b { animation: md-wave-shift 0.5s linear infinite, md-linear-b 2s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite; }
+  }
+
+  /* -------------------------------------------------------------- circular */
+  .material-progress-circle { display: inline-flex; flex: none; color: var(--md-sys-color-primary); }
+  .material-progress-circle svg { display: block; overflow: visible; }
+  .material-progress-circle__track { stroke: var(--md-sys-color-secondary-container); }
+  .material-progress-circle__active { stroke: var(--md-sys-color-primary); }
+  .material-progress-circle__dash { stroke: var(--md-sys-color-primary); }
+  .material-progress-circle__spin { animation: md-circle-spin 1.4s linear infinite; }
+  .material-progress-circle__dash { animation: md-circle-dash 1.4s ease-in-out infinite; }
+
+  /* ----------------------------------------------------------------- meter */
+  .material-meter { display: flex; flex-direction: column; gap: 8px; width: 100%; color: var(--md-sys-color-on-surface); --meter-fill: var(--md-sys-color-primary); }
+  .material-meter--warning { --meter-fill: var(--md-ext-color-warning); }
+  .material-meter--critical { --meter-fill: var(--md-sys-color-error); }
+  .material-meter__bar {
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-secondary-container);
+  }
+  .material-meter__fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--meter-fill);
+    transition:
+      width var(--md-sys-motion-spatial-default-duration) var(--md-sys-motion-spatial-default-easing),
+      background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+  }
+
+  /* -------------------------------------------------------------- skeleton */
+  .material-skeleton {
+    --sk-base: var(--md-sys-color-surface-container-high);
+    --sk-hi: var(--md-sys-color-surface-container-highest);
+    display: block;
+    box-sizing: border-box;
+    background: linear-gradient(100deg, var(--sk-base) 30%, var(--sk-hi) 50%, var(--sk-base) 70%) 100% 0 / 300% 100% no-repeat var(--sk-base);
+    animation: md-shimmer 1.6s linear infinite;
+  }
+  .material-skeleton--rect { width: 100%; height: 96px; border-radius: var(--md-sys-shape-corner-medium); }
+  .material-skeleton--circle { border-radius: 50%; flex: none; }
+  .material-skeleton-text { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .material-skeleton-text .material-skeleton { height: 16px; border-radius: var(--md-sys-shape-corner-small); }
+
+  /* ------------------------------------------------------------ empty state */
+  .material-empty {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 360px;
+    margin-inline: auto;
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--md-sys-color-on-surface);
+  }
+  .material-empty__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-block-end: 8px;
+    border-radius: var(--md-sys-shape-corner-extra-large-increased);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .material-empty__icon svg { width: 40px; height: 40px; }
+  .material-empty__title {
+    margin: 0;
+    font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size) / var(--md-sys-typescale-title-large-line-height) var(--md-ref-typeface-brand);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  }
+  .material-empty__description {
+    margin: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size) / var(--md-sys-typescale-body-medium-line-height) var(--md-ref-typeface-plain);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  }
+  .material-empty__action { margin-block-start: 16px; }
+}
+
+@keyframes md-toast-in { from { opacity: 0; transform: translateY(32px) scale(0.94); } }
+@keyframes md-toast-out { to { opacity: 0; transform: scale(0.96); } }
+@keyframes md-toast-fade { from { opacity: 0; } }
+@keyframes md-linear-a { 0% { left: -35%; right: 100%; } 60%, 100% { left: 100%; right: -90%; } }
+@keyframes md-linear-b { 0% { left: -200%; right: 100%; } 60%, 100% { left: 107%; right: -8%; } }
+@keyframes md-wave-shift { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: var(--md-wave-w, 40px) 0; mask-position: var(--md-wave-w, 40px) 0; } }
+@keyframes md-circle-spin { to { transform: rotate(1turn); } }
+@keyframes md-circle-dash {
+  0% { stroke-dasharray: 4 96; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 62 38; stroke-dashoffset: -22; }
+  100% { stroke-dasharray: 4 96; stroke-dashoffset: -100; }
+}
+@keyframes md-shimmer { to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='material'] {
+    .material-snackbar { animation: none; }
+    .material-progress__active.material-progress__active { animation: none; }
+    .material-progress__active--a.material-progress__active--a { left: 0; right: 40%; }
+    .material-progress__active--b.material-progress__active--b { display: none; }
+    .material-progress-circle__spin { animation-duration: 4s; }
+    .material-skeleton { animation: none; }
+  }
+}

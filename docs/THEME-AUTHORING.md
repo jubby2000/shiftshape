@@ -109,8 +109,23 @@ otherwise.
 A dev server is already running at http://127.0.0.1:3000. Catalog URLs:
 `/<Component>?theme=<material|glass|brutal>&scheme=<light|dark>&glass=<frosted|liquid>&platform=<ios|macos>&bg=<none|sonoma|sunset|content>`.
 You can `curl` a page to confirm it renders without a server error. Do **not** use the
-browser tool: it is shared with other agents. The lead reviews screenshots and sends you
-fixes.
+browser tool: it is shared with other agents. You SHOULD look at your work: take headless
+screenshots with Chrome (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` or the
+Chrome for Testing build under `~/.kiro/crew/browser-harness/chromium/`) using your OWN
+`--user-data-dir` under `$KIROCREW_SCRATCH`, then read the PNG. Compare against real reference
+screenshots you fetch from the web. Check light, dark, and (Apple) iOS, macOS, frosted, liquid.
+
+Note: headless Chrome and some user machines report `prefers-reduced-transparency: reduce`.
+Glass must fall back to an opaque material there (that is correct), so to judge glass you need
+to emulate `no-preference` (for example via the DevTools protocol `Emulation.setEmulatedMedia`).
+
+## Reuse the foundation
+
+Before writing a component, read your theme's `src/lib/` and `src/styles/tokens.css` and use
+what is there (Material: ripple/state layer, spring, scheme, loading indicator. Apple:
+`useGlass`, `spring`, `--gl-ios` platform math, metrics. Brutal: `lib/parts.tsx` and the
+`.brutal-label/.brutal-description/.brutal-error` field classes). Do not fork them. If you
+need a new shared helper, add it as a new file under `src/lib/` named for your group.
 
 ## Checks before you report
 

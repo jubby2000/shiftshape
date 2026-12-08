@@ -336,7 +336,12 @@
 [data-ss-theme='material'] .material-slider__track { position: relative; flex: 1; height: 44px; min-width: 0; }
 [data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] { flex: 1; width: 44px; height: auto; }
 
-[data-ss-theme='material'] .material-slider__bar { position: absolute; inset: 0; pointer-events: none; }
+/* Bar and thumbs share one box inset by half the 4dp handle, so at min / max the handle stays inside the track bounds
+   (it never pokes past the end or over the value / end icon) and the 6dp handle gap stays exact at both ends. */
+[data-ss-theme='material'] .material-slider__bar,
+[data-ss-theme='material'] .material-slider__thumbs { position: absolute; inset-block: 0; inset-inline: 2px; pointer-events: none; }
+[data-ss-theme='material'] .material-slider__thumbs > * { pointer-events: auto; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] :is(.material-slider__bar, .material-slider__thumbs) { inset-block: 2px; inset-inline: 0; }
 
 /* Segments: --from / --to are percentages along the track. A segment that touches a handle is inset by gap and gets a 2dp inner corner. */
 [data-ss-theme='material'] .material-slider__segment {
@@ -372,13 +377,13 @@
 [data-ss-theme='material'] .material-slider__stop[data-end='end'] { right: 4px; }
 [data-ss-theme='material'] .material-slider__stop[data-end='start'] { left: 4px; }
 
-/* Handle: 4dp wide bar (2dp while pressed / focused), 44dp tall, centred on the value. RAC supplies left + translateX(-50%). */
+/* Handle: 4dp wide bar (2dp while pressed / focused), 44dp tall, centred on the value and on the track.
+   RAC supplies left (or top when vertical) + translate(-50%, -50%), so top: 50% alone centres it: no negative margin. */
 [data-ss-theme='material'] .material-slider__thumb {
   --_hw: 4px;
   top: 50%;
   width: 4px;
   height: 44px;
-  margin-top: -22px;
   border-radius: 2px;
   background: transparent;
   cursor: grab;
@@ -430,7 +435,7 @@
 [data-ss-theme='material'] .material-slider__thumb[data-dragging] .material-slider__bubble,
 [data-ss-theme='material'] .material-slider__thumb[data-focus-visible] .material-slider__bubble { opacity: 1; transform: translateX(-50%) scale(1); }
 
-/* Vertical: swap axes. RAC supplies bottom + translateY(50%). */
+/* Vertical: swap axes. RAC supplies top + translate(-50%, -50%). */
 [data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__segment {
   top: auto;
   left: calc(50% - var(--_h) / 2);
@@ -444,7 +449,7 @@
 [data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__tick { bottom: calc(var(--p) * 1% - 2px); }
 [data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__stop[data-end='end'] { right: auto; top: 4px; }
 [data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__stop[data-end='start'] { left: calc(50% - 2px); bottom: 4px; }
-[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb { top: auto; width: 44px; height: 4px; margin-top: 0; margin-left: -22px; left: 50%; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb { width: 44px; height: 4px; left: 50%; }
 [data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb::before { inset-block: auto; inset-inline: 0; left: 0; top: 50%; width: auto; height: var(--_hw); margin: calc(var(--_hw) / -2) 0 0; }
 [data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb::after { inset: -14px -2px; }
 [data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__bubble { bottom: auto; left: calc(100% + 4px); top: 50%; transform: translateY(-50%) scale(0.4); transform-origin: 0 50%; }

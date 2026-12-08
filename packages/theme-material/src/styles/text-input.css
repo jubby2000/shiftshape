@@ -1,1 +1,474 @@
-/* Material 3 Expressive: TextField, SearchField, NumberField, OtpField, TagField */
+/*
+ * Material 3 Expressive: text-input group (TextField, SearchField, NumberField, OtpField, TagField)
+ * plus the shared field shell (.material-tf*) and menu surface (.material-fmenu*) that the pickers
+ * group reuses (Select, ComboBox, DatePicker, DateRangePicker, TimeField).
+ *
+ * Sources (material-web tokens/versions/latest/sass):
+ *   _md-comp-filled-text-field.scss   container 56, shape corner-extra-small-top, color surface-container-highest,
+ *                                     active indicator 1px (hover on-surface, focus primary 2px, error error),
+ *                                     label body-large -> body-small populated, supporting text body-small
+ *   _md-comp-outlined-text-field.scss shape corner-extra-small, outline 1px `outline`, hover on-surface,
+ *                                     focus primary 3px, error hover on-error-container, disabled on-surface 12%
+ *   _md-comp-menu.scss                container surface-container, corner-extra-small, elevation level2, item 48dp
+ *   _md-comp-search-bar.scss          56dp, corner-full, surface-container-high, elevation level3, 16dp insets
+ *   _md-comp-input-chip.scss          32dp, corner-small, 1dp `outline`, label-large on-surface-variant
+ *   md.comp.time-input (m3.material.io) OTP boxes: surface-container-highest, corner-small, selected primary-container
+ * Disabled: content on-surface 38%, container on-surface 4% (filled) / outline 12% (outlined).
+ */
+[data-ss-theme='material'] {
+  --tf-font-body-large: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) / var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain);
+  --tf-font-body-medium: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size) / var(--md-sys-typescale-body-medium-line-height) var(--md-ref-typeface-plain);
+  --tf-font-body-small: var(--md-sys-typescale-body-small-weight) var(--md-sys-typescale-body-small-size) / var(--md-sys-typescale-body-small-line-height) var(--md-ref-typeface-plain);
+  --tf-font-label-large: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+  --tf-font-title-small: var(--md-sys-typescale-title-small-weight) var(--md-sys-typescale-title-small-size) / var(--md-sys-typescale-title-small-line-height) var(--md-ref-typeface-plain);
+  --tf-font-headline-small: var(--md-sys-typescale-headline-small-weight) var(--md-sys-typescale-headline-small-size) / var(--md-sys-typescale-headline-small-line-height) var(--md-ref-typeface-plain);
+  --tf-off: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+}
+
+/* ============================================================ Field shell */
+[data-ss-theme='material'] .material-tf {
+  --_float: 1; /* 1 = label floated, 0 = label resting in the input line (toggled by the :has() rule below) */
+  --_fy: -8px; /* floated label offset: filled puts the 12dp label 8dp from the top */
+  --_fx: 0px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  color: var(--md-sys-color-on-surface);
+  text-align: start;
+}
+[data-ss-theme='material'] .material-tf--outlined { --_fy: -25px; } /* centers the floated label on the 1dp outline */
+
+/* Label rests while the input is empty and unfocused. Fields with affixes, chips or date segments always float. */
+[data-ss-theme='material'] .material-tf:not(:focus-within):not([data-open]):not(:has(.material-tf__container[data-affix])):not(:has(.material-chip)):is(:has(.material-tf__input:placeholder-shown), :has(.material-tf__select-value[data-placeholder])) {
+  --_float: 0;
+}
+
+[data-ss-theme='material'] .material-tf__container {
+  --_lead: 0px;
+  --_c: var(--md-sys-color-on-surface-variant); /* active indicator / outline color */
+  --_w: 1px;
+  --_lc: var(--md-sys-color-on-surface-variant); /* label color */
+  --_ic: var(--md-sys-color-on-surface-variant); /* icon color */
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding-inline: 16px;
+}
+[data-ss-theme='material'] .material-tf__container[data-has-leading] { --_lead: 40px; }
+[data-ss-theme='material'] .material-tf--outlined .material-tf__container { --_c: var(--md-sys-color-outline); }
+[data-ss-theme='material'] .material-tf--outlined .material-tf__container[data-has-leading] { --_fx: -40px; }
+[data-ss-theme='material'] .material-tf__container[data-multiline] { align-items: flex-start; }
+
+/* Filled container + state layer */
+[data-ss-theme='material'] .material-tf--filled .material-tf__container {
+  background: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0 0;
+}
+[data-ss-theme='material'] .material-tf--filled .material-tf__container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--md-sys-color-on-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+[data-ss-theme='material'] .material-tf--filled:not([data-disabled]) .material-tf__container:hover::before { opacity: var(--md-sys-state-hover-opacity); }
+[data-ss-theme='material'] .material-tf__indicator {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--_w);
+  background: var(--_c);
+  pointer-events: none;
+  transition: height var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing), background-color var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+
+/* Outlined: three segments so the label can cut a notch into the top edge. */
+[data-ss-theme='material'] .material-tf__outline { position: absolute; inset: 0; display: flex; pointer-events: none; }
+[data-ss-theme='material'] .material-tf__outline > * {
+  box-sizing: border-box;
+  border: var(--_w) solid var(--_c);
+  transition: border-color var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing), border-width var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+[data-ss-theme='material'] .material-tf__outline-start { width: 12px; border-right: 0; border-radius: var(--md-sys-shape-corner-extra-small) 0 0 var(--md-sys-shape-corner-extra-small); }
+[data-ss-theme='material'] .material-tf__outline-end { flex: 1; border-left: 0; border-radius: 0 var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0; }
+[data-ss-theme='material'] .material-tf__outline-notch {
+  display: grid;
+  grid-template-columns: calc(var(--_float) * 1fr);
+  max-width: calc(100% - 24px);
+  border-inline: 0;
+  border-top-color: color-mix(in srgb, var(--_c) calc((1 - var(--_float)) * 100%), transparent);
+  transition: grid-template-columns var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing), border-color var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+[data-ss-theme='material'] .material-tf__outline-notch > span { min-width: 0; overflow: hidden; }
+[data-ss-theme='material'] .material-tf__outline-notch > span > span {
+  display: block;
+  padding-inline: 4px;
+  font: var(--tf-font-body-large);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 16px;
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  white-space: nowrap;
+  visibility: hidden;
+  transform: translateY(-1px);
+}
+
+/* Parts */
+[data-ss-theme='material'] .material-tf__leading,
+[data-ss-theme='material'] .material-tf__trailing,
+[data-ss-theme='material'] .material-tf__error-icon { display: inline-flex; flex: none; align-items: center; color: var(--_ic); }
+[data-ss-theme='material'] .material-tf__container[data-multiline] .material-tf__leading,
+[data-ss-theme='material'] .material-tf__container[data-multiline] .material-tf__error-icon { margin-top: 16px; }
+[data-ss-theme='material'] .material-tf__trailing { margin-inline-end: -8px; }
+[data-ss-theme='material'] .material-tf__error-icon { display: none; color: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-tf[data-invalid] .material-tf__error-icon { display: inline-flex; }
+
+[data-ss-theme='material'] .material-tf__label {
+  position: absolute;
+  top: 16px;
+  inset-inline: calc(16px + var(--_lead)) 16px;
+  z-index: 1;
+  margin: 0;
+  overflow: hidden;
+  font: var(--tf-font-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--_lc);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: translate(calc(var(--_fx) * var(--_float)), calc(var(--_fy) * var(--_float))) scale(calc(1 - 0.25 * var(--_float)));
+  transition: transform var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing), color var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+[dir='rtl'] [data-ss-theme='material'] .material-tf__label { transform-origin: 100% 0; }
+[data-ss-theme='material'] .material-tf[data-required] .material-tf__label::after { content: '\2009*'; }
+
+[data-ss-theme='material'] .material-tf__body {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-block: 16px;
+}
+[data-ss-theme='material'] .material-tf--filled .material-tf__container[data-has-label] .material-tf__body { padding-block: 24px 8px; }
+[data-ss-theme='material'] .material-tf__container[data-multiline] .material-tf__body { align-items: flex-start; }
+[data-ss-theme='material'] .material-tf__row { display: flex; flex: 1; align-items: center; min-width: 0; min-height: 24px; }
+
+[data-ss-theme='material'] .material-tf__input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  caret-color: var(--md-sys-color-primary);
+  font: var(--tf-font-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  text-overflow: ellipsis;
+  appearance: none;
+}
+[data-ss-theme='material'] .material-tf__input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; transition: color var(--md-sys-motion-effects-fast-duration) linear; }
+/* With a label, the placeholder only appears once the label has floated. */
+[data-ss-theme='material'] .material-tf:not(:focus-within):not(:has(.material-tf__container[data-affix])) .material-tf__container[data-has-label] .material-tf__input::placeholder { color: transparent; }
+[data-ss-theme='material'] .material-tf--number .material-tf__input { font-variant-numeric: tabular-nums; }
+[data-ss-theme='material'] .material-tf__input--area { display: block; height: auto; min-height: 24px; resize: none; overflow: hidden; white-space: pre-wrap; }
+[data-ss-theme='material'] .material-tf[data-invalid] .material-tf__input { caret-color: var(--md-sys-color-error); }
+
+[data-ss-theme='material'] .material-tf__affix { flex: none; color: var(--md-sys-color-on-surface-variant); font: var(--tf-font-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+[data-ss-theme='material'] .material-tf__affix--prefix { padding-inline-end: 2px; }
+[data-ss-theme='material'] .material-tf__affix--suffix { padding-inline-start: 2px; }
+
+/* Icon buttons inside fields: 40dp, 24dp icon, state layer + ripple. */
+[data-ss-theme='material'] .material-tf__icon-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--_ic);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='material'] .material-tf__icon-btn[data-focus-visible] { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: 0; }
+[data-ss-theme='material'] .material-tf__icon-btn[data-disabled] { color: var(--tf-off); cursor: default; }
+[data-ss-theme='material'] .material-tf__steppers { display: inline-flex; align-items: center; }
+
+/* ---- States. Order matters: base < hover < focus < invalid < invalid:hover < invalid:focus. */
+[data-ss-theme='material'] .material-tf:not([data-disabled]) .material-tf__container:hover { --_c: var(--md-sys-color-on-surface); }
+[data-ss-theme='material'] .material-tf--outlined:not([data-disabled]) .material-tf__container:hover { --_lc: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] .material-tf:is(:focus-within, [data-open]):not([data-disabled]) .material-tf__container { --_c: var(--md-sys-color-primary); --_lc: var(--md-sys-color-primary); --_w: 2px; }
+[data-ss-theme='material'] .material-tf--outlined:is(:focus-within, [data-open]):not([data-disabled]) .material-tf__container { --_w: 3px; }
+[data-ss-theme='material'] .material-tf[data-invalid]:not([data-disabled]) .material-tf__container { --_c: var(--md-sys-color-error); --_lc: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-tf[data-invalid]:not([data-disabled]) .material-tf__container:hover { --_c: var(--md-sys-color-on-error-container); --_lc: var(--md-sys-color-on-error-container); }
+[data-ss-theme='material'] .material-tf[data-invalid]:is(:focus-within, [data-open]):not([data-disabled]) .material-tf__container { --_c: var(--md-sys-color-error); --_lc: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-tf[data-invalid]:not([data-disabled]) .material-tf__container .material-tf__trailing { --_ic: var(--md-sys-color-on-surface-variant); }
+
+[data-ss-theme='material'] .material-tf[data-disabled] { color: var(--tf-off); }
+[data-ss-theme='material'] .material-tf[data-disabled] .material-tf__container { --_c: var(--tf-off); --_lc: var(--tf-off); --_ic: var(--tf-off); }
+[data-ss-theme='material'] .material-tf--filled[data-disabled] .material-tf__container { background: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent); }
+[data-ss-theme='material'] .material-tf--outlined[data-disabled] .material-tf__container { --_c: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
+[data-ss-theme='material'] .material-tf[data-disabled] .material-tf__input,
+[data-ss-theme='material'] .material-tf[data-disabled] .material-tf__affix { color: var(--tf-off); }
+[data-ss-theme='material'] .material-tf[data-disabled] .material-tf__input::placeholder { color: var(--tf-off); }
+
+/* Supporting text, error text and counter. */
+[data-ss-theme='material'] .material-tf__support {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 16px 0;
+  font: var(--tf-font-body-small);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  color: var(--md-sys-color-on-surface-variant);
+}
+[data-ss-theme='material'] .material-tf__support:not(:has(*)) { display: none; }
+[data-ss-theme='material'] .material-tf__support-text { flex: 1; min-width: 0; }
+[data-ss-theme='material'] .material-tf__counter { flex: none; font-variant-numeric: tabular-nums; }
+[data-ss-theme='material'] .material-tf[data-invalid] .material-tf__description { display: none; }
+[data-ss-theme='material'] .material-tf__error { color: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-tf[data-disabled] .material-tf__support { color: var(--tf-off); }
+
+/* ============================================================ SearchField (M3 search bar) */
+[data-ss-theme='material'] .material-search { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
+[data-ss-theme='material'] .material-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-ss-theme='material'] .material-search__bar {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding-inline: 16px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-sys-elevation-level3);
+  color: var(--md-sys-color-on-surface);
+}
+[data-ss-theme='material'] .material-search__bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--md-sys-color-on-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+[data-ss-theme='material'] .material-search:not([data-disabled]) .material-search__bar:hover::before { opacity: var(--md-sys-state-hover-opacity); }
+[data-ss-theme='material'] .material-search:focus-within .material-search__bar { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: 2px; }
+[data-ss-theme='material'] .material-search__icon { display: inline-flex; flex: none; color: var(--md-sys-color-on-surface); }
+[data-ss-theme='material'] .material-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  caret-color: var(--md-sys-color-primary);
+  font: var(--tf-font-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  appearance: none;
+}
+[data-ss-theme='material'] .material-search__input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+[data-ss-theme='material'] .material-search__input::-webkit-search-cancel-button,
+[data-ss-theme='material'] .material-search__input::-webkit-search-decoration { appearance: none; display: none; }
+[data-ss-theme='material'] .material-search__clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-inline-end: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='material'] .material-search__clear[data-focus-visible] { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); }
+[data-ss-theme='material'] .material-search[data-empty] .material-search__clear { display: none; }
+[data-ss-theme='material'] .material-search__description { padding-inline: 16px; font: var(--tf-font-body-small); letter-spacing: var(--md-sys-typescale-body-small-tracking); color: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] .material-search[data-disabled] .material-search__bar { box-shadow: none; background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
+[data-ss-theme='material'] .material-search[data-disabled] .material-search__icon,
+[data-ss-theme='material'] .material-search[data-disabled] .material-search__input,
+[data-ss-theme='material'] .material-search[data-disabled] .material-search__input::placeholder { color: var(--tf-off); }
+
+/* ============================================================ OtpField */
+[data-ss-theme='material'] .material-otp { display: flex; flex-direction: column; gap: 8px; width: fit-content; max-width: 100%; color: var(--md-sys-color-on-surface); }
+[data-ss-theme='material'] .material-otp__label { font: var(--tf-font-title-small); letter-spacing: var(--md-sys-typescale-title-small-tracking); color: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] .material-otp[data-invalid] .material-otp__label { color: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-otp__boxes { position: relative; display: flex; gap: 8px; width: fit-content; }
+[data-ss-theme='material'] .material-otp__box {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 56px;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  font: var(--tf-font-headline-small);
+  letter-spacing: var(--md-sys-typescale-headline-small-tracking);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing), box-shadow var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+[data-ss-theme='material'] .material-otp__box[data-active] {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
+}
+[data-ss-theme='material'] .material-otp[data-invalid] .material-otp__box { box-shadow: inset 0 0 0 2px var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-otp[data-invalid] .material-otp__box[data-active] { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+[data-ss-theme='material'] .material-otp[data-disabled] .material-otp__box { background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); color: var(--tf-off); }
+[data-ss-theme='material'] .material-otp[data-disabled] .material-otp__label { color: var(--tf-off); }
+[data-ss-theme='material'] .material-otp__caret { position: absolute; width: 2px; height: 28px; border-radius: 1px; background: var(--md-sys-color-primary); animation: material-otp-blink 1.1s steps(1) infinite; }
+[data-ss-theme='material'] .material-otp[data-invalid] .material-otp__caret { background: var(--md-sys-color-error); }
+@keyframes material-otp-blink { 50% { opacity: 0; } }
+[data-ss-theme='material'] .material-otp__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px;
+}
+[data-ss-theme='material'] .material-otp .material-tf__support { padding-inline: 4px; }
+[data-ss-theme='material'] .material-otp[data-disabled] .material-tf__support { color: var(--tf-off); }
+
+/* ============================================================ TagField */
+[data-ss-theme='material'] .material-tagfield .material-tf__row { flex-wrap: wrap; gap: 8px; }
+[data-ss-theme='material'] .material-tagfield .material-tf--filled .material-tf__container[data-has-label] .material-tf__body,
+[data-ss-theme='material'] .material-tagfield.material-tf--filled .material-tf__container[data-has-label] .material-tf__body { padding-block: 26px 8px; }
+[data-ss-theme='material'] .material-tagfield__group,
+[data-ss-theme='material'] .material-tagfield__list { display: contents; }
+[data-ss-theme='material'] .material-tagfield__input { flex: 1 1 96px; min-width: 96px; }
+[data-ss-theme='material'] .material-chip {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding-inline: 12px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--tf-font-label-large);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  outline: none;
+  cursor: default;
+  user-select: none;
+}
+[data-ss-theme='material'] .material-chip:has(.material-chip__remove) { padding-inline-end: 8px; }
+[data-ss-theme='material'] .material-chip[data-focus-visible] { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: 1px; }
+[data-ss-theme='material'] .material-chip[data-disabled] { border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); color: var(--tf-off); }
+[data-ss-theme='material'] .material-chip__label { position: relative; white-space: nowrap; }
+[data-ss-theme='material'] .material-chip__remove {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='material'] .material-chip__remove[data-focus-visible] { outline: 2px solid var(--md-sys-focus-ring-color); }
+
+/* ============================================================ Menu surface (Select, ComboBox, TagField) */
+[data-ss-theme='material'] .material-fmenu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--md-field-width, var(--trigger-width));
+  padding-block: 8px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: var(--md-sys-color-surface-container);
+  box-shadow: var(--md-sys-elevation-level2);
+  color: var(--md-sys-color-on-surface);
+  outline: none;
+  transform-origin: top;
+}
+[data-ss-theme='material'] .material-fmenu[data-placement^='top'] { transform-origin: bottom; }
+[data-ss-theme='material'] .material-fmenu[data-entering] {
+  animation:
+    material-fmenu-fade var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    material-fmenu-grow var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-fmenu[data-exiting] { animation: material-fmenu-fade 100ms linear reverse forwards; }
+@keyframes material-fmenu-fade { from { opacity: 0; } }
+@keyframes material-fmenu-grow { from { transform: scaleY(0.8); } }
+[data-ss-theme='material'] .material-fmenu__list { flex: 1; min-height: 0; overflow: auto; outline: none; }
+[data-ss-theme='material'] .material-fmenu__item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  color: var(--md-sys-color-on-surface);
+  font: var(--tf-font-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+[data-ss-theme='material'] .material-fmenu__item[data-two-line] { min-height: 56px; }
+[data-ss-theme='material'] .material-fmenu__item[data-selected] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); --md-state-layer-color: var(--md-sys-color-on-secondary-container); }
+[data-ss-theme='material'] .material-fmenu__item[data-disabled] { color: var(--tf-off); cursor: default; }
+[data-ss-theme='material'] .material-fmenu__icon { position: relative; display: inline-flex; flex: none; color: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] .material-fmenu__item[data-selected] .material-fmenu__icon { color: inherit; }
+[data-ss-theme='material'] .material-fmenu__text { position: relative; display: flex; flex-direction: column; min-width: 0; }
+[data-ss-theme='material'] .material-fmenu__desc { color: var(--md-sys-color-on-surface-variant); font: var(--tf-font-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+[data-ss-theme='material'] .material-fmenu__item[data-selected] .material-fmenu__desc { color: inherit; opacity: 0.8; }
+[data-ss-theme='material'] .material-fmenu__header { padding: 12px 16px 4px; color: var(--md-sys-color-on-surface-variant); font: var(--tf-font-title-small); letter-spacing: var(--md-sys-typescale-title-small-tracking); }
+[data-ss-theme='material'] .material-fmenu__divider { height: 1px; margin-block: 8px; border: 0; background: var(--md-sys-color-surface-variant); }
+[data-ss-theme='material'] .material-fmenu__empty { padding: 12px 16px; color: var(--md-sys-color-on-surface-variant); font: var(--tf-font-body-large); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='material'] .material-tf__label,
+  [data-ss-theme='material'] .material-tf__outline-notch { transition: none; }
+  [data-ss-theme='material'] .material-fmenu[data-entering] { animation: material-fmenu-fade 100ms linear; }
+  [data-ss-theme='material'] .material-otp__caret { animation: none; }
+}

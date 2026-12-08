@@ -17,7 +17,7 @@ export default function NumberFieldDemo() {
       <Section title="Formats" layout="grid">
         <NumberField label="Price" defaultValue={129.99} formatOptions={{ style: 'currency', currency: 'USD' }} />
         <NumberField label="Discount" defaultValue={0.15} step={0.05} minValue={0} maxValue={1} formatOptions={{ style: 'percent' }} />
-        <NumberField label="Width" defaultValue={1280} formatOptions={{ style: 'unit', unit: 'pixel' }} step={10} />
+        <NumberField label="Height" defaultValue={180} formatOptions={{ style: 'unit', unit: 'centimeter' }} step={1} />
         <NumberField label="Weight" defaultValue={2.5} step={0.1} formatOptions={{ style: 'unit', unit: 'kilogram', maximumFractionDigits: 1 }} />
       </Section>
       <Section title="States" layout="grid">

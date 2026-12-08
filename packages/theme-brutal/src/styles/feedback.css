@@ -1,1 +1,319 @@
-/* Brutal: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState */
+/*
+ * Brutal: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState.
+ *
+ * Same slab language as overlays: 3px ink frame, hard shadow, flat fills. Status is carried
+ * by a tone fill (--_tone with its readable text colour --_on), set by .brutal-tone--*.
+ * Progress is drawn in blocks: bars are cut into 10 cells, circles into 12 segments, meters
+ * into 20 blocks. Waiting states step (steps()) instead of easing. Reduced motion freezes them.
+ */
+
+/* ------------------------------------------------------------------ tones */
+[data-ss-theme='brutal'] .brutal-tone--neutral { --_tone: var(--b-surface-2); --_on: var(--b-ink); --_icon: var(--b-paper); }
+[data-ss-theme='brutal'] .brutal-tone--accent { --_tone: var(--b-accent); --_on: var(--b-on-accent); --_icon: var(--b-accent); }
+[data-ss-theme='brutal'] .brutal-tone--positive { --_tone: var(--b-positive); --_on: var(--b-on-fill); --_icon: var(--b-positive); }
+[data-ss-theme='brutal'] .brutal-tone--warning { --_tone: var(--b-warning); --_on: var(--b-on-fill); --_icon: var(--b-warning); }
+[data-ss-theme='brutal'] .brutal-tone--critical { --_tone: var(--b-critical); --_on: var(--b-on-fill); --_icon: var(--b-critical); }
+
+/* ------------------------------------------------------------------ Toast */
+[data-ss-theme='brutal'] .brutal-toasts {
+  position: fixed;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--b-4);
+  width: min(400px, calc(100vw - 2 * var(--b-4)));
+  margin: 0;
+  padding: var(--b-5) var(--b-5) var(--b-5) var(--b-5);
+  box-sizing: border-box;
+  list-style: none;
+  outline: none;
+  pointer-events: none;
+}
+[data-ss-theme='brutal'] .brutal-toasts > * { pointer-events: auto; }
+[data-ss-theme='brutal'] .brutal-toasts--bottom-end { bottom: 0; inset-inline-end: 0; }
+[data-ss-theme='brutal'] .brutal-toasts--top-end { top: 0; inset-inline-end: 0; flex-direction: column-reverse; }
+[data-ss-theme='brutal'] .brutal-toasts--bottom { bottom: 0; left: 50%; translate: -50% 0; }
+[data-ss-theme='brutal'] .brutal-toasts--top { top: 0; left: 50%; translate: -50% 0; flex-direction: column-reverse; }
+[data-ss-theme='brutal'] .brutal-toasts:not(:has(*)) { display: none; }
+
+[data-ss-theme='brutal'] .brutal-toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--b-3);
+  box-sizing: border-box;
+  padding: var(--b-3) var(--b-3) var(--b-3) 0;
+  background: var(--b-surface);
+  color: var(--b-ink);
+  border: var(--b-bw-lg) solid var(--b-ink);
+  box-shadow: var(--b-off-4) var(--b-off-4) 0 0 var(--b-ink);
+  font-family: var(--b-font-body);
+  outline: none;
+  transform: none;
+}
+[data-ss-theme='brutal'] .brutal-toast[data-focus-visible] { outline: var(--b-bw-lg) solid var(--b-focus); outline-offset: 3px; }
+/* the tone bar, full height, with a stripe edge */
+[data-ss-theme='brutal'] .brutal-toast__bar {
+  align-self: stretch;
+  flex: none;
+  width: 16px;
+  margin: calc(-1 * var(--b-3)) 0;
+  background: var(--_tone);
+  border-inline-end: var(--b-bw-lg) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-toast.brutal-tone--neutral .brutal-toast__bar { background: var(--b-ink); }
+[data-ss-theme='brutal'] .brutal-toast__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+[data-ss-theme='brutal'] .brutal-toast__title { font: 800 var(--b-fs-md) / 1.2 var(--b-font-body); letter-spacing: -0.01em; }
+[data-ss-theme='brutal'] .brutal-toast__desc { font: 400 var(--b-fs-sm) / 1.35 var(--b-font-mono); color: var(--b-muted); }
+[data-ss-theme='brutal'] .brutal-toast__close {
+  flex: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: var(--b-bw) solid transparent;
+  background: transparent;
+  color: var(--b-ink);
+  cursor: pointer;
+}
+[data-ss-theme='brutal'] .brutal-toast__close[data-hovered] { border-color: var(--b-ink); background: var(--b-critical); color: var(--b-on-fill); }
+[data-ss-theme='brutal'] .brutal-toast__close[data-pressed] { transform: translate(1px, 1px); }
+
+/* Enter / exit run as view transitions (core's toastQueue wraps updates in one). Stepped
+   slide in from the edge, 4 frames; neighbours shuffle in steps too. */
+[data-ss-theme='brutal'] .brutal-toast { view-transition-class: brutal-vt; }
+::view-transition-group(*.brutal-vt) { animation-duration: 160ms; animation-timing-function: steps(4, end); }
+::view-transition-old(*.brutal-vt) { animation: brutal-vt-out 120ms steps(3, end) both; }
+::view-transition-new(*.brutal-vt) { animation: brutal-vt-in 200ms steps(4, end) both; }
+::view-transition-new(*.brutal-vt-end) { animation-name: brutal-vt-in-x; }
+::view-transition-new(*.brutal-vt-top) { animation-name: brutal-vt-in-top; }
+::view-transition-old(*.brutal-vt-end) { animation-name: brutal-vt-out-x; }
+@keyframes brutal-vt-in { from { transform: translateY(40px); opacity: 0; } }
+@keyframes brutal-vt-in-top { from { transform: translateY(-40px); opacity: 0; } }
+@keyframes brutal-vt-in-x { from { transform: translateX(120%); } }
+@keyframes brutal-vt-out { to { transform: translateY(24px); opacity: 0; } }
+@keyframes brutal-vt-out-x { to { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*.brutal-vt), ::view-transition-old(*.brutal-vt), ::view-transition-new(*.brutal-vt) { animation: none; }
+}
+
+/* ------------------------------------------------------------------ Alert */
+[data-ss-theme='brutal'] .brutal-alert {
+  display: flex;
+  align-items: stretch;
+  gap: var(--b-4);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--b-3) var(--b-4) var(--b-3) var(--b-3);
+  background: var(--_tone);
+  color: var(--_on);
+  border: var(--b-bw-lg) solid var(--b-ink);
+  box-shadow: var(--b-off-3) var(--b-off-3) 0 0 var(--b-ink);
+  font-family: var(--b-font-body);
+}
+[data-ss-theme='brutal'] .brutal-alert > :is(button, .brutal-button, .brutal-alert__close) { align-self: center; }
+[data-ss-theme='brutal'] .brutal-alert__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  background: var(--b-ink);
+  color: var(--b-paper);
+  border: var(--b-bw) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-alert__body { flex: 1; min-width: 0; align-self: center; display: flex; flex-direction: column; gap: 2px; }
+[data-ss-theme='brutal'] .brutal-alert__title { font: 800 var(--b-fs-md) / 1.25 var(--b-font-body); letter-spacing: -0.01em; }
+[data-ss-theme='brutal'] .brutal-alert__text { font: 500 var(--b-fs-sm) / 1.4 var(--b-font-body); }
+[data-ss-theme='brutal'] .brutal-alert__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: var(--b-bw) solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-ss-theme='brutal'] .brutal-alert__close[data-hovered] { border-color: var(--b-ink); background: var(--b-surface); color: var(--b-ink); }
+[data-ss-theme='brutal'] .brutal-alert__close[data-pressed] { transform: translate(1px, 1px); }
+
+/* ------------------------------------------------------------ ProgressBar */
+[data-ss-theme='brutal'] .brutal-pbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--b-2);
+  width: 100%;
+  font-family: var(--b-font-body);
+}
+[data-ss-theme='brutal'] .brutal-pbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--b-3); }
+[data-ss-theme='brutal'] .brutal-pbar__value { font: 800 var(--b-fs-sm) / 1 var(--b-font-mono); font-variant-numeric: tabular-nums; }
+[data-ss-theme='brutal'] .brutal-pbar__track {
+  position: relative;
+  box-sizing: border-box;
+  height: 24px;
+  overflow: hidden;
+  background: var(--b-surface);
+  border: var(--b-bw-lg) solid var(--b-ink);
+  box-shadow: var(--b-off-1) var(--b-off-1) 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-pbar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--b-accent);
+  border-inline-end: var(--b-bw) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-pbar__fill[style*='width: 0%'] { border-inline-end-width: 0; }
+/* 10 cells: ink cuts over the fill */
+[data-ss-theme='brutal'] .brutal-pbar__track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 2px), var(--b-ink) calc(10% - 2px), var(--b-ink) 10%);
+  pointer-events: none;
+}
+/* indeterminate: striped block that steps across the track */
+[data-ss-theme='brutal'] .brutal-pbar:not([aria-valuenow]) .brutal-pbar__fill {
+  inset-inline-start: 0;
+  width: 30%;
+  background: repeating-linear-gradient(-45deg, var(--b-accent) 0 6px, var(--b-ink) 6px 9px);
+  animation: brutal-pbar-run 1.2s steps(10, end) infinite;
+}
+@keyframes brutal-pbar-run {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+/* --------------------------------------------------------- ProgressCircle */
+[data-ss-theme='brutal'] .brutal-pcircle {
+  --_s: 40px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--_s);
+  height: var(--_s);
+  color: var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-pcircle--sm { --_s: 24px; }
+[data-ss-theme='brutal'] .brutal-pcircle--lg { --_s: 64px; }
+[data-ss-theme='brutal'] .brutal-pcircle svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+[data-ss-theme='brutal'] .brutal-pcircle path { fill: none; stroke-linecap: butt; }
+[data-ss-theme='brutal'] .brutal-pcircle__edge { stroke: var(--b-ink); stroke-width: 8.5; }
+[data-ss-theme='brutal'] .brutal-pcircle__seg { stroke: var(--b-surface); stroke-width: 5; }
+[data-ss-theme='brutal'] .brutal-pcircle__seg--lit { stroke: var(--b-accent); }
+[data-ss-theme='brutal'] .brutal-pcircle__text {
+  position: relative;
+  font: 800 calc(var(--_s) * 0.26) / 1 var(--b-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-theme='brutal'] .brutal-pcircle--sm .brutal-pcircle__text { display: none; }
+/* square spinner for the indeterminate state: reuses the 2x2 block spinner, scaled to the size */
+[data-ss-theme='brutal'] .brutal-pcircle .brutal-spinner {
+  --_b: calc(var(--_s) * 0.36);
+  grid-template-columns: repeat(2, var(--_b));
+  grid-template-rows: repeat(2, var(--_b));
+  gap: calc(var(--_s) * 0.08);
+}
+[data-ss-theme='brutal'] .brutal-pcircle .brutal-spinner i {
+  box-sizing: border-box;
+  background: var(--b-accent);
+  border: var(--b-bw) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-pcircle--sm .brutal-spinner i { border-width: 1.5px; }
+
+/* ------------------------------------------------------------------ Meter */
+[data-ss-theme='brutal'] .brutal-meter { display: flex; flex-direction: column; gap: var(--b-2); width: 100%; font-family: var(--b-font-body); }
+[data-ss-theme='brutal'] .brutal-meter__head { display: flex; align-items: center; justify-content: space-between; gap: var(--b-3); }
+[data-ss-theme='brutal'] .brutal-meter__value {
+  padding: 2px var(--b-2);
+  background: var(--_tone);
+  color: var(--_on);
+  border: var(--b-bw) solid var(--b-ink);
+  font: 800 var(--b-fs-xs) / 1.2 var(--b-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-theme='brutal'] .brutal-meter__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  box-sizing: border-box;
+  padding: 3px;
+  height: 28px;
+  background: var(--b-surface);
+  border: var(--b-bw-lg) solid var(--b-ink);
+  box-shadow: var(--b-off-1) var(--b-off-1) 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-meter__block { display: block; background: var(--b-surface-2); }
+[data-ss-theme='brutal'] .brutal-meter__block--lit { background: var(--_tone); box-shadow: inset 0 0 0 2px var(--b-ink); }
+
+/* --------------------------------------------------------------- Skeleton */
+[data-ss-theme='brutal'] .brutal-skel-lines { display: flex; flex-direction: column; gap: var(--b-2); }
+[data-ss-theme='brutal'] .brutal-skel {
+  display: block;
+  box-sizing: border-box;
+  height: 16px;
+  border: var(--b-bw) solid var(--b-muted);
+  background-color: var(--b-surface);
+  background-image: repeating-linear-gradient(-45deg, var(--b-surface-2) 0 4px, transparent 4px 8px);
+  background-size: 11.3137px 11.3137px;
+  animation: brutal-hatch 0.8s steps(4, end) infinite;
+}
+[data-ss-theme='brutal'] .brutal-skel--block { height: 96px; }
+[data-ss-theme='brutal'] .brutal-skel--circle { border-radius: 50%; }
+@keyframes brutal-hatch { to { background-position: 11.3137px 0; } }
+
+/* ------------------------------------------------------------- EmptyState */
+[data-ss-theme='brutal'] .brutal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--b-3);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--b-7) var(--b-5);
+  text-align: center;
+  font-family: var(--b-font-body);
+  color: var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: var(--b-3);
+  box-sizing: border-box;
+  background: var(--b-c1);
+  color: var(--b-on-fill);
+  border: var(--b-bw-xl) solid var(--b-ink);
+  box-shadow: var(--b-off-5) var(--b-off-5) 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-empty__icon svg { width: 48px; height: 48px; }
+[data-ss-theme='brutal'] .brutal-empty__title { margin: 0; font: 800 var(--b-fs-2xl) / 1.05 var(--b-font-body); letter-spacing: -0.03em; text-wrap: balance; max-width: 18ch; }
+[data-ss-theme='brutal'] .brutal-empty__desc { margin: 0; max-width: 42ch; font: 500 var(--b-fs-md) / 1.45 var(--b-font-body); color: var(--b-muted); text-wrap: pretty; }
+[data-ss-theme='brutal'] .brutal-empty__action { margin-top: var(--b-3); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--b-3); }
+
+/* ---------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='brutal'] .brutal-skel,
+  [data-ss-theme='brutal'] .brutal-pbar__fill { animation: none; }
+  [data-ss-theme='brutal'] .brutal-pbar:not([aria-valuenow]) .brutal-pbar__fill { transform: translateX(100%); }
+}

@@ -1,1 +1,277 @@
-/* Apple: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState */
+/*
+ * Apple feedback: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState.
+ *
+ * SOURCES (approximate where marked "~"; Apple publishes no CSS)
+ *  - Toast: iOS notification banners (HIG "Notifications"): glass platter,
+ *    ~22pt corners, slides from the top with a spring; macOS notifications:
+ *    ~14pt corners, 344pt wide, arrive at the top right.
+ *  - Alert (inline): a grouped-list cell (UITableView insetGrouped: 10pt corners,
+ *    secondarySystemGroupedBackground) with an SF-style symbol tinted by tone; on
+ *    macOS a quiet rounded box (NSBox-like) with 13/11pt text.
+ *  - ProgressBar: UIProgressView 4pt track (systemFill), accent fill, rounded
+ *    ends. NSProgressIndicator bar: 6pt, barber-pole when indeterminate
+ *    (developer.apple.com/documentation/appkit/nsprogressindicator).
+ *  - ProgressCircle: UIActivityIndicatorView (8 spokes medium, 12 large, one
+ *    step per spoke, 1s per turn) and NSProgressIndicator spinning (12 spokes).
+ *    Determinate: ring on iOS, Finder-style pie on macOS.
+ *  - Meter: NSLevelIndicator, capacity style (discrete segments; green, yellow
+ *    at warningValue, red at criticalValue). iOS: continuous capsule.
+ *  - Skeleton: SwiftUI .redacted(reason: .placeholder): systemFill rounded bars.
+ *  - EmptyState: SwiftUI ContentUnavailableView (large symbol in secondaryLabel,
+ *    title2 bold, callout description, actions).
+ * Platform picks use the tokens.css idiom: var(--gl-on-mac, IOS) var(--gl-on-ios, MAC).
+ */
+
+@keyframes glass-toast-in { from { opacity: 0; translate: var(--tx, 0) var(--ty, -130%); } }
+@keyframes glass-pbar-slide { from { translate: -100% 0; } to { translate: 250% 0; } }
+@keyframes glass-pbar-pole { to { background-position: 28.28px 0; } }
+@keyframes glass-spin-turn { to { transform: rotate(360deg); } }
+@keyframes glass-shimmer { from { background-position: -80% 0, 0 0; } to { background-position: 220% 0, 0 0; } }
+
+[data-ss-theme='glass'] {
+  /* ------------------------------------------------------------ ToastRegion */
+  .glass-toasts {
+    position: fixed;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    width: min(100vw, 416px);
+    max-height: 100dvh;
+    padding: 12px;
+    pointer-events: none;
+    outline: none;
+    font-family: var(--ss-font);
+    color: var(--gl-text);
+  }
+  .glass-toasts--top { top: 0; left: 50%; translate: -50% 0; }
+  .glass-toasts--top-end { top: 0; right: 0; width: min(100vw, 368px); --tx: 115%; --ty: 0; }
+  .glass-toasts--bottom { bottom: 0; left: 50%; translate: -50% 0; flex-direction: column-reverse; --ty: 130%; }
+  .glass-toasts--bottom-end { bottom: 0; right: 0; width: min(100vw, 368px); flex-direction: column-reverse; --tx: 115%; --ty: 0; }
+
+  .glass-toast {
+    --t-c: var(--gl-gray);
+    --gl-r: 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 14px;
+    pointer-events: auto;
+    outline: none;
+    color: var(--gl-text);
+    animation: glass-toast-in var(--gl-dur-bouncy) var(--gl-spring-bouncy);
+    &[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; }
+  }
+  .glass-toast--mac { --gl-r: 14px; border-radius: 14px; padding: 10px 12px; min-height: 48px; }
+  .glass-toast--ios { border-radius: 22px; padding-inline-start: 16px; }
+  .glass-toast--accent { --t-c: var(--gl-accent); }
+  .glass-toast--positive { --t-c: var(--gl-green); }
+  .glass-toast--warning { --t-c: var(--gl-orange); }
+  .glass-toast--critical { --t-c: var(--gl-red); }
+  .glass-toast__symbol { flex: none; display: inline-flex; font-size: 28px; color: var(--t-c); }
+  .glass-toast--mac .glass-toast__symbol { font-size: 26px; }
+  .glass-toast__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .glass-toast__title { display: block; font: 600 15px / 20px var(--ss-font); letter-spacing: -0.24px; }
+  .glass-toast__desc { display: block; font: 400 15px / 20px var(--ss-font); letter-spacing: -0.24px; color: var(--gl-text-2); }
+  .glass-toast--mac .glass-toast__title { font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: -0.08px; }
+  .glass-toast--mac .glass-toast__desc { font-size: 12px; line-height: 15px; letter-spacing: 0; }
+  .glass-toast__action {
+    appearance: none;
+    flex: none;
+    margin: 0;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gl-accent-tint);
+    color: var(--gl-accent);
+    font: 600 15px / 20px var(--ss-font);
+    letter-spacing: -0.24px;
+    cursor: default;
+    &[data-pressed] { background: var(--gl-accent-tint-press); }
+    &[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; }
+  }
+  .glass-toast--mac .glass-toast__action { padding: 3px 10px; border-radius: 5px; font-size: 12px; line-height: 15px; letter-spacing: 0; background: var(--gl-fill-3); color: var(--gl-text); font-weight: 500; }
+  .glass-toast__close {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gl-fill-3);
+    color: var(--gl-text-2);
+    font-size: 10px;
+    cursor: default;
+    transition: opacity var(--gl-dur-quick) var(--gl-ease-out);
+    &[data-pressed] { background: var(--gl-fill); }
+    &[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; opacity: 1; }
+  }
+  .glass-toast--mac .glass-toast__close { opacity: 0; }
+  .glass-toast--mac:hover .glass-toast__close, .glass-toast--mac:focus-within .glass-toast__close { opacity: 1; }
+
+  /* ------------------------------------------------------------ Alert */
+  .glass-alert {
+    --a-c: var(--gl-gray);
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: var(--gl-on-mac, 12px 16px) var(--gl-on-ios, 10px 12px);
+    border-radius: var(--gl-r-group);
+    background: var(--gl-on-mac, var(--gl-grouped-bg-2)) var(--gl-on-ios, light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06)));
+    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-sep));
+    color: var(--gl-text);
+    font-family: var(--ss-font);
+    width: 100%;
+    max-width: 640px;
+    corner-shape: var(--gl-corner);
+  }
+  .glass-alert--accent { --a-c: var(--gl-accent); }
+  .glass-alert--positive { --a-c: var(--gl-green); }
+  .glass-alert--warning { --a-c: var(--gl-orange); }
+  .glass-alert--critical { --a-c: var(--gl-red); }
+  .glass-alert__symbol { flex: none; display: inline-flex; color: var(--a-c); font-size: calc(18px + var(--gl-ios) * 4px); }
+  .glass-alert__text { flex: 1; min-width: 0; }
+  .glass-alert__title { font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font); letter-spacing: var(--gl-tr-headline); }
+  .glass-alert__body { margin-top: 2px; color: var(--gl-text-2); font: 400 var(--gl-fs-subhead) / var(--gl-lh-subhead) var(--ss-font); letter-spacing: var(--gl-tr-subhead); }
+  .glass-alert__action--text {
+    appearance: none;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gl-accent);
+    font: 600 var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+    cursor: default;
+    &[data-pressed] { opacity: 0.4; }
+    &[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; border-radius: 4px; }
+  }
+  .glass-alert__close {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gl-text-3);
+    font-size: 11px;
+    cursor: default;
+    &[data-hovered] { background: var(--gl-fill-3); color: var(--gl-text-2); }
+    &[data-pressed] { background: var(--gl-fill-2); }
+    &[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 1px; }
+  }
+
+  /* ------------------------------------------------------------ ProgressBar */
+  .glass-pbar { display: flex; flex-direction: column; gap: 6px; width: 100%; font-family: var(--ss-font); color: var(--gl-text); }
+  .glass-pbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: var(--gl-on-mac, var(--gl-fs-subhead)) var(--gl-on-ios, var(--gl-fs-body)); line-height: 1.25; }
+  .glass-pbar__value { color: var(--gl-text-2); font-variant-numeric: tabular-nums; }
+  .glass-pbar__track {
+    position: relative;
+    overflow: hidden;
+    height: calc(4px + (1 - var(--gl-ios)) * 2px);
+    border-radius: 999px;
+    background: var(--gl-on-mac, var(--gl-fill)) var(--gl-on-ios, light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1)));
+    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.08)));
+  }
+  .glass-pbar__fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--gl-accent);
+    transition: width var(--gl-dur-control) var(--gl-ease-out);
+  }
+  .glass-pbar--mac .glass-pbar__fill { background: linear-gradient(rgb(255 255 255 / 0.28), #0000 70%), var(--gl-accent); }
+  /* Indeterminate: iOS slides a block, macOS runs a barber pole. */
+  .glass-pbar.is-indeterminate .glass-pbar__fill { transition: none; }
+  .glass-pbar--ios.is-indeterminate .glass-pbar__fill { width: 38%; animation: glass-pbar-slide 1.4s var(--gl-ease-out) infinite; }
+  .glass-pbar--mac.is-indeterminate .glass-pbar__fill {
+    width: 100%;
+    background: repeating-linear-gradient(-45deg, var(--gl-accent) 0 10px, color-mix(in srgb, var(--gl-accent) 55%, white) 10px 20px);
+    background-size: 28.28px 100%;
+    animation: glass-pbar-pole 0.6s linear infinite;
+  }
+
+  /* ------------------------------------------------------------ ProgressCircle */
+  .glass-pcircle { display: inline-flex; flex: none; color: var(--gl-text-2); line-height: 0; }
+  .glass-spinner { display: block; animation: glass-spin-turn 1s steps(12) infinite; }
+  .glass-spinner--8 { animation-timing-function: steps(8); }
+  .glass-pcircle__track { stroke: var(--gl-fill-2); }
+  .glass-pcircle__arc { stroke: var(--gl-accent); transition: stroke-dasharray var(--gl-dur-control) var(--gl-ease-out); }
+  .glass-pcircle__outline { stroke: var(--gl-accent); }
+  .glass-pcircle__pie { stroke: var(--gl-accent); transition: stroke-dasharray var(--gl-dur-control) var(--gl-ease-out); }
+
+  /* ------------------------------------------------------------ Meter */
+  .glass-meter { --m-c: var(--gl-green); display: flex; flex-direction: column; gap: 6px; width: 100%; font-family: var(--ss-font); color: var(--gl-text); }
+  .glass-meter--warning { --m-c: var(--gl-yellow); }
+  .glass-meter--critical { --m-c: var(--gl-red); }
+  .glass-meter__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: var(--gl-on-mac, var(--gl-fs-subhead)) var(--gl-on-ios, var(--gl-fs-body)); line-height: 1.25; }
+  .glass-meter__value { color: var(--gl-text-2); font-variant-numeric: tabular-nums; }
+  .glass-meter__track {
+    display: flex;
+    gap: 1.5px;
+    box-sizing: border-box;
+    height: calc(8px + (1 - var(--gl-ios)) * 6px);
+    padding: calc((1 - var(--gl-ios)) * 1.5px);
+    overflow: hidden;
+    border-radius: calc(4px - (1 - var(--gl-ios)) * 1px);
+    background: var(--gl-fill-3);
+    box-shadow: inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.1));
+  }
+  .glass-meter__seg {
+    flex: 1;
+    border-radius: 1.5px;
+    background: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
+    &[data-on] { background: linear-gradient(rgb(255 255 255 / 0.25), #0000 60%), var(--m-c); box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.12); }
+  }
+  .glass-meter__fill { height: 100%; border-radius: inherit; background: var(--m-c); transition: width var(--gl-dur-control) var(--gl-ease-out); }
+
+  /* ------------------------------------------------------------ Skeleton */
+  .glass-skel-lines { display: flex; flex-direction: column; gap: calc(6px + var(--gl-ios) * 2px); }
+  .glass-skel {
+    display: block;
+    flex: none;
+    height: calc(12px + var(--gl-ios) * 4px);
+    border-radius: 4px;
+    corner-shape: var(--gl-corner);
+    background:
+      linear-gradient(100deg, #0000 0%, light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.1)) 50%, #0000 100%) -80% 0 / 45% 100% no-repeat,
+      var(--gl-fill-3);
+    animation: glass-shimmer 1.6s ease-in-out infinite;
+  }
+  .glass-skel--circle { border-radius: 50%; }
+
+  /* ------------------------------------------------------------ EmptyState */
+  .glass-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 340px;
+    margin-inline: auto;
+    padding: 32px 24px;
+    text-align: center;
+    font-family: var(--ss-font);
+  }
+  .glass-empty__icon { display: inline-flex; font-size: 56px; line-height: 1; color: var(--gl-text-2); margin-bottom: 12px; }
+  .glass-empty__title { margin: 0; font: 700 var(--gl-fs-title2) / var(--gl-lh-title2) var(--ss-font-display); letter-spacing: var(--gl-tr-title2); color: var(--gl-text); }
+  .glass-empty__desc { margin: 6px 0 0; font: 400 var(--gl-fs-callout) / var(--gl-lh-callout) var(--ss-font); letter-spacing: var(--gl-tr-callout); color: var(--gl-text-2); text-wrap: balance; }
+  .glass-empty__action { margin-top: 18px; display: flex; gap: 10px; justify-content: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass-toast { animation: glass-fade-in 120ms linear; }
+    .glass-skel { animation: none; }
+    .glass-pbar.is-indeterminate .glass-pbar__fill { animation-duration: 3s; }
+    .glass-spinner { animation-duration: 3s; }
+  }
+}

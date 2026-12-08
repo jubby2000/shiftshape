@@ -1,1 +1,473 @@
-/* Apple: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker */
+/*
+ * Apple pickers: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker
+ * (plus the shared .glass-lb list popover, also used by TagField suggestions).
+ *
+ * Platform pick idiom (tokens.css): var(--gl-on-mac, <iOS value>) var(--gl-on-ios, <macOS value>).
+ *
+ * SOURCES (approximate where noted; Apple publishes no CSS)
+ *  - macOS NSPopUpButton (HIG "Pop-up buttons"): 22pt bezel, white (dark: white 15 %) face,
+ *    0.5px border, double chevron on an accent-filled rounded cap at the trailing edge (Big Sur+).
+ *  - macOS menus (HIG "Menus"): vibrant material, 5px item radius, 22pt rows, 13pt text,
+ *    16pt state column with a checkmark, accent highlight with white text, 5px padding.
+ *  - iOS UIMenu pull-down: ~250pt wide, 44pt rows, 17pt text, hairline separators, state
+ *    checkmark leading, 14pt radius (22pt under Liquid Glass).
+ *  - NSDatePicker (text field + stepper): selected segment highlighted with the accent color.
+ *    UIDatePicker compact: tertiarySystemFill pill, 8pt radius, 17pt text.
+ *  - Calendar: UIDatePicker .inline (iOS 14+): month title semibold with accent chevrons, weekday
+ *    initials in tertiaryLabel, today in accent, selected day = accent-tinted circle with bold
+ *    accent text (as specified for this theme). macOS graphical NSDatePicker: 28pt cells,
+ *    selected day = solid accent circle with white text.
+ *  - Color: NSColorPanel / UIColorPickerViewController: spectrum, hue slider, swatches, hex.
+ */
+[data-ss-theme='glass'] {
+  /* ------------------------------------------------------------ list popover (menu) */
+  .glass-lb {
+    --gl-r: var(--gl-on-mac, 14px) var(--gl-on-ios, 10px);
+    --mi-h: var(--gl-on-mac, 44px) var(--gl-on-ios, 22px);
+    --mi-px: var(--gl-on-mac, 16px) var(--gl-on-ios, 6px);
+    --mi-r: var(--gl-on-mac, 0px) var(--gl-on-ios, 5px);
+    box-sizing: border-box;
+    min-width: var(--trigger-width, 0px);
+    padding: var(--gl-on-mac, 0px) var(--gl-on-ios, 5px);
+    overflow: hidden;
+    outline: none;
+    color: var(--gl-text);
+    font: 400 var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+    transform-origin: var(--trigger-anchor-point, top);
+    --gl-glass-shadow: 0 10px 30px rgb(0 0 0 / 0.18), 0 1px 4px rgb(0 0 0 / 0.1);
+  }
+  &[data-ss-glass='liquid'] .glass-lb { --gl-r: var(--gl-on-mac, 22px) var(--gl-on-ios, 12px); }
+  /* Liquid Glass menus/popovers sit over content, so iOS 26 gives them a denser, more
+   blurred fill than controls (legibility over busy backdrops). */
+  &[data-ss-glass='liquid'] :is(.glass-lb, .glass-color).gl-glass {
+    background: light-dark(rgb(255 255 255 / 0.62), rgb(30 30 32 / 0.6));
+    -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(1.02);
+    backdrop-filter: blur(18px) saturate(1.8) brightness(1.02);
+  }
+  .glass-lb[data-entering] { animation: glass-lb-in var(--gl-dur-snappy) var(--gl-spring-snappy); }
+  .glass-lb[data-exiting] { animation: glass-lb-out 110ms var(--gl-ease-out) forwards; }
+  @keyframes glass-lb-in { from { opacity: 0; scale: 0.94; } }
+  @keyframes glass-lb-out { to { opacity: 0; scale: 0.97; } }
+  .glass-select__pop { min-width: max(var(--trigger-width, 0px), var(--gl-on-mac, 220px) var(--gl-on-ios, 0px)); }
+
+  .glass-lb__list { display: flex; flex-direction: column; max-height: inherit; overflow: auto; outline: none; }
+  .glass-lb__section + .glass-lb__section { margin-top: var(--gl-on-mac, 8px) var(--gl-on-ios, 4px); }
+  .glass-lb__head {
+    padding: 4px var(--mi-px) 2px;
+    font: 600 var(--gl-fs-small) / var(--gl-lh-small) var(--ss-font);
+    letter-spacing: var(--gl-tr-small);
+    color: var(--gl-text-2);
+  }
+  .glass-lb__item {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(2px + var(--gl-ios) * 8px);
+    min-height: var(--mi-h);
+    padding: 0 var(--mi-px) 0 calc(var(--mi-px) - 2px);
+    border-radius: var(--mi-r);
+    corner-shape: round;
+    outline: none;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .glass-lb__check {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(14px + var(--gl-ios) * 8px);
+    font-size: calc(11px + var(--gl-ios) * 4px);
+    opacity: 0;
+  }
+  .glass-lb__check svg { width: 1em; height: 1em; stroke-width: 2.2; }
+  .glass-lb__item[data-selected] .glass-lb__check { opacity: 1; }
+  .glass-lb__icon { flex: none; display: inline-flex; font-size: calc(13px + var(--gl-ios) * 5px); color: var(--gl-text-2); }
+  .glass-lb__text { display: flex; flex-direction: column; min-width: 0; flex: 1; padding-block: calc(var(--gl-ios) * 0px); }
+  .glass-lb__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .glass-lb__desc { font-size: var(--gl-fs-small); line-height: var(--gl-lh-small); letter-spacing: var(--gl-tr-small); color: var(--gl-text-2); }
+  .glass-lb__item:has(.glass-lb__desc) { padding-block: calc(2px + var(--gl-ios) * 5px); }
+  .glass-lb__item[data-focused],
+  .glass-lb__item[data-pressed] {
+    background: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, var(--gl-accent));
+    color: var(--gl-on-mac, var(--gl-text)) var(--gl-on-ios, var(--gl-on-accent));
+  }
+  .glass-lb__item[data-focused] .glass-lb__icon,
+  .glass-lb__item[data-focused] .glass-lb__desc { color: var(--gl-on-mac, var(--gl-text-2)) var(--gl-on-ios, rgb(255 255 255 / 0.8)); }
+  .glass-lb__item[data-disabled] { opacity: 0.4; }
+  .glass-lb__item--destructive { color: var(--gl-red); }
+  .glass-lb__item--destructive[data-focused] { color: var(--gl-on-mac, var(--gl-red)) var(--gl-on-ios, var(--gl-on-accent)); }
+  /* iOS: hairlines between rows; macOS: only explicit separators */
+  .glass-lb__item:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    inset-inline: var(--mi-px) 0;
+    top: 0;
+    height: 0.5px;
+    background: var(--gl-sep);
+    display: var(--gl-d-ios);
+  }
+  .glass-lb__item[data-focused]::before,
+  .glass-lb__item[data-focused] + .glass-lb__item::before { opacity: 0; }
+  .glass-lb__item--sep { margin-top: var(--gl-on-mac, 8px) var(--gl-on-ios, 11px); }
+  .glass-lb__item--sep::before {
+    inset-inline: var(--gl-on-mac, 0px) var(--gl-on-ios, 4px);
+    top: var(--gl-on-mac, -8px) var(--gl-on-ios, -5.5px);
+    height: var(--gl-on-mac, 8px) var(--gl-on-ios, 1px);
+    background: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, var(--gl-text-4));
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  /* ------------------------------------------------------------ Select */
+  .glass-select__btn {
+    appearance: none;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: var(--f-h);
+    margin: 0;
+    padding: 0 var(--gl-on-mac, 12px) var(--gl-on-ios, 2px) 0;
+    padding-inline-start: calc(8px + var(--gl-ios) * 4px);
+    border: 0;
+    border-radius: var(--f-r);
+    corner-shape: var(--gl-on-mac, squircle) var(--gl-on-ios, round);
+    background: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, var(--gl-mac-btn-bg));
+    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, 0 0 0 0.5px var(--gl-mac-btn-border), var(--gl-mac-btn-shadow)), 0 0 0 0 #0000;
+    color: var(--gl-text);
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      box-shadow var(--gl-dur-quick) var(--gl-spring-quick),
+      background-color var(--gl-dur-quick) var(--gl-ease-out),
+      opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-select__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .glass-select__value[data-placeholder] { color: var(--gl-text-3); }
+  /* macOS: accent cap holding the double chevron; iOS: bare accent chevrons */
+  .glass-select__cap {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--gl-on-mac, auto) var(--gl-on-ios, 16px);
+    height: var(--gl-on-mac, auto) var(--gl-on-ios, 18px);
+    border-radius: 4px;
+    corner-shape: round;
+    background: var(--gl-on-mac, #0000) var(--gl-on-ios, var(--gl-accent));
+    color: var(--gl-on-mac, var(--gl-accent)) var(--gl-on-ios, var(--gl-on-accent));
+  }
+  .glass-select__cap svg { display: block; }
+  .glass-select__btn[data-pressed],
+  .glass-select[data-open] .glass-select__btn {
+    background: var(--gl-on-mac, var(--gl-fill)) var(--gl-on-ios, light-dark(#ececec, rgb(255 255 255 / 0.24)));
+  }
+  .glass-select__btn[data-focus-visible] {
+    box-shadow:
+      var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, 0 0 0 0.5px var(--gl-mac-btn-border), var(--gl-mac-btn-shadow)),
+      0 0 0 var(--gl-focus-w) var(--gl-focus-ring);
+  }
+  .glass-select[data-invalid] .glass-select__btn { box-shadow: 0 0 0 1px var(--gl-red), 0 0 0 0 #0000; }
+  .glass-select[data-disabled] .glass-select__btn { opacity: 0.45; }
+  .glass-select[data-disabled] .glass-select__cap { background: var(--gl-on-mac, #0000) var(--gl-on-ios, var(--gl-gray)); }
+
+  /* ------------------------------------------------------------ ComboBox */
+  .glass-combo__box { padding-inline-end: calc(2px + var(--gl-ios) * 2px); }
+  .glass-combo__btn {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: calc(16px + var(--gl-ios) * 8px);
+    height: calc(18px + var(--gl-ios) * 10px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    corner-shape: round;
+    background: var(--gl-on-mac, #0000) var(--gl-on-ios, var(--gl-fill-3));
+    color: var(--gl-text-2);
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-combo__btn svg { display: block; }
+  .glass-combo__btn[data-pressed] { background: var(--gl-fill-2); }
+  .glass-combo__btn[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); }
+
+  /* ------------------------------------------------------------ DatePicker / TimeField */
+  .glass-dp {
+    --f-h: calc(22px + var(--gl-ios) * 12px);
+    --f-r: var(--gl-on-mac, 8px) var(--gl-on-ios, 5px);
+    --f-bg: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, light-dark(#fff, rgb(255 255 255 / 0.06)));
+  }
+  .glass-dp__row { display: flex; align-items: center; gap: 4px; align-self: flex-start; max-width: 100%; }
+  .glass-dp__group { width: fit-content; max-width: 100%; gap: 2px; padding-inline: calc(3px + var(--gl-ios) * 9px) calc(3px + var(--gl-ios) * 9px); cursor: default; }
+  .glass-dp__input { display: flex; align-items: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .glass-dp__seg {
+    padding: 0 calc(1px + var(--gl-ios) * 1px);
+    border-radius: var(--gl-on-mac, 5px) var(--gl-on-ios, 3px);
+    corner-shape: round;
+    outline: none;
+    caret-color: transparent;
+    color: var(--gl-text);
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out), color var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-dp__seg[data-type='literal'] { padding: 0; color: var(--gl-text-2); }
+  .glass-dp__seg[data-placeholder] { color: var(--gl-text-2); }
+  .glass-dp__seg[data-focused] {
+    background: var(--gl-on-mac, var(--gl-accent-tint)) var(--gl-on-ios, var(--gl-accent));
+    color: var(--gl-on-mac, var(--gl-accent)) var(--gl-on-ios, var(--gl-on-accent));
+  }
+  .glass-dp__dash { padding: 0 3px; color: var(--gl-text-2); }
+  .glass-dp__trigger {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(18px + var(--gl-ios) * 8px);
+    height: calc(18px + var(--gl-ios) * 8px);
+    margin: 0 0 0 calc(2px + var(--gl-ios) * 4px);
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--gl-on-mac, var(--gl-accent)) var(--gl-on-ios, var(--gl-text-2));
+    font-size: calc(13px + var(--gl-ios) * 3px);
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--gl-dur-quick) var(--gl-ease-out), opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-dp__trigger svg { width: 1em; height: 1em; }
+  /* iOS compact UIDatePicker: the whole gray pill is the button; no calendar glyph */
+  .glass-dp__group { position: relative; }
+  .glass-dp__trigger {
+    position: var(--gl-on-mac, absolute) var(--gl-on-ios, static);
+    inset: 0;
+    width: var(--gl-on-mac, auto) var(--gl-on-ios, 18px);
+    height: var(--gl-on-mac, auto) var(--gl-on-ios, 18px);
+    margin: var(--gl-on-mac, 0) var(--gl-on-ios, 0 0 0 2px);
+    border-radius: inherit;
+  }
+  .glass-dp__trigger svg { opacity: var(--gl-on-mac, 0) var(--gl-on-ios, 1); }
+  .glass-dp__trigger[data-focus-visible] { outline-offset: calc(var(--gl-ios) * 2px); }
+  .glass-dp[data-open] .glass-dp__seg:not([data-type='literal']) { color: var(--gl-on-mac, var(--gl-accent)) var(--gl-on-ios, var(--gl-text)); }
+  .glass-dp__trigger[data-hovered] { color: var(--gl-accent); }
+  .glass-dp__trigger[data-pressed] { opacity: 0.5; }
+  .glass-dp__trigger[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); }
+  .glass-dp[data-invalid] .glass-dp__group { box-shadow: 0 0 0 var(--gl-on-mac, 1.5px) var(--gl-on-ios, 0.5px) var(--gl-red), inset 0 1px 1px var(--f-inner), 0 0 0 0 #0000; }
+  /* the macOS stepper is not shown on iOS (UIDatePicker has none) */
+  .glass-dp .glass-dp__stepper { display: var(--gl-on-mac, none) var(--gl-on-ios, flex); }
+  .glass-dp[data-disabled] .glass-dp__stepper { opacity: 0.45; }
+
+  /* ------------------------------------------------------------ Calendar */
+  .glass-cal {
+    --cw: calc(28px + var(--gl-ios) * 14px);
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    color: var(--gl-text);
+    font: 400 calc(13px + var(--gl-ios) * 5px) / 1 var(--ss-font);
+    letter-spacing: 0;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .glass-cal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 calc(4px + var(--gl-ios) * 6px) calc(6px + var(--gl-ios) * 6px) calc(4px + var(--gl-ios) * 6px);
+  }
+  .glass-cal__title { margin: 0; font: 600 var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font); letter-spacing: var(--gl-tr-body); }
+  .glass-cal__nav { display: flex; gap: calc(2px + var(--gl-ios) * 10px); }
+  .glass-cal__arrow {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(20px + var(--gl-ios) * 12px);
+    height: calc(20px + var(--gl-ios) * 12px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--gl-on-mac, var(--gl-accent)) var(--gl-on-ios, var(--gl-text-2));
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out), opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-cal__arrow svg { width: calc(10px + var(--gl-ios) * 4px); height: calc(10px + var(--gl-ios) * 4px); }
+  .glass-cal__arrow[data-hovered] { background: var(--gl-on-mac, #0000) var(--gl-on-ios, var(--gl-fill-4)); }
+  .glass-cal__arrow[data-pressed] { opacity: 0.4; }
+  .glass-cal__arrow[data-disabled] { color: var(--gl-text-3); }
+  .glass-cal__arrow[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); }
+
+  .glass-cal__grid { border-collapse: collapse; border-spacing: 0; }
+  .glass-cal__grid td { padding: 0; }
+  .glass-cal__dow {
+    width: var(--cw);
+    height: calc(18px + var(--gl-ios) * 10px);
+    padding: 0;
+    text-align: center;
+    font: 600 calc(10px + var(--gl-ios) * 3px) / 1 var(--ss-font);
+    letter-spacing: var(--gl-tr-caption1);
+    color: var(--gl-on-mac, var(--gl-text-3)) var(--gl-on-ios, var(--gl-text-2));
+  }
+  .glass-cal__cell {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cw);
+    height: var(--cw);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-cal__cell::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    border-radius: 50%;
+    background: #0000;
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out), scale var(--gl-dur-quick) var(--gl-spring-quick), box-shadow var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-cal__cell[data-hovered]:not([data-selected])::after { background: var(--gl-fill-4); }
+  .glass-cal__cell[data-pressed]::after { scale: 0.92; background: var(--gl-fill-3); }
+  .glass-cal__cell.is-today { color: var(--gl-accent); font-weight: 600; }
+  .glass-cal__cell[data-selected] { color: var(--gl-on-mac, var(--gl-accent)) var(--gl-on-ios, var(--gl-on-accent)); font-weight: 600; }
+  .glass-cal__cell[data-selected]::after { background: var(--gl-on-mac, var(--gl-accent-tint)) var(--gl-on-ios, var(--gl-accent)); }
+  .glass-cal__cell[data-selected][data-pressed]::after { background: var(--gl-on-mac, var(--gl-accent-tint-press)) var(--gl-on-ios, color-mix(in srgb, var(--gl-accent) 82%, black)); }
+  .glass-cal__cell[data-focus-visible]::after { box-shadow: 0 0 0 1.5px var(--gl-accent); }
+  .glass-cal__cell[data-unavailable] { color: var(--gl-text-3); text-decoration: line-through; }
+  .glass-cal__cell[data-disabled] { color: var(--gl-text-3); }
+  .glass-cal__cell[data-invalid][data-selected]::after { background: var(--gl-red); }
+  .glass-cal__cell[data-outside-month] { opacity: var(--gl-on-mac, 0) var(--gl-on-ios, 0.35); pointer-events: none; }
+
+  /* range: a tinted band behind the days, solid circles on the two ends */
+  .glass-cal--range .glass-cal__cell[data-selected] { color: var(--gl-text); font-weight: 400; }
+  .glass-cal--range .glass-cal__cell[data-selected]::after { background: #0000; }
+  .glass-cal--range .glass-cal__cell[data-selected]::before {
+    content: '';
+    position: absolute;
+    inset: 2px 0;
+    z-index: -2;
+    background: var(--gl-accent-tint);
+  }
+  .glass-cal--range td:first-child .glass-cal__cell[data-selected]::before { border-start-start-radius: 999px; border-end-start-radius: 999px; }
+  .glass-cal--range td:last-child .glass-cal__cell[data-selected]::before { border-start-end-radius: 999px; border-end-end-radius: 999px; }
+  .glass-cal--range .glass-cal__cell[data-selection-start]::before { inset-inline-start: 50%; }
+  .glass-cal--range .glass-cal__cell[data-selection-end]::before { inset-inline-end: 50%; }
+  .glass-cal--range .glass-cal__cell[data-selection-start][data-selection-end]::before { display: none; }
+  .glass-cal--range .glass-cal__cell:is([data-selection-start], [data-selection-end]) { color: var(--gl-on-accent); font-weight: 600; }
+  .glass-cal--range .glass-cal__cell:is([data-selection-start], [data-selection-end])::after { background: var(--gl-accent); }
+  .glass-cal--range td:first-child .glass-cal__cell[data-selection-end]::before,
+  .glass-cal--range td:last-child .glass-cal__cell[data-selection-start]::before { display: none; }
+
+  /* date picker popover: material around a calendar */
+  .glass-cal-pop { --gl-r: var(--gl-on-mac, 20px) var(--gl-on-ios, 10px); padding: var(--gl-on-mac, 12px) var(--gl-on-ios, 10px); min-width: 0; }
+  &[data-ss-glass='liquid'] .glass-cal-pop { --gl-r: var(--gl-on-mac, 28px) var(--gl-on-ios, 12px); }
+  .glass-cal-dialog { outline: none; }
+
+  /* ------------------------------------------------------------ ColorPicker */
+  .glass-color-wrap { width: min(100%, calc(240px + var(--gl-ios) * 100px)); }
+  .glass-color {
+    --gl-r: var(--gl-on-mac, 20px) var(--gl-on-ios, 10px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: calc(8px + var(--gl-ios) * 4px);
+    padding: calc(10px + var(--gl-ios) * 4px);
+  }
+  .glass-color__area {
+    position: relative;
+    width: 100%;
+    height: calc(120px + var(--gl-ios) * 60px);
+    border-radius: var(--gl-on-mac, 10px) var(--gl-on-ios, 5px);
+    corner-shape: var(--gl-on-mac, squircle) var(--gl-on-ios, round);
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.18);
+    touch-action: none;
+  }
+  .glass-color__thumb {
+    box-sizing: border-box;
+    width: calc(12px + var(--gl-ios) * 10px);
+    height: calc(12px + var(--gl-ios) * 10px);
+    border: calc(2px + var(--gl-ios) * 1px) solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 1px 4px rgb(0 0 0 / 0.4);
+    transition: width var(--gl-dur-quick) var(--gl-spring-quick), height var(--gl-dur-quick) var(--gl-spring-quick);
+  }
+  .glass-color__thumb[data-dragging],
+  .glass-color__thumb[data-focus-visible] { width: calc(16px + var(--gl-ios) * 10px); height: calc(16px + var(--gl-ios) * 10px); }
+  .glass-color__thumb[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; }
+  .glass-color__thumb--hue { width: calc(14px + var(--gl-ios) * 12px); height: calc(14px + var(--gl-ios) * 12px); top: 50%; }
+  .glass-color__row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .glass-color__well {
+    flex: none;
+    width: calc(22px + var(--gl-ios) * 14px);
+    height: calc(22px + var(--gl-ios) * 14px);
+    border-radius: var(--gl-on-mac, 50%) var(--gl-on-ios, 5px);
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.25);
+  }
+  .glass-color__hue { flex: 1; min-width: 0; }
+  .glass-color__track {
+    position: relative;
+    height: calc(10px + var(--gl-ios) * 10px);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.18);
+  }
+  .glass-color__hex { flex: none; width: calc(76px + var(--gl-ios) * 20px); }
+  .glass-color__hexinput {
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(22px + var(--gl-ios) * 10px);
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--gl-on-mac, 8px) var(--gl-on-ios, 5px);
+    outline: none;
+    background: var(--gl-fill-3);
+    color: var(--gl-text);
+    caret-color: var(--gl-accent);
+    font: 400 calc(12px + var(--gl-ios) * 3px) / 1 var(--ss-font-mono);
+    text-transform: uppercase;
+    transition: box-shadow var(--gl-dur-quick) var(--gl-spring-quick);
+  }
+  .glass-color__hexinput[data-focused] { box-shadow: 0 0 0 var(--gl-focus-w) var(--gl-focus-ring); }
+  .glass-color__hexinput[data-invalid] { box-shadow: 0 0 0 1px var(--gl-red); }
+  .glass-color__swatches { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: calc(5px + var(--gl-ios) * 3px); }
+  .glass-color__sw {
+    width: calc(16px + var(--gl-ios) * 8px);
+    height: calc(16px + var(--gl-ios) * 8px);
+    border-radius: var(--gl-on-mac, 50%) var(--gl-on-ios, 4px);
+    outline: none;
+    cursor: default;
+    transition: box-shadow var(--gl-dur-quick) var(--gl-spring-quick), scale var(--gl-dur-quick) var(--gl-spring-quick);
+  }
+  .glass-color__swatch { width: 100%; height: 100%; border-radius: inherit; box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.25); }
+  .glass-color__sw[data-selected] { box-shadow: 0 0 0 2px var(--gl-system-bg-3), 0 0 0 3.5px var(--gl-accent); }
+  .glass-color__sw[data-pressed] { scale: 0.9; }
+  .glass-color__sw[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass-lb[data-entering], .glass-lb[data-exiting] { animation: none; }
+  }
+}

@@ -6,7 +6,6 @@ import {
   ToggleButtonGroup,
 } from 'react-aria-components';
 import { useThemeOptions, type ThemeComponents } from '@shapeshift/core';
-import { ActivityIndicator } from '../lib/activity';
 import { useGlass } from '../lib/glass';
 
 // Apple: Button, IconButton, ToggleButton, Fab, SegmentedControl.
@@ -19,6 +18,32 @@ import { useGlass } from '../lib/glass';
 //         outline = clear bezel with hairline, ghost = plain/borderless, elevated = push button + lift.
 // Metrics come from tokens.css (--gl-h-*, --gl-px-*, --gl-fs-ctl-*) and follow data-ss-platform.
 // Sources: HIG "Buttons" (button styles, 44pt hit target), AppKit NSButton regular 22pt / 13pt label.
+
+/**
+ * Pending indicator: UIActivityIndicatorView .medium (iOS 13+): 8 rounded spokes, the
+ * leading one opaque and each trailing spoke 0.1 dimmer (down to 0.3), rotated in 8
+ * discrete 45 degree steps per second (steps(8) in actions.css). Drawn on a 20 x 20 grid
+ * like the 20pt original; sized by the button (.glass-button__spinner) and colored by it.
+ */
+function PendingSpinner() {
+  return (
+    <svg className="glass-spinner8" viewBox="0 0 20 20" aria-hidden focusable="false">
+      {Array.from({ length: 8 }, (_, i) => (
+        <rect
+          key={i}
+          x="8.6"
+          y="1"
+          width="2.8"
+          height="5.8"
+          rx="1.4"
+          fill="currentColor"
+          opacity={1 - ((8 - i) % 8) * 0.1}
+          transform={`rotate(${i * 45} 10 10)`}
+        />
+      ))}
+    </svg>
+  );
+}
 
 const cx = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(' ');
 
@@ -54,8 +79,8 @@ const Button: ThemeComponents['Button'] = ({
     <span className="glass-button__label">{children}</span>
     {iconEnd && <span className="glass-button__icon" aria-hidden>{iconEnd}</span>}
     {isPending && (
-      <span className="glass-button__spinner">
-        <ActivityIndicator />
+      <span className="glass-button__spinner" aria-hidden>
+        <PendingSpinner />
       </span>
     )}
   </RACButton>

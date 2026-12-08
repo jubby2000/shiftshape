@@ -18,6 +18,7 @@
   --_fg: var(--b-on-accent);
   --_sc: var(--b-ink);
   --_sh: var(--_sh0);
+  --_spin: 1.2em; /* pending spinner: ~18px on md, tracks the label size */
 
   position: relative;
   display: inline-flex;
@@ -180,6 +181,8 @@
   position: absolute;
   inset: 0;
   margin: auto;
+  width: var(--_spin);
+  height: var(--_spin);
 }
 [data-ss-theme='brutal'] .brutal-button[data-disabled] {
   --_bg: var(--b-surface-2);
@@ -231,8 +234,11 @@
 /* ----------------------------------------------------- pending: stepped blocks */
 [data-ss-theme='brutal'] .brutal-spinner {
   display: inline-grid;
-  grid-template-columns: repeat(2, 6px);
-  grid-template-rows: repeat(2, 6px);
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
   gap: 2px;
 }
 [data-ss-theme='brutal'] .brutal-spinner i {

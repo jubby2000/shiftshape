@@ -1,1 +1,574 @@
-/* Apple: Dialog, Sheet, Popover, Tooltip, Menu, ContextMenu, CommandPalette */
+/*
+ * Apple overlays: Dialog, Sheet, Popover, Tooltip, Menu, ContextMenu, CommandPalette.
+ * Every floating surface carries .gl-glass (lib/glass.ts useGlass), so frosted and
+ * liquid come from tokens.css; this file adds shape, type, metrics and motion.
+ *
+ * SOURCES (Apple publishes no CSS; numbers are HIG/UIKit/AppKit metrics, or
+ * measured from iOS 17/18 and macOS 14/15 screenshots where marked "~")
+ *  - UIAlertController alert: 270pt wide, 14pt corners, 17pt semibold title,
+ *    13pt message, 44pt action rows split by hairlines, preferred action bold,
+ *    destructive systemRed, scale-in from 1.1 with a spring.
+ *    developer.apple.com/design/human-interface-guidelines/alerts
+ *    developer.apple.com/documentation/uikit/uialertcontroller
+ *  - NSAlert: app icon 64pt left, bold 13pt title, 11pt informative text,
+ *    buttons bottom-right, default button in the accent color (HIG "Alerts", macOS).
+ *  - Sheets: iOS UISheetPresentationController (grabber 36 x 5, detents medium
+ *    and large, 10pt top corners, presenting view scales back); macOS sheets
+ *    slide down from the window title bar (HIG "Sheets").
+ *    developer.apple.com/design/human-interface-guidelines/sheets
+ *  - Popovers: UIPopoverPresentationController / NSPopover with a ~20 x 10 arrow
+ *    (HIG "Popovers"). Tooltips: NSView help tags, 11pt, pale (HIG "Offering help").
+ *  - Menus: UIMenu / context menus (44pt rows, 17pt, trailing symbols, 8pt gaps
+ *    between sections) and NSMenu (13pt, 22pt rows, accent highlight with white
+ *    text, 10pt panel corners). HIG "Menus", "Context menus".
+ *  - Command palette: Spotlight search field (22pt text, capsule) with a results
+ *    list, icons and section headers.
+ *  - Dimming: the brief asks for 0.2 black. Dark scheme uses 0.4, because 0.2 is
+ *    invisible on dark content (UIKit's own dim is ~0.4 in both).
+ *  - Motion: springs from tokens.css (WWDC23 "Animate with springs").
+ */
+
+@keyframes glass-fade-in { from { opacity: 0; } }
+@keyframes glass-fade-out { to { opacity: 0; } }
+@keyframes glass-alert-in { from { opacity: 0; scale: 1.1; } }
+@keyframes glass-alert-out { to { opacity: 0; scale: 0.96; } }
+@keyframes glass-pop-in { from { opacity: 0; scale: 0.94; } }
+@keyframes glass-pop-out { to { opacity: 0; scale: 0.97; } }
+@keyframes glass-sheet-up { from { translate: 0 100%; } }
+@keyframes glass-sheet-down { to { translate: 0 100%; } }
+@keyframes glass-sheet-drop { from { translate: 0 -100%; } }
+@keyframes glass-sheet-lift { to { translate: 0 -100%; } }
+@keyframes glass-side-in-end { from { translate: calc(100% + 16px) 0; } }
+@keyframes glass-side-out-end { to { translate: calc(100% + 16px) 0; } }
+@keyframes glass-side-in-start { from { translate: calc(-100% - 16px) 0; } }
+@keyframes glass-side-out-start { to { translate: calc(-100% - 16px) 0; } }
+@keyframes glass-cmd-in { from { opacity: 0; scale: 0.96; translate: 0 -8px; } }
+
+[data-ss-theme='glass'] {
+  --gl-dim: light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.4));
+  /* Liquid glass is clear on purpose; text-bearing overlays add a soft scrim for legibility. */
+  --gl-scrim: light-dark(rgb(255 255 255 / 0.38), rgb(28 28 30 / 0.42));
+  --gl-arrow-fill: light-dark(rgb(246 246 246 / 0.9), rgb(44 44 46 / 0.9));
+
+  /* ------------------------------------------------------------ overlay (dim + placement) */
+  .glass-ov {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gl-dim);
+    font-family: var(--ss-font);
+    color: var(--gl-text);
+    &[data-entering] { animation: glass-fade-in 220ms ease-out; }
+    &[data-exiting] { animation: glass-fade-out 220ms ease-in forwards; }
+  }
+  .glass-ov--page, .glass-ov--sheet-ios { align-items: flex-end; }
+  .glass-ov--msheet, .glass-ov--sheet-mac { align-items: flex-start; }
+  .glass-ov--sheet-side { align-items: stretch; }
+  .glass-ov--end { justify-content: flex-end; }
+  .glass-ov--start { justify-content: flex-start; }
+  .glass-ov--cmd { align-items: flex-start; padding-top: 14dvh; background: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.3)); }
+
+  /* Liquid: scrim over the clear glass so labels stay readable on busy content. */
+  &[data-ss-glass='liquid'] :is(.glass-dialog, .glass-sheet, .glass-popover, .glass-menu-pop, .glass-toast, .glass-cmd__field-wrap, .glass-cmd__list).gl-glass {
+    --gl-glass-tint: var(--gl-scrim);
+  }
+  &[data-ss-glass='liquid'] .glass-tooltip.gl-glass { --gl-glass-tint: light-dark(rgb(255 252 222 / 0.5), rgb(70 70 74 / 0.45)); }
+
+  /* iOS: while a tall sheet is up, the page behind steps back (UIKit scales the presenting view to ~0.92). */
+  > div > :not([data-ss-portal], .glass-toasts) {
+    transition: transform var(--gl-dur-smooth) var(--gl-spring-smooth), border-radius var(--gl-dur-smooth) var(--gl-spring-smooth);
+    transform-origin: 50% 0;
+  }
+  &:has(.glass-ov--ios.glass-ov--large:not([data-exiting])) { background: #000; }
+  &:has(.glass-ov--ios.glass-ov--large:not([data-exiting])) > div > :not([data-ss-portal], .glass-toasts) {
+    transform: translateY(8px) scale(0.92);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  /* ------------------------------------------------------------ Dialog */
+  .glass-dialog {
+    box-sizing: border-box;
+    outline: none;
+    overflow: hidden;
+    color: var(--gl-text);
+    &[data-entering] { animation: glass-alert-in var(--gl-dur-control) var(--gl-spring-control), glass-fade-in 160ms ease-out; }
+    &[data-exiting] { animation: glass-alert-out 180ms ease-in forwards; }
+  }
+  .glass-dialog__root { outline: none; display: flex; flex-direction: column; min-height: 0; max-height: inherit; height: 100%; }
+  .glass-dialog__title { margin: 0; font-weight: 600; }
+  .glass-dialog__desc { margin: 0; }
+  .glass-dialog__icon { display: inline-flex; font-size: 30px; color: var(--gl-accent); margin-bottom: 8px; }
+
+  /* iOS alert */
+  .glass-dialog--alert {
+    width: 270px;
+    --gl-r: 14px;
+    border-radius: 14px;
+    &.glass-dialog--md.glass-dialog--content { width: 320px; }
+  }
+  .glass-dialog--alert .glass-dialog__content { padding: 19px 16px 17px; text-align: center; overflow: auto; }
+  .glass-dialog--alert .glass-dialog__title { font-size: 17px; line-height: 22px; letter-spacing: -0.41px; }
+  .glass-dialog--alert .glass-dialog__desc { margin-top: 2px; font-size: 13px; line-height: 18px; letter-spacing: -0.08px; }
+  .glass-dialog--alert .glass-dialog__extra { margin-top: 14px; text-align: start; font-size: var(--gl-fs-subhead); line-height: var(--gl-lh-subhead); }
+  .glass-dialog__actions { display: flex; flex-direction: column; }
+  .glass-dialog--alert .glass-dialog__actions.is-row { flex-direction: row; }
+  .glass-dialog__btn {
+    appearance: none;
+    box-sizing: border-box;
+    flex: 1;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-top: 0.5px solid var(--gl-sep);
+    border-radius: 0;
+    background: transparent;
+    color: var(--gl-accent);
+    font: 400 17px / 22px var(--ss-font);
+    letter-spacing: -0.41px;
+    text-align: center;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out);
+    &.is-preferred { font-weight: 600; }
+    &.is-critical { color: var(--gl-red); }
+    &[data-hovered] { background: var(--gl-fill-4); }
+    &[data-pressed] { background: var(--gl-fill-2); }
+    &[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: -2px; }
+  }
+  .glass-dialog__actions.is-row .glass-dialog__btn + .glass-dialog__btn { border-inline-start: 0.5px solid var(--gl-sep); }
+
+  /* iOS page sheet (size lg / fullscreen) */
+  .glass-dialog--page {
+    width: 100%;
+    max-width: 640px;
+    height: min(calc(100dvh - 44px), 720px);
+    --gl-r: 10px;
+    border-radius: 10px 10px 0 0;
+    &.glass-dialog--fullscreen { max-width: none; height: 100dvh; border-radius: 0; --gl-r: 0px; }
+    &[data-entering] { animation: glass-sheet-up var(--gl-dur-smooth) var(--gl-spring-smooth); }
+    &[data-exiting] { animation: glass-sheet-down 240ms ease-in forwards; }
+  }
+  .glass-dialog__nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    flex: none;
+    min-height: 54px;
+    padding: 0 8px;
+    border-bottom: 0.5px solid var(--gl-sep);
+  }
+  .glass-dialog__nav .glass-dialog__title { text-align: center; font-size: 17px; line-height: 22px; letter-spacing: -0.41px; padding: 0 8px; }
+  .glass-dialog__nav-end { display: flex; justify-content: flex-end; }
+  .glass-dialog__nav-start { display: flex; justify-content: flex-start; }
+  .glass-dialog__nav .glass-dialog__btn { flex: none; border: 0; min-height: 44px; padding: 0 8px; }
+  .glass-dialog__scroll { flex: 1; min-height: 0; overflow: auto; padding: 20px; font-size: var(--gl-fs-body); line-height: var(--gl-lh-body); }
+  .glass-dialog__scroll .glass-dialog__icon { display: flex; }
+  .glass-dialog__scroll .glass-dialog__desc { margin-bottom: 14px; color: var(--gl-text-2); font-size: var(--gl-fs-subhead); line-height: var(--gl-lh-subhead); }
+
+  /* macOS NSAlert and window sheet */
+  .glass-dialog--nsalert, .glass-dialog--msheet {
+    --gl-r: 10px;
+    border-radius: 10px;
+    width: 300px;
+    &.glass-dialog--md { width: 420px; }
+    &.glass-dialog--lg { width: 560px; }
+    &.glass-dialog--fullscreen { width: min(960px, calc(100vw - 48px)); height: calc(100dvh - 24px); }
+  }
+  .glass-dialog--msheet {
+    border-radius: 0 0 12px 12px;
+    max-height: calc(100dvh - 24px);
+    &[data-entering] { animation: glass-sheet-drop 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+    &[data-exiting] { animation: glass-sheet-lift 220ms ease-in forwards; }
+  }
+  .glass-dialog__mac {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    row-gap: 16px;
+    flex: 1;
+    min-height: 0;
+    padding: 20px;
+  }
+  .glass-dialog__mac-text { min-width: 0; display: flex; flex-direction: column; gap: 6px; overflow: auto; }
+  .glass-dialog__mac .glass-dialog__title { font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: -0.08px; }
+  .glass-dialog__mac .glass-dialog__desc { font-size: 11px; line-height: 14px; letter-spacing: 0.06px; color: var(--gl-text); }
+  .glass-dialog--msheet .glass-dialog__mac .glass-dialog__title { font-size: 15px; line-height: 20px; letter-spacing: -0.24px; }
+  .glass-dialog--msheet .glass-dialog__mac .glass-dialog__desc { font-size: 13px; line-height: 16px; letter-spacing: -0.08px; color: var(--gl-text-2); }
+  .glass-dialog__mac .glass-dialog__extra { margin-top: 8px; font-size: 13px; line-height: 16px; }
+  .glass-dialog__mac .glass-dialog__actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-end;
+    gap: 10px;
+    align-self: end;
+  }
+  .glass-dialog__mac .glass-button { min-width: 72px; }
+  .glass-dialog__appicon { position: relative; width: 64px; height: 64px; flex: none; }
+  .glass-dialog--msheet .glass-dialog__appicon { width: 48px; height: 48px; }
+  .glass-dialog__appicon-tile {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border-radius: 22%;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--gl-accent) 70%, white), var(--gl-accent) 55%, color-mix(in srgb, var(--gl-accent) 80%, black));
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3), inset 0 0 0 0.5px rgb(0 0 0 / 0.15);
+  }
+  .glass-dialog__appicon-badge {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gl-orange);
+    color: #fff;
+    font-size: 18px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  }
+  .glass-dialog--msheet .glass-dialog__appicon-badge { width: 24px; height: 24px; font-size: 14px; }
+  .glass-dialog--msheet.glass-dialog--fullscreen .glass-dialog__root { height: 100%; }
+
+  /* ------------------------------------------------------------ Sheet */
+  .glass-sheet {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    outline: none;
+    overflow: hidden;
+    color: var(--gl-text);
+    font-size: var(--gl-fs-body);
+    line-height: var(--gl-lh-body);
+    letter-spacing: var(--gl-tr-body);
+  }
+  .glass-sheet__root { outline: none; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+  .glass-sheet__head { flex: none; touch-action: none; }
+  .glass-sheet__body { flex: 1; min-height: 0; overflow: auto; padding: 4px 20px 24px; }
+  .glass-sheet__bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 20px; min-height: 44px; }
+  .glass-sheet__title { margin: 0; flex: 1; font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font-display); letter-spacing: var(--gl-tr-headline); }
+  .glass-sheet__grab {
+    appearance: none;
+    display: block;
+    width: 36px;
+    height: 5px;
+    margin: 5px auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: var(--gl-label-3);
+    touch-action: none;
+    cursor: grab;
+    box-sizing: content-box;
+    border-block: 8px solid transparent;
+    background-clip: padding-box;
+    margin-block: -3px 0;
+    &:focus-visible { outline: 2px solid var(--gl-focus-ring); outline-offset: 0; border-radius: 6px; }
+  }
+  .glass-close {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gl-fill-2);
+    color: var(--gl-text-2);
+    font-size: 13px;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    &[data-hovered] { background: var(--gl-fill); }
+    &[data-pressed] { background: var(--gl-fill); scale: 0.94; }
+    &[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; }
+  }
+
+  /* iOS bottom sheet */
+  .glass-sheet--ios {
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100dvh - 10px);
+    --gl-r: 10px;
+    border-radius: 10px 10px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    &[data-entering] { animation: glass-sheet-up var(--gl-dur-smooth) var(--gl-spring-smooth); }
+    &[data-exiting] { animation: glass-sheet-down 240ms ease-in forwards; }
+  }
+  .glass-sheet--ios .glass-sheet__bar { padding-inline-start: 20px; }
+  .glass-sheet--ios .glass-sheet__title { text-align: center; padding-inline-start: 30px; font-size: 17px; line-height: 22px; letter-spacing: -0.41px; }
+  .glass-sheet--detents:not(.is-dragging) { transition: height var(--gl-dur-smooth) var(--gl-spring-smooth); }
+  .glass-sheet--detents .glass-sheet__root { height: 100%; }
+  .glass-sheet.is-dragging { user-select: none; }
+
+  /* macOS sheet: slides from the window's top edge */
+  .glass-sheet--mac {
+    width: 520px;
+    max-width: calc(100vw - 48px);
+    max-height: calc(100dvh - 24px);
+    --gl-r: 12px;
+    border-radius: 0 0 12px 12px;
+    &[data-entering] { animation: glass-sheet-drop 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+    &[data-exiting] { animation: glass-sheet-lift 220ms ease-in forwards; }
+  }
+  .glass-sheet--mac .glass-sheet__bar { padding: 18px 20px 4px; }
+  .glass-sheet--mac .glass-sheet__title { font-size: 15px; line-height: 20px; font-weight: 700; letter-spacing: -0.24px; }
+  .glass-sheet--mac .glass-sheet__body { padding: 8px 20px 20px; }
+
+  /* Side sheets: an inset glass panel, like an iPadOS floating sidebar / macOS inspector */
+  .glass-sheet--end, .glass-sheet--start {
+    width: min(340px, calc(100vw - 24px));
+    height: calc(100dvh - 24px);
+    margin: 12px;
+    padding-bottom: 0;
+    max-height: none;
+    border-radius: var(--gl-sheet-side-r, 12px);
+  }
+  &[data-ss-platform='ios'] .glass-sheet--end, &[data-ss-platform='ios'] .glass-sheet--start { --gl-sheet-side-r: 22px; }
+  .glass-sheet--end[data-entering] { animation: glass-side-in-end var(--gl-dur-smooth) var(--gl-spring-smooth); }
+  .glass-sheet--end[data-exiting] { animation: glass-side-out-end 220ms ease-in forwards; }
+  .glass-sheet--start[data-entering] { animation: glass-side-in-start var(--gl-dur-smooth) var(--gl-spring-smooth); }
+  .glass-sheet--start[data-exiting] { animation: glass-side-out-start 220ms ease-in forwards; }
+  .glass-sheet--end .glass-sheet__title, .glass-sheet--start .glass-sheet__title { font-weight: 700; }
+
+  /* ------------------------------------------------------------ Popover */
+  .glass-popover {
+    --gl-r: 10px;
+    outline: none;
+    color: var(--gl-text);
+    max-width: min(360px, calc(100vw - 24px));
+    transform-origin: var(--trigger-anchor-point, 50% 0);
+    &[data-entering] { animation: glass-pop-in var(--gl-dur-control) var(--gl-spring-control), glass-fade-in 140ms ease-out; }
+    &[data-exiting] { animation: glass-pop-out 120ms ease-in forwards; }
+  }
+  .glass-popover--ios { --gl-r: 14px; border-radius: 14px; }
+  .glass-popover__body {
+    outline: none;
+    padding: 12px 14px;
+    font-size: var(--gl-fs-body);
+    line-height: var(--gl-lh-body);
+    letter-spacing: var(--gl-tr-body);
+  }
+  .glass-popover--ios .glass-popover__body { padding: 14px 16px; font-size: var(--gl-fs-subhead); line-height: var(--gl-lh-subhead); letter-spacing: var(--gl-tr-subhead); }
+  .glass-popover__title { margin: 0 0 6px; font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font); letter-spacing: var(--gl-tr-headline); }
+  .glass-popover__body p { margin: 0; }
+  .glass-popover__arrow-wrap { line-height: 0; }
+  .glass-popover__arrow { display: block; fill: var(--gl-arrow-fill); }
+  .glass-popover[data-placement='bottom'] .glass-popover__arrow-wrap { margin-top: -10.5px; top: 0; bottom: auto; }
+  .glass-popover[data-placement='top'] .glass-popover__arrow { transform: rotate(180deg); }
+  .glass-popover[data-placement='left'] .glass-popover__arrow { transform: rotate(90deg) translate(0, 0); }
+  .glass-popover[data-placement='right'] .glass-popover__arrow { transform: rotate(-90deg); }
+
+  /* ------------------------------------------------------------ Tooltip (NSView help tag) */
+  .glass-tooltip {
+    --gl-r: 5px;
+    box-sizing: border-box;
+    max-width: 260px;
+    padding: 3px 7px;
+    color: light-dark(rgb(0 0 0 / 0.85), rgb(255 255 255 / 0.9));
+    font: 400 11px / 14px var(--ss-font);
+    letter-spacing: 0.06px;
+    pointer-events: auto;
+    &[data-entering] { animation: glass-fade-in 140ms ease-out; }
+    &[data-exiting] { animation: glass-fade-out 100ms ease-in forwards; }
+  }
+  .glass-tooltip--rich { padding: 7px 10px 8px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; }
+  .glass-tooltip__title { font-weight: 700; }
+  .glass-tooltip__action {
+    appearance: none;
+    align-self: flex-start;
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gl-accent);
+    font: 500 11px / 14px var(--ss-font);
+    cursor: default;
+    &[data-hovered] { text-decoration: underline; }
+    &[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; border-radius: 3px; }
+  }
+
+  /* ------------------------------------------------------------ Menu / ContextMenu */
+  .glass-menu-pop {
+    --gl-r: 10px;
+    min-width: 180px;
+    outline: none;
+    color: var(--gl-text);
+    display: flex;
+    flex-direction: column;
+    transform-origin: var(--trigger-anchor-point, 0 0);
+    &[data-entering] { animation: glass-pop-in var(--gl-dur-control) var(--gl-spring-control), glass-fade-in 120ms ease-out; }
+    &[data-exiting] { animation: glass-pop-out 120ms ease-in forwards; }
+  }
+  .glass-menu {
+    outline: none;
+    min-height: 0;
+    overflow: auto;
+    border-radius: inherit;
+    corner-shape: inherit;
+    font-family: var(--ss-font);
+  }
+  .glass-menu__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    outline: none;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    &[data-disabled] { opacity: 0.4; }
+    &.is-destructive { color: var(--gl-red); }
+  }
+  .glass-menu__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .glass-menu__label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .glass-menu__desc { display: block; color: var(--gl-text-2); }
+  .glass-menu__check { flex: none; display: inline-flex; justify-content: center; }
+  .glass-menu__icon { flex: none; display: inline-flex; }
+  .glass-menu__chevron { flex: none; display: inline-flex; color: var(--gl-text-2); }
+
+  /* macOS NSMenu */
+  .glass-menu-pop--mac { min-width: 190px; }
+  .glass-menu-pop--mac .glass-menu { padding: 5px 0; }
+  .glass-menu-pop--mac .glass-menu__item {
+    height: 22px;
+    margin: 0 5px;
+    padding: 0 8px 0 6px;
+    gap: 6px;
+    border-radius: 5px;
+    font: 400 13px / 16px var(--ss-font);
+    letter-spacing: -0.08px;
+    &[data-focused], &[data-open] { background: var(--gl-accent); color: #fff; }
+    &[data-focused] .glass-menu__desc, &[data-open] .glass-menu__desc,
+    &[data-focused] .glass-menu__kbd, &[data-open] .glass-menu__kbd,
+    &[data-focused] .glass-menu__chevron, &[data-open] .glass-menu__chevron { color: rgb(255 255 255 / 0.8); }
+    &[data-disabled][data-focused] { background: transparent; color: inherit; }
+  }
+  .glass-menu-pop--mac .glass-menu__item:has(.glass-menu__desc) { height: auto; min-height: 22px; padding-block: 2px; }
+  .glass-menu-pop--mac .glass-menu__desc { font-size: 11px; line-height: 13px; letter-spacing: 0.06px; }
+  .glass-menu-pop--mac .glass-menu__check { width: 14px; font-size: 11px; }
+  .glass-menu-pop--mac .glass-menu__icon { width: 16px; justify-content: center; font-size: 14px; }
+  .glass-menu-pop--mac .glass-menu__kbd { flex: none; margin-inline-start: 24px; color: var(--gl-text-2); font: inherit; letter-spacing: 0.06px; }
+  .glass-menu-pop--mac .glass-menu__chevron { font-size: 10px; margin-inline-end: -2px; }
+  .glass-menu-pop--mac .glass-menu__sep { height: 1px; margin: 5px 10px; background: var(--gl-sep); }
+
+  /* iOS UIMenu */
+  .glass-menu-pop--ios { --gl-r: 14px; min-width: 250px; max-width: min(320px, calc(100vw - 24px)); }
+  &[data-ss-glass='liquid'] .glass-menu-pop--ios { --gl-r: 22px; }
+  .glass-menu-pop--ios .glass-menu__item {
+    min-height: 44px;
+    padding: 0 16px;
+    gap: 12px;
+    font: 400 17px / 22px var(--ss-font);
+    letter-spacing: -0.41px;
+    &[data-focused], &[data-pressed], &[data-open] { background: var(--gl-fill-3); }
+  }
+  .glass-menu-pop--ios .glass-menu__item + .glass-menu__item::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 0.5px;
+    background: var(--gl-sep);
+  }
+  .glass-menu-pop--ios .glass-menu__item:has(.glass-menu__desc) { padding-block: 6px; }
+  .glass-menu-pop--ios .glass-menu__desc { font-size: 13px; line-height: 18px; letter-spacing: -0.08px; }
+  .glass-menu-pop--ios .glass-menu__check { width: 20px; margin-inline-start: -4px; font-size: 16px; color: var(--gl-text); }
+  .glass-menu-pop--ios .glass-menu__icon { font-size: 20px; color: inherit; }
+  .glass-menu-pop--ios .glass-menu__chevron { font-size: 14px; }
+  .glass-menu-pop--ios .glass-menu__sep { height: 8px; background: light-dark(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.32)); }
+  .glass-menu__sep + .glass-menu__item::before { content: none !important; }
+
+  /* ------------------------------------------------------------ CommandPalette (Spotlight) */
+  .glass-cmd { width: min(680px, calc(100vw - 32px)); outline: none; }
+  .glass-cmd[data-entering] { animation: glass-cmd-in var(--gl-dur-control) var(--gl-spring-control); }
+  .glass-cmd[data-exiting] { animation: glass-fade-out 120ms ease-in forwards; }
+  .glass-cmd__dialog { outline: none; display: flex; flex-direction: column; gap: 10px; max-height: calc(100dvh - 28dvh); }
+  .glass-cmd__field-wrap { flex: none; height: 56px; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; }
+  .glass-cmd__field { display: flex; align-items: center; gap: 12px; width: 100%; }
+  .glass-cmd__glyph { display: inline-flex; font-size: 24px; color: var(--gl-text-2); }
+  .glass-cmd__input {
+    flex: 1;
+    min-width: 0;
+    appearance: none;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--gl-text);
+    font: 300 22px / 28px var(--ss-font-display);
+    letter-spacing: 0.35px;
+    &::placeholder { color: var(--gl-text-3); }
+    &::-webkit-search-cancel-button { display: none; }
+  }
+  .glass-cmd__clear {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gl-fill);
+    color: var(--gl-text-2);
+    font-size: 11px;
+    cursor: default;
+  }
+  .glass-cmd__list { --gl-r: 16px; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .glass-cmd__menu { outline: none; min-height: 0; overflow: auto; padding: 8px; max-height: min(440px, 56dvh); }
+  .glass-cmd__section + .glass-cmd__section, .glass-cmd__section + .glass-cmd__item { margin-top: 6px; }
+  .glass-cmd__header { padding: 6px 10px 4px; color: var(--gl-text-2); font: 600 11px / 14px var(--ss-font); letter-spacing: 0.06px; }
+  .glass-cmd__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    outline: none;
+    cursor: default;
+    font: 400 13px / 16px var(--ss-font);
+    letter-spacing: -0.08px;
+    &.is-destructive { color: var(--gl-red); }
+    &[data-disabled] { opacity: 0.4; }
+    &[data-focused] { background: var(--gl-accent); color: #fff; }
+  }
+  .glass-cmd__tile {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--gl-fill-3);
+    font-size: 16px;
+    color: var(--gl-text-2);
+  }
+  .glass-cmd__item[data-focused] .glass-cmd__tile { background: rgb(255 255 255 / 0.22); color: #fff; }
+  .glass-cmd__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .glass-cmd__label { display: block; font-size: 14px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .glass-cmd__desc { display: block; font-size: 11px; line-height: 14px; color: var(--gl-text-2); }
+  .glass-cmd__item[data-focused] .glass-cmd__desc, .glass-cmd__item[data-focused] .glass-cmd__kbd { color: rgb(255 255 255 / 0.8); }
+  .glass-cmd__kbd { flex: none; color: var(--gl-text-2); font: 400 12px / 14px var(--ss-font); letter-spacing: 0.06px; }
+  .glass-cmd__empty { padding: 20px; text-align: center; color: var(--gl-text-2); font-size: 15px; }
+  &[data-ss-platform='ios'] .glass-cmd__list { --gl-r: 22px; }
+  &[data-ss-platform='ios'] .glass-cmd__item { min-height: 48px; font-size: 17px; }
+  &[data-ss-platform='ios'] .glass-cmd__label { font-size: 17px; line-height: 22px; letter-spacing: -0.41px; }
+  &[data-ss-platform='ios'] .glass-cmd__tile { width: 32px; height: 32px; border-radius: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass-dialog, .glass-sheet, .glass-popover, .glass-menu-pop, .glass-cmd, .glass-tooltip {
+      &[data-entering] { animation: glass-fade-in 120ms linear; }
+      &[data-exiting] { animation: glass-fade-out 100ms linear forwards; }
+    }
+    .glass-sheet--detents:not(.is-dragging) { transition: none; }
+    > div > :not([data-ss-portal], .glass-toasts) { transition: none; }
+  }
+}

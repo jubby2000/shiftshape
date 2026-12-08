@@ -274,6 +274,7 @@ const Slider: ThemeComponents['Slider'] = ({
                   {!showTicks && hi < 99.9 && <span className="material-slider__stop" data-end="end" />}
                   {!showTicks && thumbs > 1 && lo > 0.1 && <span className="material-slider__stop" data-end="start" />}
                 </div>
+                <div className="material-slider__thumbs">
                 {Array.from({ length: thumbs }, (_, i) => (
                   <SliderThumb key={i} index={i} className="material-slider__thumb" aria-label={thumbs > 1 ? (i === 0 ? 'Start' : 'End') : undefined}>
                     {({ state: s }) => (
@@ -283,6 +284,7 @@ const Slider: ThemeComponents['Slider'] = ({
                     )}
                   </SliderThumb>
                 ))}
+                </div>
               </>
             );
           }}

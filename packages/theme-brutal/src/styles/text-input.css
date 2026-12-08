@@ -1,1 +1,376 @@
-/* Brutal: TextField, SearchField, NumberField, OtpField, TagField */
+/*
+ * Brutal: TextField, SearchField, NumberField, OtpField, TagField.
+ * Also the shared field chrome the pickers reuse: .brutal-tab (label), .brutal-box (frame),
+ * .brutal-cell (attached cells), .brutal-input.
+ *
+ * Frame = 2px ink border + 3px hard shadow, flat surface fill. The label is an ink tab
+ * sitting on the frame's top edge. Focus swaps the shadow to the focus colour and keeps
+ * the global outline. Invalid shadow is critical. Disabled goes dashed and flat.
+ */
+
+/* ---------------------------------------------------------------- label tab */
+[data-ss-theme='brutal'] .brutal-tf {
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+}
+[data-ss-theme='brutal'] .brutal-tab {
+  align-self: flex-start;
+  box-sizing: border-box;
+  padding: 3px var(--b-2) 2px;
+  margin-bottom: -2px; /* tab overlaps the frame border */
+  position: relative;
+  z-index: 1;
+  background: var(--b-ink);
+  color: var(--b-paper);
+}
+[data-ss-theme='brutal'] .brutal-tf[data-required] .brutal-tab::after,
+[data-ss-theme='brutal'] .brutal-tf[data-invalid] .brutal-tab::after {
+  color: var(--b-critical);
+}
+[data-ss-theme='brutal'] .brutal-tf[data-invalid] .brutal-tab {
+  background: var(--b-critical);
+  color: var(--b-on-fill);
+}
+[data-ss-theme='brutal'] .brutal-tf[data-invalid] .brutal-tab::after {
+  color: var(--b-on-fill);
+}
+[data-ss-theme='brutal'] .brutal-tf[data-disabled] .brutal-tab {
+  background: var(--b-muted);
+  color: var(--b-surface);
+}
+[data-ss-theme='brutal'] .brutal-tf > .brutal-description,
+[data-ss-theme='brutal'] .brutal-foot {
+  margin-top: var(--b-2);
+}
+[data-ss-theme='brutal'] .brutal-tf > .brutal-error {
+  align-self: flex-start;
+  margin-top: var(--b-2);
+}
+
+/* ---------------------------------------------------------------- frame */
+[data-ss-theme='brutal'] .brutal-box {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--b-h-md);
+  border: var(--b-bw) solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-surface);
+  color: var(--b-ink);
+  box-shadow: var(--b-off-2) var(--b-off-2) 0 0 var(--b-ink);
+  transition: none;
+}
+[data-ss-theme='brutal'] .brutal-box:has(:focus-visible),
+[data-ss-theme='brutal'] .brutal-box[data-focus-within],
+[data-ss-theme='brutal'] .brutal-box[data-focus-visible] {
+  outline: var(--b-bw-lg) solid var(--b-focus);
+  outline-offset: 3px;
+}
+[data-ss-theme='brutal'] .brutal-box[data-hovered]:not([data-focus-within]) {
+  background: var(--b-accent-tint);
+}
+[data-ss-theme='brutal'] .brutal-tf[data-invalid] .brutal-box {
+  box-shadow: var(--b-off-2) var(--b-off-2) 0 0 var(--b-critical);
+  background: var(--b-critical-tint);
+}
+[data-ss-theme='brutal'] .brutal-tf[data-disabled] .brutal-box {
+  background: var(--b-surface-2);
+  color: var(--b-muted);
+  border-style: dashed;
+  border-color: var(--b-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-ss-theme='brutal'] .brutal-tf[data-readonly] .brutal-box {
+  background: var(--b-paper);
+  box-shadow: none;
+  border-style: dotted;
+}
+
+/* ---------------------------------------------------------------- input */
+[data-ss-theme='brutal'] .brutal-input {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--b-3);
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: 500 var(--b-fs-md) / 1.3 var(--b-font-body);
+  caret-color: var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-input::placeholder {
+  color: var(--b-muted);
+  opacity: 1;
+}
+[data-ss-theme='brutal'] .brutal-input:disabled {
+  cursor: not-allowed;
+}
+[data-ss-theme='brutal'] .brutal-input--multi {
+  display: block;
+  padding: var(--b-3);
+  resize: vertical;
+  field-sizing: content;
+  min-height: calc(var(--b-h-md) - 4px);
+  line-height: 1.45;
+}
+[data-ss-theme='brutal'] .brutal-box--multi {
+  align-items: stretch;
+}
+
+/* ---------------------------------------------------------------- cells */
+[data-ss-theme='brutal'] .brutal-cell {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: calc(var(--b-h-md) - 4px);
+  margin: 0;
+  padding: 0 var(--b-3);
+  border: 0;
+  border-radius: 0;
+  background: var(--b-surface-2);
+  color: var(--b-ink);
+  font: 700 var(--b-fs-sm) / 1 var(--b-font-mono);
+  user-select: none;
+}
+[data-ss-theme='brutal'] .brutal-cell:first-child {
+  border-inline-end: var(--b-bw) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-cell:last-child:not(:first-child) {
+  border-inline-start: var(--b-bw) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-cell:not(:first-child):not(:last-child) {
+  border-inline: var(--b-bw) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-cell--icon {
+  padding: 0;
+  width: calc(var(--b-h-md) - 4px);
+  background: transparent;
+  border-inline-end: 0 !important;
+}
+[data-ss-theme='brutal'] .brutal-cell--icon:first-child + .brutal-input {
+  padding-inline-start: 0;
+}
+[data-ss-theme='brutal'] .brutal-cell--btn {
+  cursor: pointer;
+  background: var(--b-surface);
+}
+[data-ss-theme='brutal'] .brutal-cell--btn[data-hovered] {
+  background: var(--b-accent);
+  color: var(--b-on-accent);
+}
+[data-ss-theme='brutal'] .brutal-cell--btn[data-pressed] {
+  background: var(--b-ink);
+  color: var(--b-paper);
+}
+[data-ss-theme='brutal'] .brutal-cell--btn[data-focus-visible] {
+  outline: var(--b-bw) dashed var(--b-focus);
+  outline-offset: -6px;
+}
+[data-ss-theme='brutal'] .brutal-cell--btn[data-disabled] {
+  background: transparent;
+  color: var(--b-muted);
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- counter + foot */
+[data-ss-theme='brutal'] .brutal-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--b-3);
+}
+[data-ss-theme='brutal'] .brutal-tf-count {
+  margin-inline-start: auto;
+  padding: 1px var(--b-2);
+  border: var(--b-bw) solid var(--b-ink);
+  background: var(--b-surface);
+  font: 700 var(--b-fs-xs) / 1.3 var(--b-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-ss-theme='brutal'] .brutal-tf-count[data-full] {
+  background: var(--b-critical);
+  color: var(--b-on-fill);
+}
+
+/* ---------------------------------------------------------------- SearchField */
+[data-ss-theme='brutal'] .brutal-search__clear[data-empty],
+[data-ss-theme='brutal'] .brutal-search[data-empty] .brutal-search__clear {
+  display: none;
+}
+[data-ss-theme='brutal'] .brutal-search .brutal-input::-webkit-search-cancel-button {
+  display: none;
+}
+[data-ss-theme='brutal'] .brutal-search .brutal-box {
+  border-radius: var(--b-radius);
+}
+
+/* ---------------------------------------------------------------- NumberField */
+[data-ss-theme='brutal'] .brutal-num .brutal-box {
+  width: auto;
+  align-self: flex-start;
+  min-width: 168px;
+}
+[data-ss-theme='brutal'] .brutal-num__btn {
+  min-width: calc(var(--b-h-md) - 4px);
+  padding: 0;
+  font-size: var(--b-fs-md);
+}
+[data-ss-theme='brutal'] .brutal-input--num {
+  text-align: center;
+  font: 700 var(--b-fs-lg) / 1 var(--b-font-mono);
+  font-variant-numeric: tabular-nums;
+  padding: 0 var(--b-2);
+}
+
+/* ---------------------------------------------------------------- OtpField */
+[data-ss-theme='brutal'] .brutal-otp__cells {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  gap: var(--b-2);
+}
+[data-ss-theme='brutal'] .brutal-otp__cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 60px;
+  border: var(--b-bw-lg) solid var(--b-ink);
+  background: var(--b-surface);
+  color: var(--b-ink);
+  box-shadow: var(--b-off-2) var(--b-off-2) 0 0 var(--b-ink);
+  font: 800 var(--b-fs-2xl) / 1 var(--b-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-theme='brutal'] .brutal-otp__cell[data-filled] {
+  background: var(--b-accent-tint);
+}
+[data-ss-theme='brutal'] .brutal-otp__cell[data-active] {
+  background: var(--b-accent);
+  color: var(--b-on-accent);
+  outline: var(--b-bw-lg) solid var(--b-focus);
+  outline-offset: 3px;
+}
+[data-ss-theme='brutal'] .brutal-otp__cell[data-active]:not([data-filled])::after {
+  content: '';
+  width: 3px;
+  height: 28px;
+  background: currentColor;
+  animation: brutal-blink 1s steps(1, end) infinite;
+}
+@keyframes brutal-blink {
+  50% { opacity: 0; }
+}
+[data-ss-theme='brutal'] .brutal-otp__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px; /* keeps iOS from zooming */
+}
+[data-ss-theme='brutal'] .brutal-otp[data-invalid] .brutal-otp__cell {
+  box-shadow: var(--b-off-2) var(--b-off-2) 0 0 var(--b-critical);
+  background: var(--b-critical-tint);
+}
+[data-ss-theme='brutal'] .brutal-otp[data-disabled] .brutal-otp__cell {
+  background: var(--b-surface-2);
+  color: var(--b-muted);
+  border-style: dashed;
+  border-color: var(--b-muted);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='brutal'] .brutal-otp__cell[data-active]::after { animation: none; }
+}
+
+/* ---------------------------------------------------------------- TagField */
+[data-ss-theme='brutal'] .brutal-box--tags {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--b-2);
+  padding: 5px var(--b-2);
+}
+[data-ss-theme='brutal'] .brutal-taggroup {
+  display: contents;
+}
+[data-ss-theme='brutal'] .brutal-box--tags .brutal-taglist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--b-2);
+}
+[data-ss-theme='brutal'] .brutal-input--tags {
+  flex: 1 1 96px;
+  width: auto;
+  min-height: 28px;
+  padding: 0 var(--b-1);
+}
+/* chip = a stamped label: ink frame, flat accent-family fill, mono caps, tiny shadow */
+[data-ss-theme='brutal'] .brutal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--b-2);
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 0 0 var(--b-2);
+  border: var(--b-bw) solid var(--b-ink);
+  background: var(--b-accent);
+  color: var(--b-on-accent);
+  box-shadow: var(--b-off-1) var(--b-off-1) 0 0 var(--b-ink);
+  font: 700 var(--b-fs-xs) / 1 var(--b-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: rotate(-1deg);
+  cursor: default;
+}
+[data-ss-theme='brutal'] .brutal-chip:nth-child(even) {
+  transform: rotate(0.8deg);
+  background: var(--b-c2);
+  color: var(--b-on-fill);
+}
+[data-ss-theme='brutal'] .brutal-chip:nth-child(3n) {
+  background: var(--b-c4);
+  color: var(--b-on-fill);
+}
+[data-ss-theme='brutal'] .brutal-chip[data-focus-visible] {
+  outline: var(--b-bw) solid var(--b-focus);
+  outline-offset: 2px;
+}
+[data-ss-theme='brutal'] .brutal-chip__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: var(--b-bw) solid var(--b-ink);
+  background: var(--b-surface);
+  color: var(--b-ink);
+  cursor: pointer;
+}
+[data-ss-theme='brutal'] .brutal-chip__x[data-hovered] {
+  background: var(--b-ink);
+  color: var(--b-paper);
+}
+[data-ss-theme='brutal'] .brutal-chip__x[data-pressed] {
+  background: var(--b-critical);
+  color: var(--b-on-fill);
+}

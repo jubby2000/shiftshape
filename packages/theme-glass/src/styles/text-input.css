@@ -1,1 +1,347 @@
-/* Apple: TextField, SearchField, NumberField, OtpField, TagField */
+/*
+ * Apple text input: TextField, SearchField, NumberField, OtpField, TagField.
+ *
+ * Platform pick idiom (tokens.css): var(--gl-on-mac, <iOS value>) var(--gl-on-ios, <macOS value>).
+ *
+ * SOURCES (approximate where noted; Apple publishes no CSS)
+ *  - macOS NSTextField (rounded bezel): 22pt regular height, 13pt text, 5px radius, white
+ *    (dark: white 6 %) fill, 0.5px border rgba(0,0,0,.22), 1px inner top shadow; focus = 3px
+ *    accent ring that fades/expands in (measured from Sonoma System Settings screenshots).
+ *    Placeholder = placeholderTextColor (label 25 %).
+ *  - macOS NSSearchField: same bezel, fully rounded, magnifier at the leading edge, 14px
+ *    clear glyph (HIG macOS "Search fields").
+ *  - macOS NSStepper: stacked up/down arrows in a 15 x 22 bezel (HIG "Steppers").
+ *  - macOS NSTokenField: rounded accent-tinted tokens (HIG "Token fields").
+ *  - iOS text field in a form: 44pt row, 17pt text, secondarySystemFill (120,120,128 @ 16 %),
+ *    10pt radius; the caret takes the tint. UISearchBar field: 36pt, tertiarySystemFill
+ *    (118,118,128 @ 12 %), 10pt radius (capsule under Liquid Glass, iOS 26). UIStepper:
+ *    94 x 32, tertiarySystemFill, 8pt radius, 20pt divider, tinted +/-.
+ *  - One-time code: iOS draws a row of fill-colored cells (no Apple component; modeled on
+ *    the iOS 17 sign-in code entry screens).
+ */
+[data-ss-theme='glass'] {
+  /* ------------------------------------------------------------ field frame */
+  .glass-field {
+    --f-h: var(--gl-h-md);
+    --f-px: calc(6px + var(--gl-ios) * 6px);
+    --f-r: var(--gl-on-mac, 10px) var(--gl-on-ios, 5px);
+    --f-bg: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, light-dark(#fff, rgb(255 255 255 / 0.06)));
+    --f-edge: var(--gl-on-mac, #0000) var(--gl-on-ios, light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.14)));
+    --f-edge-w: var(--gl-on-mac, 0px) var(--gl-on-ios, 0.5px);
+    --f-inner: var(--gl-on-mac, #0000) var(--gl-on-ios, light-dark(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.35)));
+    --f-ring-c: var(--gl-accent);
+    --f-focus: var(--gl-focus-ring);
+    --gl-clear-x: light-dark(#fff, #1c1c1e);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    font: 400 var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+    color: var(--gl-text);
+  }
+  .glass-field[data-invalid] { --f-ring-c: var(--gl-red); --f-focus: color-mix(in srgb, var(--gl-red) 50%, transparent); }
+
+  .glass-field__label {
+    margin: 0 0 calc(3px + var(--gl-ios) * 3px);
+    font: 400 var(--gl-fs-small) / var(--gl-lh-small) var(--ss-font);
+    letter-spacing: var(--gl-tr-small);
+    color: var(--gl-text-2);
+  }
+  .glass-field__req { color: var(--gl-text-3); }
+  .glass-field__desc,
+  .glass-field__error,
+  .glass-field__count {
+    margin-top: calc(3px + var(--gl-ios) * 3px);
+    font: 400 var(--gl-fs-small) / var(--gl-lh-small) var(--ss-font);
+    letter-spacing: var(--gl-tr-small);
+    color: var(--gl-text-2);
+  }
+  .glass-field__error { color: var(--gl-red); }
+  .glass-field__error:empty { display: none; }
+  .glass-field__count { align-self: flex-end; color: var(--gl-text-3); font-variant-numeric: tabular-nums; }
+
+  .glass-field__box {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(4px + var(--gl-ios) * 2px);
+    min-width: 0;
+    min-height: var(--f-h);
+    padding: 0 var(--f-px);
+    border-radius: var(--f-r);
+    corner-shape: var(--gl-on-mac, squircle) var(--gl-on-ios, round);
+    background: var(--f-bg);
+    box-shadow:
+      0 0 0 var(--f-edge-w) var(--f-edge),
+      inset 0 1px 1px var(--f-inner),
+      0 0 0 0 #0000;
+    cursor: text;
+    transition:
+      box-shadow var(--gl-dur-quick) var(--gl-spring-quick),
+      background-color var(--gl-dur-quick) var(--gl-ease-out),
+      opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  /* focus: macOS = accent ring that animates out from the edge; iOS = inset accent line (no ring in UIKit, kept for visibility) */
+  .glass-field__box:focus-within {
+    box-shadow:
+      0 0 0 var(--gl-on-mac, 1.5px) var(--gl-on-ios, 0.5px) var(--f-ring-c),
+      inset 0 1px 1px var(--f-inner),
+      0 0 0 var(--gl-on-mac, 0px) var(--gl-on-ios, 3.5px) var(--f-focus);
+  }
+  .glass-field[data-invalid] .glass-field__box {
+    box-shadow: 0 0 0 var(--gl-on-mac, 1.5px) var(--gl-on-ios, 0.5px) var(--gl-red), inset 0 1px 1px var(--f-inner), 0 0 0 0 #0000;
+  }
+  .glass-field[data-invalid] .glass-field__box:focus-within {
+    box-shadow:
+      0 0 0 var(--gl-on-mac, 1.5px) var(--gl-on-ios, 0.5px) var(--gl-red),
+      inset 0 1px 1px var(--f-inner),
+      0 0 0 var(--gl-on-mac, 0px) var(--gl-on-ios, 3.5px) var(--f-focus);
+  }
+  .glass-field[data-disabled] .glass-field__box { opacity: 0.45; cursor: default; }
+  .glass-field[data-disabled] .glass-field__label { opacity: 0.5; }
+
+  .glass-field__input {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    appearance: none;
+    color: var(--gl-text);
+    caret-color: var(--gl-accent);
+    font: inherit;
+    letter-spacing: inherit;
+    text-overflow: ellipsis;
+  }
+  .glass-field__input::placeholder { color: var(--gl-text-3); opacity: 1; }
+  .glass-field__input:disabled { cursor: default; }
+  .glass-field__icon,
+  .glass-field__affix { flex: none; display: inline-flex; color: var(--gl-text-2); }
+  .glass-field__icon { font-size: calc(13px + var(--gl-ios) * 3px); }
+
+  /* multiline: grows with content; rows sets the minimum */
+  .glass-tf--multi .glass-field__box { align-items: flex-start; padding-block: calc(3px + var(--gl-ios) * 8px); }
+  .glass-tf--multi .glass-field__input {
+    resize: none;
+    field-sizing: content;
+    min-height: calc(var(--rows, 3) * var(--gl-lh-body));
+    cursor: text;
+  }
+
+  /* ------------------------------------------------------------ SearchField */
+  .glass-sf {
+    --f-h: calc(var(--gl-h-md) - var(--gl-ios) * 8px);
+    --f-r: var(--gl-on-mac, 10px) var(--gl-on-ios, 11px);
+    --f-bg: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, light-dark(#fff, rgb(255 255 255 / 0.06)));
+  }
+  &[data-ss-glass='liquid'] .glass-sf { --f-r: 999px; }
+  .glass-sf .glass-field__box { corner-shape: round; gap: 5px; padding-inline: calc(6px + var(--gl-ios) * 2px) calc(4px + var(--gl-ios) * 4px); }
+  .glass-sf__glass { flex: none; display: inline-flex; color: var(--gl-text-2); font-size: calc(12px + var(--gl-ios) * 2px); }
+  .glass-sf__glass svg { width: 1em; height: 1em; }
+  .glass-sf .glass-field__input::-webkit-search-cancel-button,
+  .glass-sf .glass-field__input::-webkit-search-decoration { appearance: none; display: none; }
+  .glass-sf .glass-field__input::placeholder { color: var(--gl-on-mac, var(--gl-text-2)) var(--gl-on-ios, var(--gl-text-3)); }
+  .glass-sf__clear {
+    flex: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gl-text-3);
+    font-size: calc(12px + var(--gl-ios) * 3px);
+    cursor: default;
+    transition: color var(--gl-dur-quick) var(--gl-ease-out), opacity var(--gl-dur-quick) var(--gl-ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .glass-sf__clear svg { width: 1em; height: 1em; }
+  .glass-sf__clear[data-hovered] { color: var(--gl-text-2); }
+  .glass-sf__clear[data-pressed] { color: var(--gl-text); }
+  .glass-sf__clear[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); border-radius: 50%; }
+  .glass-sf[data-empty] .glass-sf__clear { opacity: 0; pointer-events: none; }
+
+  /* ------------------------------------------------------------ NumberField */
+  .glass-nf__row { display: flex; align-items: center; gap: calc(4px + var(--gl-ios) * 8px); }
+  .glass-nf__row .glass-field__box { flex: 1 1 0; }
+  .glass-nf__row .glass-field__input { font-variant-numeric: tabular-nums; }
+  .glass-nf__stepper {
+    --st-r: var(--gl-on-mac, 8px) var(--gl-on-ios, 5px);
+    flex: none;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: var(--gl-on-mac, row) var(--gl-on-ios, column);
+    width: var(--gl-on-mac, 94px) var(--gl-on-ios, 15px);
+    height: var(--gl-on-mac, 32px) var(--gl-on-ios, 22px);
+    border-radius: var(--st-r);
+    corner-shape: round;
+    overflow: hidden;
+    background: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, var(--gl-mac-btn-bg));
+    box-shadow:
+      var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, 0 0 0 0.5px var(--gl-mac-btn-border), var(--gl-mac-btn-shadow));
+    opacity: 1;
+    transition: opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  &[data-ss-glass='liquid'] .glass-nf__stepper { --st-r: var(--gl-on-mac, 999px) var(--gl-on-ios, 5px); }
+  .glass-nf[data-disabled] .glass-nf__stepper { opacity: 0.45; }
+  .glass-nf__btn {
+    appearance: none;
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gl-on-mac, var(--gl-accent)) var(--gl-on-ios, var(--gl-text));
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out), color var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-nf__btn--inc { order: var(--gl-ios); }
+  .glass-nf__btn--dec { order: 0; }
+  .glass-nf__btn[data-pressed] { background: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, var(--gl-fill-3)); }
+  .glass-nf__btn[data-disabled] { color: var(--gl-text-3); }
+  .glass-nf__btn[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: -2px; }
+  /* divider between the halves: vertical on iOS (UIStepper, 20 of 32pt), horizontal on macOS */
+  .glass-nf__stepper::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    background: var(--gl-text-4);
+    inset-inline-start: var(--gl-on-mac, 50%) var(--gl-on-ios, 3px);
+    top: var(--gl-on-mac, 6px) var(--gl-on-ios, 50%);
+    width: var(--gl-on-mac, 0.5px) var(--gl-on-ios, calc(100% - 6px));
+    height: var(--gl-on-mac, calc(100% - 12px)) var(--gl-on-ios, 0.5px);
+  }
+  .glass-nf__btn .gl-mac-only, .glass-nf__btn .gl-ios-only { align-items: center; justify-content: center; }
+  .glass-nf__btn .gl-ios-only { display: var(--gl-d-ios); font-size: 15px; line-height: 0; }
+  .glass-nf__btn .gl-mac-only svg { display: block; }
+
+  /* ------------------------------------------------------------ OtpField */
+  .glass-otp {
+    --o-w: calc(30px + var(--gl-ios) * 16px);
+    --o-h: calc(34px + var(--gl-ios) * 22px);
+    --o-gap: calc(6px + var(--gl-ios) * 4px);
+    --o-fs: calc(20px + var(--gl-ios) * 8px);
+    --f-r: var(--gl-on-mac, 12px) var(--gl-on-ios, 6px);
+    align-items: flex-start;
+  }
+  .glass-otp__cells { position: relative; display: inline-flex; gap: var(--o-gap); max-width: 100%; }
+  .glass-otp__cell {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex: 0 1 var(--o-w);
+    min-width: 0;
+    width: var(--o-w);
+    height: var(--o-h);
+    border-radius: var(--f-r);
+    corner-shape: var(--gl-on-mac, squircle) var(--gl-on-ios, round);
+    background: var(--f-bg);
+    box-shadow: 0 0 0 var(--f-edge-w) var(--f-edge), inset 0 1px 1px var(--f-inner), 0 0 0 0 #0000;
+    font: var(--gl-on-mac, 500) var(--gl-on-ios, 400) var(--o-fs) / 1 var(--ss-font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    color: var(--gl-text);
+    transition: box-shadow var(--gl-dur-quick) var(--gl-spring-quick), background-color var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-otp__cell[data-active] {
+    box-shadow:
+      0 0 0 var(--gl-on-mac, 2px) var(--gl-on-ios, 1.5px) var(--f-ring-c),
+      inset 0 1px 1px var(--f-inner),
+      0 0 0 var(--gl-on-mac, 0px) var(--gl-on-ios, 3.5px) var(--f-focus);
+  }
+  .glass-otp[data-invalid] .glass-otp__cell {
+    box-shadow: 0 0 0 var(--gl-on-mac, 1.5px) var(--gl-on-ios, 0.5px) var(--gl-red), inset 0 1px 1px var(--f-inner), 0 0 0 0 #0000;
+  }
+  .glass-otp__cell[data-active]:not([data-filled])::after {
+    content: '';
+    width: 2px;
+    height: 56%;
+    border-radius: 1px;
+    background: var(--gl-accent);
+    animation: glass-caret 1.06s steps(1) infinite;
+  }
+  .glass-otp__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    opacity: 0;
+    background: none;
+    font-size: 16px;
+    cursor: text;
+  }
+  .glass-otp[data-disabled] .glass-otp__cells { opacity: 0.45; }
+  @keyframes glass-caret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* ------------------------------------------------------------ TagField */
+  .glass-tagf__box { flex-wrap: wrap; gap: calc(3px + var(--gl-ios) * 3px); padding-block: calc(2px + var(--gl-ios) * 6px); padding-inline: calc(3px + var(--gl-ios) * 9px); cursor: text; }
+  .glass-tagf__group, .glass-tagf__list { display: contents; }
+  .glass-tagf__input { flex: 1 1 60px; width: auto; min-width: 60px; padding-inline: 3px; height: calc(18px + var(--gl-ios) * 10px); }
+  .glass-token {
+    --tk-h: calc(17px + var(--gl-ios) * 11px);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: var(--tk-h);
+    padding: 0 calc(7px + var(--gl-ios) * 5px);
+    border-radius: 999px;
+    corner-shape: round;
+    background: color-mix(in srgb, var(--gl-accent) calc(18% + var(--gl-ios) * 2%), transparent);
+    color: light-dark(color-mix(in srgb, var(--gl-accent) 88%, black), color-mix(in srgb, var(--gl-accent) 70%, white));
+    font: 400 calc(12px + var(--gl-ios) * 3px) / 1 var(--ss-font);
+    letter-spacing: var(--gl-tr-small);
+    cursor: default;
+    outline: none;
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out), color var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-token[data-hovered] { background: color-mix(in srgb, var(--gl-accent) 26%, transparent); }
+  .glass-token[data-selected],
+  .glass-token[data-focus-visible] { background: var(--gl-accent); color: var(--gl-on-accent); }
+  .glass-token__label { white-space: nowrap; }
+  .glass-token__x {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    margin: 0 -2px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    opacity: 0.6;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .glass-token__x svg { width: 8px; height: 8px; }
+  .glass-token__x[data-hovered] { opacity: 1; background: color-mix(in srgb, currentColor 18%, transparent); }
+  .glass-tagf[data-disabled] .glass-token { opacity: 0.6; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass-field__box, .glass-otp__cell { transition-property: background-color, opacity; }
+    .glass-otp__cell[data-active]:not([data-filled])::after { animation: none; }
+  }
+}

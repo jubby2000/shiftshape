@@ -11,6 +11,10 @@
  *  - iOS tinted button: accent at 15 % (24 % dark), UIButton.Configuration.tinted(). Gray: fill-3.
  *  - Segmented control: UISegmentedControl 32pt, 2pt inset, selected thumb white with
  *    0 3 8 rgba(0,0,0,.12) + 0 3 1 rgba(0,0,0,.04) shadow; dark thumb #636366 (measured).
+ *    macOS NSSegmentedControl (Calendar Day/Week/Month/Year, Finder view switcher, Sonoma):
+ *    22pt, gray track black 6 % (dark white 8 %), white raised segment with a 0.5px border and
+ *    a 1px shadow (dark: white 22 %), 1px separators between unselected segments, labelColor text.
+ *  - Pending: UIActivityIndicatorView .medium, 8 spokes, steps(8) per second (UIKit docs, iOS 13+).
  */
 @keyframes glass-spin {
   to { transform: rotate(360deg); }
@@ -23,6 +27,18 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .glass-activity { animation-duration: 3s; }
+  }
+  /* Button pending indicator (8-spoke UIActivityIndicatorView .medium, see actions.tsx) */
+  .glass-spinner8 {
+    display: block;
+    width: 1em;
+    height: 1em;
+    flex: none;
+    transform-origin: 50% 50%;
+    animation: glass-spin 1s steps(8) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass-spinner8 { animation-duration: 2.4s; }
   }
 
   /* ------------------------------------------------------------ shared button base */
@@ -177,7 +193,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: calc(var(--b-icon) + 1px);
+    /* about 14px in a 22px macOS button (NSProgressIndicator small is 16), 20pt in a 44pt iOS button (UIKit .medium) */
+    font-size: round(calc(var(--b-h) * (0.64 - var(--gl-ios) * 0.19)), 1px);
+    line-height: 0;
+    pointer-events: none;
   }
 
   /* ------------------------------------------------------------ IconButton */
@@ -275,8 +294,10 @@
     height: var(--gl-seg-h);
     padding: var(--gl-seg-pad);
     border-radius: var(--gl-seg-r);
-    background: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, var(--gl-mac-btn-bg));
-    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-mac-btn-border), var(--gl-mac-btn-shadow));
+    /* iOS: tertiarySystemFill track. macOS (Calendar Day/Week/Month/Year, Finder view switcher):
+       light gray track, black 6 % on the window (dark: white 8 %) */
+    background: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08)));
+    box-shadow: none;
     vertical-align: middle;
     isolation: isolate;
   }
@@ -291,14 +312,17 @@
     width: calc((100% - 2 * (var(--gl-seg-pad) + (1 - var(--gl-ios)) * 1px)) / var(--n));
     translate: calc(var(--i) * 100% * var(--gl-dir)) 0;
     border-radius: calc(var(--gl-seg-r) - var(--gl-seg-pad) - (1 - var(--gl-ios)) * 1px);
-    background: var(--gl-on-mac, light-dark(#fff, #636366)) var(--gl-on-ios, linear-gradient(rgb(255 255 255 / 0.2), #0000 55%), var(--gl-accent));
-    box-shadow: var(--gl-on-mac, 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04)) var(--gl-on-ios, 0 0.5px 1px rgb(0 0 0 / 0.3));
+    /* both platforms: a raised white segment (dark: lighter gray), never an accent fill.
+       macOS: 0.5px border + 1px soft shadow (measured, Sonoma Calendar toolbar); iOS: UIKit thumb shadow */
+    background: var(--gl-on-mac, light-dark(#fff, #636366)) var(--gl-on-ios, light-dark(#fff, rgb(255 255 255 / 0.22)));
+    box-shadow: var(--gl-on-mac, 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04))
+      var(--gl-on-ios, 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.06)), 0 1px 1.5px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.35)));
     transition: translate var(--gl-dur-control) var(--gl-spring-control);
     pointer-events: none;
   }
   /* liquid: the thumb is a small glass lozenge instead of a flat white card */
   &[data-ss-glass='liquid'] .glass-seg__thumb.gl-glass {
-    --gl-glass-tint: var(--gl-on-mac, light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.18))) var(--gl-on-ios, color-mix(in srgb, var(--gl-accent) 80%, transparent));
+    --gl-glass-tint: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.18));
   }
 
   .glass-seg__item {
@@ -317,16 +341,17 @@
     border-radius: inherit;
     background: none;
     color: var(--gl-text);
-    font: 500 var(--gl-seg-fs) / 1 var(--ss-font);
-    letter-spacing: var(--gl-tr-small);
+    font: var(--gl-on-mac, 500) var(--gl-on-ios, 400) var(--gl-seg-fs) / 1 var(--ss-font);
+    letter-spacing: var(--gl-on-mac, var(--gl-tr-small)) var(--gl-on-ios, -0.08px);
     white-space: nowrap;
     cursor: default;
     -webkit-tap-highlight-color: transparent;
     transition: color var(--gl-dur-quick) var(--gl-ease-out), opacity var(--gl-dur-quick) var(--gl-ease-out);
   }
   .glass-seg__item[data-selected] {
-    color: var(--gl-on-mac, var(--gl-text)) var(--gl-on-ios, var(--gl-on-accent));
-    font-weight: var(--gl-on-mac, 600) var(--gl-on-ios, 500);
+    /* label color stays labelColor on both platforms; iOS selects in semibold, macOS keeps the weight */
+    color: var(--gl-text);
+    font-weight: var(--gl-on-mac, 600) var(--gl-on-ios, 400);
   }
   .glass-seg__item[data-pressed]:not([data-selected]) { opacity: 0.5; }
   .glass-seg__item[data-disabled] { opacity: 0.35; }
@@ -338,9 +363,9 @@
     content: '';
     position: absolute;
     inset-inline-start: 0;
-    inset-block: calc(50% - 7px);
-    width: 0.5px;
-    background: var(--gl-on-mac, var(--gl-text-3)) var(--gl-on-ios, var(--gl-text-4));
+    inset-block: calc(50% - 7px + (1 - var(--gl-ios)) * 1px);
+    width: var(--gl-on-mac, 0.5px) var(--gl-on-ios, 1px);
+    background: var(--gl-on-mac, var(--gl-text-3)) var(--gl-on-ios, light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12)));
     transition: opacity var(--gl-dur-quick) var(--gl-ease-out);
   }
   .glass-seg__item[data-selected]::before,

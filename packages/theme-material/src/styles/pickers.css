@@ -1,1 +1,323 @@
-/* Material 3 Expressive: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker */
+/*
+ * Material 3 Expressive: pickers group (Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker).
+ * The field shell (.material-tf*) and menu surface (.material-fmenu*) live in text-input.css.
+ *
+ * Sources (material-web tokens/versions/latest/sass):
+ *   _md-comp-date-picker-docked.scss  container 360w, surface-container-high, corner-large, elevation level3, header 64,
+ *                                     date container 48, state layer 40 (corner-full), today outline 1px primary,
+ *                                     selected primary / on-primary, menu button 40 label-large + 18dp icon,
+ *                                     menu list item 48 body-large
+ *   _md-comp-date-picker-modal.scss   range active indicator 40dp secondary-container, in-range label on-secondary-container,
+ *                                     weekdays on-surface body-large
+ *   Compose SliderTokens.kt           color picker hue slider: 16dp track, 4 x 44dp handle
+ */
+
+/* ============================================================ Select / ComboBox / date fields */
+/* Select: the trigger button is transparent and its ::after covers the whole container, so the full field is the hit target. */
+[data-ss-theme='material'] .material-tf__select-btn {
+  all: unset;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+[data-ss-theme='material'] .material-tf__select-btn::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+[data-ss-theme='material'] .material-tf--select[data-disabled] .material-tf__select-btn { cursor: default; }
+[data-ss-theme='material'] .material-tf__select-value { display: block; overflow: hidden; white-space: nowrap; line-height: 24px; }
+[data-ss-theme='material'] .material-tf__select-value[data-placeholder] { color: var(--md-sys-color-on-surface-variant); }
+/* With a label, the placeholder shows only once the label has floated (open or focused), as for text inputs. */
+[data-ss-theme='material'] .material-tf--select:not([data-open]):not(:focus-within) .material-tf__container[data-has-label] .material-tf__select-value[data-placeholder] { color: transparent; }
+[data-ss-theme='material'] .material-tf--select[data-focus-visible] .material-tf__container { --_c: var(--md-sys-color-primary); --_lc: var(--md-sys-color-primary); --_w: 2px; }
+
+[data-ss-theme='material'] .material-tf__arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--_ic);
+  pointer-events: none;
+  transition: transform var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-tf--select[data-open] .material-tf__arrow,
+[data-ss-theme='material'] .material-tf--combo[data-open] .material-tf__toggle svg { transform: rotate(180deg); }
+[data-ss-theme='material'] .material-tf__toggle svg { transition: transform var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing); }
+[data-ss-theme='material'] .material-tf--select[data-open] .material-tf__arrow,
+[data-ss-theme='material'] .material-tf--combo[data-open] .material-tf__toggle { color: var(--md-sys-color-primary); }
+
+/* Date / time segments */
+[data-ss-theme='material'] .material-tf__date { display: flex; flex: none; align-items: center; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: text; }
+[data-ss-theme='material'] .material-tf__seg {
+  box-sizing: content-box;
+  padding-inline: 1px;
+  border-radius: 4px;
+  outline: none;
+  caret-color: transparent;
+  text-align: end;
+}
+[data-ss-theme='material'] .material-tf__seg[data-type='literal'] { padding-inline: 0; }
+[data-ss-theme='material'] .material-tf__seg[data-placeholder] { color: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] .material-tf__seg[data-focused] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+[data-ss-theme='material'] .material-tf[data-invalid] .material-tf__seg[data-focused] { background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); }
+[data-ss-theme='material'] .material-tf[data-disabled] .material-tf__seg { color: var(--tf-off); }
+[data-ss-theme='material'] .material-tf__range-dash { flex: none; padding-inline: 8px; color: var(--md-sys-color-on-surface-variant); }
+/* A start - end pair that does not fit wraps to a second line instead of overlapping. */
+[data-ss-theme='material'] .material-tf--date .material-tf__row { flex-wrap: wrap; row-gap: 0; }
+
+/* ============================================================ Calendar surface */
+[data-ss-theme='material'] .material-cal {
+  --_cell: 48px;
+  --_day: 40px;
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  padding: 0 12px 12px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font: var(--tf-font-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  outline: none;
+}
+[data-ss-theme='material'] .material-cal--docked { box-shadow: var(--md-sys-elevation-level3); transform-origin: top left; }
+[data-ss-theme='material'] .material-cal--docked[data-placement^='top'] { transform-origin: bottom left; }
+[data-ss-theme='material'] .material-cal--docked[data-entering] {
+  animation:
+    material-fmenu-fade var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    material-cal-grow var(--md-sys-motion-spatial-default-duration) var(--md-sys-motion-spatial-default-easing);
+}
+[data-ss-theme='material'] .material-cal--docked[data-exiting] { animation: material-fmenu-fade 100ms linear reverse forwards; }
+@keyframes material-cal-grow { from { transform: scaleY(0.85); } }
+[data-ss-theme='material'] .material-cal--inline { width: 360px; }
+[data-ss-theme='material'] .material-cal__dialog { outline: none; }
+[data-ss-theme='material'] .material-cal__root { display: block; }
+
+[data-ss-theme='material'] .material-cal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+[data-ss-theme='material'] .material-cal__group { display: flex; align-items: center; }
+[data-ss-theme='material'] .material-cal__group[data-hidden] { visibility: hidden; }
+[data-ss-theme='material'] .material-cal__nav,
+[data-ss-theme='material'] .material-cal__menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='material'] .material-cal__nav { width: 40px; }
+[data-ss-theme='material'] .material-cal__menu {
+  gap: 8px;
+  padding-inline: 12px 8px;
+  font: var(--tf-font-label-large);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+[data-ss-theme='material'] .material-cal__menu > span { position: relative; }
+[data-ss-theme='material'] .material-cal__menu-arrow { display: inline-flex; transition: transform var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing); }
+[data-ss-theme='material'] .material-cal__menu-arrow[data-open] { transform: rotate(180deg); }
+[data-ss-theme='material'] :is(.material-cal__nav, .material-cal__menu)[data-focus-visible] { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: 0; }
+[data-ss-theme='material'] :is(.material-cal__nav, .material-cal__menu)[data-disabled] { color: var(--tf-off); cursor: default; }
+
+/* Grid */
+[data-ss-theme='material'] .material-cal__grid { border-collapse: collapse; border-spacing: 0; margin: 0 auto; }
+[data-ss-theme='material'] .material-cal__grid td,
+[data-ss-theme='material'] .material-cal__grid th { padding: 0; }
+[data-ss-theme='material'] .material-cal__weekday {
+  width: var(--_cell);
+  height: var(--_cell);
+  color: var(--md-sys-color-on-surface);
+  font: var(--tf-font-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  text-align: center;
+}
+[data-ss-theme='material'] .material-cal__cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--_cell);
+  height: var(--_cell);
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='material'] .material-cal__day {
+  --md-state-layer-color: var(--md-sys-color-on-surface-variant);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--_day);
+  height: var(--_day);
+  border-radius: var(--md-sys-shape-corner-full);
+  transition: background-color var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+[data-ss-theme='material'] .material-cal__num { position: relative; }
+/* The state layer lives on the day circle but hover / press come from the cell. */
+[data-ss-theme='material'] .material-cal__cell[data-hovered] .material-cal__day::before { opacity: var(--md-sys-state-hover-opacity); }
+[data-ss-theme='material'] .material-cal__cell[data-pressed] .material-cal__day::before { opacity: var(--md-sys-state-pressed-opacity); }
+[data-ss-theme='material'] .material-cal__cell[data-focus-visible] .material-cal__day { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: 2px; }
+[data-ss-theme='material'] .material-cal__cell[data-today] .material-cal__day { --md-state-layer-color: var(--md-sys-color-primary); box-shadow: inset 0 0 0 1px var(--md-sys-color-primary); color: var(--md-sys-color-primary); }
+[data-ss-theme='material'] .material-cal__cell[data-outside-month] { visibility: hidden; }
+[data-ss-theme='material'] .material-cal__cell:is([data-disabled], [data-unavailable]) { color: var(--tf-off); cursor: default; }
+[data-ss-theme='material'] .material-cal__cell:is([data-disabled], [data-unavailable]) .material-cal__day::before { opacity: 0; }
+[data-ss-theme='material'] .material-cal__cell[data-unavailable] .material-cal__num { text-decoration: line-through; }
+[data-ss-theme='material'] .material-cal__cell[data-invalid] .material-cal__day { color: var(--md-sys-color-error); }
+
+/* Single selection: primary circle. */
+[data-ss-theme='material'] .material-cal__body:not([data-range]) .material-cal__cell[data-selected] .material-cal__day,
+[data-ss-theme='material'] .material-cal__body[data-range] .material-cal__cell:is([data-selection-start], [data-selection-end]) .material-cal__day {
+  --md-state-layer-color: var(--md-sys-color-on-primary);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: none;
+}
+[data-ss-theme='material'] .material-cal__body:not([data-range]) .material-cal__cell[data-selected][data-invalid] .material-cal__day { background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); }
+
+/* Range: 40dp band in secondary-container joining start and end circles. */
+[data-ss-theme='material'] .material-cal__body[data-range] .material-cal__cell[data-selected]::before {
+  content: '';
+  position: absolute;
+  inset-block: calc((var(--_cell) - var(--_day)) / 2);
+  inset-inline: 0;
+  background: var(--md-sys-color-secondary-container);
+}
+[data-ss-theme='material'] .material-cal__body[data-range] .material-cal__cell[data-selected][data-selection-start]::before { inset-inline-start: 50%; }
+[data-ss-theme='material'] .material-cal__body[data-range] .material-cal__cell[data-selected][data-selection-end]::before { inset-inline-end: 50%; }
+[data-ss-theme='material'] .material-cal__body[data-range] .material-cal__cell[data-selection-start][data-selection-end]::before { display: none; }
+[data-ss-theme='material'] .material-cal__body[data-range] td:first-child .material-cal__cell[data-selected]:not([data-selection-start])::before { border-start-start-radius: 20px; border-end-start-radius: 20px; }
+[data-ss-theme='material'] .material-cal__body[data-range] td:last-child .material-cal__cell[data-selected]:not([data-selection-end])::before { border-start-end-radius: 20px; border-end-end-radius: 20px; }
+[data-ss-theme='material'] .material-cal__body[data-range] .material-cal__cell[data-selected]:not([data-selection-start]):not([data-selection-end]) .material-cal__day {
+  --md-state-layer-color: var(--md-sys-color-on-primary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  box-shadow: none;
+}
+
+/* Month / year list (docked menu list items). Same height as weekday row + 6 weeks. */
+[data-ss-theme='material'] .material-cal__list {
+  position: relative;
+  height: calc(var(--_cell) * 7);
+  margin-inline: -12px;
+  overflow-y: auto;
+  outline: none;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  overscroll-behavior: contain;
+}
+[data-ss-theme='material'] .material-cal__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding-inline: 16px;
+  color: var(--md-sys-color-on-surface);
+  font: var(--tf-font-body-large);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  cursor: pointer;
+  outline: none;
+}
+[data-ss-theme='material'] .material-cal__option[data-focus-visible] { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: calc(var(--md-sys-focus-ring-width) * -1); }
+[data-ss-theme='material'] .material-cal__option[data-disabled] { color: var(--tf-off); cursor: default; }
+[data-ss-theme='material'] .material-cal__option-check { position: relative; display: inline-flex; width: 24px; height: 24px; color: var(--md-sys-color-on-surface); }
+[data-ss-theme='material'] .material-cal__option-label { position: relative; }
+
+/* ============================================================ ColorPicker */
+[data-ss-theme='material'] .material-color {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 328px;
+  max-width: 100%;
+  padding: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+[data-ss-theme='material'] .material-color__title { font: var(--tf-font-title-small); letter-spacing: var(--md-sys-typescale-title-small-tracking); color: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] .material-color__area {
+  width: 100% !important;
+  height: 176px !important;
+  border-radius: var(--md-sys-shape-corner-medium);
+  touch-action: none;
+}
+[data-ss-theme='material'] .material-color__area-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: var(--md-sys-elevation-level1), inset 0 0 0 1px rgb(0 0 0 / 0.2);
+  transition: width var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing), height var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-color__area-thumb:is([data-dragging], [data-focus-visible]) { width: 28px; height: 28px; }
+[data-ss-theme='material'] .material-color__area-thumb[data-focus-visible] { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: 2px; }
+[data-ss-theme='material'] .material-color__row { display: flex; align-items: center; gap: 16px; }
+[data-ss-theme='material'] .material-color__preview { flex: none; width: 40px; height: 40px; border-radius: var(--md-sys-shape-corner-full); box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant); }
+[data-ss-theme='material'] .material-color__hue { flex: 1; min-width: 0; padding-inline: 2px; }
+[data-ss-theme='material'] .material-color__hue-track { position: relative; height: 16px; border-radius: var(--md-sys-shape-corner-full); }
+/* M3 Expressive slider handle: 4 x 44dp bar in on-surface with a 2dp surface halo so it reads on any hue.
+   RAC positions it with left + translate(-50%, -50%) and paints the color as inline background; ::before covers that. */
+[data-ss-theme='material'] .material-color__hue-thumb {
+  top: 50%;
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  outline: none;
+}
+[data-ss-theme='material'] .material-color__hue-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--md-sys-color-on-surface);
+  box-shadow: 0 0 0 2px var(--md-sys-color-surface-container);
+}
+[data-ss-theme='material'] .material-color__hue-thumb::after { content: ''; position: absolute; inset: 0 -14px; }
+[data-ss-theme='material'] .material-color__hue-thumb[data-focus-visible]::before { box-shadow: 0 0 0 2px var(--md-sys-color-surface-container), 0 0 0 5px var(--md-sys-focus-ring-color); }
+[data-ss-theme='material'] .material-color__hex .material-tf__input { text-transform: uppercase; font-variant-numeric: tabular-nums; }
+[data-ss-theme='material'] .material-color__swatches { display: flex; flex-wrap: wrap; gap: 8px; outline: none; }
+[data-ss-theme='material'] .material-color__swatch-item {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  cursor: pointer;
+  outline: none;
+  transition: border-radius var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-color__swatch { width: 100%; height: 100%; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant); }
+[data-ss-theme='material'] .material-color__swatch-item[data-selected] { border-radius: var(--md-sys-shape-corner-medium); }
+[data-ss-theme='material'] .material-color__swatch-item[data-hovered]:not([data-selected]) { border-radius: var(--md-sys-shape-corner-large); }
+[data-ss-theme='material'] .material-color__swatch-check {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.6));
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing), transform var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+  pointer-events: none;
+}
+[data-ss-theme='material'] .material-color__swatch-item[data-selected] .material-color__swatch-check { opacity: 1; transform: none; }
+[data-ss-theme='material'] .material-color__swatch-item[data-focus-visible] { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='material'] .material-cal--docked[data-entering] { animation: material-fmenu-fade 100ms linear; }
+  [data-ss-theme='material'] .material-tf__arrow,
+  [data-ss-theme='material'] .material-tf__toggle svg,
+  [data-ss-theme='material'] .material-cal__menu-arrow,
+  [data-ss-theme='material'] .material-color__swatch-item,
+  [data-ss-theme='material'] .material-color__swatch-check,
+  [data-ss-theme='material'] .material-color__area-thumb { transition: none; }
+}
