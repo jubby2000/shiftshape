@@ -4,7 +4,7 @@ import { componentGroups } from '@shapeshift/core';
 export const layoutPrimitives = ['Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container'] as const;
 
 /** Full-screen app examples, rendered edge to edge without the demo page header. */
-export const examples = ['Mail'] as const;
+export const examples = ['Mail', 'Workspace'] as const;
 
 /** Catalog sidebar: Examples first, then the contract groups (layout primitives added to Layout). */
 export const catalogGroups: Record<string, string[]> = {
