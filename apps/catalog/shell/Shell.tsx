@@ -1,8 +1,8 @@
 'use client';
 import NextLink from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback } from 'react';
-import { ThemeProvider, ToastRegion, componentGroups, type ComponentName, type Theme, type ThemeOptions } from '@shapeshift/core';
+import { ThemeProvider, ToastRegion, componentGroups, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shapeshift/core';
 import { material } from '@shapeshift/theme-material';
 import { glass } from '@shapeshift/theme-glass';
 import { brutal } from '@shapeshift/theme-brutal';
@@ -29,13 +29,19 @@ function useParam<T extends string>(key: string, fallback: T): [T, (v: T) => voi
   return [value, set];
 }
 
-function ShellInner({ component }: { component: ComponentName }) {
+const allNames = Object.values(componentGroups).flat();
+
+function ShellInner() {
+  const pathname = usePathname();
+  const fromPath = decodeURIComponent(pathname.split('/')[1] ?? '') as ComponentName;
+  const component: ComponentName = allNames.includes(fromPath) ? fromPath : 'Button';
   const sp = useSearchParams();
   const [themeId, setThemeId] = useParam<string>('theme', 'material');
   const [scheme, setScheme] = useParam<NonNullable<ThemeOptions['colorScheme']>>('scheme', 'light');
   const [glassMode, setGlass] = useParam<NonNullable<ThemeOptions['glass']>>('glass', 'frosted');
   const [platform, setPlatform] = useParam<NonNullable<ThemeOptions['platform']>>('platform', 'auto');
   const [bg, setBg] = useParam<WallpaperId>('bg', 'none');
+  const [toastPlacement, setToastPlacement] = useParam<NonNullable<ToastRegionProps['placement']> | 'theme'>('toasts', 'theme');
   const [transparency, setTransparency] = useParam<NonNullable<ThemeOptions['transparency']>>('transparency', 'system');
   const [accent, setAccent] = useParam<string>('accent', '');
   const theme = themes.find((t) => t.id === themeId) ?? material;
@@ -82,6 +88,14 @@ function ShellInner({ component }: { component: ComponentName }) {
               />
             </>
           )}
+          {component === 'ToastRegion' && (
+            <Choice
+              label="Toasts"
+              value={toastPlacement}
+              onChange={setToastPlacement}
+              options={[['theme', 'Theme default'], ['top', 'Top'], ['top end', 'Top end'], ['bottom', 'Bottom'], ['bottom end', 'Bottom end']]}
+            />
+          )}
           <Choice label="Backdrop" value={bg} onChange={setBg} options={Object.entries(wallpapers).map(([id, w]) => [id as WallpaperId, w.name])} />
           <label className="flex items-center gap-2">
             <span className="text-neutral-500">Accent</span>
@@ -120,7 +134,7 @@ function ShellInner({ component }: { component: ComponentName }) {
               <Demo />
             </div>
           </main>
-          <ToastRegion />
+          <ToastRegion placement={toastPlacement === 'theme' ? undefined : toastPlacement} />
         </ThemeProvider>
       </div>
     </div>
@@ -156,10 +170,11 @@ function Choice<T extends string>({
   );
 }
 
-export function Shell({ component }: { component: ComponentName }) {
+/** Lives in the root layout, so the sidebar keeps its scroll position across pages. */
+export function Shell() {
   return (
     <Suspense>
-      <ShellInner component={component} />
+      <ShellInner />
     </Suspense>
   );
 }
