@@ -535,6 +535,8 @@
   .glass-toolbar :is(.glass-icon-button--ghost, .glass-button--ghost)[data-pressed] { background: var(--gl-fill-2); opacity: 1; }
   .glass-toolbar .glass-icon-button--ghost[data-selected] { --b-bg: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, var(--b-tint)); --b-fg: var(--gl-on-mac, var(--gl-text)) var(--gl-on-ios, var(--b-c)); }
   .glass-toolbar .glass-icon-button { --b-h: var(--gl-on-mac, var(--gl-h-md)) var(--gl-on-ios, 26px); --b-icon: var(--gl-on-mac, var(--gl-icon-md)) var(--gl-on-ios, 16px); }
+  /* every item in a capsule gets a capsule end, so a filled item (Share) never squares off against the rim */
+  .glass-toolbar.gl-glass button { --b-r: 999px; }
   .glass-toolbar > [role='separator'],
   .glass-toolbar > .glass-sep { align-self: stretch; margin: var(--gl-on-mac, 8px 2px) var(--gl-on-ios, 4px 3px); }
 

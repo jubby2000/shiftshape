@@ -196,10 +196,13 @@ const Popover: ThemeComponents['Popover'] = ({ trigger, children, title, placeme
  */
 const Tooltip: ThemeComponents['Tooltip'] = ({ children, content, title, action, placement = 'top' }) => {
   const rich = !!(title || action);
+  // The action is a RAC button inside the tooltip; it would swallow the trigger's FocusableContext ref and
+  // become the positioning anchor (tooltip lands at the viewport corner). An explicit anchor avoids that.
+  const anchor = useRef<HTMLSpanElement>(null);
   return (
     <TooltipTrigger delay={500} closeDelay={rich ? 250 : 0}>
-      {children}
-      <RACTooltip className={`material-tooltip ${rich ? 'material-tooltip--rich' : 'material-tooltip--plain'}`} placement={placement} offset={rich ? 8 : 4}>
+      {action ? <span ref={anchor} className="material-tooltip-anchor">{children}</span> : children}
+      <RACTooltip triggerRef={action ? anchor : undefined} className={`material-tooltip ${rich ? 'material-tooltip--rich' : 'material-tooltip--plain'}`} placement={placement} offset={rich ? 8 : 4}>
         {rich ? (
           <>
             {title && <span className="material-tooltip__title">{title}</span>}

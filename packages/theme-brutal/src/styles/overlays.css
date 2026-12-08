@@ -367,6 +367,7 @@
   letter-spacing: 0.06em;
   color: var(--b-accent);
 }
+[data-ss-theme='brutal'] .brutal-tooltip-anchor { display: inline-flex; }
 [data-ss-theme='brutal'] .brutal-tooltip__action {
   align-self: flex-start;
   margin-top: var(--b-1);

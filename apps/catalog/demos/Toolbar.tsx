@@ -42,7 +42,7 @@ export default function ToolbarDemo() {
         </Toolbar>
       </Section>
       <Section title="In context" note="Document editor top bar" layout="block">
-        <div className="flex max-w-3xl flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <strong>Offsite agenda.docx</strong>
           <Toolbar aria-label="Editor">
             <Menu

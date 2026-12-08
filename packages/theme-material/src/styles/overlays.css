@@ -294,7 +294,7 @@
   .material-popover[data-entering] {
     animation:
       md-fade-in var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing),
-      md-scale-in-90 var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+      md-scale-in-90 var(--md-sys-motion-spatial-menu-duration) var(--md-sys-motion-spatial-menu-easing);
   }
   .material-popover[data-exiting] { animation: md-fade-out 100ms linear forwards; }
   .material-popover__dialog { padding: 16px; outline: none; }
@@ -342,6 +342,7 @@
     font: var(--md-sys-typescale-title-small-weight) var(--md-sys-typescale-title-small-size) / var(--md-sys-typescale-title-small-line-height) var(--md-ref-typeface-plain);
     letter-spacing: var(--md-sys-typescale-title-small-tracking);
   }
+  .material-tooltip-anchor { display: inline-flex; }
   .material-tooltip__actions { display: flex; margin: 8px -12px -4px; }
 
   /* ------------------------------------------------------------------ menu */
@@ -362,9 +363,15 @@
   .material-menu-popover[data-entering] {
     animation:
       md-fade-in var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing),
-      md-menu-in var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+      md-menu-in var(--md-sys-motion-spatial-menu-duration) var(--md-sys-motion-spatial-menu-easing);
   }
   .material-menu-popover[data-exiting] { animation: md-fade-out 100ms linear forwards; }
+  /* Select / ComboBox / Autocomplete list popovers (rules in text-input.css): same low-overshoot menu spring. */
+  .material-fmenu.material-fmenu[data-entering] {
+    animation:
+      material-fmenu-fade var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing),
+      material-fmenu-grow var(--md-sys-motion-spatial-menu-duration) var(--md-sys-motion-spatial-menu-easing);
+  }
   .material-menu {
     box-sizing: border-box;
     flex: 1;
@@ -492,7 +499,7 @@
   .material-search-view[data-entering] {
     animation:
       md-fade-in var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing),
-      md-search-expand var(--md-sys-motion-spatial-default-duration) var(--md-sys-motion-spatial-default-easing);
+      md-search-expand 280ms var(--md-sys-motion-spatial-fast-easing);
   }
   .material-search-view[data-exiting] { animation: md-fade-out 120ms linear forwards; }
   .material-search-view__dialog {
@@ -585,6 +592,7 @@
     .material-popover[data-entering],
     .material-tooltip[data-entering],
     .material-menu-popover[data-entering],
+    .material-fmenu.material-fmenu[data-entering],
     .material-search-view[data-entering] {
       animation: md-fade-in 100ms linear;
     }

@@ -82,8 +82,8 @@
 [data-ss-theme='material'] .material-cal--docked[data-placement^='top'] { transform-origin: bottom left; }
 [data-ss-theme='material'] .material-cal--docked[data-entering] {
   animation:
-    material-fmenu-fade var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
-    material-cal-grow var(--md-sys-motion-spatial-default-duration) var(--md-sys-motion-spatial-default-easing);
+    material-fmenu-fade var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing),
+    material-cal-grow var(--md-sys-motion-spatial-menu-duration) var(--md-sys-motion-spatial-menu-easing);
 }
 [data-ss-theme='material'] .material-cal--docked[data-exiting] { animation: material-fmenu-fade 100ms linear reverse forwards; }
 @keyframes material-cal-grow { from { transform: scaleY(0.85); } }

@@ -13,8 +13,8 @@ import {
 import { toastQueue, useThemeContext, type ThemeComponents, type Tone } from '@shapeshift/core';
 import { Ripple } from '../lib/ripple';
 import { spring } from '../lib/spring';
-import { LoadingIndicator } from '../lib/loading-indicator';
-import { arcPath, waveMask, wavyArcPath } from '../lib/feedback-wave';
+import { arcPath } from '../lib/feedback-wave';
+import { WavyCircle, WavyLinear } from '../lib/feedback-wavy';
 import { CloseButton, TextButton } from '../lib/overlays-parts';
 import { CloseIcon, ErrorIcon, InfoIcon, SuccessIcon, WarningIcon } from '../icons';
 
@@ -115,17 +115,17 @@ const Alert: ThemeComponents['Alert'] = ({ tone = 'neutral', title, children, ac
 
 /* ------------------------------------------------------------ ProgressBar */
 
-// Wave tiles: determinate 40dp wavelength, indeterminate 20dp (LinearProgressIndicatorTokens).
-const WAVE_DETERMINATE = waveMask(40, 3, 4);
-const WAVE_INDETERMINATE = waveMask(20, 3, 4);
+// Expressive: the wavy bar is drawn by lib/feedback-wavy.tsx (Compose LinearWavyProgressIndicator numbers).
 
-const ProgressBar: ThemeComponents['ProgressBar'] = ({ label, value, showValue, 'aria-label': ariaLabel }) => (
+const ProgressBar: ThemeComponents['ProgressBar'] = ({ label, value, showValue, 'aria-label': ariaLabel }) => {
+  const { options } = useThemeContext();
+  const wavy = options.expressiveness === 'expressive';
+  return (
   <RACProgressBar
     className="material-progress"
     value={value}
     isIndeterminate={value == null}
     aria-label={label ? undefined : (ariaLabel ?? 'Progress')}
-    style={{ '--md-wave-mask': value == null ? WAVE_INDETERMINATE : WAVE_DETERMINATE, '--md-wave-w': value == null ? '20px' : '40px' } as CSSProperties}
   >
     {({ percentage, valueText, isIndeterminate }) => (
       <>
@@ -135,6 +135,11 @@ const ProgressBar: ThemeComponents['ProgressBar'] = ({ label, value, showValue, 
             {showValue && !isIndeterminate && <span className="material-progress__value">{valueText}</span>}
           </div>
         )}
+        {wavy ? (
+          <div className="material-progress__bar material-progress__bar--wavy">
+            <WavyLinear value={(percentage ?? 0) / 100} indeterminate={isIndeterminate} />
+          </div>
+        ) : (
         <div className="material-progress__bar" style={{ '--md-p': `${percentage ?? 0}%`, '--md-gap': percentage ? '4px' : '0px' } as CSSProperties}>
           {isIndeterminate ? (
             <>
@@ -150,15 +155,17 @@ const ProgressBar: ThemeComponents['ProgressBar'] = ({ label, value, showValue, 
             </>
           )}
         </div>
+        )}
       </>
     )}
   </RACProgressBar>
-);
+  );
+};
 
 /* ---------------------------------------------------------- ProgressCircle */
 
 // Contract size -> circular indicator: sm 24 / stroke 3, md 40 (CircularProgressIndicatorTokens.Size),
-// lg 48 (LargeSize). Expressive determinate md and lg are wavy; indeterminate lg is the morphing LoadingIndicator.
+// lg 48 (LargeSize). Expressive md and lg are wavy (determinate and indeterminate, lib/feedback-wavy.tsx).
 const CIRCLE = { sm: { size: 24, stroke: 3 }, md: { size: 40, stroke: 4 }, lg: { size: 48, stroke: 4 } } as const;
 const TWO_PI = Math.PI * 2;
 
@@ -167,20 +174,18 @@ const ProgressCircle: ThemeComponents['ProgressCircle'] = ({ value, size = 'md',
   const { size: S, stroke } = CIRCLE[size];
   const wavy = options.expressiveness === 'expressive' && size !== 'sm';
   const indeterminate = value == null;
-  const amp = wavy ? 1.6 : 0;
-  const r = (S - stroke) / 2 - amp;
+  const r = (S - stroke) / 2;
   const c = S / 2;
   const p = Math.min(1, Math.max(0, (value ?? 0) / 100));
   const gap = (4 + stroke) / r; // radians: M3 TrackActiveSpace 4dp between the visible (capped) ends
   const start = -Math.PI / 2;
-  const waves = Math.max(3, Math.round((TWO_PI * r) / 15)); // wavelength 15dp
 
   let active = '';
   let track = '';
-  if (!indeterminate) {
+  if (!indeterminate && !wavy) {
     const full = p >= 0.995;
     const sweep = full ? TWO_PI : Math.max(p * TWO_PI - gap, 0.001);
-    if (p > 0) active = wavy ? wavyArcPath(c, c, r, amp, waves, start, start + sweep) : arcPath(c, c, r, start, start + sweep);
+    if (p > 0) active = arcPath(c, c, r, start, start + sweep);
     if (!full) {
       const t0 = p > 0 ? start + p * TWO_PI + gap : start;
       const t1 = p > 0 ? start + TWO_PI - gap : start + TWO_PI;
@@ -196,8 +201,8 @@ const ProgressCircle: ThemeComponents['ProgressCircle'] = ({ value, size = 'md',
       aria-label={ariaLabel}
       style={{ width: S, height: S }}
     >
-      {indeterminate && size === 'lg' ? (
-        <LoadingIndicator size={S} />
+      {wavy ? (
+        <WavyCircle size={S} value={(value ?? 0) / 100} indeterminate={indeterminate} />
       ) : (
         <svg width={S} height={S} viewBox={`0 0 ${S} ${S}`} className={indeterminate ? 'material-progress-circle__spin' : undefined} aria-hidden>
           {indeterminate ? (

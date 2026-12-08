@@ -24,7 +24,7 @@ import {
   useFilter,
 } from 'react-aria-components';
 import type { Item, ThemeComponents } from '@shapeshift/core';
-import { Icon } from '@shapeshift/core';
+import { Icon, useThemeOptions } from '@shapeshift/core';
 import { useGlass } from '../lib/glass';
 import { usePlatform } from '../lib/platform';
 import { PopoverArrow, SearchGlyph, XGlyph, cx, useOpenState } from '../lib/overlays-common';
@@ -325,7 +325,10 @@ const Sheet: ThemeComponents['Sheet'] = ({
 const Popover: ThemeComponents['Popover'] = ({ trigger, children, title, placement = 'bottom', showArrow }) => {
   const ios = usePlatform() === 'ios';
   const g = useGlass({ material: ios ? 'regular' : 'thick', radius: ios ? 14 : 10 });
-  const arrow = showArrow !== false; // UIPopover / NSPopover always point at their anchor
+  const { glass } = useThemeOptions();
+  // NSPopover and frosted UIPopover point at their anchor. iOS 26 Liquid Glass popovers have no arrow
+  // (a separate triangle cannot refract with the body), so liquid mode drops it.
+  const arrow = showArrow !== false && glass !== 'liquid';
   return (
     <DialogTrigger>
       {trigger}
@@ -362,10 +365,13 @@ const Tooltip: ThemeComponents['Tooltip'] = ({ children, content, title, action,
     radius: 5,
     tint: 'light-dark(rgb(255 252 222 / 0.55), rgb(70 70 74 / 0.3))',
   });
+  // The action is a RAC button inside the tooltip; it would swallow the trigger's FocusableContext ref and
+  // become the positioning anchor (tooltip lands at the viewport corner). An explicit anchor avoids that.
+  const anchor = useRef<HTMLSpanElement>(null);
   return (
     <TooltipTrigger delay={700} closeDelay={80}>
-      {children}
-      <RACTooltip ref={g.ref} style={g.style} className={cx(g.className, 'glass-tooltip', (title || action) && 'glass-tooltip--rich')} placement={placement} offset={6}>
+      {action ? <span ref={anchor} className="glass-tooltip-anchor">{children}</span> : children}
+      <RACTooltip triggerRef={action ? anchor : undefined} ref={g.ref} style={g.style} className={cx(g.className, 'glass-tooltip', (title || action) && 'glass-tooltip--rich')} placement={placement} offset={6}>
         {title && <div className="glass-tooltip__title">{title}</div>}
         <div>{content}</div>
         {action && (

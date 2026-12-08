@@ -70,9 +70,12 @@ export function spring(stiffness: number, damping: number, threshold = 0.002): S
   return { easing: `linear(${pts.join(', ')})`, duration: `${Math.round(settle * 1000)}ms`, seconds: settle };
 }
 
-export type SpringName = 'spatial-fast' | 'spatial-default' | 'spatial-slow' | 'effects-fast' | 'effects-default' | 'effects-slow';
+export type SpringName = 'spatial-menu' | 'spatial-fast' | 'spatial-default' | 'spatial-slow' | 'effects-fast' | 'effects-default' | 'effects-slow';
 
 const EXPRESSIVE: Record<SpringName, [number, number]> = {
+  // Not an M3 token: the fast spatial spring (stiffness 800) with damping 0.85 (overshoot ~0.6% instead of ~9.5%) for
+  // menu and popover surfaces, which in M3 Expressive grow with almost no visible bounce.
+  'spatial-menu': [800, 0.85],
   'spatial-fast': [800, 0.6],
   'spatial-default': [380, 0.8],
   'spatial-slow': [200, 0.8],
@@ -81,6 +84,7 @@ const EXPRESSIVE: Record<SpringName, [number, number]> = {
   'effects-slow': [800, 1],
 };
 const STANDARD: Record<SpringName, [number, number]> = {
+  'spatial-menu': [1400, 0.9],
   'spatial-fast': [1400, 0.9],
   'spatial-default': [700, 0.9],
   'spatial-slow': [300, 0.9],

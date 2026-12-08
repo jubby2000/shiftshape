@@ -178,10 +178,13 @@ function Popover({ trigger, children, title, placement = 'bottom', showArrow }: 
 /* ----------------------------------------------------------------- Tooltip */
 
 function Tooltip({ children, content, title, action, placement = 'top' }: TooltipProps) {
+  // The action is a RAC button inside the tooltip; it would swallow the trigger's FocusableContext ref and
+  // become the positioning anchor (tooltip lands at the viewport corner). An explicit anchor avoids that.
+  const anchor = useRef<HTMLSpanElement>(null);
   return (
     <TooltipTrigger delay={250} closeDelay={0}>
-      {children}
-      <RTooltip placement={placement} offset={8} className="brutal-tooltip">
+      {action ? <span ref={anchor} className="brutal-tooltip-anchor">{children}</span> : children}
+      <RTooltip triggerRef={action ? anchor : undefined} placement={placement} offset={8} className="brutal-tooltip">
         {title && <strong className="brutal-tooltip__title">{title}</strong>}
         <span>{content}</span>
         {action && (

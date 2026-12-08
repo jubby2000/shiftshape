@@ -361,7 +361,7 @@
   .glass-popover__title { margin: 0 0 6px; font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font); letter-spacing: var(--gl-tr-headline); }
   .glass-popover__body p { margin: 0; }
   .glass-popover__arrow-wrap { line-height: 0; }
-  .glass-popover__arrow { display: block; fill: var(--gl-arrow-fill); }
+  .glass-popover__arrow { display: block; fill: var(--gl-mat); }
   .glass-popover[data-placement='bottom'] .glass-popover__arrow-wrap { margin-top: -10.5px; top: 0; bottom: auto; }
   .glass-popover[data-placement='top'] .glass-popover__arrow { transform: rotate(180deg); }
   .glass-popover[data-placement='left'] .glass-popover__arrow { transform: rotate(90deg) translate(0, 0); }
@@ -380,6 +380,7 @@
     &[data-entering] { animation: glass-fade-in 140ms ease-out; }
     &[data-exiting] { animation: glass-fade-out 100ms ease-in forwards; }
   }
+  .glass-tooltip-anchor { display: inline-flex; }
   .glass-tooltip--rich { padding: 7px 10px 8px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; }
   .glass-tooltip__title { font-weight: 700; }
   .glass-tooltip__action {
