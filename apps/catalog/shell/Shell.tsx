@@ -1,7 +1,7 @@
 'use client';
 import NextLink from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useCallback } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { catalogGroups, catalogNames, examples, layoutPrimitives } from './registry';
 import { ThemeProvider, ToastRegion, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shapeshift/core';
 import { material } from '@shapeshift/theme-material';
@@ -35,6 +35,7 @@ function ShellInner() {
   const fromPath = decodeURIComponent(pathname.split('/')[1] ?? '');
   const component: string = catalogNames.includes(fromPath) ? fromPath : 'Button';
   const sp = useSearchParams();
+  const router = useRouter();
   const [themeId, setThemeId] = useParam<string>('theme', 'material');
   const [scheme, setScheme] = useParam<NonNullable<ThemeOptions['colorScheme']>>('scheme', 'light');
   const [glassMode, setGlass] = useParam<NonNullable<ThemeOptions['glass']>>('glass', 'frosted');
@@ -76,44 +77,70 @@ function ShellInner() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-neutral-200 bg-white/95 px-5 py-2.5 backdrop-blur">
-          <Choice label="Theme" value={themeId} onChange={setThemeId} options={themes.map((t) => [t.id, t.name])} />
-          <Choice label="Scheme" value={scheme} onChange={setScheme} options={[['light', 'Light'], ['dark', 'Dark'], ['system', 'System']]} />
-          {themeId === 'glass' && (
-            <>
-              <Choice label="Glass" value={glassMode} onChange={setGlass} options={[['frosted', 'Frosted'], ['liquid', 'Liquid']]} />
-              <Choice label="Platform" value={platform} onChange={setPlatform} options={[['auto', 'Auto'], ['ios', 'iOS'], ['macos', 'macOS']]} />
-              <Choice
-                label="Transparency"
-                value={transparency}
-                onChange={setTransparency}
-                options={[['system', 'System'], ['full', 'Full'], ['reduced', 'Reduced']]}
-              />
-            </>
-          )}
-          {component === 'ToastRegion' && (
-            <Choice
-              label="Toasts"
-              value={toastPlacement}
-              onChange={setToastPlacement}
-              options={[['theme', 'Theme default'], ['top', 'Top'], ['top end', 'Top end'], ['bottom', 'Bottom'], ['bottom end', 'Bottom end']]}
-            />
-          )}
-          <Choice label="Backdrop" value={bg} onChange={setBg} options={Object.entries(wallpapers).map(([id, w]) => [id as WallpaperId, w.name])} />
-          <label className="flex items-center gap-2">
-            <span className="text-neutral-500">Accent</span>
+        <header className="sticky top-0 z-10 flex h-12 items-center gap-3 border-b border-neutral-200 bg-white/95 px-4 backdrop-blur">
+          <Choice value={themeId} onChange={setThemeId} options={themes.map((t) => [t.id, shortName(t)])} label="Theme" />
+          <Choice
+            value={scheme}
+            onChange={setScheme}
+            label="Color scheme"
+            options={[['light', <SunIcon key="l" />], ['dark', <MoonIcon key="d" />], ['system', <AutoIcon key="s" />]]}
+            titles={{ light: 'Light', dark: 'Dark', system: 'System' }}
+          />
+          <label className="relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-md hover:bg-neutral-100" title="Accent color">
+            <span className="h-4 w-4 rounded-full ring-1 ring-black/15" style={{ background: accent || theme.defaultAccent }} />
             <input
               type="color"
+              aria-label="Accent color"
               value={accent || theme.defaultAccent}
               onChange={(e) => setAccent(e.target.value)}
-              className="h-6 w-8 cursor-pointer rounded border border-neutral-300 bg-transparent"
+              className="absolute inset-0 cursor-pointer opacity-0"
             />
-            {accent && (
-              <button className="text-neutral-400 hover:text-neutral-900" onClick={() => setAccent('')}>
-                reset
-              </button>
-            )}
           </label>
+          <div className="flex-1" />
+          <OptionsMenu
+            changed={
+              (bg !== 'none' ? 1 : 0) +
+              (accent ? 1 : 0) +
+              (themeId === 'glass' ? (glassMode !== 'frosted' ? 1 : 0) + (platform !== 'auto' ? 1 : 0) + (transparency !== 'system' ? 1 : 0) : 0) +
+              (component === 'ToastRegion' && toastPlacement !== 'theme' ? 1 : 0)
+            }
+            onReset={() => {
+              router.replace('?' + new URLSearchParams({ theme: themeId, ...(scheme !== 'light' ? { scheme } : {}) }).toString(), { scroll: false });
+            }}
+          >
+            <OptionRow label="Backdrop">
+              <Choice value={bg} onChange={setBg} options={Object.entries(wallpapers).map(([id, w]) => [id as WallpaperId, w.name])} />
+            </OptionRow>
+            {themeId === 'glass' && (
+              <>
+                <OptionRow label="Glass">
+                  <Choice value={glassMode} onChange={setGlass} options={[['frosted', 'Frosted'], ['liquid', 'Liquid']]} />
+                </OptionRow>
+                <OptionRow label="Platform">
+                  <Choice value={platform} onChange={setPlatform} options={[['auto', 'Auto'], ['ios', 'iOS'], ['macos', 'macOS']]} />
+                </OptionRow>
+                <OptionRow label="Transparency">
+                  <Choice value={transparency} onChange={setTransparency} options={[['system', 'System'], ['full', 'Full'], ['reduced', 'Reduced']]} />
+                </OptionRow>
+              </>
+            )}
+            {component === 'ToastRegion' && (
+              <OptionRow label="Toasts">
+                <Choice
+                  value={toastPlacement}
+                  onChange={setToastPlacement}
+                  options={[['theme', 'Default'], ['top', 'Top'], ['top end', 'Top end'], ['bottom', 'Bottom'], ['bottom end', 'Bottom end']]}
+                />
+              </OptionRow>
+            )}
+            {accent && (
+              <OptionRow label="Accent">
+                <button className="rounded px-2 py-0.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900" onClick={() => setAccent('')}>
+                  Reset to theme default
+                </button>
+              </OptionRow>
+            )}
+          </OptionsMenu>
         </header>
 
         <ThemeProvider
@@ -150,32 +177,123 @@ function ShellInner() {
   );
 }
 
+/** Compact segmented choice. `label` is for screen readers; visible labels live in OptionRow. */
 function Choice<T extends string>({
   label,
   value,
   onChange,
   options,
+  titles,
 }: {
-  label: string;
+  label?: string;
   value: T;
   onChange: (v: T) => void;
-  options: [T, string][];
+  options: [T, ReactNode][];
+  titles?: Partial<Record<T, string>>;
 }) {
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-neutral-500">{label}</span>
-      <div className="flex rounded-md bg-neutral-100 p-0.5">
-        {options.map(([id, name]) => (
-          <button
-            key={id}
-            onClick={() => onChange(id)}
-            className={`rounded px-2 py-0.5 ${id === value ? 'bg-white shadow-sm' : 'text-neutral-500 hover:text-neutral-900'}`}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
+    <div role="radiogroup" aria-label={label} className="flex h-7 items-center rounded-md bg-neutral-100 p-0.5">
+      {options.map(([id, name]) => (
+        <button
+          key={id}
+          role="radio"
+          aria-checked={id === value}
+          aria-label={titles?.[id]}
+          title={titles?.[id]}
+          onClick={() => onChange(id)}
+          className={`flex h-6 items-center rounded px-2 ${id === value ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500 hover:text-neutral-900'}`}
+        >
+          {name}
+        </button>
+      ))}
     </div>
+  );
+}
+
+function OptionRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-6 py-1.5">
+      <span className="text-neutral-500">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+/** "Options" button with a panel for backdrop and theme-specific settings. */
+function OptionsMenu({ changed, onReset, children }: { changed: number; onReset: () => void; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: PointerEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', down);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', down);
+      document.removeEventListener('keydown', key);
+    };
+  }, [open]);
+  return (
+    <div ref={ref} className="relative">
+      <button
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className={`flex h-7 items-center gap-1.5 rounded-md px-2.5 ${open ? 'bg-neutral-200' : 'bg-neutral-100 hover:bg-neutral-200'}`}
+      >
+        <SlidersIcon />
+        Options
+        {changed > 0 && <span className="rounded-full bg-neutral-900 px-1.5 text-[10px] leading-4 text-white">{changed}</span>}
+      </button>
+      {open && (
+        <div className="absolute right-0 top-9 z-20 w-max min-w-72 rounded-lg border border-neutral-200 bg-white px-3 py-2 shadow-lg">
+          {children}
+          {changed > 0 && (
+            <div className="mt-1 border-t border-neutral-100 pt-2 text-right">
+              <button className="rounded px-2 py-0.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900" onClick={onReset}>
+                Reset options
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const shortName = (t: Theme) => (t.id === 'material' ? 'Material' : t.name);
+
+const iconProps = { width: 14, height: 14, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', 'aria-hidden': true } as const;
+function SunIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="8" cy="8" r="3" />
+      <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" />
+    </svg>
+  );
+}
+function MoonIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" />
+    </svg>
+  );
+}
+function AutoIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="8" cy="8" r="5.5" />
+      <path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5Z" fill="currentColor" />
+    </svg>
+  );
+}
+function SlidersIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M2.5 4.5h7M12.5 4.5h1M2.5 11.5h1M6.5 11.5h7" />
+      <circle cx="11" cy="4.5" r="1.5" />
+      <circle cx="5" cy="11.5" r="1.5" />
+    </svg>
   );
 }
 
