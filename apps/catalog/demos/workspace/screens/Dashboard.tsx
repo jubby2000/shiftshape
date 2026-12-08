@@ -46,7 +46,7 @@ export default function Dashboard({ narrow, openProject, go }: ScreenProps) {
       </Row>
 
       {metrics.error && <ErrorAlert error={metrics.error} onRetry={metrics.refetch} title="Could not load metrics" />}
-      <Grid minColumnWidth="sm" gap="md">
+      <Grid minColumnWidth="sm" gap="md" stretch>
         {(kpis ?? [0, 1, 2, 3].map((i) => ({ title: '', value: '', trend: 0, upIsGood: true, note: '', i }))).map((k, i) =>
           kpis ? (
             <Card key={k.title} title={k.title}>
@@ -69,7 +69,7 @@ export default function Dashboard({ narrow, openProject, go }: ScreenProps) {
         )}
       </Grid>
 
-      <Grid minColumnWidth="lg" gap="md" align="start">
+      <Grid minColumnWidth="lg" gap="md" align="start" stretch>
         <Card title="Active projects" subtitle="Progress toward each due date">
           {projects.error ? (
             <ErrorAlert error={projects.error} onRetry={projects.refetch} title="Could not load projects" />

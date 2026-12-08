@@ -117,9 +117,26 @@
   .glass-table__row[data-hovered]:not([data-selected]) { background: var(--gl-on-mac, var(--gl-fill-4)) var(--gl-on-ios, transparent); }
   .glass-table__row[data-pressed]:not([data-selected]) { background: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, transparent); }
   .glass-table__row[data-selected] { background: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, var(--tb-sel-off)); }
+  /* macOS key-window selection = NSColor.selectedContentBackgroundColor, which is
+     darker than the accent (blue accent #007AFF -> #0064E1 light, #0A84FF -> #0058D0 dark),
+     and everything in the row goes "emphasized": all text white, secondary text white at
+     reduced alpha, accent-colored content flips to white. (iOS keeps the gray highlight above.) */
   .glass-table:focus-within .glass-table__row[data-selected] {
-    background: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, var(--gl-accent));
-    color: var(--gl-on-mac, inherit) var(--gl-on-ios, var(--gl-on-accent));
+    --tb-sel: light-dark(color-mix(in srgb, var(--gl-accent) 88%, black), color-mix(in srgb, var(--gl-accent) 80%, black));
+    background: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, var(--tb-sel));
+    color: var(--gl-on-mac, inherit) var(--gl-on-ios, #fff);
+  }
+  .glass-table:focus-within .glass-table__row[data-selected] .glass-table__td {
+    border-bottom-color: var(--gl-on-mac, var(--gl-sep)) var(--gl-on-ios, transparent);
+  }
+  /* Badges and progress tracks in an emphasized row: white chip, selection-colored text. */
+  .glass-table:focus-within .glass-table__row[data-selected] .glass-badge {
+    background: var(--gl-on-mac, var(--bd)) var(--gl-on-ios, #fff);
+    color: var(--gl-on-mac, #fff) var(--gl-on-ios, var(--tb-sel));
+  }
+  /* Progress in an emphasized row: white fill (via --gl-accent above) on a translucent white track. */
+  .glass-table:focus-within .glass-table__row[data-selected] .glass-pbar--mac .glass-pbar__track {
+    background: rgb(255 255 255 / 0.3);
   }
   .glass-table__row[data-focus-visible] { outline: 2px solid var(--gl-focus-ring); outline-offset: -2px; }
   .glass-table__row[data-disabled] { opacity: 0.4; }
@@ -445,6 +462,9 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     vertical-align: middle;
+    /* Never let a flex parent (Row) squeeze the pill below its text. */
+    flex-shrink: 0;
+    width: max-content;
   }
   .glass-badge--neutral { --bd: var(--gl-gray); }
   .glass-badge--accent { --bd: var(--gl-accent); }
@@ -529,5 +549,28 @@
 
   @media (prefers-reduced-motion: reduce) {
     .glass-card, .glass-tree__tri, .glass-acc__chev, .glass-acc__panel, .glass-tag { transition-property: background-color, color, opacity; }
+  }
+}
+
+/* macOS emphasized selection: every color inside a selected row of a focused table
+   turns white (text, secondary text, accent-colored content). Written with platform
+   selectors because it redefines the very variables the iOS/macOS value pick reads. */
+[data-ss-theme='glass']:is([data-ss-platform='macos'], [data-ss-platform='auto'])
+  .glass-table:focus-within .glass-table__row[data-selected] .glass-table__td {
+  --gl-text: #fff;
+  --gl-text-2: rgb(255 255 255 / 0.78);
+  --gl-text-3: rgb(255 255 255 / 0.6);
+  --gl-accent: #fff;
+  --gl-sep: rgb(255 255 255 / 0.25);
+}
+/* 'auto' on a touch screen is iOS: keep the normal palette there. */
+@media (pointer: coarse) {
+  [data-ss-theme='glass'][data-ss-platform='auto']
+    .glass-table:focus-within .glass-table__row[data-selected] .glass-table__td {
+    --gl-text: inherit;
+    --gl-text-2: inherit;
+    --gl-text-3: inherit;
+    --gl-accent: inherit;
+    --gl-sep: inherit;
   }
 }

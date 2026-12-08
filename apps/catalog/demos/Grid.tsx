@@ -36,6 +36,20 @@ export default function GridDemo() {
           ))}
         </Column>
       </Section>
+      <Section title="Stretch vs fixed" note="3 items, minColumnWidth='sm'. Top: default (tiles keep their width). Bottom: stretch (items fill the row)." layout="block">
+        <Column gap="md">
+          <Grid minColumnWidth="sm" gap="sm">
+            {['Open tasks', 'Active projects', 'Velocity'].map((t) => (
+              <Tile key={t}>{t}</Tile>
+            ))}
+          </Grid>
+          <Grid minColumnWidth="sm" gap="sm" stretch>
+            {['Open tasks', 'Active projects', 'Velocity'].map((t) => (
+              <Tile key={t}>{t}</Tile>
+            ))}
+          </Grid>
+        </Column>
+      </Section>
       <Section title="In context" note="Product grid" layout="block">
         <Grid minColumnWidth="sm" gap="md">
           {products.map((p) => (

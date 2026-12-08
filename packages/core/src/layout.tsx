@@ -107,7 +107,7 @@ function boxStyle(p: BoxProps): CSSProperties {
 const boxKeys = new Set([
   'children', 'as', 'padding', 'paddingX', 'paddingY', 'paddingTop', 'paddingBottom', 'paddingStart', 'paddingEnd',
   'radius', 'border', 'width', 'height', 'grow', 'shrink', 'overflow', 'className',
-  'gap', 'rowGap', 'columnGap', 'align', 'justify', 'wrap', 'reverse', 'columns', 'minColumnWidth', 'size',
+  'gap', 'rowGap', 'columnGap', 'align', 'justify', 'wrap', 'reverse', 'columns', 'minColumnWidth', 'stretch', 'size',
 ]);
 
 /** Pass through id, role and aria-* only. */
@@ -314,6 +314,13 @@ export interface GridProps extends BoxProps {
   columns?: number;
   /** Or: as many columns as fit, each at least this wide (ignored when columns is set). */
   minColumnWidth?: ColumnWidth;
+  /**
+   * With minColumnWidth: when there are fewer items than columns fit,
+   * true stretches the items to fill the row (CSS auto-fit, good for a fixed
+   * set like dashboard stats); false keeps every tile the same width and leaves
+   * the rest empty (auto-fill, good for galleries). Default false.
+   */
+  stretch?: boolean;
   gap?: Space;
   rowGap?: Space;
   columnGap?: Space;
@@ -328,7 +335,7 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(p, ref) {
       display: 'grid',
       gridTemplateColumns: p.columns
         ? `repeat(${p.columns}, minmax(0, 1fr))`
-        : `repeat(auto-fill, minmax(min(100%, var(--ss-column-${min}, ${columnFallback[min]})), 1fr))`,
+        : `repeat(${p.stretch ? 'auto-fit' : 'auto-fill'}, minmax(min(100%, var(--ss-column-${min}, ${columnFallback[min]})), 1fr))`,
       gap: space(p.gap ?? 'md'),
       rowGap: p.rowGap ? space(p.rowGap) : undefined,
       columnGap: p.columnGap ? space(p.columnGap) : undefined,
