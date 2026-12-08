@@ -2,7 +2,7 @@
 import NextLink from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback } from 'react';
-import { catalogGroups, catalogNames, layoutPrimitives } from './registry';
+import { catalogGroups, catalogNames, examples, layoutPrimitives } from './registry';
 import { ThemeProvider, ToastRegion, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shapeshift/core';
 import { material } from '@shapeshift/theme-material';
 import { glass } from '@shapeshift/theme-glass';
@@ -45,6 +45,7 @@ function ShellInner() {
   const [accent, setAccent] = useParam<string>('accent', '');
   const theme = themes.find((t) => t.id === themeId) ?? material;
   const Demo = demos[component as keyof typeof demos];
+  const isExample = (examples as readonly string[]).includes(component);
   const qs = sp.toString();
 
   return (
@@ -55,7 +56,10 @@ function ShellInner() {
           <div key={group} className="mb-4">
             <div className="px-2 pb-1 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">{group}</div>
             {names.map((n) => {
-              const built = (layoutPrimitives as readonly string[]).includes(n) || !!theme.components[n as ComponentName];
+              const built =
+                (layoutPrimitives as readonly string[]).includes(n) ||
+                (examples as readonly string[]).includes(n) ||
+                !!theme.components[n as ComponentName];
               return (
                 <NextLink
                   key={n}
@@ -122,16 +126,22 @@ function ShellInner() {
           style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
         >
           <main
-            className="relative flex-1 px-10 py-10"
+            className={`relative flex-1 ${isExample ? 'flex min-h-0 flex-col' : 'px-10 py-10'}`}
             style={{ background: bg === 'none' ? 'var(--ss-page-bg)' : wallpapers[bg].css(scheme), color: 'var(--ss-page-fg)' }}
           >
             {bg !== 'none' && wallpapers[bg].content}
-            <div className="relative mx-auto max-w-5xl">
-              <h1 className="mb-10 text-2xl font-semibold tracking-tight" style={{ fontFamily: 'var(--ss-font-display, inherit)' }}>
-                {component}
-              </h1>
-              <Demo />
-            </div>
+            {isExample ? (
+              <div className="relative flex min-h-0 flex-1 flex-col">
+                <Demo />
+              </div>
+            ) : (
+              <div className="relative mx-auto max-w-5xl">
+                <h1 className="mb-10 text-2xl font-semibold tracking-tight" style={{ fontFamily: 'var(--ss-font-display, inherit)' }}>
+                  {component}
+                </h1>
+                <Demo />
+              </div>
+            )}
           </main>
           <ToastRegion placement={toastPlacement === 'theme' ? undefined : toastPlacement} />
         </ThemeProvider>

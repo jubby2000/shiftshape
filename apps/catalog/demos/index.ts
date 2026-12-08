@@ -1,7 +1,8 @@
 'use client';
 import type { ComponentType } from 'react';
 import type { ComponentName } from '@shapeshift/core';
-import type { layoutPrimitives } from '../shell/registry';
+import type { examples, layoutPrimitives } from '../shell/registry';
+import Mail from './Mail';
 import Box from './Box';
 import Row from './Row';
 import Column from './Column';
@@ -67,7 +68,8 @@ import Badge from './Badge';
 import TagGroup from './TagGroup';
 import Separator from './Separator';
 
-export const demos: Record<ComponentName | (typeof layoutPrimitives)[number], ComponentType> = {
+export const demos: Record<ComponentName | (typeof layoutPrimitives)[number] | (typeof examples)[number], ComponentType> = {
+  Mail,
   Box,
   Row,
   Column,
