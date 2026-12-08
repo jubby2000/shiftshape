@@ -36,6 +36,7 @@ function ShellInner({ component }: { component: ComponentName }) {
   const [glassMode, setGlass] = useParam<NonNullable<ThemeOptions['glass']>>('glass', 'frosted');
   const [platform, setPlatform] = useParam<NonNullable<ThemeOptions['platform']>>('platform', 'auto');
   const [bg, setBg] = useParam<WallpaperId>('bg', 'none');
+  const [transparency, setTransparency] = useParam<NonNullable<ThemeOptions['transparency']>>('transparency', 'system');
   const [accent, setAccent] = useParam<string>('accent', '');
   const theme = themes.find((t) => t.id === themeId) ?? material;
   const Demo = demos[component];
@@ -73,6 +74,12 @@ function ShellInner({ component }: { component: ComponentName }) {
             <>
               <Choice label="Glass" value={glassMode} onChange={setGlass} options={[['frosted', 'Frosted'], ['liquid', 'Liquid']]} />
               <Choice label="Platform" value={platform} onChange={setPlatform} options={[['auto', 'Auto'], ['ios', 'iOS'], ['macos', 'macOS']]} />
+              <Choice
+                label="Transparency"
+                value={transparency}
+                onChange={setTransparency}
+                options={[['system', 'System'], ['full', 'Full'], ['reduced', 'Reduced']]}
+              />
             </>
           )}
           <Choice label="Backdrop" value={bg} onChange={setBg} options={Object.entries(wallpapers).map(([id, w]) => [id as WallpaperId, w.name])} />
@@ -97,6 +104,7 @@ function ShellInner({ component }: { component: ComponentName }) {
           colorScheme={scheme}
           glass={glassMode}
           platform={platform}
+          transparency={transparency}
           accent={accent || undefined}
           style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
         >

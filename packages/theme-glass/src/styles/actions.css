@@ -273,8 +273,9 @@
       0 1px 3px rgb(0 0 0 / 0.18);
   }
   @media (prefers-reduced-transparency: reduce) {
-    .glass-fab.gl-glass { background: var(--gl-accent) !important; }
+    &:not([data-ss-transparency='full']) .glass-fab.gl-glass { background: var(--gl-accent) !important; }
   }
+  &[data-ss-transparency='reduced'] .glass-fab.gl-glass { background: var(--gl-accent) !important; }
   /* liquid: accent-tinted glass; the rim and refraction come from .gl-glass (lib/glass.ts) */
   &[data-ss-glass='liquid'] .glass-fab.gl-glass {
     --gl-glass-tint: color-mix(in srgb, var(--gl-accent) 64%, transparent);

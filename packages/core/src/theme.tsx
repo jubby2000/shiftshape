@@ -54,6 +54,11 @@ export interface ThemeOptions {
   platform?: 'auto' | 'ios' | 'macos';
   /** Material: 'expressive' (M3 Expressive, default) or 'baseline'. */
   expressiveness?: 'baseline' | 'expressive';
+  /**
+   * Translucent materials. 'system' (default) follows the OS "Reduce transparency"
+   * setting; 'full' always shows glass; 'reduced' always uses opaque fallbacks.
+   */
+  transparency?: 'system' | 'full' | 'reduced';
 }
 
 interface ThemeContextValue {
@@ -80,6 +85,7 @@ export function ThemeProvider({
   glass = 'frosted',
   platform = 'auto',
   expressiveness = 'expressive',
+  transparency = 'system',
   style,
 }: ThemeOptions & { theme: Theme; children: ReactNode; style?: CSSProperties }) {
   const portalRef = useRef<HTMLDivElement>(null);
@@ -87,9 +93,9 @@ export function ThemeProvider({
   const value = useMemo<ThemeContextValue>(
     () => ({
       theme,
-      options: { colorScheme, accent: accent ?? theme.defaultAccent, glass, platform, expressiveness },
+      options: { colorScheme, accent: accent ?? theme.defaultAccent, glass, platform, expressiveness, transparency },
     }),
-    [theme, colorScheme, accent, glass, platform, expressiveness],
+    [theme, colorScheme, accent, glass, platform, expressiveness, transparency],
   );
   const attrs = useThemeRootAttributes(value);
   return (
@@ -118,6 +124,7 @@ function useThemeRootAttributes({ theme, options }: ThemeContextValue) {
     'data-ss-glass': options.glass,
     'data-ss-platform': options.platform,
     'data-ss-expressiveness': options.expressiveness,
+    'data-ss-transparency': options.transparency,
     // Themes read --ss-accent; Material derives a full scheme from it in JS too.
     style: { '--ss-accent': options.accent, colorScheme: options.colorScheme === 'system' ? 'light dark' : options.colorScheme } as CSSProperties,
   };

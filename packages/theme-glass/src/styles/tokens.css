@@ -361,13 +361,19 @@
   backdrop-filter: var(--gl-refract, blur(0)) blur(2px) saturate(1.7) brightness(1.04);
 }
 
+/* Reduce transparency: follow the OS unless the app forces it with
+   ThemeProvider transparency="full" | "reduced" (data-ss-transparency). */
 @media (prefers-reduced-transparency: reduce) {
-  [data-ss-theme='glass'] .gl-glass,
-  [data-ss-theme='glass'][data-ss-glass='liquid'] .gl-glass {
+  [data-ss-theme='glass']:not([data-ss-transparency='full']) .gl-glass {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background: var(--gl-m-chrome);
   }
+}
+[data-ss-theme='glass'][data-ss-transparency='reduced'] .gl-glass {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: var(--gl-m-chrome);
 }
 
 /* ------------------------------------------------- shared

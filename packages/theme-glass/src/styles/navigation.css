@@ -183,9 +183,11 @@
     border-radius: 20px;
   }
   @media (prefers-reduced-transparency: reduce) {
-    .glass-sidebar:not(.gl-glass) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-grouped-bg)) var(--gl-on-ios, var(--sb-solid)); }
-    .glass-sidebar.gl-glass { background: var(--gl-m-chrome); }
+    &:not([data-ss-transparency='full']) .glass-sidebar:not(.gl-glass) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-grouped-bg)) var(--gl-on-ios, var(--sb-solid)); }
+    &:not([data-ss-transparency='full']) .glass-sidebar.gl-glass { background: var(--gl-m-chrome); }
   }
+  &[data-ss-transparency='reduced'] .glass-sidebar:not(.gl-glass) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-grouped-bg)) var(--gl-on-ios, var(--sb-solid)); }
+  &[data-ss-transparency='reduced'] .glass-sidebar.gl-glass { background: var(--gl-m-chrome); }
   .glass-sidebar__header { padding: var(--gl-on-mac, 0 16px 12px) var(--gl-on-ios, 4px 10px 8px); }
   .glass-sidebar__footer { margin-top: auto; padding: var(--gl-on-mac, 12px 16px 0) var(--gl-on-ios, 8px 10px 4px); font-size: var(--gl-fs-small); }
   .glass-sidebar__list { flex: 1; min-height: 0; overflow: auto; outline: none; padding: var(--gl-on-mac, 0 16px) var(--gl-on-ios, 0 6px); box-sizing: border-box; }
@@ -377,8 +379,9 @@
     .glass-navbar[data-nb-driver='css'] > .glass-navbar__bar { animation-name: glass-nb-bar; animation-range: calc(var(--nb-c) - 12px) var(--nb-c); }
   }
   @media (prefers-reduced-transparency: reduce) {
-    .glass-navbar__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-system-bg)) var(--gl-on-ios, var(--gl-mac-window)); }
+    &:not([data-ss-transparency='full']) .glass-navbar__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-system-bg)) var(--gl-on-ios, var(--gl-mac-window)); }
   }
+  &[data-ss-transparency='reduced'] .glass-navbar__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-system-bg)) var(--gl-on-ios, var(--gl-mac-window)); }
   /* liquid: no bar, only floating glass groups (iOS 26 / macOS 26 toolbars) */
   &[data-ss-glass='liquid'] .glass-navbar__bar { display: none; }
 
