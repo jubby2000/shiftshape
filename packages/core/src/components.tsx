@@ -93,3 +93,7 @@ export const ProgressCircle = create('ProgressCircle');
 export const Meter = create('Meter');
 export const Skeleton = create('Skeleton');
 export const EmptyState = create('EmptyState');
+
+export const Surface = create('Surface');
+export const Text = create('Text');
+export const Heading = create('Heading');

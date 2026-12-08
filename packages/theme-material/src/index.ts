@@ -11,6 +11,7 @@ import { overlays } from './groups/overlays';
 import { feedback } from './groups/feedback';
 import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
+import { layout } from './groups/layout';
 
 /**
  * Builds the M3 color scheme (light + dark, `light-dark()`) from options.accent and the
@@ -45,5 +46,5 @@ export const material = defineTheme({
   defaultAccent: '#6750A4',
   icons,
   Root,
-  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay },
+  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout },
 });

@@ -8,11 +8,12 @@ import { overlays } from './groups/overlays';
 import { feedback } from './groups/feedback';
 import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
+import { layout } from './groups/layout';
 
 export const brutal = defineTheme({
   id: 'brutal',
   name: 'Brutal',
   defaultAccent: '#FFE14D',
   icons,
-  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay },
+  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout },
 });

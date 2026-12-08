@@ -1,6 +1,16 @@
 'use client';
 import type { ComponentType } from 'react';
 import type { ComponentName } from '@shapeshift/core';
+import type { layoutPrimitives } from '../shell/registry';
+import Box from './Box';
+import Row from './Row';
+import Column from './Column';
+import Grid from './Grid';
+import Spacer from './Spacer';
+import Container from './Container';
+import Surface from './Surface';
+import Text from './Text';
+import Heading from './Heading';
 import Button from './Button';
 import IconButton from './IconButton';
 import ToggleButton from './ToggleButton';
@@ -57,7 +67,16 @@ import Badge from './Badge';
 import TagGroup from './TagGroup';
 import Separator from './Separator';
 
-export const demos: Record<ComponentName, ComponentType> = {
+export const demos: Record<ComponentName | (typeof layoutPrimitives)[number], ComponentType> = {
+  Box,
+  Row,
+  Column,
+  Grid,
+  Spacer,
+  Container,
+  Surface,
+  Text,
+  Heading,
   Button,
   IconButton,
   ToggleButton,

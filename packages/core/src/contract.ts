@@ -16,6 +16,7 @@
 import type { ReactNode, Key as ReactKey } from 'react';
 import type { CalendarDate, DateValue, Time } from '@internationalized/date';
 import type { Selection, SortDescriptor } from 'react-aria-components';
+import type { Space, Radius } from './layout';
 
 export type Key = string | number;
 export type { Selection, SortDescriptor, DateValue, CalendarDate, Time };
@@ -687,6 +688,63 @@ export interface EmptyStateProps {
   action?: ReactNode;
 }
 
+/* ------------------------------------------------------------------ layout */
+/*
+ * Box, Row, Column, Grid, Spacer and Container are theme-neutral and live in
+ * layout.tsx. Surface, Text and Heading change look per theme, so they are here.
+ */
+
+/**
+ * A panel in the theme's own material.
+ * Material: surface-container roles + elevation. Apple: grouped backgrounds,
+ * frosted or Liquid Glass for 'floating'. Brutal: framed slab with hard shadow.
+ */
+export interface SurfaceProps {
+  children?: ReactNode;
+  /**
+   * base: same as the page. raised: a card above the page. sunken: an inset
+   * well. floating: an overlay-style panel (glass on Apple, high elevation on Material).
+   */
+  variant?: 'base' | 'raised' | 'sunken' | 'floating';
+  padding?: Space;
+  /** Default: the theme's own corner for this variant. */
+  radius?: Radius;
+  as?: 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav';
+  width?: 'auto' | 'full' | 'fit';
+  'aria-label'?: string;
+}
+
+export type TextTone = 'default' | 'muted' | 'subtle' | 'accent' | 'positive' | 'warning' | 'critical';
+
+/** Body text in the theme's type scale (size, line height, tracking, font). */
+export interface TextProps {
+  children: ReactNode;
+  /** body: running text. label: UI labels. caption: small supporting text. code: monospace. */
+  variant?: 'body' | 'label' | 'caption' | 'code';
+  size?: 'sm' | 'md' | 'lg';
+  weight?: 'regular' | 'medium' | 'bold';
+  tone?: TextTone;
+  align?: 'start' | 'center' | 'end';
+  /** true: one line with ellipsis. A number: clamp to that many lines. */
+  truncate?: boolean | number;
+  as?: 'span' | 'p' | 'div' | 'label' | 'strong' | 'em' | 'code' | 'small';
+}
+
+/** Headings in the theme's type scale. level sets semantics; size sets looks. */
+export interface HeadingProps {
+  children: ReactNode;
+  /** h1-h6. Default 2. */
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
+  /**
+   * Visual size; defaults from level (1: xl, 2: lg, 3: md, 4: sm, 5-6: xs).
+   * Material: display/headline/title roles. Apple: largeTitle/title1-3/headline.
+   */
+  size?: 'display' | 'xl' | 'lg' | 'md' | 'sm' | 'xs';
+  tone?: TextTone;
+  align?: 'start' | 'center' | 'end';
+  truncate?: boolean | number;
+}
+
 /* --------------------------------------------------------------- registry */
 
 /**
@@ -754,6 +812,10 @@ export interface ComponentPropsMap {
   Meter: MeterProps;
   Skeleton: SkeletonProps;
   EmptyState: EmptyStateProps;
+
+  Surface: SurfaceProps;
+  Text: TextProps;
+  Heading: HeadingProps;
 }
 
 export type ComponentName = keyof ComponentPropsMap;
@@ -767,5 +829,6 @@ export const componentGroups: Record<string, ComponentName[]> = {
   Overlays: ['Dialog', 'Sheet', 'Popover', 'Tooltip', 'Menu', 'ContextMenu', 'CommandPalette'],
   Feedback: ['ToastRegion', 'Alert', 'ProgressBar', 'ProgressCircle', 'Meter', 'Skeleton', 'EmptyState'],
   Navigation: ['Tabs', 'TabBar', 'Sidebar', 'NavBar', 'Breadcrumbs', 'Pagination', 'Toolbar', 'Steps', 'Link'],
+  Layout: ['Surface', 'Text', 'Heading'],
   'Data display': ['Table', 'List', 'Tree', 'Card', 'Accordion', 'Avatar', 'AvatarGroup', 'Badge', 'TagGroup', 'Separator'],
 };

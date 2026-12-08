@@ -8,6 +8,7 @@ import { overlays } from './groups/overlays';
 import { feedback } from './groups/feedback';
 import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
+import { layout } from './groups/layout';
 import { GlassRoot } from './lib/root';
 
 export const glass = defineTheme({
@@ -17,5 +18,5 @@ export const glass = defineTheme({
   defaultAccent: '#007AFF',
   Root: GlassRoot,
   icons,
-  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay },
+  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout },
 });

@@ -2,7 +2,8 @@
 import NextLink from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback } from 'react';
-import { ThemeProvider, ToastRegion, componentGroups, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shapeshift/core';
+import { catalogGroups, catalogNames, layoutPrimitives } from './registry';
+import { ThemeProvider, ToastRegion, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shapeshift/core';
 import { material } from '@shapeshift/theme-material';
 import { glass } from '@shapeshift/theme-glass';
 import { brutal } from '@shapeshift/theme-brutal';
@@ -29,12 +30,10 @@ function useParam<T extends string>(key: string, fallback: T): [T, (v: T) => voi
   return [value, set];
 }
 
-const allNames = Object.values(componentGroups).flat();
-
 function ShellInner() {
   const pathname = usePathname();
-  const fromPath = decodeURIComponent(pathname.split('/')[1] ?? '') as ComponentName;
-  const component: ComponentName = allNames.includes(fromPath) ? fromPath : 'Button';
+  const fromPath = decodeURIComponent(pathname.split('/')[1] ?? '');
+  const component: string = catalogNames.includes(fromPath) ? fromPath : 'Button';
   const sp = useSearchParams();
   const [themeId, setThemeId] = useParam<string>('theme', 'material');
   const [scheme, setScheme] = useParam<NonNullable<ThemeOptions['colorScheme']>>('scheme', 'light');
@@ -45,18 +44,18 @@ function ShellInner() {
   const [transparency, setTransparency] = useParam<NonNullable<ThemeOptions['transparency']>>('transparency', 'system');
   const [accent, setAccent] = useParam<string>('accent', '');
   const theme = themes.find((t) => t.id === themeId) ?? material;
-  const Demo = demos[component];
+  const Demo = demos[component as keyof typeof demos];
   const qs = sp.toString();
 
   return (
     <div className="flex min-h-screen font-sans text-[13px] text-neutral-900">
       <aside className="sticky top-0 h-screen w-56 shrink-0 overflow-y-auto border-r border-neutral-200 bg-white px-3 py-4">
         <div className="mb-4 px-2 font-mono text-xs font-semibold tracking-tight">shapeshift</div>
-        {Object.entries(componentGroups).map(([group, names]) => (
+        {Object.entries(catalogGroups).map(([group, names]) => (
           <div key={group} className="mb-4">
             <div className="px-2 pb-1 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">{group}</div>
             {names.map((n) => {
-              const built = !!theme.components[n];
+              const built = (layoutPrimitives as readonly string[]).includes(n) || !!theme.components[n as ComponentName];
               return (
                 <NextLink
                   key={n}
