@@ -106,7 +106,7 @@ the same time, so touch **only the files your task names**. Never run `npm insta
 your theme's `src/lib/` if your task says you own it, or under `src/lib/<group>-*.ts`
 otherwise.
 
-A dev server is already running at http://127.0.0.1:3000. Catalog URLs:
+A dev server is already running at http://localhost:4317 (also http://127.0.0.1:4317). Catalog URLs:
 `/<Component>?theme=<material|glass|brutal>&scheme=<light|dark>&glass=<frosted|liquid>&platform=<ios|macos>&bg=<none|sonoma|sunset|content>`.
 You can `curl` a page to confirm it renders without a server error. Do **not** use the
 browser tool: it is shared with other agents. You SHOULD look at your work: take headless
@@ -131,7 +131,7 @@ need a new shared helper, add it as a new file under `src/lib/` named for your g
 
 1. `npx tsc --noEmit -p apps/catalog` shows no errors in your files (ignore other files;
    other agents are mid-edit).
-2. `curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:3000/<Component>?theme=<id>'`
+2. `curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:4317/<Component>?theme=<id>'`
    returns 200 for each component you built.
 3. Every component in your groups is registered in your group file.
 
@@ -139,3 +139,55 @@ need a new shared helper, add it as a new file under `src/lib/` named for your g
 
 List per component: what it is modeled on, the source of its key numbers, and anything
 you could not match. Then any contract gaps. Keep it short.
+
+## Layout and context (added later; every new theme must do this)
+
+- The contract also has **Surface, Text, Heading** (group `layout`). Read `docs/LAYOUT-CONTEXT.md`.
+- `src/styles/layout.css` (or tokens.css) must define on the theme root:
+  `--ss-space-{3xs,2xs,xs,sm,md,lg,xl,2xl,3xl}`, `--ss-radius-{sm,md,lg,xl,full}`,
+  `--ss-container-{sm,md,lg,xl}`, `--ss-column-{xs,sm,md,lg,xl}`, `--ss-border-color`,
+  `--ss-border-width`, `--ss-form-gap`, and `--ss-actions-justify` if not flex-end.
+  Take the numbers from the system's published spacing / radius / breakpoint scales.
+- Surface: `base` is a plain background (no padding, no card look); `raised`, `sunken`,
+  `floating` are the system's card, well and overlay surfaces. Every Surface and Card sets
+  `--ss-surface-radius` and `--ss-surface-padding` on its root, and a nested surface with no
+  radius prop uses `max(var(--ss-radius-sm), calc(parent radius - parent padding))`
+  (see packages/theme-glass/src/lib/layout-concentric.ts for the parity trick).
+- Text / Heading map to the system's own type ramp exactly.
+- Core already applies context defaults (gaps, heading groups, action rows, compact sizes in
+  Toolbar/Table, Surface padding by depth). Do not fight them in theme CSS.
+- Reference implementations to read for structure: packages/theme-material (tokens via a
+  JS `Root`), packages/theme-brutal (plain CSS tokens). Don't copy their look.
+- Test screens: `/LayoutRules`, `/Mail`, `/Workspace` must look like a real product built
+  with your system.
+
+## Fidelity sources per theme
+
+- **geist** (Vercel Geist): https://vercel.com/geist (introduction, colors, typography,
+  materials, components pages). Geist Sans / Geist Mono are installed
+  (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`). Gray scale gray-100..1000
+  and blue/red/amber/green/teal/purple/pink scales in light and dark, the "material" surface
+  levels, 6px/8px/12px radii, focus ring, button sizes (small 32, medium 40, large 48).
+  The look is precise monochrome, not generic shadcn.
+- **fluent** (Microsoft Fluent 2): https://fluent2.microsoft.design and the Fluent UI React v9
+  source on GitHub (`microsoft/fluentui`, packages/tokens: global + alias tokens, brand ramp
+  from a key color, typography ramp Caption 2..Display, spacing, corner radius 0/2/4/6/8/12,
+  shadow2..shadow64, stroke widths, curves/durations). Font: 'Segoe UI Variable',
+  'Segoe UI', system-ui (Segoe is not redistributable; do not bundle). Windows 11 materials:
+  Mica and Acrylic for floating surfaces (acrylic = blur + luminosity + noise tint).
+- **carbon** (IBM Carbon v11): https://carbondesignsystem.com and `carbon-design-system/carbon`
+  on GitHub (packages/themes: White / g10 / g90 / g100; map light -> White or g10, dark ->
+  g100 or g90 and say which; packages/type: productive and expressive type sets; layout:
+  2x grid, spacing 01..13; motion: productive/expressive curves). IBM Plex Sans / Mono are
+  installed (`@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-mono`; import the weights you
+  use in tokens.css). Square corners, 1px/2px focus borders, field bottom borders.
+- **polaris** (Shopify Polaris): https://polaris.shopify.com (tokens: color, space, border,
+  shadow, font, motion) and `Shopify/polaris` on GitHub (polaris-tokens). Inter is installed.
+  Admin look: bevelled buttons with inset shadows, 8-12px radii, card shadows, subdued
+  surfaces, compact density.
+- **linear** (Linear app): no public token set. Build from careful measurement of real
+  Linear screenshots (fetch from linear.app marketing pages, their changelog and docs images),
+  plus Linear's published blog posts on their redesign (LCH-based theme generation from base
+  + accent + contrast). Dark-first, dense 13px UI, Inter (installed as
+  `@fontsource-variable/inter`), subtle 1px borders, 6px radii, very fast motion. Say in
+  comments which numbers are measured.

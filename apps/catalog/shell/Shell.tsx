@@ -7,10 +7,15 @@ import { ThemeProvider, ToastRegion, type ComponentName, type Theme, type ThemeO
 import { material } from '@shapeshift/theme-material';
 import { glass } from '@shapeshift/theme-glass';
 import { brutal } from '@shapeshift/theme-brutal';
+import { geist } from '@shapeshift/theme-geist';
+import { fluent } from '@shapeshift/theme-fluent';
+import { carbon } from '@shapeshift/theme-carbon';
+import { polaris } from '@shapeshift/theme-polaris';
+import { linear } from '@shapeshift/theme-linear';
 import { demos } from '../demos';
 import { wallpapers, type WallpaperId } from './wallpapers';
 
-const themes: Theme[] = [material, glass, brutal];
+const themes: Theme[] = [material, glass, brutal, geist, fluent, carbon, polaris, linear];
 
 /** Catalog state lives in the URL so any view can be linked and screenshotted. */
 function useParam<T extends string>(key: string, fallback: T): [T, (v: T) => void] {
