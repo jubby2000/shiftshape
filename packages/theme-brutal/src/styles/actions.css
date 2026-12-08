@@ -1,1 +1,392 @@
-/* Brutal: Button, IconButton, ToggleButton, Fab, SegmentedControl */
+/*
+ * Brutal: Button, IconButton, ToggleButton, Fab, SegmentedControl.
+ *
+ * Mechanic shared by all: a 2px ink border and a hard offset shadow. Hover lifts the
+ * element up-left by --_lift and grows the shadow by the same amount. Press travels the
+ * element by its shadow offset and zeroes the shadow, so it "drops into" it. Selected
+ * toggles rest in that dropped state. No transitions anywhere.
+ */
+
+/* ------------------------------------------------------------------ Button */
+[data-ss-theme='brutal'] .brutal-button {
+  --_h: var(--b-h-md);
+  --_px: var(--b-4);
+  --_fs: var(--b-fs-md);
+  --_sh0: var(--b-off-2);
+  --_lift: 2px;
+  --_bg: var(--b-accent);
+  --_fg: var(--b-on-accent);
+  --_sc: var(--b-ink);
+  --_sh: var(--_sh0);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--_h);
+  padding: 0 var(--_px);
+  margin: 0;
+  border: var(--b-bw) solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: 700 var(--_fs) / 1 var(--b-font-body);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--_sh) var(--_sh) 0 0 var(--_sc);
+  transform: none;
+  transition: none;
+}
+[data-ss-theme='brutal'] .brutal-button__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--b-2);
+}
+[data-ss-theme='brutal'] .brutal-button__icon {
+  display: inline-flex;
+  flex: none;
+}
+[data-ss-theme='brutal'] .brutal-button__icon svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* sizes: 32 / 40 / 48 high, shadow 2 / 3 / 4 */
+[data-ss-theme='brutal'] .brutal-button--sm {
+  --_h: var(--b-h-sm);
+  --_px: var(--b-3);
+  --_fs: var(--b-fs-sm);
+  --_sh0: var(--b-off-1);
+  --_lift: 1px;
+}
+[data-ss-theme='brutal'] .brutal-button--lg {
+  --_h: var(--b-h-lg);
+  --_px: var(--b-5);
+  --_fs: var(--b-fs-lg);
+  --_sh0: var(--b-off-3);
+  --_lift: 2px;
+  letter-spacing: -0.02em;
+}
+[data-ss-theme='brutal'] .brutal-button--full {
+  display: flex;
+  width: 100%;
+}
+
+/* variants. primary is the base. */
+[data-ss-theme='brutal'] .brutal-button--critical {
+  --_bg: var(--b-critical);
+  --_fg: var(--b-on-fill);
+}
+[data-ss-theme='brutal'] .brutal-button--secondary {
+  --_bg: var(--b-ink);
+  --_fg: var(--b-paper);
+  --_sc: var(--b-accent);
+}
+[data-ss-theme='brutal'] .brutal-button--secondary.brutal-button--critical {
+  --_sc: var(--b-critical);
+}
+[data-ss-theme='brutal'] .brutal-button--outline {
+  --_bg: var(--b-surface);
+  --_fg: var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-button--outline.brutal-button--critical {
+  --_sc: var(--b-critical);
+}
+[data-ss-theme='brutal'] .brutal-button--outline[data-hovered] {
+  --_bg: var(--b-accent-tint);
+}
+[data-ss-theme='brutal'] .brutal-button--outline.brutal-button--critical[data-hovered] {
+  --_bg: var(--b-critical-tint);
+}
+[data-ss-theme='brutal'] .brutal-button--elevated {
+  --_bg: var(--b-c1);
+  --_fg: var(--b-on-fill);
+  --_sh: calc(var(--_sh0) * 2);
+  --_lift: 3px;
+}
+[data-ss-theme='brutal'] .brutal-button--elevated.brutal-button--critical {
+  --_bg: var(--b-critical);
+}
+/* ghost: no frame at rest, underlined like a link, frames itself on hover */
+[data-ss-theme='brutal'] .brutal-button--ghost {
+  --_bg: transparent;
+  --_fg: var(--b-ink);
+  --_sh: 0px;
+  --_lift: 0px;
+  border-color: transparent;
+}
+[data-ss-theme='brutal'] .brutal-button--ghost .brutal-button__label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+[data-ss-theme='brutal'] .brutal-button--ghost.brutal-button--critical {
+  --_fg: var(--b-critical);
+}
+[data-ss-theme='brutal'] .brutal-button--ghost[data-hovered] {
+  --_bg: var(--b-accent);
+  --_fg: var(--b-on-accent);
+  border-color: var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-button--ghost.brutal-button--critical[data-hovered] {
+  --_bg: var(--b-critical);
+  --_fg: var(--b-on-fill);
+}
+[data-ss-theme='brutal'] .brutal-button--ghost[data-hovered] .brutal-button__label {
+  text-decoration: none;
+}
+[data-ss-theme='brutal'] .brutal-button--ghost[data-pressed] {
+  --_bg: var(--b-ink);
+  --_fg: var(--b-paper);
+}
+
+/* states */
+[data-ss-theme='brutal'] .brutal-button[data-hovered] {
+  transform: translate(calc(var(--_lift) * -1), calc(var(--_lift) * -1));
+  box-shadow: calc(var(--_sh) + var(--_lift)) calc(var(--_sh) + var(--_lift)) 0 0 var(--_sc);
+}
+/* A selected toggle rests dropped into its shadow. Primary flips to ink so it still reads. */
+[data-ss-theme='brutal'] .brutal-button[data-selected] {
+  --_bg: var(--b-accent);
+  --_fg: var(--b-on-accent);
+  transform: translate(var(--_sh), var(--_sh));
+  box-shadow: 0 0 0 0 var(--_sc);
+}
+[data-ss-theme='brutal'] .brutal-button--primary[data-selected],
+[data-ss-theme='brutal'] .brutal-button--secondary[data-selected] {
+  --_bg: var(--b-ink);
+  --_fg: var(--b-paper);
+}
+[data-ss-theme='brutal'] .brutal-button[data-pressed] {
+  transform: translate(var(--_sh), var(--_sh));
+  box-shadow: 0 0 0 0 var(--_sc);
+}
+[data-ss-theme='brutal'] .brutal-button--ghost[data-pressed] {
+  transform: none;
+}
+[data-ss-theme='brutal'] .brutal-button[data-pending] {
+  cursor: progress;
+}
+[data-ss-theme='brutal'] .brutal-button[data-pending] .brutal-button__content {
+  visibility: hidden; /* keeps the width; the spinner sits on top */
+}
+[data-ss-theme='brutal'] .brutal-button[data-pending] .brutal-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+[data-ss-theme='brutal'] .brutal-button[data-disabled] {
+  --_bg: var(--b-surface-2);
+  --_fg: var(--b-muted);
+  border-style: dashed;
+  border-color: var(--b-muted);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+[data-ss-theme='brutal'] .brutal-button--ghost[data-disabled] {
+  --_bg: transparent;
+  border-color: transparent;
+}
+
+/* IconButton: square, same height ladder */
+[data-ss-theme='brutal'] .brutal-button--icon {
+  width: var(--_h);
+  padding: 0;
+}
+[data-ss-theme='brutal'] .brutal-button--icon .brutal-button__icon svg {
+  width: 20px;
+  height: 20px;
+}
+[data-ss-theme='brutal'] .brutal-button--icon.brutal-button--sm .brutal-button__icon svg {
+  width: 16px;
+  height: 16px;
+}
+[data-ss-theme='brutal'] .brutal-button--icon.brutal-button--lg .brutal-button__icon svg {
+  width: 24px;
+  height: 24px;
+}
+[data-ss-theme='brutal'] .brutal-button--icon.brutal-button--ghost .brutal-button__label {
+  text-decoration: none;
+}
+
+/* ToggleButton: square pip says on/off even without colour */
+[data-ss-theme='brutal'] .brutal-toggle__pip {
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: var(--b-bw) solid currentColor;
+  background: transparent;
+}
+[data-ss-theme='brutal'] .brutal-toggle[data-selected] .brutal-toggle__pip {
+  background: currentColor;
+}
+
+/* ----------------------------------------------------- pending: stepped blocks */
+[data-ss-theme='brutal'] .brutal-spinner {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 6px);
+  grid-template-rows: repeat(2, 6px);
+  gap: 2px;
+}
+[data-ss-theme='brutal'] .brutal-spinner i {
+  background: currentColor;
+  animation: brutal-block 0.8s steps(1, end) infinite;
+}
+[data-ss-theme='brutal'] .brutal-spinner i:nth-child(2) { animation-delay: 0.2s; }
+[data-ss-theme='brutal'] .brutal-spinner i:nth-child(4) { animation-delay: 0.4s; }
+[data-ss-theme='brutal'] .brutal-spinner i:nth-child(3) { animation-delay: 0.6s; }
+@keyframes brutal-block {
+  0% { opacity: 1; }
+  25% { opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='brutal'] .brutal-spinner i { animation: none; }
+  [data-ss-theme='brutal'] .brutal-spinner i:nth-child(odd) { opacity: 0.35; }
+}
+
+/* --------------------------------------------------------------------- Fab */
+/* A badge, not a pill: square, 3px frame, a second 2px frame inset by 3px, 6px shadow. */
+[data-ss-theme='brutal'] .brutal-fab {
+  --_s: 64px;
+  --_sh: var(--b-off-4);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--b-3);
+  box-sizing: border-box;
+  height: var(--_s);
+  min-width: var(--_s);
+  padding: 0;
+  border: var(--b-bw-lg) solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-c3);
+  color: var(--b-on-fill);
+  box-shadow: var(--_sh) var(--_sh) 0 0 var(--b-ink);
+  cursor: pointer;
+  user-select: none;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='brutal'] .brutal-fab--sm { --_s: 48px; --_sh: var(--b-off-3); }
+[data-ss-theme='brutal'] .brutal-fab--lg { --_s: 80px; --_sh: var(--b-off-5); }
+[data-ss-theme='brutal'] .brutal-fab::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: var(--b-bw) solid var(--b-on-fill);
+  pointer-events: none;
+}
+[data-ss-theme='brutal'] .brutal-fab__icon {
+  display: inline-flex;
+}
+[data-ss-theme='brutal'] .brutal-fab__icon svg {
+  width: 28px;
+  height: 28px;
+}
+[data-ss-theme='brutal'] .brutal-fab--sm .brutal-fab__icon svg { width: 24px; height: 24px; }
+[data-ss-theme='brutal'] .brutal-fab--lg .brutal-fab__icon svg { width: 36px; height: 36px; }
+[data-ss-theme='brutal'] .brutal-fab--extended {
+  padding-inline: var(--b-5);
+}
+[data-ss-theme='brutal'] .brutal-fab__label {
+  font: 700 var(--b-fs-sm) / 1 var(--b-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-ss-theme='brutal'] .brutal-fab[data-hovered] {
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--_sh) + 2px) calc(var(--_sh) + 2px) 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-fab[data-pressed] {
+  transform: translate(var(--_sh), var(--_sh));
+  box-shadow: 0 0 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-fab[data-focus-visible] {
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------------- SegmentedControl */
+/* One slab: 3px frame, 4px shadow, cells divided by 2px rules. Selected cell inverts to
+   ink with a 4px accent bar under the label. Mono caps labels. */
+[data-ss-theme='brutal'] .brutal-seg {
+  display: inline-flex;
+  box-sizing: border-box;
+  border: var(--b-bw-lg) solid var(--b-ink);
+  background: var(--b-surface);
+  box-shadow: var(--b-off-3) var(--b-off-3) 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-seg--full {
+  display: flex;
+  width: 100%;
+}
+[data-ss-theme='brutal'] .brutal-seg__item {
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--b-2);
+  box-sizing: border-box;
+  min-height: var(--b-h-md);
+  padding: 0 var(--b-4);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--b-ink);
+  font: 700 var(--b-fs-sm) / 1 var(--b-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: none;
+}
+[data-ss-theme='brutal'] .brutal-seg__item + .brutal-seg__item {
+  border-inline-start: var(--b-bw) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-seg__item .brutal-button__icon svg {
+  width: 18px;
+  height: 18px;
+}
+[data-ss-theme='brutal'] .brutal-seg__item[data-hovered] {
+  background: var(--b-accent-tint);
+}
+[data-ss-theme='brutal'] .brutal-seg__item[data-selected] {
+  background: var(--b-ink);
+  color: var(--b-paper);
+  box-shadow: inset 0 -4px 0 0 var(--b-accent);
+  padding-bottom: 4px;
+}
+[data-ss-theme='brutal'] .brutal-seg__item[data-pressed] {
+  background: var(--b-accent);
+  color: var(--b-on-accent);
+  box-shadow: none;
+}
+[data-ss-theme='brutal'] .brutal-seg__item[data-focus-visible] {
+  z-index: 1;
+  outline-offset: -7px;
+  outline-color: var(--b-focus);
+  outline-style: dashed;
+}
+[data-ss-theme='brutal'] .brutal-seg__item[data-selected][data-focus-visible] {
+  outline-color: var(--b-accent);
+}
+[data-ss-theme='brutal'] .brutal-seg__item[data-disabled] {
+  color: var(--b-muted);
+  background: var(--b-surface-2);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+[data-ss-theme='brutal'] .brutal-seg__item[data-selected][data-disabled] {
+  background: var(--b-muted);
+  color: var(--b-surface);
+  box-shadow: none;
+}

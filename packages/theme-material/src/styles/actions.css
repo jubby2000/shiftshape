@@ -1,1 +1,329 @@
-/* Material 3 Expressive: Button, IconButton, ToggleButton, Fab, SegmentedControl */
+/*
+ * Material 3 Expressive: Actions group.
+ * Sizes (Compose tokens/Button{ExtraSmall,Small,Medium,Large,ExtraLarge}Tokens.kt, IconButton*Tokens.kt):
+ *   XS 32dp / icon 20 / pad 12 ; S 40 / 20 / 16 ; M 56 / 24 / 24 (L 96 / 32 / 48 ; XL 136 / 40 / 64 unused by the 3-size contract)
+ *   label: XS,S label-large 14/20 ; M title-medium 16/24
+ *   shape: round = full; pressed = CornerSmall (XS,S: 8dp) / CornerMedium (M: 12dp); selected toggle = square
+ *          (S: CornerMedium 12, M: CornerLarge 16)
+ *   outline width 1dp (XS-M).
+ * Press morphs round -> pressed corner with the spatial-fast spring (800 / 0.6, ExpressiveMotionTokens).
+ */
+
+/* ============================================================ Button */
+[data-ss-theme='material'] .material-button {
+  --h: 40px; --icon: 20px; --pad: 16px; --gap: 8px; --r-pressed: 8px;
+  --outline-w: 1px;
+  --bg: transparent; --fg: var(--md-sys-color-primary); --bd: transparent;
+  --elev: var(--md-sys-elevation-level0); --elev-hover: var(--md-sys-elevation-level0);
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  height: var(--h);
+  min-width: var(--h);
+  padding: 0 var(--pad);
+  margin: 0;
+  border: var(--outline-w) solid var(--bd);
+  border-radius: calc(var(--h) / 2);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--elev);
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    border-radius var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing),
+    background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    box-shadow var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-button--xs { --h: 32px; --pad: 12px; --gap: 4px; --r-pressed: 8px; }
+[data-ss-theme='material'] .material-button--s  { --h: 40px; --pad: 16px; --gap: 8px; --r-pressed: 8px; }
+[data-ss-theme='material'] .material-button--m  {
+  --h: 56px; --icon: 24px; --pad: 24px; --gap: 8px; --r-pressed: 12px;
+  font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+[data-ss-theme='material'] .material-button--icon-start { padding-inline-start: calc(var(--pad) - 4px); }
+[data-ss-theme='material'] .material-button--icon-end { padding-inline-end: calc(var(--pad) - 4px); }
+[data-ss-theme='material'] .material-button--full { display: flex; width: 100%; }
+
+/* Variants (contract -> M3): primary=filled, secondary=tonal, outline=outlined, ghost=text, elevated. */
+[data-ss-theme='material'] .material-button--primary { --bg: var(--md-sys-color-primary); --fg: var(--md-sys-color-on-primary); --elev-hover: var(--md-sys-elevation-level1); }
+[data-ss-theme='material'] .material-button--secondary { --bg: var(--md-sys-color-secondary-container); --fg: var(--md-sys-color-on-secondary-container); --elev-hover: var(--md-sys-elevation-level1); }
+[data-ss-theme='material'] .material-button--outline { --fg: var(--md-sys-color-primary); --bd: var(--md-sys-color-outline-variant); }
+[data-ss-theme='material'] .material-button--ghost { --fg: var(--md-sys-color-primary); }
+[data-ss-theme='material'] .material-button--elevated { --bg: var(--md-sys-color-surface-container-low); --fg: var(--md-sys-color-primary); --elev: var(--md-sys-elevation-level1); --elev-hover: var(--md-sys-elevation-level2); }
+[data-ss-theme='material'] .material-button--ghost { --pad: 12px; }
+[data-ss-theme='material'] .material-button--ghost.material-button--s { --pad: 12px; }
+
+/* Critical tone maps to the error roles. */
+[data-ss-theme='material'] .material-button--critical.material-button--primary { --bg: var(--md-sys-color-error); --fg: var(--md-sys-color-on-error); }
+[data-ss-theme='material'] .material-button--critical.material-button--secondary { --bg: var(--md-sys-color-error-container); --fg: var(--md-sys-color-on-error-container); }
+[data-ss-theme='material'] .material-button--critical.material-button--outline { --fg: var(--md-sys-color-error); --bd: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-button--critical.material-button--ghost,
+[data-ss-theme='material'] .material-button--critical.material-button--elevated { --fg: var(--md-sys-color-error); }
+
+[data-ss-theme='material'] .material-button[data-hovered] { box-shadow: var(--elev-hover); }
+[data-ss-theme='material'] .material-button[data-pressed] { border-radius: var(--r-pressed); box-shadow: var(--elev); }
+[data-ss-theme='material'] .material-button[data-focus-visible] {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+[data-ss-theme='material'] .material-button__icon { display: inline-flex; flex: none; width: var(--icon); height: var(--icon); }
+[data-ss-theme='material'] .material-button__icon > svg { width: 100%; height: 100%; }
+[data-ss-theme='material'] .material-button__label { position: relative; display: inline-flex; align-items: center; }
+
+/* Pending: label and icons keep their space (stable width) but disappear; the loading indicator sits on top. */
+[data-ss-theme='material'] .material-button[data-pending] { cursor: progress; }
+[data-ss-theme='material'] .material-button[data-pending] > :not(.md-ripple):not(.material-button__spinner) { visibility: hidden; }
+[data-ss-theme='material'] .material-button__spinner { position: absolute; inset: 0; display: grid; place-items: center; }
+
+/* Disabled: container on-surface @ 12%, content on-surface @ 38% (m3.material.io/components/buttons/specs). */
+[data-ss-theme='material'] .material-button[data-disabled]:not([data-pending]) {
+  --bg: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  --bd: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+[data-ss-theme='material'] .material-button--ghost[data-disabled]:not([data-pending]) { --bg: transparent; }
+[data-ss-theme='material'] .material-button--outline[data-disabled]:not([data-pending]) { --bg: transparent; --bd: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
+
+/* ============================================================ IconButton */
+[data-ss-theme='material'] .material-icon-button {
+  --h: 40px; --icon: 24px; --r-pressed: 8px; --r-selected: 12px;
+  --bg: transparent; --fg: var(--md-sys-color-on-surface-variant); --bd: transparent;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--h);
+  height: var(--h);
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--bd);
+  border-radius: calc(var(--h) / 2);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-radius var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing),
+    background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-icon-button--xs { --h: 32px; --icon: 20px; --r-pressed: 8px; --r-selected: 12px; }
+[data-ss-theme='material'] .material-icon-button--s { --h: 40px; --icon: 24px; --r-pressed: 8px; --r-selected: 12px; }
+[data-ss-theme='material'] .material-icon-button--m { --h: 56px; --icon: 24px; --r-pressed: 12px; --r-selected: 16px; }
+[data-ss-theme='material'] .material-icon-button__icon { display: inline-flex; width: var(--icon); height: var(--icon); }
+[data-ss-theme='material'] .material-icon-button__icon > svg { width: 100%; height: 100%; }
+/* 48dp minimum touch target (M3 accessibility). */
+[data-ss-theme='material'] .material-icon-button::after { content: ''; position: absolute; inset: calc((var(--h) - 48px) / 2); min-width: 0; }
+[data-ss-theme='material'] .material-icon-button--xs::after { inset: -8px; }
+
+/* Standard (ghost) */
+[data-ss-theme='material'] .material-icon-button--ghost { --fg: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] .material-icon-button--ghost[data-selected] { --fg: var(--md-sys-color-primary); }
+/* Filled (primary) */
+[data-ss-theme='material'] .material-icon-button--primary { --bg: var(--md-sys-color-primary); --fg: var(--md-sys-color-on-primary); }
+[data-ss-theme='material'] .material-icon-button--primary[aria-pressed='false'] { --bg: var(--md-sys-color-surface-container-highest); --fg: var(--md-sys-color-primary); }
+/* Tonal (secondary) */
+[data-ss-theme='material'] .material-icon-button--secondary { --bg: var(--md-sys-color-secondary-container); --fg: var(--md-sys-color-on-secondary-container); }
+[data-ss-theme='material'] .material-icon-button--secondary[aria-pressed='false'] { --bg: var(--md-sys-color-surface-container-highest); --fg: var(--md-sys-color-on-surface-variant); }
+/* Outlined */
+[data-ss-theme='material'] .material-icon-button--outline { --fg: var(--md-sys-color-on-surface-variant); --bd: var(--md-sys-color-outline-variant); }
+[data-ss-theme='material'] .material-icon-button--outline[data-selected] { --bg: var(--md-sys-color-inverse-surface); --fg: var(--md-sys-color-inverse-on-surface); --bd: transparent; }
+
+[data-ss-theme='material'] .material-icon-button[data-pressed] { border-radius: var(--r-pressed); }
+[data-ss-theme='material'] .material-icon-button[data-selected] { border-radius: var(--r-selected); }
+[data-ss-theme='material'] .material-icon-button[data-selected][data-pressed] { border-radius: var(--r-pressed); }
+[data-ss-theme='material'] .material-icon-button[data-focus-visible] {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+[data-ss-theme='material'] .material-icon-button[data-disabled] {
+  --fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  cursor: default;
+}
+[data-ss-theme='material'] .material-icon-button--primary[data-disabled],
+[data-ss-theme='material'] .material-icon-button--secondary[data-disabled] { --bg: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
+[data-ss-theme='material'] .material-icon-button--outline[data-disabled] { --bd: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); --bg: transparent; }
+[data-ss-theme='material'] .material-icon-button--ghost[data-disabled] { --bg: transparent; }
+
+/* ============================================================ ToggleButton (M3E toggle button, size S) */
+[data-ss-theme='material'] .material-toggle-button {
+  --h: 40px; --icon: 20px;
+  --bg: var(--md-sys-color-surface-container); --fg: var(--md-sys-color-on-surface);
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--h);
+  padding: 0 16px;
+  margin: 0;
+  border: 0;
+  border-radius: calc(var(--h) / 2);
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    border-radius var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing),
+    background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-toggle-button[data-selected] { --bg: var(--md-sys-color-primary); --fg: var(--md-sys-color-on-primary); border-radius: 12px; }
+[data-ss-theme='material'] .material-toggle-button[data-pressed],
+[data-ss-theme='material'] .material-toggle-button[data-selected][data-pressed] { border-radius: 8px; }
+[data-ss-theme='material'] .material-toggle-button[data-focus-visible] {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+[data-ss-theme='material'] .material-toggle-button__icon { display: inline-flex; width: var(--icon); height: var(--icon); }
+[data-ss-theme='material'] .material-toggle-button__icon > svg { width: 100%; height: 100%; }
+[data-ss-theme='material'] .material-toggle-button[data-disabled] {
+  --bg: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --fg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  cursor: default;
+}
+
+/* ============================================================ FAB
+ * Compose FabPrimaryContainerTokens / FabSmall (40, CornerMedium 12) / Fab (56, CornerLarge 16) /
+ * FabLarge (96, CornerExtraLarge 28, icon 36); Extended: small 56 (16), medium 80 (20), large 96 (28).
+ * Container primary-container / on-primary-container, elevation 3, hover 4, pressed 3. */
+[data-ss-theme='material'] .material-fab {
+  --h: 56px; --r: 16px; --icon: 24px; --elev: var(--md-sys-elevation-level3);
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: var(--h);
+  height: var(--h);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: var(--elev);
+  cursor: pointer;
+  outline: none;
+  font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  white-space: nowrap;
+  transition:
+    border-radius var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing),
+    box-shadow var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-fab--sm { --h: 40px; --r: 12px; --icon: 24px; }
+[data-ss-theme='material'] .material-fab--md { --h: 56px; --r: 16px; --icon: 24px; }
+[data-ss-theme='material'] .material-fab--lg { --h: 96px; --r: 28px; --icon: 36px; }
+[data-ss-theme='material'] .material-fab--extended { padding: 0 16px 0 16px; }
+[data-ss-theme='material'] .material-fab--extended.material-fab--sm { --h: 56px; --r: 16px; --icon: 24px; }
+[data-ss-theme='material'] .material-fab--extended.material-fab--md { --h: 80px; --r: 20px; --icon: 28px; padding: 0 26px; gap: 12px; font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size) / var(--md-sys-typescale-title-large-line-height) var(--md-ref-typeface-plain); letter-spacing: 0; }
+[data-ss-theme='material'] .material-fab--extended.material-fab--lg { --h: 96px; --r: 28px; --icon: 36px; padding: 0 28px; gap: 16px; font: var(--md-sys-typescale-headline-small-weight) var(--md-sys-typescale-headline-small-size) / var(--md-sys-typescale-headline-small-line-height) var(--md-ref-typeface-plain); letter-spacing: 0; }
+[data-ss-theme='material'] .material-fab[data-hovered] { box-shadow: var(--md-sys-elevation-level4); }
+[data-ss-theme='material'] .material-fab[data-pressed] { box-shadow: var(--md-sys-elevation-level3); border-radius: calc(var(--r) * 0.75); }
+[data-ss-theme='material'] .material-fab[data-focus-visible] {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+[data-ss-theme='material'] .material-fab__icon { display: inline-flex; width: var(--icon); height: var(--icon); }
+[data-ss-theme='material'] .material-fab__icon > svg { width: 100%; height: 100%; }
+[data-ss-theme='material'] .material-fab__label { position: relative; }
+
+/* ============================================================ SegmentedControl
+ * M3 outlined segmented button: height 40, outline 1dp `outline`, selected secondary-container,
+ * check icon 18dp (OutlinedSegmentedButtonTokens, m3.material.io/components/segmented-buttons). */
+[data-ss-theme='material'] .material-segmented {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+}
+[data-ss-theme='material'] .material-segmented--full { display: flex; width: 100%; }
+[data-ss-theme='material'] .material-segmented__item {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  min-width: 48px;
+  padding: 0 12px;
+  margin: 0 0 0 -1px;
+  border: 1px solid var(--md-sys-color-outline);
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transition:
+    background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-segmented__item:first-child { margin-inline-start: 0; border-start-start-radius: 20px; border-end-start-radius: 20px; }
+[data-ss-theme='material'] .material-segmented__item:last-child { border-start-end-radius: 20px; border-end-end-radius: 20px; }
+[data-ss-theme='material'] .material-segmented__item[data-selected] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+[data-ss-theme='material'] .material-segmented__item[data-focus-visible] {
+  z-index: 1;
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+[data-ss-theme='material'] .material-segmented__item[data-selected] { z-index: 1; }
+[data-ss-theme='material'] .material-segmented__check,
+[data-ss-theme='material'] .material-segmented__icon { display: inline-flex; flex: none; overflow: hidden; }
+[data-ss-theme='material'] .material-segmented__icon > svg { width: 18px; height: 18px; }
+[data-ss-theme='material'] .material-segmented__check {
+  width: 0;
+  margin-inline-end: 0;
+  opacity: 0;
+  transition:
+    width var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing),
+    margin var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing),
+    opacity var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-segmented__item[data-selected] .material-segmented__check { width: 18px; margin-inline-end: 8px; opacity: 1; }
+[data-ss-theme='material'] .material-segmented__item:not(:has(.material-segmented__label))[data-selected] .material-segmented__check { margin-inline-end: 0; }
+/* The check replaces the leading icon on a segment that also has text; an icon-only segment keeps its icon. */
+[data-ss-theme='material'] .material-segmented__item[data-selected]:has(.material-segmented__label) .material-segmented__icon { display: none; }
+[data-ss-theme='material'] .material-segmented__item:not(:has(.material-segmented__label))[data-selected] .material-segmented__check { display: none; }
+[data-ss-theme='material'] .material-segmented__icon { margin-inline-end: 8px; }
+[data-ss-theme='material'] .material-segmented__item:not(:has(.material-segmented__label)) .material-segmented__icon { margin-inline-end: 0; }
+[data-ss-theme='material'] .material-segmented__item[data-disabled] {
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='material'] .material-button,
+  [data-ss-theme='material'] .material-icon-button,
+  [data-ss-theme='material'] .material-toggle-button,
+  [data-ss-theme='material'] .material-fab,
+  [data-ss-theme='material'] .material-segmented__check { transition-property: background-color, color, box-shadow, opacity; }
+}

@@ -1,1 +1,474 @@
-/* Material 3 Expressive: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider */
+/*
+ * Material 3 Expressive: Selection group (Switch, Checkbox, CheckboxGroup, RadioGroup, Slider).
+ *
+ * Sources (all fetched from androidx/androidx compose/material3 tokens, VERSION 41.1.19):
+ *  SwitchTokens.kt   track 52x32, outline 2dp, state layer 40dp, handle 16 (unselected) / 24 (selected) /
+ *                    28 (pressed), icon 16dp, selected handle on-primary (primary-container on hover/press/focus),
+ *                    unselected track surface-container-highest + outline, unselected handle outline
+ *                    (on-surface-variant on hover/press), disabled track opacity .12, handle .38.
+ *  SliderTokens.kt   Expressive slider: track 16dp, handle 4 x 44dp (2dp pressed/focus), handle gap 6dp
+ *                    (ActiveHandleLeadingSpace = Space75), stop indicator 4dp at 4dp from the end,
+ *                    active track primary, inactive secondary-container, value indicator inverse-surface /
+ *                    inverse-on-surface, label-large, disabled active .38 / inactive .12.
+ *  Checkbox / Radio  material-web md-comp-checkbox / md-comp-radio: box 18dp, corner 2dp, outline 2dp,
+ *                    state layer 40dp; radio ring 20dp, dot 10dp.
+ * Motion: handle size / shape use the spatial-fast spring (800 / 0.6), colors the effects springs.
+ */
+
+/* ============================================================ shared: state-layer circle (switch thumb, checkbox, radio) */
+[data-ss-theme='material'] :is(.material-switch__thumb, .material-checkbox__target, .material-radio__target) {
+  --_layer: var(--md-sys-color-on-surface);
+  --md-ripple-color: var(--_layer);
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+[data-ss-theme='material'] :is(.material-switch__thumb, .material-checkbox__target, .material-radio__target)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--_layer);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+/* RAC puts the data attributes on the label root, so the layer reacts to the whole row. */
+[data-ss-theme='material'] :is(.material-switch, .material-checkbox, .material-radio)[data-hovered] :is(.material-switch__thumb, .material-checkbox__target, .material-radio__target)::before { opacity: var(--md-sys-state-hover-opacity); }
+[data-ss-theme='material'] :is(.material-switch, .material-checkbox, .material-radio)[data-focus-visible] :is(.material-switch__thumb, .material-checkbox__target, .material-radio__target)::before { opacity: var(--md-sys-state-focus-opacity); }
+[data-ss-theme='material'] :is(.material-switch, .material-checkbox, .material-radio)[data-pressed] :is(.material-switch__thumb, .material-checkbox__target, .material-radio__target)::before { opacity: var(--md-sys-state-pressed-opacity); }
+[data-ss-theme='material'] :is(.material-switch, .material-checkbox, .material-radio)[data-disabled] :is(.material-switch__thumb, .material-checkbox__target, .material-radio__target)::before { opacity: 0; }
+
+/* ============================================================ Switch */
+[data-ss-theme='material'] .material-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) / var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='material'] .material-switch__track {
+  --_track: var(--md-sys-color-surface-container-highest);
+  --_outline: var(--md-sys-color-outline);
+  --_handle: var(--md-sys-color-outline);
+  --_handle-size: 16px;
+  --_icon: var(--md-sys-color-surface-container-highest);
+  --_x: -4px; /* left edge of the 40dp layer: its centre sits 16dp from the track start when unselected */
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  border: 2px solid var(--_outline);
+  border-radius: 16px;
+  background: var(--_track);
+  transition:
+    background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    border-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--_x) - 2px); /* minus the 2dp track border: absolute offsets start at the padding box */
+  margin-top: -20px;
+  --_layer: var(--md-sys-color-on-surface);
+  transition: left var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-switch__handle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--_handle-size);
+  height: var(--_handle-size);
+  border-radius: 50%;
+  background: var(--_handle);
+  color: var(--_icon);
+  transition:
+    width var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing),
+    height var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing),
+    background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-switch__icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing),
+    transform var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-switch__icon svg { width: 16px; height: 16px; }
+/* The check shows once selected; the unselected "x" only appears on the 28dp pressed handle. */
+[data-ss-theme='material'] .material-switch[data-selected] .material-switch__icon--on { opacity: 1; transform: none; }
+[data-ss-theme='material'] .material-switch:not([data-selected])[data-pressed] .material-switch__icon--off { opacity: 1; transform: none; }
+
+/* Unselected hover / press: handle on-surface-variant (SwitchTokens.UnselectedHover/PressedHandleColor). */
+[data-ss-theme='material'] .material-switch:not([data-selected])[data-hovered] .material-switch__track,
+[data-ss-theme='material'] .material-switch:not([data-selected])[data-pressed] .material-switch__track { --_handle: var(--md-sys-color-on-surface-variant); }
+
+/* Selected */
+[data-ss-theme='material'] .material-switch[data-selected] .material-switch__track {
+  --_track: var(--md-sys-color-primary);
+  --_outline: var(--md-sys-color-primary);
+  --_handle: var(--md-sys-color-on-primary);
+  --_handle-size: 24px;
+  --_icon: var(--md-sys-color-on-primary-container);
+  --_x: 16px;
+}
+[data-ss-theme='material'] .material-switch[data-selected] .material-switch__thumb { --_layer: var(--md-sys-color-primary); }
+[data-ss-theme='material'] .material-switch[data-selected][data-hovered] .material-switch__track,
+[data-ss-theme='material'] .material-switch[data-selected][data-pressed] .material-switch__track,
+[data-ss-theme='material'] .material-switch[data-selected][data-focus-visible] .material-switch__track { --_handle: var(--md-sys-color-primary-container); --_icon: var(--md-sys-color-primary); }
+/* Pressed: handle grows to 28dp, in both states. */
+[data-ss-theme='material'] .material-switch[data-pressed] .material-switch__track { --_handle-size: 28px; }
+[data-ss-theme='material'] .material-switch:not([data-selected])[data-pressed] .material-switch__track { --_icon: var(--md-sys-color-surface-container-highest); }
+
+[data-ss-theme='material'] .material-switch[data-focus-visible] .material-switch__track {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+[data-ss-theme='material'] .material-switch[data-disabled] { cursor: default; color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); }
+[data-ss-theme='material'] .material-switch[data-disabled] .material-switch__track {
+  --_track: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --_outline: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --_handle: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  --_icon: var(--md-sys-color-surface-container-highest);
+}
+[data-ss-theme='material'] .material-switch[data-disabled][data-selected] .material-switch__track {
+  --_outline: transparent;
+  --_handle: var(--md-sys-color-surface);
+  --_icon: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+}
+
+/* ============================================================ Checkbox */
+[data-ss-theme='material'] .material-checkbox {
+  --_box-border: var(--md-sys-color-on-surface-variant);
+  --_box-bg: transparent;
+  --_mark: var(--md-sys-color-on-primary);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) / var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='material'] .material-checkbox__box {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--_box-border);
+  border-radius: 2px;
+  background: var(--_box-bg);
+  transition:
+    background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing),
+    border-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+/* border-box 18dp: the 2dp border leaves a 14dp content box, so the 18-unit mark is drawn over the full box. */
+[data-ss-theme='material'] .material-checkbox__mark { position: absolute; inset: -2px; width: 18px; height: 18px; overflow: visible; }
+[data-ss-theme='material'] .material-checkbox__box { position: relative; }
+[data-ss-theme='material'] .material-checkbox__check,
+[data-ss-theme='material'] .material-checkbox__dash {
+  fill: none;
+  stroke: var(--_mark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset var(--md-sys-motion-effects-slow-duration) var(--md-sys-motion-effects-slow-easing),
+    opacity 0ms linear var(--md-sys-motion-effects-slow-duration);
+}
+[data-ss-theme='material'] .material-checkbox[data-selected]:not([data-indeterminate]) .material-checkbox__check,
+[data-ss-theme='material'] .material-checkbox[data-indeterminate] .material-checkbox__dash {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset var(--md-sys-motion-effects-slow-duration) var(--md-sys-motion-effects-slow-easing),
+    opacity 0ms linear 0ms;
+}
+[data-ss-theme='material'] .material-checkbox[data-selected],
+[data-ss-theme='material'] .material-checkbox[data-indeterminate] {
+  --_box-bg: var(--md-sys-color-primary);
+  --_box-border: var(--md-sys-color-primary);
+}
+[data-ss-theme='material'] .material-checkbox[data-selected] .material-checkbox__target,
+[data-ss-theme='material'] .material-checkbox[data-indeterminate] .material-checkbox__target { --_layer: var(--md-sys-color-primary); }
+[data-ss-theme='material'] .material-checkbox[data-hovered]:not([data-selected]):not([data-indeterminate]) { --_box-border: var(--md-sys-color-on-surface); }
+[data-ss-theme='material'] .material-checkbox[data-focus-visible] .material-checkbox__box {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+/* Error */
+[data-ss-theme='material'] .material-checkbox[data-invalid] { --_box-border: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-checkbox[data-invalid][data-selected],
+[data-ss-theme='material'] .material-checkbox[data-invalid][data-indeterminate] { --_box-bg: var(--md-sys-color-error); --_mark: var(--md-sys-color-on-error); }
+[data-ss-theme='material'] .material-checkbox[data-invalid] .material-checkbox__target { --_layer: var(--md-sys-color-error); }
+/* Disabled: outline / container on-surface @ 38%, mark = surface. */
+[data-ss-theme='material'] .material-checkbox[data-disabled] { cursor: default; color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); --_box-border: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); }
+[data-ss-theme='material'] .material-checkbox[data-disabled][data-selected],
+[data-ss-theme='material'] .material-checkbox[data-disabled][data-indeterminate] { --_box-bg: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); --_mark: var(--md-sys-color-surface); }
+
+[data-ss-theme='material'] .material-checkbox__text { display: flex; flex-direction: column; padding-inline-end: 8px; }
+[data-ss-theme='material'] .material-checkbox__description {
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size) / var(--md-sys-typescale-body-medium-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+[data-ss-theme='material'] .material-checkbox[data-disabled] .material-checkbox__description,
+[data-ss-theme='material'] .material-radio[data-disabled] .material-checkbox__description { color: inherit; }
+
+/* ============================================================ Radio (20dp ring, 10dp dot) */
+[data-ss-theme='material'] .material-radio {
+  --_ring: var(--md-sys-color-on-surface-variant);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) / var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='material'] .material-radio__ring {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--_ring);
+  border-radius: 50%;
+  transition: border-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-radio__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--_ring);
+  transform: scale(0);
+  transition: transform var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-radio[data-selected] { --_ring: var(--md-sys-color-primary); }
+[data-ss-theme='material'] .material-radio[data-selected] .material-radio__dot { transform: scale(1); }
+[data-ss-theme='material'] .material-radio[data-selected] .material-radio__target { --_layer: var(--md-sys-color-primary); }
+[data-ss-theme='material'] .material-radio[data-hovered]:not([data-selected]) { --_ring: var(--md-sys-color-on-surface); }
+[data-ss-theme='material'] .material-radio[data-focus-visible] .material-radio__ring {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+[data-ss-theme='material'] .material-radio[data-invalid] { --_ring: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-radio[data-invalid] .material-radio__target { --_layer: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-radio[data-disabled] { cursor: default; color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); --_ring: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); }
+
+/* ============================================================ Group fields (CheckboxGroup, RadioGroup) */
+[data-ss-theme='material'] .material-field { display: flex; flex-direction: column; gap: 4px; color: var(--md-sys-color-on-surface); }
+[data-ss-theme='material'] .material-field__label {
+  font: var(--md-sys-typescale-title-small-weight) var(--md-sys-typescale-title-small-size) / var(--md-sys-typescale-title-small-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  color: var(--md-sys-color-on-surface-variant);
+}
+[data-ss-theme='material'] .material-field[data-invalid] .material-field__label { color: var(--md-sys-color-error); }
+[data-ss-theme='material'] .material-field[data-disabled] .material-field__label { color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); }
+[data-ss-theme='material'] .material-field__options { display: flex; flex-direction: column; gap: 0; }
+[data-ss-theme='material'] .material-field__options[data-orientation='horizontal'] { flex-direction: row; flex-wrap: wrap; column-gap: 16px; }
+[data-ss-theme='material'] .material-field__help {
+  margin-inline-start: 4px;
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-body-small-weight) var(--md-sys-typescale-body-small-size) / var(--md-sys-typescale-body-small-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+[data-ss-theme='material'] .material-field__help--error { color: var(--md-sys-color-error); }
+
+/* ============================================================ Slider (M3 Expressive, 16dp track / 4x44dp handle) */
+[data-ss-theme='material'] .material-slider {
+  --_active: var(--md-sys-color-primary);
+  --_inactive: var(--md-sys-color-secondary-container);
+  --_stop-active: var(--md-sys-color-on-primary);
+  --_stop-inactive: var(--md-sys-color-on-secondary-container);
+  --_h: 16px; /* track thickness */
+  --_gap: 8px; /* 6dp handle gap + half of the 4dp handle */
+  --_inner: 2px; /* corner next to the handle */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  color: var(--md-sys-color-on-surface);
+  touch-action: none;
+}
+[data-ss-theme='material'] .material-slider[data-orientation='vertical'] { width: auto; height: 200px; align-items: center; }
+[data-ss-theme='material'] .material-slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+[data-ss-theme='material'] .material-slider__output { color: var(--md-sys-color-on-surface-variant); font-variant-numeric: tabular-nums; }
+[data-ss-theme='material'] .material-slider__row { display: flex; align-items: center; gap: 16px; }
+[data-ss-theme='material'] .material-slider[data-orientation='vertical'] .material-slider__row { flex: 1; min-height: 0; flex-direction: column-reverse; }
+[data-ss-theme='material'] .material-slider__icon { display: inline-flex; flex: none; color: var(--md-sys-color-on-surface-variant); }
+[data-ss-theme='material'] .material-slider__icon svg { width: 24px; height: 24px; }
+
+[data-ss-theme='material'] .material-slider__track { position: relative; flex: 1; height: 44px; min-width: 0; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] { flex: 1; width: 44px; height: auto; }
+
+[data-ss-theme='material'] .material-slider__bar { position: absolute; inset: 0; pointer-events: none; }
+
+/* Segments: --from / --to are percentages along the track. A segment that touches a handle is inset by gap and gets a 2dp inner corner. */
+[data-ss-theme='material'] .material-slider__segment {
+  --_s: 0px;
+  --_e: 0px;
+  --_rs: calc(var(--_h) / 2);
+  --_re: calc(var(--_h) / 2);
+  position: absolute;
+  top: calc(50% - var(--_h) / 2);
+  height: var(--_h);
+  left: calc(var(--from) * 1% + var(--_s));
+  width: max(0px, calc((var(--to) - var(--from)) * 1% - var(--_s) - var(--_e)));
+  border-radius: var(--_rs) var(--_re) var(--_re) var(--_rs);
+  background: var(--_inactive);
+  transition: background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-slider__segment[data-active] { background: var(--_active); }
+[data-ss-theme='material'] .material-slider__segment[data-handle-before] { --_s: var(--_gap); --_rs: var(--_inner); }
+[data-ss-theme='material'] .material-slider__segment[data-handle-after] { --_e: var(--_gap); --_re: var(--_inner); }
+[dir='rtl'] [data-ss-theme='material'] .material-slider__segment { left: auto; right: calc(var(--from) * 1% + var(--_s)); }
+
+[data-ss-theme='material'] .material-slider__tick,
+[data-ss-theme='material'] .material-slider__stop {
+  position: absolute;
+  top: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--_stop-inactive);
+}
+[data-ss-theme='material'] .material-slider__tick { left: calc(var(--p) * 1% - 2px); }
+[data-ss-theme='material'] .material-slider__tick[data-active] { background: var(--_stop-active); }
+[data-ss-theme='material'] .material-slider__stop[data-end='end'] { right: 4px; }
+[data-ss-theme='material'] .material-slider__stop[data-end='start'] { left: 4px; }
+
+/* Handle: 4dp wide bar (2dp while pressed / focused), 44dp tall, centred on the value. RAC supplies left + translateX(-50%). */
+[data-ss-theme='material'] .material-slider__thumb {
+  --_hw: 4px;
+  top: 50%;
+  width: 4px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 2px;
+  background: transparent;
+  cursor: grab;
+  outline: none;
+  forced-color-adjust: none;
+}
+[data-ss-theme='material'] .material-slider__thumb::before { /* the visible handle */
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: var(--_hw);
+  margin-left: calc(var(--_hw) / -2);
+  border-radius: 2px;
+  background: var(--_active);
+  transition: width var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing), margin var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-slider__thumb::after { content: ''; position: absolute; inset: -2px -14px; } /* wider hit area, 32dp */
+[data-ss-theme='material'] .material-slider__thumb[data-dragging] { cursor: grabbing; --_hw: 2px; }
+[data-ss-theme='material'] .material-slider__thumb[data-focus-visible] { --_hw: 2px; }
+[data-ss-theme='material'] .material-slider__thumb[data-focus-visible]::before { box-shadow: 0 0 0 var(--md-sys-focus-ring-width) var(--md-sys-focus-ring-color); }
+
+/* Value indicator: inverse-surface bubble, 48x44, shown while dragging or keyboard-focused. */
+[data-ss-theme='material'] .material-slider__bubble {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 48px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 22px;
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.4);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition:
+    opacity var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing),
+    transform var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+}
+[data-ss-theme='material'] .material-slider__thumb[data-dragging] .material-slider__bubble,
+[data-ss-theme='material'] .material-slider__thumb[data-focus-visible] .material-slider__bubble { opacity: 1; transform: translateX(-50%) scale(1); }
+
+/* Vertical: swap axes. RAC supplies bottom + translateY(50%). */
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__segment {
+  top: auto;
+  left: calc(50% - var(--_h) / 2);
+  bottom: calc(var(--from) * 1% + var(--_s));
+  width: var(--_h);
+  height: max(0px, calc((var(--to) - var(--from)) * 1% - var(--_s) - var(--_e)));
+  border-radius: var(--_re) var(--_re) var(--_rs) var(--_rs);
+}
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__tick,
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__stop { top: auto; left: calc(50% - 2px); }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__tick { bottom: calc(var(--p) * 1% - 2px); }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__stop[data-end='end'] { right: auto; top: 4px; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__stop[data-end='start'] { left: calc(50% - 2px); bottom: 4px; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb { top: auto; width: 44px; height: 4px; margin-top: 0; margin-left: -22px; left: 50%; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb::before { inset-block: auto; inset-inline: 0; left: 0; top: 50%; width: auto; height: var(--_hw); margin: calc(var(--_hw) / -2) 0 0; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb::after { inset: -14px -2px; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__bubble { bottom: auto; left: calc(100% + 4px); top: 50%; transform: translateY(-50%) scale(0.4); transform-origin: 0 50%; }
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb[data-dragging] .material-slider__bubble,
+[data-ss-theme='material'] .material-slider__track[data-orientation='vertical'] .material-slider__thumb[data-focus-visible] .material-slider__bubble { transform: translateY(-50%) scale(1); }
+
+/* Disabled: active track on-surface @ 38%, inactive @ 12%, handle @ 38%. */
+[data-ss-theme='material'] .material-slider[data-disabled] {
+  --_active: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  --_inactive: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --_stop-active: var(--md-sys-color-inverse-on-surface);
+  --_stop-inactive: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+}
+[data-ss-theme='material'] .material-slider[data-disabled] .material-slider__thumb { cursor: default; }
+[data-ss-theme='material'] .material-slider[data-disabled] .material-slider__thumb::before { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='material'] .material-switch__thumb,
+  [data-ss-theme='material'] .material-switch__handle,
+  [data-ss-theme='material'] .material-switch__icon,
+  [data-ss-theme='material'] .material-radio__dot,
+  [data-ss-theme='material'] .material-slider__thumb::before,
+  [data-ss-theme='material'] .material-slider__bubble { transition-property: opacity, background-color; }
+  [data-ss-theme='material'] .material-checkbox__check,
+  [data-ss-theme='material'] .material-checkbox__dash { transition: none; }
+}

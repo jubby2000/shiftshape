@@ -1,5 +1,8 @@
-import { defineTheme } from '@shapeshift/core';
+import { createElement, useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
+import { defineTheme, type ThemeOptions } from '@shapeshift/core';
 import { icons } from './icons';
+import { colorVars } from './lib/scheme';
+import { motionVars } from './lib/spring';
 import { actions } from './groups/actions';
 import { selection } from './groups/selection';
 import { textInput } from './groups/text-input';
@@ -9,10 +12,38 @@ import { feedback } from './groups/feedback';
 import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
 
+/**
+ * Builds the M3 color scheme (light + dark, `light-dark()`) from options.accent and the
+ * spring motion tokens, and exposes them as CSS variables. They are written inline on a
+ * `display: contents` wrapper (SSR-safe) and mirrored onto the themed root element so
+ * `--ss-page-bg` / `--ss-page-fg` resolve there too.
+ */
+function Root({ children, options }: { children: ReactNode; options: Required<ThemeOptions> }) {
+  const vars = useMemo(
+    () => ({ ...colorVars(options.accent), ...motionVars(options.expressiveness === 'expressive') }),
+    [options.accent, options.expressiveness],
+  );
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    // The wrapper's parent is the themed root <div>.
+    const host = ref.current?.parentElement;
+    return host ? applyVars(host, vars) : undefined;
+  }, [vars]);
+  return createElement('div', { ref, 'data-md-root': '', style: { display: 'contents', ...vars } as CSSProperties }, children);
+}
+
+function applyVars(host: HTMLElement, vars: Record<string, string>) {
+  for (const [k, v] of Object.entries(vars)) host.style.setProperty(k, v);
+  return () => {
+    for (const k of Object.keys(vars)) host.style.removeProperty(k);
+  };
+}
+
 export const material = defineTheme({
   id: 'material',
   name: 'Material 3 Expressive',
   defaultAccent: '#6750A4',
   icons,
+  Root,
   components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay },
 });

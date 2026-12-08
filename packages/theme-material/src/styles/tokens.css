@@ -1,1 +1,179 @@
-/* Material 3 Expressive: design tokens, fonts, base. Scope everything under [data-ss-theme='material']. */
+/*
+ * Material 3 Expressive: design tokens, fonts, base.
+ * Color roles (--md-sys-color-*, --md-ext-color-*) and spring motion (--md-sys-motion-*-easing/-duration)
+ * are generated at runtime by the theme Root (src/lib/scheme.ts, src/lib/spring.ts).
+ * Everything below is static. Sources are cited per block.
+ */
+[data-ss-theme='material'] {
+  /* ---- Typeface. Roboto Flex via @fontsource-variable/roboto-flex (imported in styles.css). */
+  --md-ref-typeface-brand: 'Roboto Flex Variable', 'Roboto Flex', Roboto, system-ui, sans-serif;
+  --md-ref-typeface-plain: var(--md-ref-typeface-brand);
+  --ss-font-display: var(--md-ref-typeface-brand);
+
+  /* ---- Type scale. m3.material.io/styles/typography/type-scale-tokens (baseline scale, sp = px here).
+        Order: size / line-height / tracking / weight. */
+  --md-sys-typescale-display-large-size: 57px;  --md-sys-typescale-display-large-line-height: 64px;  --md-sys-typescale-display-large-tracking: -0.25px; --md-sys-typescale-display-large-weight: 400;
+  --md-sys-typescale-display-medium-size: 45px; --md-sys-typescale-display-medium-line-height: 52px; --md-sys-typescale-display-medium-tracking: 0px;     --md-sys-typescale-display-medium-weight: 400;
+  --md-sys-typescale-display-small-size: 36px;  --md-sys-typescale-display-small-line-height: 44px;  --md-sys-typescale-display-small-tracking: 0px;      --md-sys-typescale-display-small-weight: 400;
+  --md-sys-typescale-headline-large-size: 32px; --md-sys-typescale-headline-large-line-height: 40px; --md-sys-typescale-headline-large-tracking: 0px;     --md-sys-typescale-headline-large-weight: 400;
+  --md-sys-typescale-headline-medium-size: 28px;--md-sys-typescale-headline-medium-line-height: 36px;--md-sys-typescale-headline-medium-tracking: 0px;    --md-sys-typescale-headline-medium-weight: 400;
+  --md-sys-typescale-headline-small-size: 24px; --md-sys-typescale-headline-small-line-height: 32px; --md-sys-typescale-headline-small-tracking: 0px;     --md-sys-typescale-headline-small-weight: 400;
+  --md-sys-typescale-title-large-size: 22px;    --md-sys-typescale-title-large-line-height: 28px;    --md-sys-typescale-title-large-tracking: 0px;        --md-sys-typescale-title-large-weight: 400;
+  --md-sys-typescale-title-medium-size: 16px;   --md-sys-typescale-title-medium-line-height: 24px;   --md-sys-typescale-title-medium-tracking: 0.15px;    --md-sys-typescale-title-medium-weight: 500;
+  --md-sys-typescale-title-small-size: 14px;    --md-sys-typescale-title-small-line-height: 20px;    --md-sys-typescale-title-small-tracking: 0.1px;      --md-sys-typescale-title-small-weight: 500;
+  --md-sys-typescale-body-large-size: 16px;     --md-sys-typescale-body-large-line-height: 24px;     --md-sys-typescale-body-large-tracking: 0.5px;       --md-sys-typescale-body-large-weight: 400;
+  --md-sys-typescale-body-medium-size: 14px;    --md-sys-typescale-body-medium-line-height: 20px;    --md-sys-typescale-body-medium-tracking: 0.25px;     --md-sys-typescale-body-medium-weight: 400;
+  --md-sys-typescale-body-small-size: 12px;     --md-sys-typescale-body-small-line-height: 16px;     --md-sys-typescale-body-small-tracking: 0.4px;       --md-sys-typescale-body-small-weight: 400;
+  --md-sys-typescale-label-large-size: 14px;    --md-sys-typescale-label-large-line-height: 20px;    --md-sys-typescale-label-large-tracking: 0.1px;      --md-sys-typescale-label-large-weight: 500;
+  --md-sys-typescale-label-medium-size: 12px;   --md-sys-typescale-label-medium-line-height: 16px;   --md-sys-typescale-label-medium-tracking: 0.5px;     --md-sys-typescale-label-medium-weight: 500;
+  --md-sys-typescale-label-small-size: 11px;    --md-sys-typescale-label-small-line-height: 16px;    --md-sys-typescale-label-small-tracking: 0.5px;      --md-sys-typescale-label-small-weight: 500;
+  /* Expressive "emphasized" weights (heavier by one step; Roboto Flex is variable so any weight renders). */
+  --md-sys-typescale-label-large-emphasized-weight: 700;
+  --md-sys-typescale-label-medium-emphasized-weight: 700;
+  --md-sys-typescale-title-medium-emphasized-weight: 700;
+  --md-sys-typescale-title-large-emphasized-weight: 500;
+  --md-sys-typescale-headline-small-emphasized-weight: 500;
+  --md-sys-typescale-headline-large-emphasized-weight: 500;
+
+  /* ---- Shape scale. m3.material.io/styles/shape/corner-radius-scale; Expressive adds
+        large-increased (20), extra-large-increased (32), extra-extra-large (48).
+        Compose ShapeTokens.kt: CornerValueExtraSmall 4 ... ExtraLargeIncreased 32, ExtraExtraLarge 48. */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* ---- Elevation. M3 two-layer shadows (key + ambient), values from the M3 Design Kit / m3.material.io
+        elevation spec: L1 0 1 2 .3 + 0 1 3 1 .15; L2 0 1 2 .3 + 0 2 6 2 .15; L3 0 1 3 0 .3 + 0 4 8 3 .15;
+        L4 0 2 3 0 .3 + 0 6 10 4 .15; L5 0 4 4 0 .3 + 0 8 12 6 .15. Shadow color is the `shadow` role. */
+  --md-sys-elevation-shadow: var(--md-sys-color-shadow, #000);
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0 1px 2px 0 color-mix(in srgb, var(--md-sys-elevation-shadow) 30%, transparent), 0 1px 3px 1px color-mix(in srgb, var(--md-sys-elevation-shadow) 15%, transparent);
+  --md-sys-elevation-level2: 0 1px 2px 0 color-mix(in srgb, var(--md-sys-elevation-shadow) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--md-sys-elevation-shadow) 15%, transparent);
+  --md-sys-elevation-level3: 0 1px 3px 0 color-mix(in srgb, var(--md-sys-elevation-shadow) 30%, transparent), 0 4px 8px 3px color-mix(in srgb, var(--md-sys-elevation-shadow) 15%, transparent);
+  --md-sys-elevation-level4: 0 2px 3px 0 color-mix(in srgb, var(--md-sys-elevation-shadow) 30%, transparent), 0 6px 10px 4px color-mix(in srgb, var(--md-sys-elevation-shadow) 15%, transparent);
+  --md-sys-elevation-level5: 0 4px 4px 0 color-mix(in srgb, var(--md-sys-elevation-shadow) 30%, transparent), 0 8px 12px 6px color-mix(in srgb, var(--md-sys-elevation-shadow) 15%, transparent);
+
+  /* ---- State layers. m3.material.io/foundations/interaction/states. */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.1;
+  --md-sys-state-pressed-opacity: 0.1;
+  --md-sys-state-dragged-opacity: 0.16;
+  --md-sys-state-disabled-container-opacity: 0.12;
+  --md-sys-state-disabled-content-opacity: 0.38;
+
+  /* ---- Focus indicator. material-web focus-ring: secondary color, 3px, 2px offset. */
+  --md-sys-focus-ring-color: var(--md-sys-color-secondary);
+  --md-sys-focus-ring-width: 3px;
+  --md-sys-focus-ring-offset: 2px;
+
+  /* ---- Motion: springs are generated by Root (see lib/spring.ts). Fallbacks when Root has not run yet. */
+  --md-sys-motion-spatial-fast-easing: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-spatial-default-easing: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-spatial-slow-easing: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-effects-fast-easing: linear;
+  --md-sys-motion-effects-default-easing: linear;
+  --md-sys-motion-effects-slow-easing: linear;
+  --md-sys-motion-spatial-fast-duration: 350ms;
+  --md-sys-motion-spatial-default-duration: 500ms;
+  --md-sys-motion-spatial-slow-duration: 650ms;
+  --md-sys-motion-effects-fast-duration: 120ms;
+  --md-sys-motion-effects-default-duration: 200ms;
+  --md-sys-motion-effects-slow-duration: 300ms;
+
+  /* ---- Page vars used by the catalog. Fallbacks are the baseline-purple surface for the first paint. */
+  --ss-page-bg: var(--md-sys-color-surface, light-dark(#fef7ff, #141218));
+  --ss-page-fg: var(--md-sys-color-on-surface, light-dark(#1d1b20, #e6e0e9));
+
+  color: var(--ss-page-fg);
+  font-family: var(--md-ref-typeface-plain);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-ss-theme='material'] [data-md-root] {
+  display: contents;
+}
+
+/* Type role utility classes: .md-type-<role>[-emphasized] */
+[data-ss-theme='material'] .md-type-label-large { font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-label-large-tracking); }
+[data-ss-theme='material'] .md-type-label-medium { font: var(--md-sys-typescale-label-medium-weight) var(--md-sys-typescale-label-medium-size) / var(--md-sys-typescale-label-medium-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
+[data-ss-theme='material'] .md-type-label-small { font: var(--md-sys-typescale-label-small-weight) var(--md-sys-typescale-label-small-size) / var(--md-sys-typescale-label-small-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-label-small-tracking); }
+[data-ss-theme='material'] .md-type-title-medium { font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-title-medium-tracking); }
+[data-ss-theme='material'] .md-type-title-large { font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size) / var(--md-sys-typescale-title-large-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-title-large-tracking); }
+[data-ss-theme='material'] .md-type-headline-small { font: var(--md-sys-typescale-headline-small-weight) var(--md-sys-typescale-headline-small-size) / var(--md-sys-typescale-headline-small-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-headline-small-tracking); }
+[data-ss-theme='material'] .md-type-headline-large { font: var(--md-sys-typescale-headline-large-weight) var(--md-sys-typescale-headline-large-size) / var(--md-sys-typescale-headline-large-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-headline-large-tracking); }
+[data-ss-theme='material'] .md-type-body-large { font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) / var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+[data-ss-theme='material'] .md-type-body-medium { font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size) / var(--md-sys-typescale-body-medium-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+[data-ss-theme='material'] .md-type-body-small { font: var(--md-sys-typescale-body-small-weight) var(--md-sys-typescale-body-small-size) / var(--md-sys-typescale-body-small-line-height) var(--md-ref-typeface-plain); letter-spacing: var(--md-sys-typescale-body-small-tracking); }
+[data-ss-theme='material'] .md-type-label-large-emphasized { font-weight: var(--md-sys-typescale-label-large-emphasized-weight); }
+[data-ss-theme='material'] .md-type-title-medium-emphasized { font-weight: var(--md-sys-typescale-title-medium-emphasized-weight); }
+
+/* Icons */
+[data-ss-theme='material'] .material-icon { flex: none; display: block; }
+[dir='rtl'] [data-ss-theme='material'] .material-icon-mirror,
+[data-ss-theme='material'][dir='rtl'] .material-icon-mirror { transform: scaleX(-1); }
+
+/* ---- State layer helper (see src/lib/ripple.tsx for the usage doc). */
+[data-ss-theme='material'] .md-stateful {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ss-theme='material'] .md-stateful::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--md-state-layer-color, currentColor);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+}
+[data-ss-theme='material'] .md-stateful[data-hovered]::before { opacity: var(--md-sys-state-hover-opacity); }
+[data-ss-theme='material'] .md-stateful[data-focus-visible]::before { opacity: var(--md-sys-state-focus-opacity); }
+[data-ss-theme='material'] .md-stateful[data-pressed]::before { opacity: var(--md-sys-state-pressed-opacity); }
+[data-ss-theme='material'] .md-stateful[data-dragging]::before { opacity: var(--md-sys-state-dragged-opacity); }
+[data-ss-theme='material'] .md-stateful[data-disabled]::before { opacity: 0; }
+
+/* ---- Ripple (see src/lib/ripple.tsx). */
+[data-ss-theme='material'] .md-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--md-ripple-color, currentColor);
+}
+[data-ss-theme='material'] .md-ripple__dot {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Focus ring helper: .md-focus-ring on any RAC element. */
+[data-ss-theme='material'] .md-focus-ring { outline: none; }
+[data-ss-theme='material'] .md-focus-ring[data-focus-visible] {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+
+/* ---- Loading indicator (src/lib/loading-indicator.tsx). */
+[data-ss-theme='material'] .md-loading-indicator { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+[data-ss-theme='material'] .md-loading-indicator__svg { animation: md-loading-rotate 4.9s linear infinite; }
+@keyframes md-loading-rotate { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='material'] .md-loading-indicator__svg { animation: none; }
+  [data-ss-theme='material'] .md-stateful::before { transition: none; }
+}

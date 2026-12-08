@@ -1,1 +1,158 @@
-/* Brutal: design tokens, fonts, base. Scope everything under [data-ss-theme='brutal']. */
+/*
+ * Brutal: design tokens, fonts, base. Scope everything under [data-ss-theme='brutal'].
+ *
+ * System in one paragraph
+ *   Neo-brutalism in the Gumroad / Figma-marketing vein. Everything sits on a 4px grid.
+ *   One ink colour draws every border and every hard offset shadow. Fills are flat.
+ *   Borders are 2px on controls, 3px on frames that hold controls, 4px on page-level
+ *   containers. Shadows come from one scale (2/3/4/6/8/12px). Press = the element
+ *   travels by its own shadow offset and the shadow goes to 0. Motion is instant or
+ *   stepped. No blur, no gradients, no radius (0), no opacity tricks for state.
+ *
+ * Palette
+ *   --b-accent is --ss-accent. Five companions are the accent rotated around the OKLCH
+ *   hue wheel at fixed lightness / chroma (relative colour syntax), so a new accent
+ *   gives a coherent new palette. Positive / warning / critical keep semantic hues.
+ *   Text on the accent flips between black and white from the accent's lightness.
+ *   Dark is a designed inversion: ink becomes warm cream, paper becomes warm near-black,
+ *   fills drop a little in lightness and keep their chroma, and every border and
+ *   shadow becomes cream so the hard offsets still read.
+ */
+
+[data-ss-theme='brutal'] {
+  /* ---- type families */
+  --b-font-body: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --b-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ss-font-display: var(--b-font-body);
+
+  /* ---- neutrals */
+  --b-ink: light-dark(#14110f, #f4eedd);
+  --b-paper: light-dark(#fff8e6, #16130f);
+  --b-surface: light-dark(#ffffff, #221e18);
+  --b-surface-2: light-dark(#f0e8cf, #2d271f);
+  --b-muted: light-dark(#6a604f, #aa9f86);
+
+  /* ---- accent + companions */
+  --b-accent: var(--ss-accent, #ffe14d);
+  --b-on-accent: oklch(from var(--b-accent) clamp(0, calc((0.62 - l) * 1000), 1) 0 0);
+  --b-on-fill: #14110f; /* text on companion / semantic fills, both schemes */
+  --b-accent-tint: color-mix(in oklab, var(--b-accent) 28%, var(--b-surface));
+  --b-c1: light-dark(oklch(from var(--b-accent) 0.78 0.16 calc(h + 150)), oklch(from var(--b-accent) 0.7 0.16 calc(h + 150)));
+  --b-c2: light-dark(oklch(from var(--b-accent) 0.76 0.16 calc(h + 205)), oklch(from var(--b-accent) 0.68 0.16 calc(h + 205)));
+  --b-c3: light-dark(oklch(from var(--b-accent) 0.78 0.17 calc(h + 260)), oklch(from var(--b-accent) 0.7 0.17 calc(h + 260)));
+  --b-c4: light-dark(oklch(from var(--b-accent) 0.82 0.17 calc(h + 55)), oklch(from var(--b-accent) 0.72 0.17 calc(h + 55)));
+  --b-c5: light-dark(oklch(from var(--b-accent) 0.78 0.16 calc(h - 45)), oklch(from var(--b-accent) 0.7 0.16 calc(h - 45)));
+  --b-positive: light-dark(oklch(0.82 0.19 150), oklch(0.72 0.18 150));
+  --b-warning: light-dark(oklch(0.83 0.17 70), oklch(0.74 0.16 70));
+  --b-critical: light-dark(oklch(0.68 0.23 27), oklch(0.66 0.21 27));
+  --b-critical-tint: color-mix(in oklab, var(--b-critical) 24%, var(--b-surface));
+  --b-focus: light-dark(oklch(0.5 0.25 262), oklch(0.78 0.14 230));
+
+  /* ---- borders */
+  --b-bw: 2px; /* controls */
+  --b-bw-lg: 3px; /* frames that hold controls */
+  --b-bw-xl: 4px; /* page containers */
+  --b-radius: 0;
+
+  /* ---- offset shadow scale (apply as `X X 0 0 colour`) */
+  --b-off-1: 2px;
+  --b-off-2: 3px;
+  --b-off-3: 4px;
+  --b-off-4: 6px;
+  --b-off-5: 8px;
+  --b-off-6: 12px;
+
+  /* ---- spacing, 4px grid */
+  --b-1: 4px;
+  --b-2: 8px;
+  --b-3: 12px;
+  --b-4: 16px;
+  --b-5: 24px;
+  --b-6: 32px;
+  --b-7: 48px;
+  --b-8: 64px;
+
+  /* ---- control heights */
+  --b-h-sm: 32px;
+  --b-h-md: 40px;
+  --b-h-lg: 48px;
+
+  /* ---- type scale (size / line) */
+  --b-fs-2xs: 11px;
+  --b-fs-xs: 12px;
+  --b-fs-sm: 13px;
+  --b-fs-md: 15px;
+  --b-fs-lg: 18px;
+  --b-fs-xl: 24px;
+  --b-fs-2xl: 32px;
+  --b-fs-3xl: 48px;
+
+  /* ---- motion: instant, or stepped. Never eased. */
+  --b-step: steps(3, end);
+  --b-dur: 90ms;
+
+  /* ---- what the catalog and apps read */
+  --ss-page-bg: var(--b-paper);
+  --ss-page-fg: var(--b-ink);
+
+  font-family: var(--b-font-body);
+  font-size: var(--b-fs-md);
+  line-height: 1.4;
+  color: var(--b-ink);
+  background-color: var(--b-paper);
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+/* Focus: one ring for the whole theme. A 3px blue outline detached by 3px, so it never
+   merges with the 2px ink border or the offset shadow. Components may override offset. */
+[data-ss-theme='brutal'] :where([data-focus-visible], :focus-visible) {
+  outline: var(--b-bw-lg) solid var(--b-focus);
+  outline-offset: 3px;
+}
+
+[data-ss-theme='brutal'] :where(::selection) {
+  background: var(--b-accent);
+  color: var(--b-on-accent);
+}
+
+/* Directional glyphs mirror in RTL. */
+[dir='rtl'] [data-ss-theme='brutal'] .brutal-icon--dir,
+[data-ss-theme='brutal'] [dir='rtl'] .brutal-icon--dir {
+  transform: scaleX(-1);
+}
+
+/* ---- shared field chrome (CheckboxGroup, RadioGroup, text fields...) ---- */
+[data-ss-theme='brutal'] .brutal-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--b-2);
+  font-family: var(--b-font-body);
+}
+[data-ss-theme='brutal'] .brutal-label {
+  font: 700 var(--b-fs-xs) / 1.2 var(--b-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-field[data-required] .brutal-label::after {
+  content: ' *';
+  color: var(--b-critical);
+}
+[data-ss-theme='brutal'] .brutal-description {
+  font: 400 var(--b-fs-sm) / 1.35 var(--b-font-body);
+  color: var(--b-muted);
+}
+[data-ss-theme='brutal'] .brutal-error {
+  display: inline-block;
+  padding: var(--b-1) var(--b-2);
+  border: var(--b-bw) solid var(--b-ink);
+  background: var(--b-critical);
+  color: var(--b-on-fill);
+  font: 700 var(--b-fs-xs) / 1.3 var(--b-font-mono);
+  box-shadow: var(--b-off-1) var(--b-off-1) 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-error:empty {
+  display: none;
+}
