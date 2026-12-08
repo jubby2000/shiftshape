@@ -8,11 +8,14 @@ import { overlays } from './groups/overlays';
 import { feedback } from './groups/feedback';
 import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
+import { GlassRoot } from './lib/root';
 
 export const glass = defineTheme({
   id: 'glass',
   name: 'Apple',
-  defaultAccent: '#0A84FF',
+  // systemBlue (light). Dark mode lifts it toward #0A84FF in tokens.css.
+  defaultAccent: '#007AFF',
+  Root: GlassRoot,
   icons,
   components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay },
 });

@@ -1,1 +1,338 @@
-/* Apple: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider */
+/*
+ * Apple selection: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider.
+ * Pick idiom: var(--gl-on-mac, <iOS value>) var(--gl-on-ios, <macOS value>) (see tokens.css).
+ *
+ * SOURCES (measured / documented, no CSS published by Apple):
+ *  - UISwitch 51 x 31, thumb 27 (UIKit); NSSwitch 38 x 22 (AppKit). On = systemGreen #34C759 on iOS,
+ *    accent on macOS. Thumb shadow approximates UISwitch: 0 3 8 /.15, 0 1 1 /.16, 0 3 1 /.1.
+ *    The thumb widens ~6px while pressed (UISwitch behaviour).
+ *  - macOS checkbox/radio 14pt (NSButton regular); 0.5px border, accent fill when on.
+ *  - iOS has no checkbox control: Settings-style multi-select uses a 22pt circle
+ *    (SF Symbol circle / checkmark.circle.fill); radios are a trailing checkmark in a grouped list row.
+ *  - UISlider: 4pt track, 28pt white thumb with soft shadow; NSSlider: 4pt track, 14pt knob.
+ *  - Grouped list: inset rows 16pt, 10pt corner, 0.5px separator inset 16pt (HIG Lists and tables).
+ */
+[data-ss-theme='glass'] {
+  /* ------------------------------------------------------------ Switch */
+  .glass-switch {
+    --sw-on: var(--gl-on-mac, var(--gl-green)) var(--gl-on-ios, var(--gl-accent));
+    --sw-pad: calc((var(--gl-sw-h) - var(--gl-sw-thumb)) / 2);
+    --sw-tw: var(--gl-sw-thumb);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(8px + var(--gl-ios) * 4px);
+    cursor: default;
+    color: var(--gl-text);
+    font: var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .glass-switch__track {
+    position: relative;
+    flex: none;
+    order: var(--gl-ios);
+    box-sizing: border-box;
+    width: var(--gl-sw-w);
+    height: var(--gl-sw-h);
+    border-radius: 999px;
+    background: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, var(--gl-mac-label-4));
+    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-mac-btn-border));
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-switch__thumb {
+    position: absolute;
+    top: var(--sw-pad);
+    inset-inline-start: var(--sw-pad);
+    width: var(--sw-tw);
+    height: var(--gl-sw-thumb);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow:
+      var(--gl-on-mac, 0 3px 8px rgb(0 0 0 / 0.15), 0 1px 1px rgb(0 0 0 / 0.16), 0 3px 1px rgb(0 0 0 / 0.1))
+      var(--gl-on-ios, 0 0.5px 2px rgb(0 0 0 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.06));
+    transition:
+      inset-inline-start var(--gl-dur-control) var(--gl-spring-control),
+      width var(--gl-dur-control) var(--gl-spring-control);
+  }
+  .glass-switch[data-pressed] { --sw-tw: var(--gl-sw-thumb-press); }
+  .glass-switch[data-selected] .glass-switch__track { background: var(--sw-on); }
+  .glass-switch[data-selected] .glass-switch__thumb {
+    inset-inline-start: calc(100% - var(--sw-tw) - var(--sw-pad));
+  }
+  .glass-switch[data-focus-visible] .glass-switch__track {
+    outline: var(--gl-focus-w) solid var(--gl-focus-ring);
+    outline-offset: calc(var(--gl-ios) * 2px);
+  }
+  .glass-switch[data-disabled] { opacity: 0.4; }
+
+  /* ------------------------------------------------------------ Checkbox + Radio row */
+  .glass-check,
+  .glass-radio {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gl-row-gap);
+    cursor: default;
+    color: var(--gl-text);
+    font: var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* a standalone Checkbox is an inline control */
+  .glass-check:not(.glass-row) { display: inline-flex; }
+  .glass-row__text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .glass-row__desc {
+    color: var(--gl-text-2);
+    font-size: var(--gl-fs-small);
+    line-height: var(--gl-lh-small);
+    letter-spacing: var(--gl-tr-small);
+  }
+  .glass-check[data-disabled],
+  .glass-radio[data-disabled] { opacity: 0.4; }
+
+  .glass-check__box {
+    --ck-ring: var(--gl-on-mac, inset 0 0 0 1.5px light-dark(#c7c7cc, #5a5a5e)) var(--gl-on-ios, inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.3)));
+    flex: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--gl-ck);
+    height: var(--gl-ck);
+    margin-top: calc((var(--gl-lh-body) - var(--gl-ck)) / 2);
+    border-radius: var(--gl-r-check);
+    background: var(--gl-on-mac, transparent) var(--gl-on-ios, light-dark(#fff, rgb(255 255 255 / 0.1)));
+    box-shadow: var(--ck-ring), var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, 0 0.5px 1px rgb(0 0 0 / 0.1));
+    color: #fff;
+    transition:
+      background-color var(--gl-dur-quick) var(--gl-ease-out),
+      box-shadow var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-check__mark {
+    width: calc(var(--gl-ck) * 0.72);
+    height: calc(var(--gl-ck) * 0.72);
+    stroke: currentColor;
+    stroke-width: calc(1.5 + var(--gl-ios) * 0.4);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-check[data-selected] .glass-check__box,
+  .glass-check[data-indeterminate] .glass-check__box {
+    background: linear-gradient(var(--gl-on-mac, #0000) var(--gl-on-ios, rgb(255 255 255 / 0.2)), #0000 60%), var(--gl-accent);
+    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px rgb(0 0 0 / 0.14), 0 0.5px 1px rgb(0 0 0 / 0.25));
+  }
+  .glass-check[data-selected] .glass-check__mark,
+  .glass-check[data-indeterminate] .glass-check__mark { stroke-dashoffset: 0; }
+  .glass-check[data-pressed] .glass-check__box { filter: brightness(0.9); }
+  .glass-check[data-invalid]:not([data-selected], [data-indeterminate]) .glass-check__box {
+    --ck-ring: inset 0 0 0 calc(1px + var(--gl-ios) * 0.5px) var(--gl-red);
+  }
+  .glass-check[data-invalid][data-selected] .glass-check__box,
+  .glass-check[data-invalid][data-indeterminate] .glass-check__box { background: var(--gl-red); }
+  .glass-check[data-focus-visible] .glass-check__box {
+    outline: var(--gl-focus-w) solid var(--gl-focus-ring);
+    outline-offset: calc(var(--gl-ios) * 2px);
+  }
+
+  /* ------------------------------------------------------------ Radio */
+  .glass-radio__dot {
+    flex: none;
+    box-sizing: border-box;
+    width: var(--gl-ck);
+    height: var(--gl-ck);
+    margin-top: calc((var(--gl-lh-body) - var(--gl-ck)) / 2);
+    border-radius: 50%;
+    background: light-dark(#fff, rgb(255 255 255 / 0.1));
+    box-shadow: inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.3)), 0 0.5px 1px rgb(0 0 0 / 0.1);
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-radio__dot::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin: calc((var(--gl-ck) - 6px) / 2);
+    border-radius: 50%;
+    background: #fff;
+    scale: 0;
+    transition: scale var(--gl-dur-control) var(--gl-spring-control);
+  }
+  .glass-radio[data-selected] .glass-radio__dot {
+    background: linear-gradient(rgb(255 255 255 / 0.18), #0000 60%), var(--gl-accent);
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 0.5px 1px rgb(0 0 0 / 0.25);
+  }
+  .glass-radio[data-selected] .glass-radio__dot::after { scale: 1; }
+  .glass-radio[data-pressed] .glass-radio__dot { filter: brightness(0.9); }
+  .glass-radio[data-focus-visible] .glass-radio__dot { outline: var(--gl-focus-w) solid var(--gl-focus-ring); }
+  /* iOS: trailing checkmark, no control */
+  .glass-radio__tick {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: calc((var(--gl-lh-body) - 20px) / 2);
+    stroke: var(--gl-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-radio__tick path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset var(--gl-dur-quick) var(--gl-ease-out); }
+  .glass-radio[data-selected] .glass-radio__tick { opacity: 1; }
+  .glass-radio[data-selected] .glass-radio__tick path { stroke-dashoffset: 0; }
+  .glass-radio[data-focus-visible] { outline: calc(var(--gl-ios) * 2px) solid var(--gl-focus-ring); outline-offset: calc(var(--gl-ios) * -2px); }
+  .glass-radio[data-pressed] { background: var(--gl-on-mac, var(--gl-fill-4)) var(--gl-on-ios, transparent); }
+
+  /* ------------------------------------------------------------ Groups */
+  .glass-group {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4px + var(--gl-ios) * 2px);
+    color: var(--gl-text);
+    font: var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+  }
+  /* iOS: a section header over an inset grouped list; macOS: a plain caption. */
+  .glass-group__label {
+    padding-inline: calc(var(--gl-ios) * 16px);
+    color: var(--gl-on-mac, var(--gl-text-2)) var(--gl-on-ios, var(--gl-text));
+    font-size: var(--gl-fs-small);
+    line-height: var(--gl-lh-small);
+    letter-spacing: var(--gl-tr-small);
+    font-weight: var(--gl-on-mac, 400) var(--gl-on-ios, 600);
+    text-transform: var(--gl-on-mac, uppercase) var(--gl-on-ios, none);
+  }
+  .glass-group__items {
+    display: flex;
+    flex-direction: column;
+    row-gap: calc((1 - var(--gl-ios)) * 6px);
+    background: var(--gl-grp-bg);
+    border-radius: var(--gl-grp-r);
+    overflow: clip;
+  }
+  .glass-group__items[data-o='horizontal'] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    background: none;
+    border-radius: 0;
+    column-gap: 20px;
+    row-gap: 8px;
+  }
+  .glass-group__items[data-o='horizontal'] > .glass-row { padding: 0; }
+  .glass-row { padding: var(--gl-row-py) var(--gl-grp-px); }
+  .glass-group__items[data-o='vertical'] > .glass-row + .glass-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: var(--gl-grp-px) 0;
+    height: var(--gl-row-sep);
+    background: var(--gl-sep);
+  }
+  .glass-group__desc,
+  .glass-group__error {
+    padding-inline: calc(var(--gl-ios) * 16px);
+    color: var(--gl-text-2);
+    font-size: var(--gl-fs-small);
+    line-height: var(--gl-lh-small);
+    letter-spacing: var(--gl-tr-small);
+  }
+  .glass-group__error { color: var(--gl-red); }
+  .glass-group__error:empty { display: none; }
+  .glass-group[data-disabled] .glass-group__label { opacity: 0.4; }
+
+  /* ------------------------------------------------------------ Slider */
+  .glass-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    color: var(--gl-text);
+    font: var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+  }
+  .glass-slider__header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .glass-slider__value { color: var(--gl-text-2); font-variant-numeric: tabular-nums; }
+  .glass-slider__row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .glass-slider__icon { display: inline-flex; flex: none; color: var(--gl-text-2); font-size: calc(14px + var(--gl-ios) * 6px); }
+  .glass-slider__track { position: relative; flex: 1; min-width: 0; height: var(--gl-sl-hit); touch-action: none; }
+  .glass-slider__rail,
+  .glass-slider__fill {
+    position: absolute;
+    top: 50%;
+    height: var(--gl-sl-track);
+    translate: 0 -50%;
+    border-radius: 999px;
+  }
+  .glass-slider__rail {
+    inset-inline: 0;
+    background: var(--gl-on-mac, var(--gl-fill)) var(--gl-on-ios, var(--gl-mac-label-4));
+    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-mac-btn-border));
+  }
+  .glass-slider__fill {
+    inset-inline-start: calc(var(--from) * 1%);
+    width: calc((var(--to) - var(--from)) * 1%);
+    background: var(--gl-accent);
+  }
+  .glass-slider__tick {
+    position: absolute;
+    inset-inline-start: calc(var(--p) * 1%);
+    top: var(--gl-on-mac, calc(50% - 1.5px)) var(--gl-on-ios, calc(50% + 8px));
+    width: var(--gl-on-mac, 3px) var(--gl-on-ios, 1px);
+    height: var(--gl-on-mac, 3px) var(--gl-on-ios, 5px);
+    margin-inline-start: var(--gl-on-mac, -1.5px) var(--gl-on-ios, -0.5px);
+    border-radius: var(--gl-on-mac, 50%) var(--gl-on-ios, 0);
+    background: var(--gl-on-mac, light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.4))) var(--gl-on-ios, var(--gl-mac-label-3));
+    pointer-events: none;
+  }
+  .glass-slider__thumb {
+    --th: var(--gl-sl-thumb);
+    box-sizing: border-box;
+    width: var(--th);
+    height: var(--th);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      var(--gl-on-mac, 0 0 0 0.5px rgb(0 0 0 / 0.04), 0 0.5px 4px rgb(0 0 0 / 0.12), 0 6px 13px rgb(0 0 0 / 0.12))
+      var(--gl-on-ios, 0 0 0 0.5px rgb(0 0 0 / 0.2), 0 1px 3px rgb(0 0 0 / 0.3));
+    cursor: default;
+    forced-color-adjust: none;
+    transition: box-shadow var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  /* RAC centers the thumb with translate(-50%, -50%) and only sets the axis position */
+  .glass-slider[data-orientation='horizontal'] .glass-slider__thumb { top: 50%; }
+  .glass-slider[data-orientation='vertical'] .glass-slider__thumb { left: 50%; }
+  .glass-slider__thumb[data-dragging] { box-shadow: var(--gl-on-mac, 0 0 0 0.5px rgb(0 0 0 / 0.04), 0 1px 6px rgb(0 0 0 / 0.16), 0 8px 16px rgb(0 0 0 / 0.14)) var(--gl-on-ios, 0 0 0 0.5px rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.35)); }
+  .glass-slider__thumb[data-focus-visible] { outline: var(--gl-focus-w) solid var(--gl-focus-ring); outline-offset: calc(var(--gl-ios) * 1px); }
+  .glass-slider[data-disabled] { opacity: 0.4; }
+
+  /* vertical */
+  .glass-slider[data-orientation='vertical'] { height: 100%; width: auto; min-height: 120px; align-items: center; }
+  .glass-slider[data-orientation='vertical'] .glass-slider__row { flex: 1; min-height: 0; flex-direction: column-reverse; width: var(--gl-sl-hit); }
+  .glass-slider[data-orientation='vertical'] .glass-slider__track { height: auto; width: var(--gl-sl-hit); }
+  .glass-slider[data-orientation='vertical'] .glass-slider__rail,
+  .glass-slider[data-orientation='vertical'] .glass-slider__fill {
+    top: auto;
+    left: 50%;
+    width: var(--gl-sl-track);
+    translate: -50% 0;
+  }
+  .glass-slider[data-orientation='vertical'] .glass-slider__rail { right: auto; top: 0; bottom: 0; height: auto; }
+  .glass-slider[data-orientation='vertical'] .glass-slider__fill {
+    inset-inline-start: 50%;
+    bottom: calc(var(--from) * 1%);
+    height: calc((var(--to) - var(--from)) * 1%);
+  }
+  .glass-slider[data-orientation='vertical'] .glass-slider__tick {
+    inset-inline-start: auto;
+    top: auto;
+    bottom: calc(var(--p) * 1%);
+    left: var(--gl-on-mac, calc(50% - 1.5px)) var(--gl-on-ios, calc(50% + 8px));
+    margin-inline-start: 0;
+    margin-bottom: var(--gl-on-mac, -1.5px) var(--gl-on-ios, -0.5px);
+    width: var(--gl-on-mac, 3px) var(--gl-on-ios, 5px);
+    height: var(--gl-on-mac, 3px) var(--gl-on-ios, 1px);
+  }
+}

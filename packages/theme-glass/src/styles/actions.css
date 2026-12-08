@@ -1,1 +1,352 @@
-/* Apple: Button, IconButton, ToggleButton, Fab, SegmentedControl */
+/*
+ * Apple actions: Button, IconButton, ToggleButton, Fab, SegmentedControl.
+ *
+ * Platform differences use the pick idiom from tokens.css:
+ *   var(--gl-on-mac, <iOS value>) var(--gl-on-ios, <macOS value>)
+ *
+ * SOURCES (approximate where noted; Apple publishes no CSS):
+ *  - Heights/labels: AppKit NSButton regular 22pt, 13pt label; iOS 44pt hit target, 17pt label (HIG Buttons).
+ *  - macOS push button: white bezel, 0.5px border rgba(0,0,0,.15), 1px soft shadow; the default
+ *    button is accent-filled with a faint top highlight (Sonoma look, measured from screenshots).
+ *  - iOS tinted button: accent at 15 % (24 % dark), UIButton.Configuration.tinted(). Gray: fill-3.
+ *  - Segmented control: UISegmentedControl 32pt, 2pt inset, selected thumb white with
+ *    0 3 8 rgba(0,0,0,.12) + 0 3 1 rgba(0,0,0,.04) shadow; dark thumb #636366 (measured).
+ */
+@keyframes glass-spin {
+  to { transform: rotate(360deg); }
+}
+
+[data-ss-theme='glass'] {
+  /* ------------------------------------------------------------ activity indicator */
+  .glass-activity {
+    animation: glass-spin 1s steps(12) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass-activity { animation-duration: 3s; }
+  }
+
+  /* ------------------------------------------------------------ shared button base */
+  .glass-button,
+  .glass-icon-button,
+  .glass-toggle {
+    --b-c: var(--gl-accent);
+    --b-h: var(--gl-h-md);
+    --b-px: var(--gl-px-md);
+    --b-fs: var(--gl-fs-ctl-md);
+    --b-tr: var(--gl-tr-body);
+    --b-r: var(--gl-r-btn-md);
+    --b-icon: var(--gl-icon-md);
+    --b-fg: var(--b-c);
+    --b-bg: transparent;
+    --b-grad: linear-gradient(#0000, #0000);
+    --b-ring: 0 0 0 0 #0000;
+    --b-lift: 0 0 0 0 #0000;
+    --b-bg-press: var(--b-bg);
+    --b-tint: light-dark(color-mix(in srgb, var(--b-c) 15%, transparent), color-mix(in srgb, var(--b-c) 24%, transparent));
+    --b-tint-press: light-dark(color-mix(in srgb, var(--b-c) 25%, transparent), color-mix(in srgb, var(--b-c) 34%, transparent));
+    appearance: none;
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(5px + var(--gl-ios) * 3px);
+    height: var(--b-h);
+    padding: 0 var(--b-px);
+    border: 0;
+    border-radius: var(--b-r);
+    margin: 0;
+    background: var(--b-grad), var(--b-bg);
+    color: var(--b-fg);
+    box-shadow: var(--b-ring), var(--b-lift);
+    font: var(--gl-ctl-weight) var(--b-fs) / 1 var(--ss-font);
+    letter-spacing: var(--b-tr);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      background-color var(--gl-dur-quick) var(--gl-ease-out),
+      color var(--gl-dur-quick) var(--gl-ease-out),
+      opacity var(--gl-dur-quick) var(--gl-ease-out),
+      scale var(--gl-dur-quick) var(--gl-spring-quick);
+  }
+  .glass-button--critical { --b-c: var(--gl-red); }
+
+  /* A superellipse on a capsule (radius 999px) reads as a boxy rounded rect, so capsules stay circular. */
+  .glass-button, .glass-toggle { corner-shape: var(--gl-on-mac, round) var(--gl-on-ios, squircle); }
+  .glass-icon-button, .glass-fab { corner-shape: round; }
+
+  .glass-button--sm { --b-h: var(--gl-h-sm); --b-px: var(--gl-px-sm); --b-fs: var(--gl-fs-ctl-sm); --b-tr: var(--gl-tr-subhead); --b-r: var(--gl-r-btn-sm); --b-icon: var(--gl-icon-sm); }
+  .glass-button--lg { --b-h: var(--gl-h-lg); --b-px: var(--gl-px-lg); --b-fs: var(--gl-fs-ctl-lg); --b-r: var(--gl-r-btn-lg); --b-icon: var(--gl-icon-lg); }
+  .glass-icon-button--sm { --b-h: var(--gl-h-sm); --b-r: var(--gl-r-btn-sm); --b-icon: var(--gl-icon-sm); }
+  .glass-icon-button--lg { --b-h: var(--gl-h-lg); --b-r: var(--gl-r-btn-lg); --b-icon: var(--gl-icon-lg); }
+
+  .glass-button--full { display: flex; width: 100%; }
+
+  .glass-button__icon,
+  .glass-icon-button__icon {
+    display: inline-flex;
+    flex: none;
+    font-size: var(--b-icon);
+    line-height: 1;
+  }
+  .glass-button__label { display: inline-block; }
+
+  /* ------------------------------------------------------------ variants (Button + IconButton) */
+  /* primary: iOS filled / macOS default button */
+  :is(.glass-button--primary, .glass-icon-button--primary) {
+    --b-fg: var(--gl-on-accent);
+    --b-bg: var(--b-c);
+    --b-bg-press: color-mix(in srgb, var(--b-c) 82%, black);
+    --b-grad: var(--gl-on-mac, linear-gradient(#0000, #0000)) var(--gl-on-ios, linear-gradient(rgb(255 255 255 / 0.2), #0000 55%));
+    --b-ring: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px rgb(0 0 0 / 0.14));
+    --b-lift: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, 0 0.5px 1px rgb(0 0 0 / 0.28));
+    font-weight: var(--gl-ctl-weight-strong);
+  }
+
+  /* secondary: iOS tinted / macOS standard push button */
+  :is(.glass-button--secondary, .glass-icon-button--secondary) {
+    --b-fg: var(--gl-on-mac, var(--b-c)) var(--gl-on-ios, var(--gl-text));
+    --b-bg: var(--gl-on-mac, var(--b-tint)) var(--gl-on-ios, var(--gl-mac-btn-bg));
+    --b-bg-press: var(--gl-on-mac, var(--b-tint-press)) var(--gl-on-ios, light-dark(#e4e4e4, rgb(255 255 255 / 0.26)));
+    --b-ring: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-mac-btn-border));
+    --b-lift: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, var(--gl-mac-btn-shadow));
+    font-weight: var(--gl-ctl-weight-strong);
+  }
+  .glass-button--secondary.glass-button--critical,
+  .glass-icon-button--secondary.glass-button--critical { --b-fg: var(--gl-on-mac, var(--b-c)) var(--gl-on-ios, var(--gl-red)); }
+
+  /* outline: iOS stroked capsule / macOS clear bezel */
+  :is(.glass-button--outline, .glass-icon-button--outline) {
+    --b-fg: var(--gl-on-mac, var(--b-c)) var(--gl-on-ios, var(--gl-text));
+    --b-bg-press: var(--gl-fill-3);
+    --b-ring:
+      var(--gl-on-mac, inset 0 0 0 1px color-mix(in srgb, var(--b-c) 55%, transparent))
+      var(--gl-on-ios, inset 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.22)));
+  }
+  .glass-button--outline.glass-button--critical { --b-fg: var(--gl-on-mac, var(--b-c)) var(--gl-on-ios, var(--gl-red)); }
+
+  /* ghost: plain / borderless */
+  :is(.glass-button--ghost, .glass-icon-button--ghost) {
+    --b-fg: var(--b-c);
+    --b-bg-press: var(--gl-on-mac, #0000) var(--gl-on-ios, var(--gl-fill-3));
+  }
+  .glass-icon-button--ghost { --b-fg: var(--gl-on-mac, var(--b-c)) var(--gl-on-ios, var(--gl-text-2)); }
+
+  /* elevated: iOS gray / macOS push button with a lift */
+  .glass-button--elevated {
+    --b-fg: var(--gl-on-mac, var(--b-c)) var(--gl-on-ios, var(--gl-text));
+    --b-bg: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, var(--gl-mac-btn-bg));
+    --b-bg-press: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, light-dark(#e4e4e4, rgb(255 255 255 / 0.26)));
+    --b-ring: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-mac-btn-border));
+    --b-lift: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, 0 1px 3px rgb(0 0 0 / 0.22));
+    font-weight: var(--gl-ctl-weight-strong);
+  }
+  .glass-button--elevated.glass-button--critical { --b-fg: var(--gl-on-mac, var(--b-c)) var(--gl-on-ios, var(--gl-red)); }
+
+  /* ------------------------------------------------------------ states */
+  :is(.glass-button--ghost, .glass-icon-button--ghost)[data-hovered]:not([data-pressed], [data-disabled], [data-selected]) {
+    background: var(--gl-fill-4);
+  }
+  :is(.glass-button, .glass-icon-button, .glass-toggle)[data-pressed] {
+    background: var(--b-grad), var(--b-bg-press);
+    scale: calc(1 - var(--gl-ios) * 0.03);
+  }
+  :is(.glass-button--ghost, .glass-icon-button--ghost)[data-pressed] {
+    opacity: var(--gl-on-mac, 0.4) var(--gl-on-ios, 1);
+  }
+  :is(.glass-button, .glass-icon-button, .glass-toggle)[data-focus-visible] {
+    outline: var(--gl-focus-w) solid var(--gl-focus-ring);
+    outline-offset: calc(var(--gl-ios) * 2px);
+  }
+  :is(.glass-button, .glass-icon-button, .glass-toggle)[data-disabled] {
+    opacity: 0.4;
+    scale: 1;
+  }
+
+  /* pending: the label keeps its width, the indicator sits on top */
+  .glass-button[data-pending] { cursor: default; }
+  .glass-button[data-pending] > :not(.glass-button__spinner) { visibility: hidden; }
+  .glass-button__spinner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--b-icon) + 1px);
+  }
+
+  /* ------------------------------------------------------------ IconButton */
+  .glass-icon-button {
+    --b-r: var(--gl-on-mac, 999px) var(--gl-on-ios, var(--gl-r-btn-md));
+    width: calc(var(--b-h) + (1 - var(--gl-ios)) * 8px);
+    padding: 0;
+  }
+  .glass-icon-button--sm { --b-r: var(--gl-on-mac, 999px) var(--gl-on-ios, var(--gl-r-btn-sm)); }
+  .glass-icon-button--lg { --b-r: var(--gl-on-mac, 999px) var(--gl-on-ios, var(--gl-r-btn-lg)); }
+  /* toggle state: tinted fill, like an "on" toolbar item */
+  .glass-icon-button[data-selected]:not(.glass-icon-button--primary) {
+    --b-bg: var(--b-tint);
+    --b-fg: var(--b-c);
+    --b-ring: 0 0 0 0 #0000;
+  }
+  .glass-icon-button--primary[data-selected] { --b-bg: color-mix(in srgb, var(--b-c) 82%, black); }
+
+  /* ------------------------------------------------------------ ToggleButton */
+  .glass-toggle {
+    --b-fg: var(--gl-text);
+    --b-bg: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, var(--gl-mac-btn-bg));
+    --b-bg-press: var(--gl-on-mac, var(--gl-fill-2)) var(--gl-on-ios, light-dark(#e4e4e4, rgb(255 255 255 / 0.26)));
+    --b-ring: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-mac-btn-border));
+    --b-lift: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, var(--gl-mac-btn-shadow));
+    font-weight: var(--gl-ctl-weight-strong);
+  }
+  .glass-toggle .glass-button__icon { font-size: var(--b-icon); }
+  .glass-toggle[data-selected] {
+    --b-fg: var(--gl-on-accent);
+    --b-bg: var(--b-c);
+    --b-bg-press: color-mix(in srgb, var(--b-c) 82%, black);
+    --b-grad: var(--gl-on-mac, linear-gradient(#0000, #0000)) var(--gl-on-ios, linear-gradient(rgb(255 255 255 / 0.2), #0000 55%));
+    --b-ring: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px rgb(0 0 0 / 0.14));
+  }
+
+  /* ------------------------------------------------------------ Fab */
+  .glass-fab {
+    --fab: var(--gl-fab);
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--fab);
+    min-width: var(--fab);
+    padding: 0;
+    border: 0;
+    color: #fff;
+    cursor: default;
+    font: 600 var(--gl-fs-ctl-md) / 1 var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+    -webkit-tap-highlight-color: transparent;
+    transition: scale var(--gl-dur-control) var(--gl-spring-control);
+  }
+  .glass-fab--sm { --fab: calc(var(--gl-fab) * 0.78); }
+  .glass-fab--lg { --fab: calc(var(--gl-fab) * 1.18); }
+  .glass-fab__icon { display: inline-flex; font-size: calc(var(--fab) * 0.44); }
+  .glass-fab--extended { padding-inline: calc(var(--fab) * 0.4); }
+  .glass-fab--extended .glass-fab__icon { font-size: calc(var(--fab) * 0.4); }
+  .glass-fab[data-pressed] { scale: 0.92; }
+  .glass-fab[data-focus-visible] { outline: var(--gl-focus-w) solid var(--gl-focus-ring); outline-offset: 2px; }
+  .glass-fab[data-disabled] { opacity: 0.4; }
+
+  /* frosted (and macOS-style): a plain round accent button, no blur */
+  &[data-ss-glass='frosted'] .glass-fab.gl-glass {
+    background: linear-gradient(rgb(255 255 255 / 0.16), #0000 60%), var(--gl-accent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow:
+      inset 0 0 0 0.5px rgb(0 0 0 / 0.12),
+      0 4px 12px rgb(0 0 0 / 0.22),
+      0 1px 3px rgb(0 0 0 / 0.18);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-fab.gl-glass { background: var(--gl-accent) !important; }
+  }
+  /* liquid: accent-tinted glass; the rim and refraction come from .gl-glass (lib/glass.ts) */
+  &[data-ss-glass='liquid'] .glass-fab.gl-glass {
+    --gl-glass-tint: color-mix(in srgb, var(--gl-accent) 64%, transparent);
+    text-shadow: 0 0.5px 1px rgb(0 0 0 / 0.18);
+  }
+  &[data-ss-glass='liquid'] .glass-fab.gl-glass .glass-fab__icon { filter: drop-shadow(0 0.5px 1px rgb(0 0 0 / 0.2)); }
+
+  /* ------------------------------------------------------------ SegmentedControl */
+  .glass-seg {
+    --gl-dir: 1;
+    position: relative;
+    box-sizing: border-box;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: stretch;
+    height: var(--gl-seg-h);
+    padding: var(--gl-seg-pad);
+    border-radius: var(--gl-seg-r);
+    background: var(--gl-on-mac, var(--gl-fill-3)) var(--gl-on-ios, var(--gl-mac-btn-bg));
+    box-shadow: var(--gl-on-mac, 0 0 0 0 #0000) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-mac-btn-border), var(--gl-mac-btn-shadow));
+    vertical-align: middle;
+    isolation: isolate;
+  }
+  [dir='rtl'] .glass-seg { --gl-dir: -1; }
+  .glass-seg--full { display: grid; width: 100%; }
+
+  .glass-seg__thumb {
+    position: absolute;
+    z-index: 0;
+    inset-block: calc(var(--gl-seg-pad) + (1 - var(--gl-ios)) * 1px);
+    inset-inline-start: calc(var(--gl-seg-pad) + (1 - var(--gl-ios)) * 1px);
+    width: calc((100% - 2 * (var(--gl-seg-pad) + (1 - var(--gl-ios)) * 1px)) / var(--n));
+    translate: calc(var(--i) * 100% * var(--gl-dir)) 0;
+    border-radius: calc(var(--gl-seg-r) - var(--gl-seg-pad) - (1 - var(--gl-ios)) * 1px);
+    background: var(--gl-on-mac, light-dark(#fff, #636366)) var(--gl-on-ios, linear-gradient(rgb(255 255 255 / 0.2), #0000 55%), var(--gl-accent));
+    box-shadow: var(--gl-on-mac, 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04)) var(--gl-on-ios, 0 0.5px 1px rgb(0 0 0 / 0.3));
+    transition: translate var(--gl-dur-control) var(--gl-spring-control);
+    pointer-events: none;
+  }
+  /* liquid: the thumb is a small glass lozenge instead of a flat white card */
+  &[data-ss-glass='liquid'] .glass-seg__thumb.gl-glass {
+    --gl-glass-tint: var(--gl-on-mac, light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.18))) var(--gl-on-ios, color-mix(in srgb, var(--gl-accent) 80%, transparent));
+  }
+
+  .glass-seg__item {
+    appearance: none;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 calc(10px + var(--gl-ios) * 4px);
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: var(--gl-text);
+    font: 500 var(--gl-seg-fs) / 1 var(--ss-font);
+    letter-spacing: var(--gl-tr-small);
+    white-space: nowrap;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--gl-dur-quick) var(--gl-ease-out), opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-seg__item[data-selected] {
+    color: var(--gl-on-mac, var(--gl-text)) var(--gl-on-ios, var(--gl-on-accent));
+    font-weight: var(--gl-on-mac, 600) var(--gl-on-ios, 500);
+  }
+  .glass-seg__item[data-pressed]:not([data-selected]) { opacity: 0.5; }
+  .glass-seg__item[data-disabled] { opacity: 0.35; }
+  .glass-seg__item[data-focus-visible] { outline: var(--gl-focus-w) solid var(--gl-focus-ring); outline-offset: calc(var(--gl-ios) * -1px); }
+  .glass-seg__icon { display: inline-flex; font-size: calc(var(--gl-seg-fs) + 4px); }
+
+  /* hairline dividers between unselected neighbours */
+  .glass-seg__item + .glass-seg__item::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: calc(50% - 7px);
+    width: 0.5px;
+    background: var(--gl-on-mac, var(--gl-text-3)) var(--gl-on-ios, var(--gl-text-4));
+    transition: opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-seg__item[data-selected]::before,
+  .glass-seg__item[data-selected] + .glass-seg__item::before { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass-button, .glass-icon-button, .glass-toggle, .glass-fab { transition-property: background-color, color, opacity; }
+  }
+}
