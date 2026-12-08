@@ -4,6 +4,7 @@ import type { ComponentName } from '@shapeshift/core';
 import type { examples, layoutPrimitives } from '../shell/registry';
 import Mail from './Mail';
 import Workspace from './Workspace';
+import LayoutRules from './LayoutRules';
 import Box from './Box';
 import Row from './Row';
 import Column from './Column';
@@ -71,6 +72,7 @@ import Separator from './Separator';
 
 export const demos: Record<ComponentName | (typeof layoutPrimitives)[number] | (typeof examples)[number], ComponentType> = {
   Mail,
+  LayoutRules,
   Workspace,
   Box,
   Row,

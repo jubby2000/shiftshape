@@ -19,7 +19,20 @@
  * Themed counterparts that change look (not just numbers) are Surface, Text and
  * Heading; those live in the component contract and every theme implements them.
  */
-import { createElement, forwardRef, type CSSProperties, type ReactNode } from 'react';
+import {
+  Children,
+  Fragment,
+  cloneElement,
+  createElement,
+  forwardRef,
+  isValidElement,
+  useMemo,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
+import type { ComponentName } from './contract';
+import { componentName } from './components';
+import { LayoutProvider, columnGap, rowGap, useLayout, type LayoutContextValue } from './layout-context';
 
 export const spaceSteps = ['none', '3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
 export type Space = (typeof spaceSteps)[number];
@@ -132,25 +145,168 @@ const justifyMap = {
   start: 'flex-start', center: 'center', end: 'flex-end', between: 'space-between', around: 'space-around', evenly: 'space-evenly',
 } as const;
 
-function stack(p: StackProps, dir: 'row' | 'column'): CSSProperties {
+function stack(p: StackProps, dir: 'row' | 'column', gap: string): CSSProperties {
   return {
     display: 'flex',
     flexDirection: p.reverse ? (`${dir}-reverse` as const) : dir,
-    gap: space(p.gap ?? 'sm'),
+    gap,
     alignItems: p.align ? alignMap[p.align] : dir === 'row' ? 'center' : 'stretch',
     justifyContent: p.justify ? justifyMap[p.justify] : undefined,
     flexWrap: p.wrap ? 'wrap' : undefined,
   };
 }
 
+/* ------------------------------------------------ child detection (rules 6, 7, 9) */
+
+/** Flatten children one level through fragments, dropping null/false. */
+function kids(children: ReactNode): ReactNode[] {
+  const out: ReactNode[] = [];
+  Children.forEach(children, (c) => {
+    if (isValidElement(c) && c.type === Fragment) out.push(...kids((c.props as { children?: ReactNode }).children));
+    else if (c !== null && c !== undefined && c !== false && c !== '') out.push(c);
+  });
+  return out;
+}
+const nameOf = (c: ReactNode) => (isValidElement(c) ? componentName(c.type) : undefined);
+
+const fieldNames = new Set<ComponentName>([
+  'TextField', 'SearchField', 'NumberField', 'OtpField', 'TagField', 'Select', 'ComboBox', 'DatePicker',
+  'DateRangePicker', 'TimeField', 'CheckboxGroup', 'RadioGroup', 'Slider', 'Checkbox', 'Switch',
+]);
+const actionNames = new Set<ComponentName>(['Button', 'IconButton', 'ToggleButton', 'Menu', 'Dialog', 'Popover', 'Tooltip', 'Link']);
+const pressNames = new Set<ComponentName>(['Button', 'IconButton', 'ToggleButton']);
+
+function isSpacer(c: ReactNode) {
+  return isValidElement(c) && c.type === Spacer;
+}
+
+/** Rule 9: a Row whose children are all actions (and Spacers), with at least one button. */
+function looksLikeActions(list: ReactNode[]) {
+  let hasButton = false;
+  for (const c of list) {
+    if (isSpacer(c)) continue;
+    const n = nameOf(c);
+    if (!n || !actionNames.has(n)) return false;
+    if (pressNames.has(n) || n === 'Dialog' || n === 'Menu' || n === 'Popover') hasButton = true;
+  }
+  return hasButton;
+}
+
+/** Rule 6: two or more field children. */
+function looksLikeForm(list: ReactNode[]) {
+  let n = 0;
+  for (const c of list) {
+    const name = nameOf(c);
+    if (name && fieldNames.has(name)) n++;
+  }
+  return n >= 2;
+}
+
+/**
+ * Rule 7: wrap [eyebrow Text?, Heading, Text...] runs in a tight group so a
+ * heading reads with its supporting text instead of floating at block spacing.
+ */
+function groupHeadings(list: ReactNode[]): ReactNode[] {
+  const out: ReactNode[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i];
+    if (nameOf(c) !== 'Heading') {
+      out.push(c);
+      continue;
+    }
+    const group: ReactNode[] = [];
+    // Pull in an eyebrow (label or caption Text) right before the heading.
+    const prev = out[out.length - 1];
+    if (nameOf(prev) === 'Text' && isValidElement(prev) && ['label', 'caption'].includes((prev.props as { variant?: string }).variant ?? '')) {
+      group.push(out.pop());
+    }
+    group.push(c);
+    while (i + 1 < list.length && nameOf(list[i + 1]) === 'Text') group.push(list[++i]);
+    if (group.length === 1) {
+      out.push(c);
+      continue;
+    }
+    out.push(
+      createElement(
+        'div',
+        {
+          key: `ss-hg-${i}`,
+          'data-ss-role': 'heading-group',
+          style: { display: 'flex', flexDirection: 'column', gap: space('2xs'), minWidth: 0 },
+        },
+        ...group.map((g, j) => (isValidElement(g) ? cloneElement(g, { key: g.key ?? `ss-hg-${i}-${j}` }) : g)),
+      ),
+    );
+  }
+  return out;
+}
+
+export interface RowProps extends StackProps {
+  /**
+   * 'actions': a button row (rule 9). Detected automatically when every child
+   * is a Button, IconButton, ToggleButton, Menu, Dialog, Popover, Tooltip, Link
+   * or Spacer; set it when your buttons are wrapped in your own components.
+   * 'none' turns detection off.
+   */
+  role?: 'actions' | 'none' | (string & {});
+}
+
+export interface ColumnProps extends StackProps {
+  /**
+   * 'form': field spacing (rule 6). Detected automatically when two or more
+   * children are fields; set it when fields are wrapped in your own components.
+   * 'none' turns detection (and heading grouping) off.
+   */
+  role?: 'form' | 'none' | (string & {});
+}
+
 /** Children in a horizontal line. Aligns centers by default. */
-export const Row = forwardRef<HTMLElement, StackProps>(function Row(p, ref) {
-  return render(p, stack(p, 'row'), ref, 'row');
+export const Row = forwardRef<HTMLElement, RowProps>(function Row({ role, ...p }, ref) {
+  const ctx = useLayout();
+  const list = kids(p.children);
+  const actions = role === 'actions' || (role === undefined && looksLikeActions(list));
+  const gap = p.gap ? space(p.gap) : actions ? space('xs') : space(rowGap(ctx));
+  const extra: Record<string, unknown> = {};
+  if (actions) {
+    extra['data-ss-role'] = 'actions';
+    extra['data-ss-in'] = ctx.region;
+  }
+  const style = stack({ ...p, wrap: p.wrap ?? actions }, 'row', gap);
+  const value = useMemo<LayoutContextValue>(() => ({ ...ctx, parent: 'row' }), [ctx]);
+  const row = (
+    <LayoutProvider value={value}>
+      {render({ ...p, ...extra, role: role && !['actions', 'none'].includes(role) ? role : undefined } as BoxProps, style, ref, 'row')}
+    </LayoutProvider>
+  );
+  // Rule 9: an action row directly in a Column gets a frame that measures its
+  // width, so it can stack its buttons when narrow (CSS can't query an
+  // element's own size). Only in a Column, which stretches the frame.
+  if (actions && ctx.parent === 'column') {
+    return (
+      <div data-ss-role="actions-frame" data-ss-in={ctx.region} style={{ containerType: 'inline-size', alignSelf: 'stretch', minWidth: 0 }}>
+        {row}
+      </div>
+    );
+  }
+  return row;
 });
 
 /** Children stacked vertically. Stretches children by default. */
-export const Column = forwardRef<HTMLElement, StackProps>(function Column(p, ref) {
-  return render(p, stack(p, 'column'), ref, 'column');
+export const Column = forwardRef<HTMLElement, ColumnProps>(function Column({ role, ...p }, ref) {
+  const ctx = useLayout();
+  const list = kids(p.children);
+  const off = role === 'none';
+  const form = role === 'form' || (!off && role === undefined && looksLikeForm(list));
+  const gap = p.gap ? space(p.gap) : form ? `var(--ss-form-gap, ${space('md')})` : space(columnGap(ctx));
+  const tight = p.gap === 'none' || p.gap === '3xs' || p.gap === '2xs';
+  const children = off || tight ? p.children : groupHeadings(list);
+  const value = useMemo<LayoutContextValue>(() => ({ ...ctx, stack: ctx.stack + 1, parent: 'column' }), [ctx]);
+  const extra: Record<string, unknown> = form ? { 'data-ss-role': 'form' } : {};
+  return (
+    <LayoutProvider value={value}>
+      {render({ ...p, ...extra, children, role: role && !['form', 'none'].includes(role) ? role : undefined } as BoxProps, stack(p, 'column', gap), ref, 'column')}
+    </LayoutProvider>
+  );
 });
 
 export interface GridProps extends BoxProps {

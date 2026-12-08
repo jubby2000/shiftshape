@@ -1,7 +1,23 @@
 'use client';
 import type { ComponentType } from 'react';
-import type { ComponentName, ComponentPropsMap, TableProps, Key } from './contract';
+import type { ComponentName, ComponentPropsMap, TableProps, Key, HeadingProps } from './contract';
 import { useTheme } from './theme';
+import { CompactRegion, SurfaceRegion, surfacePadding, useLayout } from './layout-context';
+
+/** Components whose content is a new surface region (docs/LAYOUT-CONTEXT.md). */
+const surfaceRegions = new Set<ComponentName>(['Surface', 'Card', 'Dialog', 'Sheet', 'Popover']);
+/** Components whose content is compact (rule 14). */
+const compactRegions = new Set<ComponentName>(['Toolbar', 'Table']);
+/** Components that take size 'sm' in a compact region when no size is given. */
+const compactSized = new Set<ComponentName>(['Button', 'IconButton']);
+/** Rule 13: Heading size inside a surface, one step down from the page default. */
+const surfaceHeadingSize: Record<number, NonNullable<HeadingProps['size']>> = { 1: 'lg', 2: 'md', 3: 'sm', 4: 'xs', 5: 'xs', 6: 'xs' };
+
+/** Marker read by Row/Column to detect children without importing this module. */
+export const SS_NAME = Symbol.for('shapeshift.name');
+export function componentName(type: unknown): ComponentName | undefined {
+  return typeof type === 'function' ? ((type as unknown as Record<symbol, ComponentName>)[SS_NAME] ?? undefined) : undefined;
+}
 
 /** Visible stand-in for a component the active theme has not built yet. */
 function Missing({ name }: { name: string }) {
@@ -19,13 +35,29 @@ function Missing({ name }: { name: string }) {
   );
 }
 
+/** Context defaults (rules 11, 13, 14). Explicit props always win. */
+function withContextDefaults<K extends ComponentName>(name: K, props: ComponentPropsMap[K], ctx: ReturnType<typeof useLayout>) {
+  const p = props as Record<string, unknown>;
+  if (compactSized.has(name) && ctx.density === 'compact' && p.size === undefined) return { ...p, size: 'sm' } as ComponentPropsMap[K];
+  if (name === 'Heading' && ctx.region === 'surface' && p.size === undefined) {
+    return { ...p, size: surfaceHeadingSize[(p.level as number | undefined) ?? 2] } as ComponentPropsMap[K];
+  }
+  if (name === 'Surface' && p.padding === undefined) return { ...p, padding: surfacePadding(ctx) } as ComponentPropsMap[K];
+  return props;
+}
+
 function create<K extends ComponentName>(name: K): ComponentType<ComponentPropsMap[K]> {
   function Themed(props: ComponentPropsMap[K]) {
     const Impl = useTheme().components[name] as ComponentType<ComponentPropsMap[K]> | undefined;
+    const ctx = useLayout();
     if (!Impl) return <Missing name={name} />;
-    return <Impl {...(props as ComponentPropsMap[K] & object)} />;
+    const el = <Impl {...(withContextDefaults(name, props, ctx) as ComponentPropsMap[K] & object)} />;
+    if (surfaceRegions.has(name)) return <SurfaceRegion>{el}</SurfaceRegion>;
+    if (compactRegions.has(name)) return <CompactRegion region={name === 'Toolbar' ? 'toolbar' : undefined}>{el}</CompactRegion>;
+    return el;
   }
   Themed.displayName = `Shapeshift(${name})`;
+  (Themed as unknown as Record<symbol, ComponentName>)[SS_NAME] = name;
   return Themed;
 }
 

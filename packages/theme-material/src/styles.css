@@ -1,4 +1,5 @@
 @import '@fontsource-variable/roboto-flex';
+@import '@shapeshift/core/layout.css';
 @import './styles/tokens.css';
 @import './styles/actions.css';
 @import './styles/selection.css';

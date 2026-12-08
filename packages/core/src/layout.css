@@ -1,0 +1,28 @@
+/*
+ * Context rules that need CSS (docs/LAYOUT-CONTEXT.md, rule 9).
+ * Every theme's styles.css imports this file, so apps get it with the theme.
+ * Inline styles from props (justify, wrap...) still win over these rules.
+ *
+ * Row renders an action row in a Column as:
+ *   <div data-ss-role="actions-frame" data-ss-in="page|surface">   (size container)
+ *     <div data-ss-layout="row" data-ss-role="actions"> buttons </div>
+ *   </div>
+ */
+
+/* Ending a Column inside a surface (card, dialog, sheet, popover): end edge.
+   Themes can change the side with --ss-actions-justify. */
+[data-ss-layout='column'] > [data-ss-role='actions-frame'][data-ss-in='surface']:last-child > [data-ss-role='actions'] {
+  justify-content: var(--ss-actions-justify, flex-end);
+}
+
+/* Narrow (under 360px): stack the buttons full width, primary (last) on top,
+   like ButtonGroup overflow in React Spectrum and stacked iOS alert buttons. */
+@container (max-width: 360px) {
+  [data-ss-role='actions-frame'] > [data-ss-role='actions'] {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  [data-ss-role='actions-frame'] > [data-ss-role='actions'] > :not([data-ss-layout='spacer']) {
+    width: 100%;
+  }
+}

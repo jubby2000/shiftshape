@@ -1,7 +1,7 @@
 import { componentGroups } from '@shapeshift/core';
 
-/** Theme-neutral layout primitives from core/layout.tsx. Not part of the theme contract. */
-export const layoutPrimitives = ['Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container'] as const;
+/** Theme-neutral layout primitives from core/layout.tsx, plus the layout rules page. */
+export const layoutPrimitives = ['LayoutRules', 'Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container'] as const;
 
 /** Full-screen app examples, rendered edge to edge without the demo page header. */
 export const examples = ['Mail', 'Workspace'] as const;
