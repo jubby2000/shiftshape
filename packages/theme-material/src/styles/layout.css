@@ -48,6 +48,11 @@
 
   /* Expressive emphasized weights absent from tokens.css (Compose type tokens: Medium / Bold). */
   --md-sys-typescale-headline-medium-emphasized-weight: 500;
+
+  /* Gap between stacked fields in a form. 16dp: M3 text fields are 56dp tall on the 4dp grid and
+     stacked fields in M3 dialogs/forms sit 16dp apart (= --ss-space-md, the documented 16dp step). */
+  --ss-form-gap: var(--ss-space-md);
+  /* --ss-actions-justify left unset: M3 dialogs and cards end-align actions (flex-end, the core default). */
   --md-ref-typeface-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -56,21 +61,22 @@
   box-sizing: border-box;
   color: var(--md-sys-color-on-surface);
   background: var(--md-sys-color-surface);
-  border-radius: 0;
+  --_r: 0px;
+  border-radius: var(--ss-surface-radius, var(--_r));
 }
 [data-ss-theme='material'] .material-surface--raised {
   background: var(--md-sys-color-surface-container-low);
   box-shadow: var(--md-sys-elevation-level1);
-  border-radius: var(--md-sys-shape-corner-medium);
+  --_r: var(--md-sys-shape-corner-medium);
 }
 [data-ss-theme='material'] .material-surface--sunken {
   background: var(--md-sys-color-surface-container-highest);
-  border-radius: var(--md-sys-shape-corner-medium);
+  --_r: var(--md-sys-shape-corner-medium);
 }
 [data-ss-theme='material'] .material-surface--floating {
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-sys-elevation-level3);
-  border-radius: var(--md-sys-shape-corner-extra-large);
+  --_r: var(--md-sys-shape-corner-extra-large);
 }
 
 /* ---- Text and Heading */

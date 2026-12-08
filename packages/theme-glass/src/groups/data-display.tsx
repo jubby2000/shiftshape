@@ -26,8 +26,10 @@ import {
   TreeItem,
   TreeItemContent,
 } from 'react-aria-components';
-import { Icon, useThemeOptions, type SortDescriptor, type TableColumn, type TableProps, type TreeNode, type ThemeComponents, type Key } from '@shapeshift/core';
+import { Icon, useLayout, useThemeOptions, type SortDescriptor, type TableColumn, type TableProps, type TreeNode, type ThemeComponents, type Key } from '@shapeshift/core';
 import { useGlass } from '../lib/glass';
+import { concentric } from '../lib/layout-concentric';
+import { usePlatform } from '../lib/platform';
 import { initials } from '../lib/data-display-person';
 
 // Apple: Table, List, Tree, Card, Accordion, Avatar, AvatarGroup, Badge, TagGroup, Separator.
@@ -242,13 +244,18 @@ const Tree: ThemeComponents['Tree'] = ({ 'aria-label': ariaLabel, items, selecti
 // filled = secondarySystemGroupedBackground; outlined = hairline only.
 const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, variant = 'elevated', onPress }) => {
   const { glass } = useThemeOptions();
-  const g = useGlass({ material: 'regular', radius: 22 });
+  const depth = useLayout().depth;
+  const g = useGlass({ material: 'regular', radius: usePlatform() === 'ios' ? 22 : 12 });
   const panel = variant === 'elevated' && glass === 'liquid';
   return (
     <article
       ref={panel ? g.ref : undefined}
       className={cx('glass-card', `glass-card--${variant}`, onPress && 'glass-card--press', panel && g.className)}
-      style={panel ? g.style : undefined}
+      style={{
+        ...(panel ? g.style : {}),
+        // Rule 12: Card padding is the 16px of head/body; its default corner is 22 (iOS) / 12 (macOS), squircle-scaled.
+        ...concentric({ parentDepth: depth, padding: '16px', fallback: 'calc((12px + var(--gl-ios) * 10px) * var(--gl-k, 1))' }),
+      }}
     >
       {onPress && <RACButton className="glass-card__press" onPress={onPress} aria-label={title ?? subtitle ?? 'Open'} />}
       {media && <div className="glass-card__media">{media}</div>}

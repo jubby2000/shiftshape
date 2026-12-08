@@ -29,7 +29,8 @@ import {
   TreeItemContent,
   useTableOptions,
 } from 'react-aria-components';
-import type { Key, SortDescriptor, TableColumn, ThemeComponents, TreeNode } from '@shapeshift/core';
+import { useLayout, type Key, type SortDescriptor, type TableColumn, type ThemeComponents, type TreeNode } from '@shapeshift/core';
+import { concentricStyle } from '../lib/layout-concentric';
 import { Ripple } from '../lib/ripple';
 import { CheckIcon, ChevronDownIcon, ChevronEndIcon, CloseIcon } from '../icons';
 import { ArrowUpIcon, BadgeMark, CheckboxMark, avatarTone, initials } from '../lib/data-display-parts';
@@ -282,7 +283,7 @@ const Tree: ThemeComponents['Tree'] = ({
 /* ------------------------------------------------------------------ Card */
 
 const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, variant = 'elevated', onPress }) => (
-  <div className={`material-card material-card--${variant}${onPress ? ' material-card--pressable' : ''}`}>
+  <div className={`material-card material-card--${variant}${onPress ? ' material-card--pressable' : ''}`} style={concentricStyle(useLayout().depth, undefined, '16px')}>
     {onPress && (
       <RACButton className="material-card__press md-stateful md-focus-ring" onPress={onPress} aria-label={title ?? 'Open'}>
         <Ripple />

@@ -1,4 +1,5 @@
 'use client';
+import type { CSSProperties } from 'react';
 import { radius, space, type ThemeComponents } from '@shapeshift/core';
 import { cx } from '../lib/parts';
 import { clampProps } from '../lib/layout-parts';
@@ -14,9 +15,9 @@ export const layout: Partial<ThemeComponents> = {
         data-variant={variant}
         aria-label={ariaLabel}
         style={{
-          ...(padding ? { padding: space(padding) } : null),
-          ...(r ? { borderRadius: radius(r) } : null),
-        }}
+          ...(padding ? { padding: space(padding), '--ss-surface-padding': space(padding) } : null),
+          ...(r ? { '--ss-surface-radius': radius(r) } : null),
+        } as CSSProperties}
       >
         {children}
       </Tag>

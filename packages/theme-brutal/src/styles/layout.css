@@ -30,6 +30,11 @@
   --ss-column-lg: 360px;
   --ss-column-xl: 440px;
 
+  /* Form fields sit on the 4px grid: 16px between chunky 40px+ fields. */
+  --ss-form-gap: var(--b-4);
+  /* Action rows end at the trailing edge (the core default). */
+  --ss-actions-justify: flex-end;
+
   --ss-border-color: var(--b-ink);
   --ss-border-width: var(--b-bw);
 
@@ -44,9 +49,40 @@
 [data-ss-theme='brutal'] .brutal-surface {
   box-sizing: border-box;
   min-width: 0;
-  padding: var(--b-4);
+  padding: var(--ss-surface-padding);
   color: var(--b-ink);
   border: 0 solid var(--b-ink);
+  border-radius: var(--ss-surface-radius);
+}
+
+/* Rule 12 (concentric corners). Every surface and card publishes --ss-surface-radius and
+   --ss-surface-padding, plus --ss-inner-N: the corner its children use,
+   max(sm, radius - padding). A custom property cannot read its own parent's value under
+   the same name, so each nesting level publishes under its own name (three levels; deeper
+   surfaces reuse level 3, where padding has shrunk the corner to the sm floor anyway).
+   A radius prop sets --ss-surface-radius inline and wins. Brutal is square, so this stays 0
+   until an outer surface gets a radius. */
+[data-ss-theme='brutal'] :is(.brutal-surface, .brutal-card) {
+  --ss-surface-radius: var(--ss-radius-sm);
+  --ss-surface-padding: var(--b-4);
+}
+[data-ss-theme='brutal'] :is(.brutal-surface, .brutal-card):not(:is(.brutal-surface, .brutal-card) *) {
+  --ss-inner-1: max(var(--ss-radius-sm), calc(var(--ss-surface-radius) - var(--ss-surface-padding)));
+}
+[data-ss-theme='brutal'] :is(.brutal-surface, .brutal-card) :is(.brutal-surface, .brutal-card) {
+  --ss-surface-radius: var(--ss-inner-1);
+}
+[data-ss-theme='brutal'] :is(.brutal-surface, .brutal-card) :is(.brutal-surface, .brutal-card):not(:is(.brutal-surface, .brutal-card) :is(.brutal-surface, .brutal-card) *) {
+  --ss-inner-2: max(var(--ss-radius-sm), calc(var(--ss-surface-radius) - var(--ss-surface-padding)));
+}
+[data-ss-theme='brutal'] :is(.brutal-surface, .brutal-card) :is(.brutal-surface, .brutal-card) :is(.brutal-surface, .brutal-card) {
+  --ss-surface-radius: var(--ss-inner-2);
+}
+
+/* Nested frames get lighter: one step down in border, no offset shadow, so they do not stack. */
+[data-ss-theme='brutal'] :is(.brutal-surface, .brutal-card) .brutal-surface:is([data-variant='raised'], [data-variant='floating']) {
+  border-width: var(--b-bw);
+  box-shadow: none;
 }
 [data-ss-theme='brutal'] .brutal-surface--full { width: 100%; }
 [data-ss-theme='brutal'] .brutal-surface--fit { width: fit-content; }

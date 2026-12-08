@@ -13,6 +13,13 @@
  *    960 / 1280 = typical macOS window content widths.
  *  - Column: Grid minimum widths; 120/160 = SwiftUI GridItem(.adaptive) icon/photo tiles,
  *    240 = iPad two-up card, 320 ~ medium widget (329x155), 400 = wide card.
+ *  - Form gap (--ss-form-gap): 12pt on both. Each field here is a label over a control (macOS
+ *    AppKit pairs ~12pt apart for related controls; iOS rows are 44pt tall with the label in
+ *    the 11pt inset, so 12 reads as one grouped form without crowding). Was md (16/20).
+ *  - Actions justify (--ss-actions-justify): flex-end. HIG macOS dialogs/sheets put the default
+ *    button at the trailing edge; iOS cards/alerts end-align (stack when narrow, core rule 9).
+ *  - Concentric corners (rule 12): lib/layout-concentric.ts. Inner = outer - padding, on the
+ *    squircle-scaled lengths (parallel curve), floor --ss-radius-sm.
  *  - Border: separator color (iOS separator / NSColor.separatorColor alphas, in tokens.css);
  *    0.5px on 2x displays (Apple hairline), 1px otherwise.
  */
@@ -44,6 +51,9 @@
   --ss-column-lg: 320px;
   --ss-column-xl: 400px;
 
+  --ss-form-gap: 12px;
+  --ss-actions-justify: flex-end;
+
   --ss-border-color: var(--gl-sep);
   --ss-border-width: 1px;
 }
@@ -63,7 +73,8 @@
 }
 /* raised = secondarySystemGroupedBackground card (iOS); controlBackgroundColor + hairline (macOS) */
 [data-ss-theme='glass'] .glass-surface[data-variant='raised'] {
-  background: var(--gl-surface);
+  /* macOS dark: controlBackground (#1E1E1E) equals the window here, so lift the card one step (#2A2A2C) */
+  background: var(--gl-on-mac, var(--gl-surface)) var(--gl-on-ios, light-dark(var(--gl-surface), #2a2a2c));
   box-shadow:
     var(--gl-on-mac, 0 0 #0000) var(--gl-on-ios, inset 0 0 0 var(--ss-border-width) var(--gl-mac-separator)),
     var(--gl-on-mac, 0 0 #0000) var(--gl-on-ios, var(--gl-mac-btn-shadow));

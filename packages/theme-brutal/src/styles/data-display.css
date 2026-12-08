@@ -256,7 +256,10 @@
   color: var(--b-ink);
   font-family: var(--b-font-body);
   box-shadow: var(--_sh) var(--_sh) 0 0 var(--b-ink);
+  border-radius: var(--ss-surface-radius);
 }
+/* Nested in a surface or card: no offset shadow (rule 12 lightening). */
+[data-ss-theme='brutal'] :is(.brutal-surface, .brutal-card) .brutal-card:not(.brutal-card--press) { --_sh: 0px; border-width: var(--b-bw); }
 [data-ss-theme='brutal'] .brutal-card--outlined { --_sh: 0px; background: var(--b-paper); }
 [data-ss-theme='brutal'] .brutal-card__media { border-bottom: var(--b-bw-lg) solid var(--b-ink); line-height: 0; overflow: hidden; }
 [data-ss-theme='brutal'] .brutal-card__media > img,

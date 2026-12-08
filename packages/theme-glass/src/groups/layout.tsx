@@ -1,7 +1,8 @@
 'use client';
 import type { CSSProperties } from 'react';
-import { radius as radiusVar, space, type HeadingProps, type SurfaceProps, type TextProps, type ThemeComponents } from '@shapeshift/core';
+import { radius as radiusVar, space, useLayout, type HeadingProps, type SurfaceProps, type TextProps, type ThemeComponents } from '@shapeshift/core';
 import { useGlass } from '../lib/glass';
+import { concentric } from '../lib/layout-concentric';
 import { headingSizeForLevel, radiusPx, surfaceRadius } from '../lib/layout-metrics';
 import { usePlatform } from '../lib/platform';
 
@@ -9,16 +10,31 @@ import { usePlatform } from '../lib/platform';
 
 const widthCss = { auto: 'auto', full: '100%', fit: 'fit-content' } as const;
 
-function surfaceStyle(p: SurfaceProps, r: SurfaceProps['radius']): CSSProperties {
+function surfaceStyle(p: SurfaceProps, depth: number): CSSProperties {
+  const variant = p.variant ?? 'base';
+  const padding = space(p.padding ?? (variant !== 'base' ? 'md' : 'none'));
+  const def = surfaceRadius[variant];
+  const r = p.radius;
+  const none = (r ?? def) === 'none' || r === 'full';
   return {
-    padding: space(p.padding ?? (p.variant && p.variant !== 'base' ? 'md' : 'none')),
-    borderRadius: r === undefined ? undefined : radiusVar(r),
+    padding,
+    ...concentric({
+      parentDepth: depth,
+      padding,
+      fallback: radiusVar(def),
+      explicit: r === undefined ? undefined : radiusVar(r),
+      exports: !none && variant !== 'base',
+      reads: variant !== 'base' && variant !== 'floating',
+    }),
+    // floating glass takes its corner from useGlass (.gl-glass, --gl-r)
+    ...(variant === 'floating' ? { borderRadius: undefined } : {}),
     width: p.width ? widthCss[p.width] : undefined,
   };
 }
 
 function FloatingSurface(p: SurfaceProps) {
   const platform = usePlatform();
+  const depth = useLayout().depth;
   const r = p.radius ?? surfaceRadius.floating;
   const px = r === 'none' ? 0 : r === 'full' ? 'capsule' : radiusPx[r][platform === 'ios' ? 'ios' : 'macos'];
   const g = useGlass({ material: 'regular', radius: px });
@@ -29,7 +45,7 @@ function FloatingSurface(p: SurfaceProps) {
       className={`glass-surface ${g.className}`}
       data-variant="floating"
       aria-label={p['aria-label']}
-      style={{ ...g.style, ...surfaceStyle(p, undefined), borderRadius: undefined }}
+      style={{ ...g.style, ...surfaceStyle(p, depth) }}
     >
       {p.children}
     </Tag>
@@ -38,10 +54,11 @@ function FloatingSurface(p: SurfaceProps) {
 
 function Surface(p: SurfaceProps) {
   const variant = p.variant ?? 'base';
+  const depth = useLayout().depth;
   if (variant === 'floating') return <FloatingSurface {...p} variant="floating" />;
   const Tag = p.as ?? 'div';
   return (
-    <Tag className="glass-surface gl-squircle" data-variant={variant} aria-label={p['aria-label']} style={surfaceStyle({ ...p, variant }, p.radius ?? surfaceRadius[variant])}>
+    <Tag className="glass-surface gl-squircle" data-variant={variant} aria-label={p['aria-label']} style={surfaceStyle({ ...p, variant }, depth)}>
       {p.children}
     </Tag>
   );

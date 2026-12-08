@@ -127,7 +127,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border-radius: 12px;
+  --_r: var(--md-sys-shape-corner-medium);
+  border-radius: var(--ss-surface-radius, var(--_r));
   background: var(--_bg);
   box-shadow: var(--_elev);
   color: var(--md-sys-color-on-surface);
@@ -166,13 +167,13 @@
 [data-ss-theme='material'] .material-card__press[data-focus-visible] { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color); outline-offset: 2px; }
 [data-ss-theme='material'] .material-card--pressable > :not(.material-card__press) { position: relative; z-index: 1; pointer-events: none; }
 [data-ss-theme='material'] .material-card--pressable .material-card__actions { pointer-events: auto; }
-[data-ss-theme='material'] .material-card__media { overflow: hidden; border-radius: 12px 12px 0 0; background: var(--md-sys-color-surface-container-highest); }
+[data-ss-theme='material'] .material-card__media { overflow: hidden; border-radius: var(--ss-surface-radius, 12px) var(--ss-surface-radius, 12px) 0 0; background: var(--md-sys-color-surface-container-highest); }
 [data-ss-theme='material'] .material-card__media > * { display: block; width: 100%; max-width: 100%; }
 [data-ss-theme='material'] .material-card__media > img { height: auto; object-fit: cover; }
 [data-ss-theme='material'] .material-card__header { padding: 16px 16px 0; display: flex; flex-direction: column; }
 [data-ss-theme='material'] .material-card__title {
-  font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size) / var(--md-sys-typescale-title-large-line-height) var(--md-ref-typeface-plain);
-  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
 }
 [data-ss-theme='material'] .material-card__subtitle {
   color: var(--md-sys-color-on-surface-variant);

@@ -1,13 +1,14 @@
 'use client';
 import { createElement, type CSSProperties } from 'react';
-import { radius, space, type ThemeComponents } from '@shapeshift/core';
+import { radius, space, useLayout, type ThemeComponents } from '@shapeshift/core';
+import { concentricStyle } from '../lib/layout-concentric';
 
 // Material 3 Expressive: Surface, Text, Heading. Styles in ../styles/layout.css.
 
 const Surface: ThemeComponents['Surface'] = ({ children, variant = 'base', padding, radius: r, as = 'div', width, ...aria }) => {
-  const style: CSSProperties = {};
+  const { depth } = useLayout();
+  const style: CSSProperties = concentricStyle(depth, r && radius(r), padding && space(padding));
   if (padding) style.padding = space(padding);
-  if (r) style.borderRadius = radius(r);
   if (width === 'full') style.width = '100%';
   else if (width === 'fit') style.width = 'fit-content';
   return createElement(as, { className: `material-surface material-surface--${variant}`, style, ...aria }, children);
