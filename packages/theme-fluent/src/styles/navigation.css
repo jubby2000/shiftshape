@@ -262,6 +262,8 @@
 [data-ss-theme='fluent'] .fluent-navbar--medium .fluent-navbar__row { min-height: 56px; }
 [data-ss-theme='fluent'] .fluent-navbar__leading,
 [data-ss-theme='fluent'] .fluent-navbar__actions { display: flex; align-items: center; flex: none; gap: var(--spacingXXS); }
+/* trailing actions always sit at the end of the bar, with or without a search field or spacer */
+[data-ss-theme='fluent'] .fluent-navbar__actions { margin-inline-start: auto; }
 [data-ss-theme='fluent'] .fluent-navbar__titles { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 [data-ss-theme='fluent'] .fluent-navbar__spacer { flex: 1 1 auto; }
 [data-ss-theme='fluent'] .fluent-navbar__title {
@@ -284,6 +286,11 @@
   --_ic: var(--_bar-fg);
   --_bg-h: var(--_bar-hover);
   --_bg-p: var(--_bar-press);
+}
+/* on the light brand bar the black Focus2 ring is lost against the blue: invert it (white), as the M365 header does */
+[data-ss-theme='fluent'] .fluent-navbar :is(.fluent-button[data-appearance='subtle'], .fluent-button[data-appearance='transparent'])[data-focus-visible] {
+  border-color: light-dark(#ffffff, var(--colorStrokeFocus2));
+  box-shadow: inset 0 0 0 var(--strokeWidthThin) light-dark(#ffffff, var(--colorStrokeFocus2));
 }
 [data-ss-theme='fluent'] .fluent-navbar .fluent-button[data-appearance='subtle'][data-hovered] .fluent-button__icon,
 [data-ss-theme='fluent'] .fluent-navbar .fluent-button[data-appearance='subtle'][data-pressed] .fluent-button__icon { color: var(--_bar-fg); }

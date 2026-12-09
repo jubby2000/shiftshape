@@ -138,6 +138,9 @@
 [data-ss-theme='geist'] .geist-meter { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; }
 [data-ss-theme='geist'] .geist-pbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 [data-ss-theme='geist'] .geist-pbar__label { margin: 0; }
+/* value with no label: the value sits at the end of the track on one line instead of on a row of its own */
+[data-ss-theme='geist'] .geist-pbar--inline { flex-direction: row-reverse; align-items: center; gap: 12px; }
+[data-ss-theme='geist'] .geist-pbar--inline > .geist-pbar__track { flex: 1 1 auto; }
 [data-ss-theme='geist'] .geist-pbar__value {
   margin-inline-start: auto;
   font: 400 13px / 16px var(--geist-font-mono);
@@ -233,6 +236,8 @@
   box-shadow: var(--ds-shadow-border-small);
   color: var(--ds-gray-900);
 }
+/* the tile is a fixed 40px badge: app icons of any size are drawn at Geist's 20px */
+[data-ss-theme='geist'] .geist-empty__icon > svg { width: 20px; height: 20px; }
 [data-ss-theme='geist'] .geist-empty__title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px; color: var(--ds-gray-1000); }
 [data-ss-theme='geist'] .geist-empty__desc { margin: 0; max-width: 360px; font-size: 14px; line-height: 20px; color: var(--ds-gray-900); }
 [data-ss-theme='geist'] .geist-empty__action { margin-top: 16px; display: flex; gap: 8px; justify-content: center; }

@@ -238,6 +238,6 @@
 }
 [data-ss-theme='geist'] .geist-seg--full .geist-seg__item { flex: 1 1 0; }
 [data-ss-theme='geist'] .geist-seg__item[data-hovered] { color: var(--ds-gray-1000); }
-[data-ss-theme='geist'] .geist-seg__item[data-selected] { color: var(--ds-gray-1000); background: var(--ds-gray-100); }
+[data-ss-theme='geist'] .geist-seg__item[data-selected] { color: var(--ds-gray-1000); background: light-dark(var(--ds-gray-100), var(--ds-gray-300)); }
 [data-ss-theme='geist'] .geist-seg__item[data-focus-visible] { box-shadow: var(--ds-focus-ring); transition: none; }
 [data-ss-theme='geist'] .geist-seg__item[data-disabled] { color: var(--ds-gray-800); cursor: not-allowed; }

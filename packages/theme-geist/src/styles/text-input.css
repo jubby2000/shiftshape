@@ -159,8 +159,8 @@
 [data-ss-theme='geist'] .geist-search[data-empty] .geist-clear,
 [data-ss-theme='geist'] .geist-search[data-disabled] .geist-clear { display: none; }
 
-/* ---- character count */
-[data-ss-theme='geist'] .geist-count {
+/* ---- character count (not .geist-count: that is the navigation count pill) */
+[data-ss-theme='geist'] .geist-charcount {
   align-self: flex-end;
   margin-top: 8px;
   font-family: var(--geist-font-mono);
@@ -168,7 +168,7 @@
   line-height: 16px;
   color: var(--ds-gray-900);
 }
-[data-ss-theme='geist'] .geist-count[data-full] { color: var(--ds-red-900); }
+[data-ss-theme='geist'] .geist-charcount[data-full] { color: var(--ds-red-900); }
 
 /* ---- OTP: N cells, one invisible input on top */
 [data-ss-theme='geist'] .geist-otp__cells {
@@ -180,6 +180,7 @@
 [data-ss-theme='geist'] .geist-otp__cell {
   box-sizing: border-box;
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: var(--h);

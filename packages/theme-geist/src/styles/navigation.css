@@ -264,8 +264,9 @@
 /* ----------------------------------------------------------------- Toolbar */
 [data-ss-theme='geist'] .geist-toolbar { display: inline-flex; align-items: center; gap: 4px; }
 [data-ss-theme='geist'] .geist-toolbar[aria-orientation='vertical'] { flex-direction: column; align-items: stretch; }
-[data-ss-theme='geist'] .geist-toolbar > .geist-sep { align-self: center; height: 16px; margin: 0 4px; }
-[data-ss-theme='geist'] .geist-toolbar[aria-orientation='vertical'] > .geist-sep { height: 1px; width: 16px; margin: 4px 0; }
+/* [aria-orientation] matches the Separator's own rule in data-display.css, which would otherwise stretch it to the top */
+[data-ss-theme='geist'] .geist-toolbar > :is(.geist-sep, .geist-sep[aria-orientation]) { align-self: center; height: 16px; margin: 0 4px; }
+[data-ss-theme='geist'] .geist-toolbar[aria-orientation='vertical'] > :is(.geist-sep, .geist-sep[aria-orientation]) { height: 1px; width: 16px; margin: 4px 0; }
 
 /* ------------------------------------------------------------------- Steps */
 [data-ss-theme='geist'] .geist-steps { display: flex; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; }

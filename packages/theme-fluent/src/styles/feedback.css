@@ -5,12 +5,13 @@
  *                       4px corner, shadow8, 12px padding, 292..520 wide, 16px between toasts and from the edge,
  *                       title and body 14/20, title semibold, intent icon 16px)
  *   react-message-bar   useMessageBarStyles (min-height 36, 12px side padding, 4px corner, 1px border; info
- *                       Background3, success / warning (dark orange) / error use the palette Background1 + Border1)
+ *                       Background3, success / warning / error use the status Background1 + Border1)
  *   react-progress      useProgressBarStyles (track Background6, bar CompoundBrandBackground, 2px medium / 4px large,
  *                       4px corner, width transition 300ms curveEasyEase, indeterminate 33% gradient bar, 3s)
  *   react-spinner       lib/spinner.tsx (determinate ring below uses the same sizes, strokes and colors)
  *   react-skeleton      useSkeletonItemStyles (Stencil1 / Stencil2 wave gradient, 3s linear, 4px corner, 16px lines)
- * Fluent has no Meter or EmptyState. Meter is a large ProgressBar with the validation bar colors; EmptyState follows
+ * Fluent has no Meter or EmptyState. Meter is a large ProgressBar; its warning uses colorStatusWarningBackground3 (orange) rather than ProgressBar's
+ * DarkOrangeBackground3, which reads as red next to the danger fill; EmptyState follows
  * the Fluent 2 empty-state pattern: centered icon, subtitle1 title, body text, one action.
  */
 
@@ -51,11 +52,12 @@
   outline: none;
 }
 [data-ss-theme='fluent'] .fluent-toast[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 2px; }
+/* v9 useToastTitleStyles intent icons: status foregrounds, 16px media centred on the 20px title line */
 [data-ss-theme='fluent'] .fluent-toast[data-tone='accent'] { --_icon: var(--colorBrandForeground1); }
-[data-ss-theme='fluent'] .fluent-toast[data-tone='positive'] { --_icon: var(--colorPaletteGreenForeground1); }
-[data-ss-theme='fluent'] .fluent-toast[data-tone='warning'] { --_icon: var(--colorPaletteDarkOrangeForeground1); }
-[data-ss-theme='fluent'] .fluent-toast[data-tone='critical'] { --_icon: var(--colorPaletteRedForeground1); }
-[data-ss-theme='fluent'] .fluent-toast__icon { grid-column: 1; width: 20px; height: 20px; color: var(--_icon); }
+[data-ss-theme='fluent'] .fluent-toast[data-tone='positive'] { --_icon: var(--colorStatusSuccessForeground1); }
+[data-ss-theme='fluent'] .fluent-toast[data-tone='warning'] { --_icon: var(--colorStatusWarningForeground1); }
+[data-ss-theme='fluent'] .fluent-toast[data-tone='critical'] { --_icon: var(--colorStatusDangerForeground1); }
+[data-ss-theme='fluent'] .fluent-toast__icon { grid-column: 1; width: 16px; height: 16px; margin-block-start: 2px; color: var(--_icon); }
 [data-ss-theme='fluent'] .fluent-toast__content { grid-column: 2; display: flex; flex-direction: column; min-width: 0; }
 [data-ss-theme='fluent'] .fluent-toast:not(:has(.fluent-toast__icon)) .fluent-toast__content { grid-column: 1 / 3; }
 [data-ss-theme='fluent'] .fluent-toast__title { font-weight: var(--fontWeightSemibold); }
@@ -96,9 +98,10 @@
   font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
 }
 [data-ss-theme='fluent'] .fluent-messagebar[data-tone='accent'] { --_icon: var(--colorBrandForeground1); }
-[data-ss-theme='fluent'] .fluent-messagebar[data-tone='positive'] { --_bg: var(--colorPaletteGreenBackground1); --_bd: var(--colorPaletteGreenBorder1); --_icon: var(--colorPaletteGreenForeground1); }
-[data-ss-theme='fluent'] .fluent-messagebar[data-tone='warning'] { --_bg: var(--colorPaletteDarkOrangeBackground1); --_bd: var(--colorPaletteDarkOrangeBorder1); --_icon: var(--colorPaletteDarkOrangeForeground1); }
-[data-ss-theme='fluent'] .fluent-messagebar[data-tone='critical'] { --_bg: var(--colorPaletteRedBackground1); --_bd: var(--colorPaletteRedBorder1); --_icon: var(--colorPaletteRedForeground1); }
+/* v9 useMessageBarStyles intents: status Background1 / Border1; icons Danger/Success Foreground1, Warning Foreground3 */
+[data-ss-theme='fluent'] .fluent-messagebar[data-tone='positive'] { --_bg: var(--colorStatusSuccessBackground1); --_bd: var(--colorStatusSuccessBorder1); --_icon: var(--colorStatusSuccessForeground1); }
+[data-ss-theme='fluent'] .fluent-messagebar[data-tone='warning'] { --_bg: var(--colorStatusWarningBackground1); --_bd: var(--colorStatusWarningBorder1); --_icon: var(--colorStatusWarningForeground3); }
+[data-ss-theme='fluent'] .fluent-messagebar[data-tone='critical'] { --_bg: var(--colorStatusDangerBackground1); --_bd: var(--colorStatusDangerBorder1); --_icon: var(--colorStatusDangerForeground1); }
 [data-ss-theme='fluent'] .fluent-messagebar__icon { width: 20px; height: 20px; color: var(--_icon); align-self: start; margin-block-start: 7px; }
 [data-ss-theme='fluent'] .fluent-messagebar__body { padding-block: 8px; min-width: 0; }
 [data-ss-theme='fluent'] .fluent-messagebar__title { font-weight: var(--fontWeightSemibold); margin-inline-end: var(--spacingXS); }
@@ -117,8 +120,9 @@
   color: var(--colorNeutralForeground1);
 }
 [data-ss-theme='fluent'] .fluent-meter { --_h: 4px; }
-[data-ss-theme='fluent'] .fluent-meter[data-validation='warning'] { --_fill: var(--colorPaletteDarkOrangeBackground3); }
-[data-ss-theme='fluent'] .fluent-meter[data-validation='error'] { --_fill: var(--colorPaletteRedBackground3); }
+/* Below warning keeps the brand fill; warning = status warning orange, critical = status danger red. */
+[data-ss-theme='fluent'] .fluent-meter[data-validation='warning'] { --_fill: var(--colorStatusWarningBackground3); }
+[data-ss-theme='fluent'] .fluent-meter[data-validation='error'] { --_fill: var(--colorStatusDangerBackground3); }
 [data-ss-theme='fluent'] .fluent-progress__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacingM); }
 [data-ss-theme='fluent'] .fluent-progress__label { font-weight: var(--fontWeightRegular); color: var(--colorNeutralForeground1); }
 [data-ss-theme='fluent'] .fluent-progress__value { color: var(--colorNeutralForeground2); font-variant-numeric: tabular-nums; }

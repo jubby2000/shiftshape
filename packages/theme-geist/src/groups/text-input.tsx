@@ -79,7 +79,7 @@ function TextField({
         {suffix && <span className="geist-cell geist-cell--text geist-cell--end">{suffix}</span>}
       </Group>
       {showCount && maxLength ? (
-        <span className="geist-count" data-full={count >= maxLength || undefined}>
+        <span className="geist-charcount" data-full={count >= maxLength || undefined}>
           {count} / {maxLength}
         </span>
       ) : null}

@@ -288,7 +288,7 @@ export default function Projects({ narrow, openProject }: ScreenProps) {
           onAction={(k) => openProject(String(k))}
         />
       ) : (
-        <Box overflow="auto">
+        <Box overflow="auto" width="full">
           <Table
             aria-label="Projects"
             columns={columns}

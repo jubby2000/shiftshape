@@ -336,9 +336,10 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(p, ref) {
       gridTemplateColumns: p.columns
         ? `repeat(${p.columns}, minmax(0, 1fr))`
         : `repeat(${p.stretch ? 'auto-fit' : 'auto-fill'}, minmax(min(100%, var(--ss-column-${min}, ${columnFallback[min]})), 1fr))`,
-      gap: space(p.gap ?? 'md'),
-      rowGap: p.rowGap ? space(p.rowGap) : undefined,
-      columnGap: p.columnGap ? space(p.columnGap) : undefined,
+      // Longhands only: mixing the `gap` shorthand with longhands that React later
+      // sets to '' can wipe the gap on re-render (seen as `gap: normal`).
+      rowGap: space(p.rowGap ?? p.gap ?? 'md'),
+      columnGap: space(p.columnGap ?? p.gap ?? 'md'),
       alignItems: p.align ? alignMap[p.align] : undefined,
     },
     ref,

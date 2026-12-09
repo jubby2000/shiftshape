@@ -118,7 +118,7 @@ function Alert({ tone = 'neutral', title, children, action, onDismiss }: AlertPr
 function ProgressBar({ label, value, showValue, 'aria-label': ariaLabel }: ProgressBarProps) {
   return (
     <RProgressBar
-      className="geist-pbar"
+      className={cx('geist-pbar', showValue && !label && value !== undefined && 'geist-pbar--inline')}
       value={value}
       isIndeterminate={value === undefined}
       aria-label={label ? undefined : (ariaLabel ?? 'Progress')}

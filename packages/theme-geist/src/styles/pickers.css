@@ -19,6 +19,9 @@
   padding: 0;
 }
 [data-ss-theme='geist'] .geist-select__value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   flex: 1;
   min-width: 0;
   padding: 0 0 0 12px;
@@ -26,6 +29,10 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* SelectValue renders the whole item: keep icon + label on one centred line, drop the check and description */
+[data-ss-theme='geist'] .geist-select__value .geist-pk-item__check,
+[data-ss-theme='geist'] .geist-select__value .geist-pk-item__desc { display: none; }
+[data-ss-theme='geist'] .geist-select__value .geist-pk-item__text { flex: 0 1 auto; }
 [data-ss-theme='geist'] .geist-select__value[data-placeholder] { color: var(--ds-gray-700); }
 [data-ss-theme='geist'] .geist-select__chev { padding: 0 10px 0 8px; transition: transform var(--geist-dur) var(--geist-ease); }
 [data-ss-theme='geist'] .geist-select[data-open] .geist-select__chev { transform: rotate(180deg); }
@@ -68,6 +75,8 @@
   line-height: 20px;
   overflow: hidden;
   outline: 0;
+  display: flex;
+  flex-direction: column;
 }
 [data-ss-theme='geist'] .geist-pk-pop[data-entering] { animation: geist-pk-in var(--geist-dur) var(--geist-ease-out); }
 [data-ss-theme='geist'] .geist-pk-pop[data-exiting] { animation: geist-pk-in var(--geist-dur-fast) var(--geist-ease-in) reverse; }
@@ -79,7 +88,9 @@
 }
 [data-ss-theme='geist'] .geist-pk-list {
   box-sizing: border-box;
-  max-height: inherit;
+  /* RAC caps the popover at the viewport; Geist's own menus also stop at about eight rows and scroll */
+  max-height: 320px;
+  min-height: 0;
   padding: 4px;
   overflow: auto;
   outline: 0;
@@ -90,7 +101,7 @@
   gap: 8px;
   min-height: 36px;
   box-sizing: border-box;
-  padding: 0 8px;
+  padding: 6px 8px; /* two-line (label + description) options get breathing room; one-line stays 36px */
   border-radius: 6px;
   color: var(--ds-gray-1000);
   cursor: pointer;
@@ -128,16 +139,21 @@
   font-variant-numeric: tabular-nums;
 }
 [data-ss-theme='geist'] .geist-cell--icon + .geist-dateinput { padding-left: 8px; }
-[data-ss-theme='geist'] .geist-seg {
+/* The date segments share the class name with the SegmentedControl root (actions.css), so every box property of that root is reset here. */
+[data-ss-theme='geist'] .geist-dateinput .geist-seg {
+  display: inline;
+  height: auto;
+  background: transparent;
+  box-shadow: none;
   padding: 0 2px;
   border-radius: 4px;
   outline: 0;
   caret-color: transparent;
 }
-[data-ss-theme='geist'] .geist-seg[data-placeholder] { color: var(--ds-gray-700); }
-[data-ss-theme='geist'] .geist-seg[data-type='literal'] { padding: 0; color: var(--ds-gray-700); }
-[data-ss-theme='geist'] .geist-seg[data-focused] { background: var(--ds-gray-1000); color: var(--ds-background-100); }
-[data-ss-theme='geist'] .geist-seg[data-disabled] { color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-dateinput .geist-seg[data-placeholder] { color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-dateinput .geist-seg[data-type='literal'] { padding: 0; white-space: pre; color: var(--ds-gray-700); }
+[data-ss-theme='geist'] .geist-dateinput .geist-seg[data-focused] { background: var(--ds-gray-1000); color: var(--ds-background-100); }
+[data-ss-theme='geist'] .geist-dateinput .geist-seg[data-disabled] { color: var(--ds-gray-700); }
 [data-ss-theme='geist'] .geist-daterange__sep { flex: none; color: var(--ds-gray-700); }
 [data-ss-theme='geist'] .geist-daterange .geist-dateinput { flex: 0 1 auto; padding: 0 6px 0 0; }
 [data-ss-theme='geist'] .geist-daterange .geist-dateinput:first-of-type { padding-left: 12px; }
@@ -288,6 +304,8 @@
 [data-ss-theme='geist'] .geist-color__field { --h: var(--geist-size-sm); flex: 1; min-width: 0; }
 [data-ss-theme='geist'] .geist-color__field .geist-input {
   box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   height: var(--h);
   border-radius: 6px;
   background: var(--ds-background-100);

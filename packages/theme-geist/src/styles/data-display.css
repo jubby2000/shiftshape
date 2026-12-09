@@ -253,7 +253,8 @@
 [data-ss-theme='geist'] .geist-acc__chev { flex: none; color: var(--ds-gray-900); transition: transform var(--geist-dur-slow) var(--geist-ease-out); }
 [data-ss-theme='geist'] .geist-acc__trigger[data-hovered] .geist-acc__chev { color: var(--ds-gray-1000); }
 [data-ss-theme='geist'] .geist-acc__item[data-expanded] .geist-acc__chev { transform: rotate(180deg); }
-[data-ss-theme='geist'] .geist-acc__panel { overflow: hidden; }
+/* the panel clips for the open animation; 4px of bleed keeps a field's 1px ring and 4px focus halo inside the clip */
+[data-ss-theme='geist'] .geist-acc__panel { overflow: hidden; margin-inline: -4px; padding-inline: 4px; }
 [data-ss-theme='geist'] .geist-acc__item[data-expanded] > .geist-acc__panel { animation: geist-acc-open var(--geist-dur-slow) var(--geist-ease-out); }
 [data-ss-theme='geist'] .geist-acc__content { padding: 0 0 16px; font-size: 14px; line-height: 20px; color: var(--ds-gray-900); }
 @keyframes geist-acc-open {

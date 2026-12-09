@@ -72,6 +72,8 @@
   gap: 8px;
 }
 [data-ss-theme='geist'] .geist-dialog__head { display: flex; align-items: flex-start; gap: 12px; }
+/* Geist modal: the body content starts a full step (16px total) below the title / subtitle, not at the 8px title gap */
+[data-ss-theme='geist'] .geist-dialog__body > :is(.geist-dialog__head, .geist-dialog__desc) + :not(.geist-dialog__desc) { margin-top: 8px; }
 [data-ss-theme='geist'] .geist-dialog__icon {
   flex: none;
   display: inline-flex;
