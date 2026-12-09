@@ -117,7 +117,8 @@
 [data-ss-theme='polaris'] .polaris-banner--critical {
   --pl-banner-bg: var(--p-color-bg-surface-critical);
   --pl-banner-border: var(--p-color-border-critical);
-  --pl-banner-text: var(--p-color-text-critical);
+  /* dark: pale tint like the other banner tones (text-critical is a brighter red for inline errors) */
+  --pl-banner-text: light-dark(#8e0b21, #ffecef);
   --pl-banner-icon: light-dark(#e22c38, #fdacb1);
 }
 [data-ss-theme='polaris'] .polaris-banner__icon { display: inline-flex; flex: none; color: var(--pl-banner-icon); }
@@ -185,7 +186,7 @@
 }
 
 /* ================================================================ Spinner / ProgressCircle */
-[data-ss-theme='polaris'] .polaris-pcircle { display: inline-flex; color: var(--p-color-icon-secondary); }
+[data-ss-theme='polaris'] .polaris-pcircle { display: inline-flex; color: var(--p-color-bg-fill-brand); /* Spinner.module.css: fill bg-fill-brand */ }
 [data-ss-theme='polaris'] .polaris-pcircle__track { stroke: currentColor; stroke-opacity: 0.25; }
 [data-ss-theme='polaris'] .polaris-pcircle__arc { stroke: var(--p-color-bg-fill-brand); transition: stroke-dashoffset var(--p-motion-duration-300) var(--p-motion-ease); }
 

@@ -353,15 +353,16 @@
   cursor: pointer;
   transition: background-color var(--cds-duration-fast-02) var(--cds-ease-standard-productive);
 }
-[data-ss-theme='carbon'] .carbon-tree__item[data-hovered] > .carbon-tree__row {
+[data-ss-theme='carbon'] .carbon-tree__item[data-hovered] .carbon-tree__row {
   background: var(--cds-background-hover);
   color: var(--cds-text-primary);
 }
-[data-ss-theme='carbon'] .carbon-tree__item[data-selected] > .carbon-tree__row {
+/* The row sits inside RAC's gridcell wrapper, so it is a descendant of the item, not a child. */
+[data-ss-theme='carbon'] .carbon-tree__item[data-selected] .carbon-tree__row {
   background: var(--cds-layer-selected-01);
   color: var(--cds-text-primary);
 }
-[data-ss-theme='carbon'] .carbon-tree__item[data-selected] > .carbon-tree__row::before {
+[data-ss-theme='carbon'] .carbon-tree__item[data-selected] .carbon-tree__row::before {
   content: '';
   position: absolute;
   inset-block: 0;
@@ -369,11 +370,11 @@
   inline-size: 4px;
   background: var(--cds-interactive);
 }
-[data-ss-theme='carbon'] .carbon-tree__item[data-focus-visible] > .carbon-tree__row {
+[data-ss-theme='carbon'] .carbon-tree__item[data-focus-visible] .carbon-tree__row {
   outline: 2px solid var(--cds-focus);
   outline-offset: -2px;
 }
-[data-ss-theme='carbon'] .carbon-tree__item[data-disabled] > .carbon-tree__row {
+[data-ss-theme='carbon'] .carbon-tree__item[data-disabled] .carbon-tree__row {
   color: var(--cds-text-disabled);
   cursor: not-allowed;
 }
@@ -649,7 +650,13 @@
   box-shadow: 0 0 0 2px var(--cds-background);
 }
 [data-ss-theme='carbon'] .carbon-avatars .carbon-avatar + .carbon-avatar {
-  margin-inline-start: -0.5rem;
+  /* Overlap scales with the avatar so initials stay readable (a fixed -8px ate half of a 24px one). */
+  margin-inline-start: calc(var(--_s) * -0.2);
+}
+/* The earlier avatar sits on top, so shift the initials into the visible crescent. */
+[data-ss-theme='carbon'] .carbon-avatars .carbon-avatar + .carbon-avatar .carbon-avatar__initials {
+  box-sizing: border-box;
+  padding-inline-start: calc(var(--_s) * 0.2);
 }
 [data-ss-theme='carbon'] .carbon-avatar--more {
   background: var(--cds-layer-accent);

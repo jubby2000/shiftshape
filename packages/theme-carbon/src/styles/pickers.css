@@ -43,6 +43,15 @@
   white-space: nowrap;
   color: var(--cds-text-primary);
 }
+/* The selected item's icon sits inline before its label; the description is menu-only. */
+[data-ss-theme='carbon'] .carbon-select__value:has(.carbon-pk-item__icon) {
+  display: flex;
+  align-items: center;
+  gap: var(--cds-spacing-03);
+}
+[data-ss-theme='carbon'] .carbon-select__value .carbon-pk-item__desc {
+  display: none;
+}
 [data-ss-theme='carbon'] .carbon-select__btn .carbon-invalid-icon,
 [data-ss-theme='carbon'] .carbon-combo .carbon-invalid-icon {
   margin-inline-end: var(--cds-spacing-03);
@@ -335,13 +344,17 @@
 }
 [data-ss-theme='carbon'] .carbon-daterange {
   inline-size: auto;
+  max-inline-size: 100%;
 }
 [data-ss-theme='carbon'] .carbon-daterange__pair {
   display: flex;
   gap: 1px;
 }
+/* 143.5px each in Carbon; shrinks (never below 8.5rem) when the cell is narrower than the pair. */
 [data-ss-theme='carbon'] .carbon-daterange__pair > .carbon-box {
-  inline-size: 8.96875rem;
+  flex: 0 1 8.96875rem;
+  inline-size: 0; /* basis sets the size; a 0 width keeps min-content small so grid cells can shrink it */
+  min-inline-size: 8.5rem;
 }
 [data-ss-theme='carbon'] .carbon-daterange__pair > .carbon-box > .carbon-dateinput {
   padding-inline: var(--cds-spacing-04) 0;

@@ -268,8 +268,9 @@
   gap: var(--p-space-400);
 }
 [data-ss-theme='polaris'] .polaris-cal__month {
-  flex: 1 1 230px;
-  min-width: 230px;
+  /* fixed width: a percentage-width fixed table inside a fit-content popover otherwise grows to the viewport */
+  flex: none;
+  width: 266px;
 }
 [data-ss-theme='polaris'] .polaris-cal__title {
   padding-bottom: var(--p-space-100);

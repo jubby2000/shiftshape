@@ -502,3 +502,8 @@
 [data-ss-theme='carbon'] .carbon-box--tags .carbon-chev-btn {
   margin-block-start: calc((var(--c-h) - 1px - 1.5rem) / 2);
 }
+
+/* A read-only search keeps its value but offers no clear button. */
+[data-ss-theme='carbon'] .carbon-search[data-readonly] .carbon-search__clear {
+  display: none;
+}

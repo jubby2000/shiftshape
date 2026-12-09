@@ -337,7 +337,9 @@
 [data-ss-theme='polaris'] .polaris-steps--horizontal { flex-direction: row; align-items: flex-start; gap: var(--p-space-200); }
 [data-ss-theme='polaris'] .polaris-steps--vertical { flex-direction: column; }
 [data-ss-theme='polaris'] .polaris-steps__item { position: relative; display: flex; min-width: 0; }
-[data-ss-theme='polaris'] .polaris-steps--horizontal .polaris-steps__item { flex: 1 1 0; }
+[data-ss-theme='polaris'] .polaris-steps--horizontal .polaris-steps__item { flex: 1 1 auto; }
+[data-ss-theme='polaris'] .polaris-steps--horizontal .polaris-steps__item:last-child { flex: none; }
+[data-ss-theme='polaris'] .polaris-steps--horizontal .polaris-steps__text { white-space: nowrap; }
 [data-ss-theme='polaris'] .polaris-steps__btn {
   display: flex;
   align-items: flex-start;
@@ -394,11 +396,14 @@
 [data-ss-theme='polaris'] .polaris-steps__desc { color: var(--p-color-text-secondary); font: var(--p-text-body-sm); }
 /* connectors */
 [data-ss-theme='polaris'] .polaris-steps--horizontal .polaris-steps__item:not(:last-child)::after {
+  /* in-flow flex filler: the line runs from the step's text to the next marker instead of
+     a fixed 12px dash floating at the item's far edge */
   content: '';
-  position: absolute;
-  inset-block-start: calc(var(--p-space-100) + var(--p-height-500) / 2);
-  inset-inline-start: calc(100% - var(--p-space-100));
-  width: var(--p-space-300);
+  flex: 1 1 auto;
+  min-width: var(--p-space-300);
+  align-self: flex-start;
+  margin-block-start: calc(var(--p-space-100) + var(--p-height-500) / 2);
+  margin-inline-start: var(--p-space-100);
   border-top: var(--p-border-width-025) solid var(--p-color-border);
 }
 [data-ss-theme='polaris'] .polaris-steps--vertical .polaris-steps__item:not(:last-child)::after {

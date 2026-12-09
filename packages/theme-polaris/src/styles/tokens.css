@@ -133,9 +133,10 @@
   --p-color-text: light-dark(#303030, #e3e3e3);
   --p-color-text-secondary: light-dark(#616161, #b5b5b5);
   --p-color-text-disabled: light-dark(#b5b5b5, #4a4a4a);
-  --p-color-text-link: light-dark(#005bd3, #eaedff);
-  --p-color-text-link-hover: light-dark(#004299, #f0f2ff);
-  --p-color-text-link-active: light-dark(#002e6a, #f6f8ff);
+  /* dark: blue 10/9/8 so links stay blue on a dark page (the mirrored step 4 read as body text) */
+  --p-color-text-link: light-dark(#005bd3, #97adff);
+  --p-color-text-link-hover: light-dark(#004299, #bac7ff);
+  --p-color-text-link-active: light-dark(#002e6a, #c5d0ff);
   --p-color-text-brand: light-dark(#4a4a4a, #e3e3e3);
   --p-color-text-brand-hover: light-dark(#303030, #f3f3f3);
   --p-color-text-brand-on-bg-fill-disabled: light-dark(#ffffff, #8a8a8a);
@@ -159,10 +160,11 @@
   --p-color-text-warning-active: light-dark(#251a00, #fffdfa);
   --p-color-text-warning-secondary: light-dark(#956f00, #ffe4c6);
   --p-color-text-warning-on-bg-fill: #251a00;
-  --p-color-text-critical: light-dark(#8e0b21, #ffecef);
-  --p-color-text-critical-hover: light-dark(#5f0716, #fff6f8);
-  --p-color-text-critical-active: light-dark(#2f040b, #fffafb);
-  --p-color-text-critical-secondary: light-dark(#c70a24, #fee1e6);
+  /* dark: red 10/9/8 instead of the mirrored step 3, which read as plain white text (errors, Delete) */
+  --p-color-text-critical: light-dark(#8e0b21, #f78086);
+  --p-color-text-critical-hover: light-dark(#5f0716, #fdacb1);
+  --p-color-text-critical-active: light-dark(#2f040b, #fec1c7);
+  --p-color-text-critical-secondary: light-dark(#c70a24, #f78086);
   --p-color-text-critical-on-bg-fill: #fffafb;
   --p-color-text-emphasis: light-dark(#005bd3, #eaedff);
   --p-color-text-emphasis-hover: light-dark(#004299, #f0f2ff);
@@ -188,7 +190,7 @@
   --p-color-border-caution: light-dark(#ffeb78, #827500);
   --p-color-border-warning: light-dark(#ffc879, #ffb800);
   --p-color-border-critical: light-dark(#fec1c7, #fdacb1);
-  --p-color-border-critical-secondary: light-dark(#8e0b21, #ffecef);
+  --p-color-border-critical-secondary: light-dark(#8e0b21, #f78086);
   --p-color-border-emphasis: light-dark(#005bd3, #eaedff);
   --p-color-border-emphasis-hover: light-dark(#004299, #f0f2ff);
   --p-color-border-emphasis-active: light-dark(#002e6a, #f6f8ff);
@@ -212,7 +214,7 @@
   --p-color-icon-success: light-dark(#047b5d, #92fcac);
   --p-color-icon-caution: light-dark(#998a00, #ffe600);
   --p-color-icon-warning: light-dark(#b28400, #ffddb6);
-  --p-color-icon-critical: light-dark(#e22c38, #fed9df);
+  --p-color-icon-critical: light-dark(#e22c38, #f78086);
   --p-color-icon-emphasis: light-dark(#005bd3, #eaedff);
   --p-color-icon-emphasis-hover: light-dark(#004299, #f0f2ff);
   --p-color-icon-emphasis-active: light-dark(#002e6a, #f6f8ff);
@@ -497,7 +499,7 @@
   --ss-column-md: 240px;
   --ss-column-lg: 320px;
   --ss-column-xl: 400px;
-  --ss-border-color: var(--p-color-border-secondary);
+  --ss-border-color: var(--p-color-border); /* Polaris Box borderColor default; border-secondary vanished on the page bg */
   --ss-border-width: var(--p-border-width-025);
   --ss-form-gap: var(--p-space-400);
   --ss-actions-justify: flex-end;

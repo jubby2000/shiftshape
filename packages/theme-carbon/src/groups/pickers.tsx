@@ -82,9 +82,9 @@ function Select({ label, description, errorMessage, items, selectedKey, defaultS
 }
 
 /** Clear selection: the 24px list-box__selection button, shown while there is text. */
-function Clear() {
+function Clear({ hidden }: { hidden?: boolean }) {
   const state = useContext(ComboBoxStateContext);
-  if (!state || !state.inputValue) return null;
+  if (hidden || !state || !state.inputValue) return null;
   return (
     <Button
       className="carbon-clear"
@@ -119,7 +119,7 @@ function ComboBox({ label, description, errorMessage, items, selectedKey, defaul
       <Group className="carbon-box">
         <Input className="carbon-input" placeholder={placeholder} />
         <Invalid />
-        <Clear />
+        <Clear hidden={rest.isReadOnly} />
         <Button className="carbon-chev-btn" aria-label="Show options">
           <Icon name="chevronDown" size={16} />
         </Button>

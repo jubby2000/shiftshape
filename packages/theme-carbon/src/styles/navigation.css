@@ -671,3 +671,13 @@
 [data-ss-theme='carbon'] .carbon-link__icon {
   display: inline-flex;
 }
+
+/* An avatar at the end of the header actions (not a 48px icon button) needs the 16px bar margin. */
+[data-ss-theme='carbon'] .carbon-header__actions > .carbon-avatar:last-child {
+  margin-inline: 0.5rem 1rem;
+}
+/* In a flex row (a count label beside the pager) the pager takes the leftover width, so the label never wraps. */
+[data-ss-theme='carbon'] .carbon-pager {
+  inline-size: auto;
+  flex: 1 1 auto;
+}

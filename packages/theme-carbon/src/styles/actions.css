@@ -215,10 +215,10 @@
   block-size: 1.25rem;
 }
 [data-ss-theme='carbon'] .carbon-btn--fab-extended {
-  padding-block: calc(1rem - 1px) 0;
+  padding-block: calc((var(--_h) - 1.125rem) / 2 - 1px) 0;
 }
 [data-ss-theme='carbon'] .carbon-btn--fab-extended .carbon-btn__icon {
-  inset-block-start: calc(1rem - 1px);
+  inset-block-start: calc((var(--_h) - 1.25rem) / 2 - 1px);
 }
 [data-ss-theme='carbon'] .carbon-btn--fab[data-focus-visible] {
   box-shadow: var(--cds-focus-shadow), 0 2px 6px var(--cds-shadow);

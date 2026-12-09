@@ -219,6 +219,8 @@
 }
 [data-ss-theme='polaris'] .polaris-switch[data-selected] .polaris-switch__thumb {
   transform: translateX(16px);
+  /* dark brand track is near-white, so the thumb flips to the on-fill ink to stay visible */
+  background: light-dark(#ffffff, #303030);
 }
 [dir='rtl'] [data-ss-theme='polaris'] .polaris-switch[data-selected] .polaris-switch__thumb,
 [data-ss-theme='polaris'] [dir='rtl'] .polaris-switch[data-selected] .polaris-switch__thumb {
@@ -238,7 +240,8 @@
   background: var(--p-color-bg-fill-disabled);
   box-shadow: none;
 }
-[data-ss-theme='polaris'] .polaris-switch[data-disabled] .polaris-switch__thumb {
+[data-ss-theme='polaris'] .polaris-switch[data-disabled] .polaris-switch__thumb,
+[data-ss-theme='polaris'] .polaris-switch[data-disabled][data-selected] .polaris-switch__thumb {
   background: var(--p-color-bg-surface);
   box-shadow: none;
 }

@@ -12,7 +12,8 @@ export function initials(name: string): string {
  * the customer's identity; with only a name here, hash its characters (shortcut: not Polaris' exact pick).
  */
 export function colorSlot(name: string): number {
+  // polaris-react Avatar: XOR of every character code, modulo the seven colour pairs.
   let h = 0;
-  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  for (const ch of name) h ^= ch.charCodeAt(0);
   return (h % 7) + 1;
 }

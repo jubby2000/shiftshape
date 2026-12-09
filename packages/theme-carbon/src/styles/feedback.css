@@ -569,3 +569,12 @@
 [data-ss-theme='carbon'] .carbon-empty__action {
   margin-block-start: var(--cds-spacing-06);
 }
+
+/* Inline alert: the action stays on the text row (the text wraps instead), with 16px side padding
+   rather than the button's 64px trailing icon gutter. */
+[data-ss-theme='carbon'] .carbon-notif--inline .carbon-notif__details {
+  flex-wrap: nowrap;
+}
+[data-ss-theme='carbon'] .carbon-notif--inline .carbon-notif__action {
+  padding-inline: var(--cds-spacing-05);
+}
