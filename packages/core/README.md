@@ -6,13 +6,11 @@ Core defines the props of about 60 components (Button, TextField, Table, Dialog,
 
 ## Install
 
-Not published to npm yet. In this repository it is an npm workspace package:
-
-```json
-"dependencies": { "@shapeshift/core": "*", "@shapeshift/theme-material": "*" }
+```sh
+npm install @shapeshift/core @shapeshift/theme-material   # core plus one theme
 ```
 
-Peer dependencies: `react` and `react-dom` 19 or later. Components are built on `react-aria-components`.
+Peer dependencies: `react` and `react-dom` 19 or later. Components are built on `react-aria-components`. Core has no look of its own; install the theme you want. Each theme is a separate package, so apps download only the one they use.
 
 ## Use
 

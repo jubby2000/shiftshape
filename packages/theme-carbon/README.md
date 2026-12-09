@@ -6,13 +6,11 @@ A theme supplies the implementation of every `@shapeshift/core` component. Your 
 
 ## Install
 
-This package is a workspace package of the Shapeshift repository and is not published to npm yet. Add it to a workspace app with the version `*`:
-
-```json
-"dependencies": { "@shapeshift/core": "*", "@shapeshift/theme-carbon": "*" }
+```sh
+npm install @shapeshift/core @shapeshift/theme-carbon
 ```
 
-Next.js apps also need `transpilePackages: ['@shapeshift/core', '@shapeshift/theme-carbon']` in `next.config.mjs`, because the packages ship TypeScript source.
+Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES modules with type declarations (`dist/`) and its CSS as plain files, so any bundler that handles CSS imports works (Next.js, Vite). No `transpilePackages` needed.
 
 ## Use
 

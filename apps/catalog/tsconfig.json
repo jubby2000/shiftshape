@@ -5,6 +5,7 @@
     "jsx": "preserve",
     "module": "esnext",
     "moduleResolution": "bundler",
+    "customConditions": ["shapeshift-source"],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,

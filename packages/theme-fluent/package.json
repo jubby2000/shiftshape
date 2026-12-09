@@ -1,23 +1,48 @@
 {
   "name": "@shapeshift/theme-fluent",
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Microsoft Fluent 2 theme for Shapeshift, a themeable React component library.",
   "type": "module",
-  "main": "src/index.ts",
-  "types": "src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./styles.css": "./src/styles.css"
+    ".": {
+      "shapeshift-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./package.json": "./package.json"
   },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
   "sideEffects": [
     "*.css"
   ],
+  "scripts": {
+    "build": "node ../../scripts/build-packages.mjs theme-fluent",
+    "prepack": "node ../../scripts/build-packages.mjs theme-fluent"
+  },
   "peerDependencies": {
     "react": ">=19",
     "react-dom": ">=19"
   },
   "dependencies": {
-    "@shapeshift/core": "*",
-    "react-aria-components": "^1.23.0",
-    "react-aria": "*"
-  }
+    "@internationalized/date": "^3.12.4",
+    "@shapeshift/core": "^0.1.0",
+    "react-aria": "^3.54.0",
+    "react-aria-components": "^1.23.0"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "theme",
+    "shapeshift"
+  ]
 }

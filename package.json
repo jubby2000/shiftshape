@@ -1,10 +1,18 @@
 {
   "name": "shapeshift",
   "private": true,
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "dev": "npm run dev -w apps/catalog",
     "build": "npm run build -w apps/catalog",
-    "typecheck": "tsc --noEmit -p apps/catalog"
+    "typecheck": "tsc --noEmit -p apps/catalog",
+    "build:packages": "node scripts/build-packages.mjs",
+    "pack:packages": "mkdir -p packed && npm pack --workspace packages --pack-destination packed"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1"
   }
 }

@@ -228,7 +228,7 @@ ToastRegion({ placement = 'bottom end' }) {
 }`;
 
 const register = `// apps/catalog/package.json   add   "@shapeshift/theme-paper": "*"
-// apps/catalog/next.config.mjs add   'paper' to the themes array (transpilePackages)
+// apps/catalog/next.config.mjs add   'paper' to the themes array (the catalog compiles theme source)
 // apps/catalog/app/layout.tsx  add   import '@shapeshift/theme-paper/styles.css';
 // apps/catalog/shell/Shell.tsx add   import { paper } ...; and put paper in the themes array`;
 

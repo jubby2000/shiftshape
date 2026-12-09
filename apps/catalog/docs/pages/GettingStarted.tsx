@@ -19,12 +19,8 @@ function Block({ code: c, label }: { code: string; label?: string }) {
   );
 }
 
-const install = `# In this repo the packages are npm workspaces, so they are already linked:
-npm install
-
-# In another workspace, depend on the packages you need. They are not on npm yet:
-#   "@shapeshift/core": "*"
-#   "@shapeshift/theme-material": "*"`;
+const install = `# Core plus the one theme you use. Other themes are separate packages.
+npm install @shapeshift/core @shapeshift/theme-material`;
 
 const importStyles = `// Once, at the top of your app. Each theme ships one stylesheet:
 import '@shapeshift/theme-material/styles.css';`;
@@ -101,12 +97,6 @@ export function ThemedApp({ children }: { children: ReactNode }) {
   );
 }`;
 
-const nextConfig = `// next.config.mjs
-// The packages ship TypeScript source (main: src/index.ts), so Next must compile them.
-export default {
-  transpilePackages: ['@shapeshift/core', '@shapeshift/theme-material'],
-};`;
-
 const nextLayout = `// app/layout.tsx  (a server component: no ThemeProvider here)
 import '@shapeshift/theme-material/styles.css';
 import { Providers } from './providers';
@@ -139,10 +129,8 @@ export default function GettingStartedDoc() {
 
       <h2 className={h2}>1. Install</h2>
       <p className={p}>
-        The packages are not published to npm yet. Today they are workspace packages in this repository (
-        <Code>packages/core</Code> and <Code>packages/theme-*</Code>), and an app in <Code>apps/</Code> depends on them with the
-        version <Code>*</Code>. Once publishing is set up, installing will be{' '}
-        <Code>npm install @shapeshift/core @shapeshift/theme-material</Code>.
+        Install the core package and one theme. Each theme is its own package with its own fonts, so an app only downloads
+        the theme it uses. The packages ship compiled ES modules with type declarations, plus their CSS as plain files.
       </p>
       <Block code={install} label="shell" />
       <p className={p}>
@@ -205,21 +193,17 @@ export default function GettingStartedDoc() {
           <Code>app/layout.tsx</Code>.
         </li>
         <li className={li}>
-          <strong>Add every package to transpilePackages.</strong> The packages are published as TypeScript source.
-        </li>
-        <li className={li}>
           <strong>Import styles.css in the root layout</strong> (a server component can import CSS) or in the client file.
         </li>
         <li className={li}>
-          Any file that uses a Shapeshift component with state or event handlers needs <Code>&apos;use client&apos;</Code>. The core
-          package files already carry it.
+          Any file that uses a Shapeshift component with state or event handlers needs <Code>&apos;use client&apos;</Code>. The
+          packages themselves are marked <Code>&apos;use client&apos;</Code>.
         </li>
         <li className={li}>
           Tailwind and other global CSS can run next to it. Theme CSS is scoped under <Code>[data-ss-theme]</Code> and never
           touches the rest of the page.
         </li>
       </ul>
-      <Block code={nextConfig} label="next.config.mjs" />
       <Block code={nextLayout} label="app/layout.tsx" />
       <p className={p}>
         With <Code>colorScheme=&quot;system&quot;</Code> (the default) the server cannot know the visitor&apos;s scheme. Themes use CSS{' '}
