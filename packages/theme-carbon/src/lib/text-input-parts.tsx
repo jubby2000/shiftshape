@@ -38,7 +38,11 @@ export function Head({ label, counter }: { label?: string; counter?: string }) {
   );
 }
 
-export function Foot({ description, errorMessage }: { description?: string; errorMessage?: string }) {
+/**
+ * `withError={false}` for fields with no validation (SearchField): an always-empty
+ * FieldError makes React Aria's aria-describedby differ between server and client.
+ */
+export function Foot({ description, errorMessage, withError = true }: { description?: string; errorMessage?: string; withError?: boolean }) {
   return (
     <>
       {description && (
@@ -46,7 +50,7 @@ export function Foot({ description, errorMessage }: { description?: string; erro
           {description}
         </Text>
       )}
-      <FieldError className="carbon-requirement">{errorMessage}</FieldError>
+      {withError && <FieldError className="carbon-requirement">{errorMessage}</FieldError>}
     </>
   );
 }

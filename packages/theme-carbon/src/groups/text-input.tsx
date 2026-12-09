@@ -116,7 +116,7 @@ function SearchField({ label, description, value, defaultValue, onChange, onSubm
           <Icon name="close" size={16} />
         </Button>
       </div>
-      <Foot description={description} />
+      <Foot description={description} withError={false} />
     </RSearchField>
   );
 }

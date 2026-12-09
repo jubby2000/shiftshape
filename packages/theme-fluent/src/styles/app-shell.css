@@ -1,1 +1,178 @@
-/* Masthead, Footer, and --ss-shell-* tokens */
+/*
+ * Masthead, Footer, and --ss-shell-* tokens.
+ * Masthead: Microsoft 365 app header (48px brand bar in light, Background4 in dark), same bar colors
+ * as .fluent-navbar. Shell widths: Fluent v9 NavDrawer medium = 260px (matches .fluent-sidebar),
+ * small 200 / large 320. Motion: Fluent durationNormal (200ms) with curveDecelerateMid (calm, no overshoot).
+ */
+[data-ss-theme='fluent'] {
+  --ss-shell-sidebar-sm: 200px;
+  --ss-shell-sidebar-md: 260px;
+  --ss-shell-sidebar-lg: 320px;
+  --ss-shell-aside-sm: 280px;
+  --ss-shell-aside-md: 340px;
+  --ss-shell-aside-lg: 420px;
+  --ss-shell-duration: var(--durationNormal);
+  --ss-shell-easing: var(--curveDecelerateMid);
+  --ss-shell-divider: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+/* ================================================================ Masthead */
+[data-ss-theme='fluent'] .fluent-masthead {
+  --_bar-bg: light-dark(var(--colorBrandBackgroundStatic), var(--colorNeutralBackground4));
+  --_bar-fg: light-dark(#ffffff, var(--colorNeutralForeground1));
+  --_bar-fg-2: light-dark(rgb(255 255 255 / 0.85), var(--colorNeutralForeground2));
+  --_bar-hover: light-dark(rgb(255 255 255 / 0.14), var(--colorSubtleBackgroundHover));
+  --_bar-press: light-dark(rgb(255 255 255 / 0.22), var(--colorSubtleBackgroundPressed));
+  container-type: inline-size;
+  container-name: fluent-masthead;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--_bar-bg);
+  color: var(--_bar-fg);
+  border-block-end: var(--strokeWidthThin) solid light-dark(transparent, var(--colorNeutralStroke2));
+  font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase);
+}
+[data-ss-theme='fluent'] .fluent-masthead__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingS);
+  min-height: 48px;
+  padding: var(--spacingXS) var(--spacingM);
+  box-sizing: border-box;
+}
+[data-ss-theme='fluent'] .fluent-masthead__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--spacingS);
+  min-height: 32px;
+  padding: 0 var(--spacingSNudge);
+  margin: 0;
+  border: var(--strokeWidthThin) solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: var(--_bar-fg);
+  font: inherit;
+  outline: none;
+}
+[data-ss-theme='fluent'] button.fluent-masthead__brand { cursor: pointer; }
+[data-ss-theme='fluent'] button.fluent-masthead__brand[data-hovered] { background: var(--_bar-hover); }
+[data-ss-theme='fluent'] button.fluent-masthead__brand[data-pressed] { background: var(--_bar-press); }
+[data-ss-theme='fluent'] .fluent-masthead :is(.fluent-masthead__brand, .fluent-masthead__link)[data-focus-visible] {
+  border-color: light-dark(#ffffff, var(--colorStrokeFocus2));
+  box-shadow: inset 0 0 0 var(--strokeWidthThin) light-dark(#ffffff, var(--colorStrokeFocus2));
+}
+[data-ss-theme='fluent'] .fluent-masthead__logo { display: inline-flex; align-items: center; flex: none; }
+[data-ss-theme='fluent'] .fluent-masthead__logo > svg,
+[data-ss-theme='fluent'] .fluent-masthead__logo > img { width: 24px; height: 24px; }
+[data-ss-theme='fluent'] .fluent-masthead__title {
+  white-space: nowrap;
+  font: var(--fontWeightSemibold) var(--fontSizeBase400) / var(--lineHeightBase400) var(--fontFamilyBase);
+}
+
+/* top-level links: subtle buttons with a 3px current indicator */
+[data-ss-theme='fluent'] .fluent-masthead__nav { display: flex; align-items: stretch; align-self: stretch; gap: var(--spacingXXS); margin-inline-start: var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-masthead__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 var(--spacingM);
+  margin-block: var(--spacingXS);
+  border: var(--strokeWidthThin) solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  color: var(--_bar-fg-2);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: background var(--durationFaster) var(--curveEasyEase);
+}
+[data-ss-theme='fluent'] .fluent-masthead__link[data-hovered] { background: var(--_bar-hover); color: var(--_bar-fg); }
+[data-ss-theme='fluent'] .fluent-masthead__link[data-pressed] { background: var(--_bar-press); color: var(--_bar-fg); }
+[data-ss-theme='fluent'] .fluent-masthead__link[data-current] { color: var(--_bar-fg); font-weight: var(--fontWeightSemibold); }
+[data-ss-theme='fluent'] .fluent-masthead__link[data-current]::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--spacingM);
+  inset-block-end: -5px;
+  height: var(--strokeWidthThick);
+  border-radius: var(--borderRadiusCircular);
+  background: var(--_bar-fg);
+}
+
+[data-ss-theme='fluent'] .fluent-masthead__search { flex: 1 1 auto; max-width: 468px; min-width: 120px; margin-inline: auto; color: var(--colorNeutralForeground1); }
+[data-ss-theme='fluent'] .fluent-masthead__actions { display: flex; align-items: center; flex: none; gap: var(--spacingXXS); margin-inline-start: auto; }
+[data-ss-theme='fluent'] .fluent-masthead__search ~ .fluent-masthead__actions { margin-inline-start: 0; }
+
+/* buttons and icon buttons placed in the bar take the bar's colors */
+[data-ss-theme='fluent'] .fluent-masthead .fluent-button[data-appearance='subtle'],
+[data-ss-theme='fluent'] .fluent-masthead .fluent-button[data-appearance='transparent'] {
+  --_fg: var(--_bar-fg);
+  --_fg-h: var(--_bar-fg);
+  --_fg-p: var(--_bar-fg);
+  --_ic: var(--_bar-fg);
+  --_bg-h: var(--_bar-hover);
+  --_bg-p: var(--_bar-press);
+}
+[data-ss-theme='fluent'] .fluent-masthead .fluent-button[data-appearance='subtle'][data-focus-visible] {
+  border-color: light-dark(#ffffff, var(--colorStrokeFocus2));
+  box-shadow: inset 0 0 0 var(--strokeWidthThin) light-dark(#ffffff, var(--colorStrokeFocus2));
+}
+[data-ss-theme='fluent'] .fluent-masthead .fluent-button[data-appearance='subtle'] .fluent-button__icon { color: var(--_bar-fg); }
+/* a selected toggle in the bar (e.g. details pane on): the bar's pressed fill, not the neutral selected fill */
+[data-ss-theme='fluent'] .fluent-masthead .fluent-button[data-appearance='subtle'][data-selected] { background: var(--_bar-press); color: var(--_bar-fg); --_ic: var(--_bar-fg); }
+
+/* sidebar inside the narrow-shell drawer: the Sheet is the surface, so the sidebar drops its own fill and inset */
+[data-ss-theme='fluent'] .fluent-sheet__body .fluent-sidebar { width: 100%; padding: 0; background: transparent; }
+
+/* narrow masthead (measured on its own width): drop the links */
+@container fluent-masthead (max-width: 720px) {
+  [data-ss-theme='fluent'] .fluent-masthead__nav { display: none; }
+}
+
+/* ================================================================== Footer */
+[data-ss-theme='fluent'] .fluent-footer {
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground3);
+  border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  font: var(--fontWeightRegular) var(--fontSizeBase200) / var(--lineHeightBase200) var(--fontFamilySmall);
+}
+[data-ss-theme='fluent'] .fluent-footer[data-variant='compact'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacingS) var(--spacingXL);
+  padding: var(--spacingM) var(--spacingXL);
+}
+[data-ss-theme='fluent'] .fluent-footer[data-variant='full'] { padding: var(--spacingXXXL) var(--spacingXXXL) var(--spacingL); display: flex; flex-direction: column; gap: var(--spacingXXL); }
+[data-ss-theme='fluent'] .fluent-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacingS) var(--spacingXL); flex: 1 1 auto; }
+[data-ss-theme='fluent'] .fluent-footer[data-variant='full'] .fluent-footer__bottom { flex: none; padding-block-start: var(--spacingL); border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke2); }
+[data-ss-theme='fluent'] .fluent-footer__free { color: var(--colorNeutralForeground2); font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); }
+[data-ss-theme='fluent'] .fluent-footer__top { display: flex; flex-wrap: wrap; gap: var(--spacingXXXL) 64px; justify-content: space-between; }
+[data-ss-theme='fluent'] .fluent-footer__brand { display: flex; flex-direction: column; gap: var(--spacingM); max-width: 320px; }
+[data-ss-theme='fluent'] .fluent-footer__logo { display: inline-flex; color: var(--colorNeutralForeground1); }
+[data-ss-theme='fluent'] .fluent-footer__sections { display: flex; flex-wrap: wrap; gap: var(--spacingXXL) 48px; }
+[data-ss-theme='fluent'] .fluent-footer__section { min-width: 140px; }
+[data-ss-theme='fluent'] .fluent-footer__heading { margin-block-end: var(--spacingM); color: var(--colorNeutralForeground1); font: var(--fontWeightSemibold) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); }
+[data-ss-theme='fluent'] .fluent-footer__list,
+[data-ss-theme='fluent'] .fluent-footer__links { display: flex; list-style: none; margin: 0; padding: 0; }
+[data-ss-theme='fluent'] .fluent-footer__list { flex-direction: column; gap: var(--spacingSNudge); font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); }
+[data-ss-theme='fluent'] .fluent-footer__links { flex-wrap: wrap; gap: var(--spacingXXS) var(--spacingXL); }
+[data-ss-theme='fluent'] .fluent-footer__link {
+  color: var(--colorNeutralForeground2);
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  border-radius: var(--borderRadiusSmall);
+}
+[data-ss-theme='fluent'] .fluent-footer__link[data-hovered] { color: var(--colorBrandForegroundLinkHover); text-decoration: underline; }
+[data-ss-theme='fluent'] .fluent-footer__link[data-pressed] { color: var(--colorBrandForegroundLinkPressed); text-decoration: underline; }
+[data-ss-theme='fluent'] .fluent-footer__link[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='fluent'] .fluent-masthead__link { transition-duration: 0.01ms; }
+}

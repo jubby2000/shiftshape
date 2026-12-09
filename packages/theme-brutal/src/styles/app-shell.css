@@ -1,1 +1,124 @@
-/* Masthead, Footer, and --ss-shell-* tokens */
+/*
+ * Brutal: Masthead (slab bar), Footer, --ss-shell-* tokens.
+ * Neo-brutalist app header as on Gumroad / Figma marketing: flat surface slab, 4px ink rule
+ * underneath, mono uppercase nav, current = accent block with border + hard shadow,
+ * no blur, no radius, stepped motion. Sizes sit on the 4px grid (tokens.css).
+ */
+[data-ss-theme='brutal'] {
+  --ss-shell-sidebar-sm: 232px;
+  --ss-shell-sidebar-md: 280px;
+  --ss-shell-sidebar-lg: 336px;
+  --ss-shell-aside-sm: 280px;
+  --ss-shell-aside-md: 340px;
+  --ss-shell-aside-lg: 420px;
+  /* Stepped, never eased. */
+  --ss-shell-duration: 120ms;
+  --ss-shell-easing: steps(4, end);
+  --ss-shell-divider: var(--b-bw-lg) solid var(--b-ink);
+}
+
+/* The sidebar has its own frame and shadow; inside the shell the divider is the frame. */
+[data-ss-theme='brutal'] [data-ss-shell='sidebar'] .brutal-sidebar {
+  --_w: 100%;
+  border: 0;
+  box-shadow: none;
+}
+[data-ss-theme='brutal'] [data-ss-shell='sidebar'],
+[data-ss-theme='brutal'] [data-ss-shell='aside'] { background: var(--b-surface); }
+[data-ss-theme='brutal'] [data-ss-shell='skip']:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-ss-theme='brutal'] [data-ss-shell='skip']:focus {
+  position: absolute; z-index: 10; inset-block-start: var(--b-2); inset-inline-start: var(--b-2);
+  padding: var(--b-2) var(--b-4); background: var(--b-accent); color: var(--b-on-accent);
+  border: var(--b-bw) solid var(--b-ink); box-shadow: var(--b-off-2) var(--b-off-2) 0 0 var(--b-ink);
+  font: 700 var(--b-fs-sm) / 1 var(--b-font-mono); text-transform: uppercase;
+}
+
+/* ================================================================ Masthead */
+[data-ss-theme='brutal'] .brutal-masthead {
+  container: brutal-masthead / inline-size;
+  background: var(--b-surface);
+  color: var(--b-ink);
+  border-bottom: var(--b-bw-xl) solid var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-masthead__bar {
+  box-sizing: border-box; display: flex; align-items: center; flex-wrap: wrap;
+  gap: var(--b-2) var(--b-3); min-height: 64px; padding: var(--b-2) var(--b-4);
+}
+[data-ss-theme='brutal'] .brutal-masthead__menu { flex: none; }
+[data-ss-theme='brutal'] .brutal-masthead__brand {
+  display: inline-flex; align-items: center; gap: var(--b-2); flex: none; min-width: 0;
+  color: inherit; text-decoration: none; outline: none;
+}
+[data-ss-theme='brutal'] a.brutal-masthead__brand,
+[data-ss-theme='brutal'] [role='link'].brutal-masthead__brand { cursor: pointer; }
+[data-ss-theme='brutal'] .brutal-masthead__brand[data-hovered] .brutal-masthead__title { background: var(--b-accent); color: var(--b-on-accent); box-shadow: 0 0 0 var(--b-1) var(--b-accent); }
+[data-ss-theme='brutal'] .brutal-masthead__brand[data-focus-visible] { outline: var(--b-bw-lg) solid var(--b-focus); outline-offset: 3px; }
+[data-ss-theme='brutal'] .brutal-masthead__logo { display: inline-flex; flex: none; }
+[data-ss-theme='brutal'] .brutal-masthead__title {
+  font: 700 var(--b-fs-xl) / 1 var(--b-font-body); letter-spacing: -0.02em; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+[data-ss-theme='brutal'] .brutal-masthead__nav { margin-inline-start: var(--b-3); min-width: 0; }
+[data-ss-theme='brutal'] .brutal-masthead__nav ul { display: flex; gap: var(--b-2); margin: 0; padding: 0; list-style: none; }
+[data-ss-theme='brutal'] .brutal-masthead__link {
+  box-sizing: border-box; display: inline-flex; align-items: center; height: var(--b-h-md); padding-inline: var(--b-3);
+  border: var(--b-bw) solid transparent; color: var(--b-ink); white-space: nowrap; cursor: pointer; outline: none;
+  font: 700 var(--b-fs-sm) / 1 var(--b-font-mono); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none;
+}
+[data-ss-theme='brutal'] .brutal-masthead__link[data-hovered] { border-color: var(--b-ink); background: var(--b-surface-2); }
+[data-ss-theme='brutal'] .brutal-masthead__link[data-pressed] { background: var(--b-ink); color: var(--b-paper); border-color: var(--b-ink); }
+[data-ss-theme='brutal'] .brutal-masthead__link[aria-current='page'] {
+  background: var(--b-accent); color: var(--b-on-accent); border-color: var(--b-ink);
+  box-shadow: var(--b-off-2) var(--b-off-2) 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-masthead__link[data-focus-visible] { outline: var(--b-bw-lg) solid var(--b-focus); outline-offset: 3px; }
+
+[data-ss-theme='brutal'] .brutal-masthead__search { flex: 1 1 220px; min-width: 0; max-width: 420px; margin-inline: auto var(--b-1); }
+[data-ss-theme='brutal'] .brutal-masthead__actions { display: flex; align-items: center; gap: var(--b-2); flex: none; margin-inline-start: auto; }
+[data-ss-theme='brutal'] .brutal-masthead__search + .brutal-masthead__actions { margin-inline-start: 0; }
+
+@container brutal-masthead (max-width: 899px) {
+  [data-ss-theme='brutal'] .brutal-masthead__nav { display: none; }
+}
+@container brutal-masthead (max-width: 599px) {
+  [data-ss-theme='brutal'] .brutal-masthead__bar { padding-inline: var(--b-3); }
+  [data-ss-theme='brutal'] .brutal-masthead__title { font-size: var(--b-fs-lg); }
+  [data-ss-theme='brutal'] .brutal-masthead__search + .brutal-masthead__actions { margin-inline-start: auto; }
+  [data-ss-theme='brutal'] .brutal-masthead__search { order: 9; flex: 1 0 100%; max-width: none; margin: 0 0 var(--b-1); }
+}
+
+/* ================================================================== Footer */
+[data-ss-theme='brutal'] .brutal-footer {
+  box-sizing: border-box; color: var(--b-ink); background: var(--b-surface-2);
+  border-top: var(--b-bw-xl) solid var(--b-ink);
+  font: 500 var(--b-fs-sm) / 1.4 var(--b-font-body);
+}
+[data-ss-theme='brutal'] .brutal-footer ul { margin: 0; padding: 0; list-style: none; }
+[data-ss-theme='brutal'] .brutal-footer__legal { font: 500 var(--b-fs-xs) / 1.4 var(--b-font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+[data-ss-theme='brutal'] .brutal-footer__links { display: flex; flex-wrap: wrap; gap: var(--b-1) var(--b-4); }
+[data-ss-theme='brutal'] .brutal-footer .brutal-link { font-size: var(--b-fs-sm); text-decoration-thickness: 2px; }
+
+[data-ss-theme='brutal'] .brutal-footer--compact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2) var(--b-5); padding: var(--b-3) var(--b-4); }
+[data-ss-theme='brutal'] .brutal-footer--compact .brutal-footer__links { margin-inline-start: auto; }
+
+/* Full: inverted slab (ink ground, paper type), the way brutalist marketing pages close. */
+[data-ss-theme='brutal'] .brutal-footer--full { background: var(--b-ink); color: var(--b-paper); padding: var(--b-6) var(--b-5) var(--b-4); }
+[data-ss-theme='brutal'] .brutal-footer--full .brutal-link { color: var(--b-paper); }
+[data-ss-theme='brutal'] .brutal-footer--full .brutal-link[data-hovered] { background: var(--b-accent); color: var(--b-on-accent); box-shadow: 0 0 0 2px var(--b-accent); }
+[data-ss-theme='brutal'] .brutal-footer--full .brutal-link[data-pressed] { background: var(--b-paper); color: var(--b-ink); box-shadow: 0 0 0 2px var(--b-paper); }
+[data-ss-theme='brutal'] .brutal-footer--full .brutal-footer__note * { color: var(--b-paper); opacity: 0.8; }
+[data-ss-theme='brutal'] .brutal-footer__top { display: flex; flex-wrap: wrap; gap: var(--b-6) var(--b-8); justify-content: space-between; }
+[data-ss-theme='brutal'] .brutal-footer__brand { display: flex; flex-direction: column; gap: var(--b-3); flex: 1 1 240px; max-width: 320px; }
+[data-ss-theme='brutal'] .brutal-footer__logo { display: inline-flex; }
+[data-ss-theme='brutal'] .brutal-footer__columns { display: flex; flex-wrap: wrap; gap: var(--b-5) var(--b-7); flex: 2 1 auto; justify-content: flex-end; }
+[data-ss-theme='brutal'] .brutal-footer__column { min-width: 120px; }
+[data-ss-theme='brutal'] .brutal-footer__heading {
+  margin: 0 0 var(--b-3); color: var(--b-accent);
+  font: 700 var(--b-fs-xs) / 1 var(--b-font-mono); text-transform: uppercase; letter-spacing: 0.08em;
+}
+[data-ss-theme='brutal'] .brutal-footer__list { display: flex; flex-direction: column; gap: var(--b-2); }
+[data-ss-theme='brutal'] .brutal-footer__bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--b-2) var(--b-5);
+  margin-top: var(--b-6); padding-top: var(--b-4); border-top: var(--b-bw) solid currentColor;
+}

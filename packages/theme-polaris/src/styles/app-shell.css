@@ -1,1 +1,159 @@
-/* Masthead, Footer, and --ss-shell-* tokens */
+/*
+ * Masthead, Footer, and --ss-shell-* tokens.
+ *
+ * Masthead = Shopify admin TopBar (Shopify/polaris polaris-react/src/components/Frame and TopBar,
+ * 2023 "uplift" admin): 56px bar (--pg-top-bar-height 3.5rem), #1a1a1a (bg-inverse) in both
+ * schemes, so the bar sets color-scheme: dark and every light-dark() token inside resolves to the
+ * dark value (the search field and tertiary buttons look exactly as they do on the admin bar).
+ * Logo at the start, search centered (max 480px), actions and the user menu at the end.
+ * The admin bar has no top-level links; `nav` uses the admin's dark pill style (Navigation
+ * item selected fill rgba(255,255,255,.08) bumped one step for the bar) with a white current pill.
+ * Shell widths: Frame navigation is 15rem (240px), --pg-navigation-width. sm 200 / lg 320.
+ * Motion: Polaris Frame navigation slides with motion-duration-250 + motion-ease-out (no overshoot).
+ */
+[data-ss-theme='polaris'] {
+  --ss-shell-sidebar-sm: 200px;
+  --ss-shell-sidebar-md: 240px;
+  --ss-shell-sidebar-lg: 320px;
+  --ss-shell-aside-sm: 280px;
+  --ss-shell-aside-md: 340px;
+  --ss-shell-aside-lg: 420px;
+  --ss-shell-duration: var(--p-motion-duration-250);
+  --ss-shell-easing: var(--p-motion-ease-out);
+  --ss-shell-divider: var(--p-border-width-025, 1px) solid var(--p-color-border);
+}
+
+/* ================================================================ Masthead */
+/* In dark the page (bg #1a1a1a) and the bar are the same colour, so the bar gets a #303030 edge.
+   A registered <color> property resolves light-dark() on the theme root, in the page's scheme,
+   before the bar switches itself to color-scheme: dark. */
+@property --pl-masthead-edge {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+[data-ss-theme='polaris'] { --pl-masthead-edge: light-dark(transparent, #303030); }
+[data-ss-theme='polaris'] .polaris-masthead {
+  color-scheme: dark;
+  border-block-end: var(--p-border-width-025, 1px) solid var(--pl-masthead-edge);
+  container: polaris-masthead / inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-200);
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 56px;
+  padding-inline: var(--p-space-300) var(--p-space-400);
+  background: #1a1a1a;
+  color: #e3e3e3;
+  font: var(--p-font-weight-regular, 450) var(--p-font-size-325) / 20px var(--p-font-family-sans);
+}
+[data-ss-theme='polaris'] .polaris-masthead__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--p-space-200);
+  block-size: 32px;
+  padding: 0 var(--p-space-200);
+  margin: 0;
+  border: 0;
+  border-radius: var(--p-border-radius-200);
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  outline: none;
+}
+[data-ss-theme='polaris'] button.polaris-masthead__brand { cursor: pointer; }
+[data-ss-theme='polaris'] button.polaris-masthead__brand[data-hovered] { background: rgb(255 255 255 / 0.08); }
+[data-ss-theme='polaris'] button.polaris-masthead__brand[data-pressed] { background: rgb(255 255 255 / 0.12); }
+[data-ss-theme='polaris'] .polaris-masthead :is(.polaris-masthead__brand, .polaris-masthead__item)[data-focus-visible] {
+  outline: var(--p-border-width-050, 2px) solid var(--p-color-border-focus);
+  outline-offset: 1px;
+}
+[data-ss-theme='polaris'] .polaris-masthead__logo { display: inline-flex; align-items: center; }
+[data-ss-theme='polaris'] .polaris-masthead__logo > :is(svg, img) { inline-size: 24px; block-size: 24px; }
+[data-ss-theme='polaris'] .polaris-masthead__title {
+  font-size: var(--p-font-size-350);
+  font-weight: var(--p-font-weight-semibold);
+  white-space: nowrap;
+}
+
+[data-ss-theme='polaris'] .polaris-masthead__nav { display: flex; align-items: center; gap: var(--p-space-100); margin-inline-start: var(--p-space-200); }
+[data-ss-theme='polaris'] .polaris-masthead__item {
+  display: inline-flex;
+  align-items: center;
+  block-size: 32px;
+  padding: 0 var(--p-space-300);
+  border-radius: var(--p-border-radius-200);
+  color: #b5b5b5;
+  font-weight: var(--p-font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--p-motion-duration-100) var(--p-motion-ease), color var(--p-motion-duration-100) var(--p-motion-ease);
+}
+[data-ss-theme='polaris'] .polaris-masthead__item[data-hovered] { background: rgb(255 255 255 / 0.08); color: #e3e3e3; }
+[data-ss-theme='polaris'] .polaris-masthead__item[data-pressed] { background: rgb(255 255 255 / 0.12); color: #ffffff; }
+[data-ss-theme='polaris'] .polaris-masthead__item[aria-current='page'] { background: rgb(255 255 255 / 0.14); color: #ffffff; }
+
+[data-ss-theme='polaris'] .polaris-masthead__search { flex: 1 1 auto; min-inline-size: 120px; max-inline-size: 480px; margin-inline: auto; }
+[data-ss-theme='polaris'] .polaris-masthead__actions { display: flex; align-items: center; flex: none; gap: var(--p-space-200); margin-inline-start: auto; }
+[data-ss-theme='polaris'] .polaris-masthead__search + .polaris-masthead__actions { margin-inline-start: 0; }
+[data-ss-theme='polaris'] .polaris-masthead .polaris-button--ghost { --pc-button-color: #e3e3e3; --pc-button-icon: #e3e3e3; }
+
+@container polaris-masthead (max-width: 720px) {
+  [data-ss-theme='polaris'] .polaris-masthead__nav { display: none; }
+}
+
+/* ================================================================== Footer */
+[data-ss-theme='polaris'] .polaris-footer {
+  box-sizing: border-box;
+  inline-size: 100%;
+  color: var(--p-color-text-secondary);
+  border-block-start: var(--p-border-width-025, 1px) solid var(--p-color-border);
+  font: var(--p-font-weight-regular, 450) var(--p-font-size-300) / 16px var(--p-font-family-sans);
+}
+[data-ss-theme='polaris'] .polaris-footer--compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--p-space-200) var(--p-space-600);
+  padding: var(--p-space-300) var(--p-space-400);
+}
+[data-ss-theme='polaris'] .polaris-footer--full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-600);
+  padding: var(--p-space-800) var(--p-space-600) var(--p-space-400);
+  background: var(--p-color-bg-surface-secondary);
+}
+[data-ss-theme='polaris'] .polaris-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--p-space-200) var(--p-space-600); flex: 1 1 auto; }
+[data-ss-theme='polaris'] .polaris-footer--full .polaris-footer__bottom { flex: none; padding-block-start: var(--p-space-400); border-block-start: var(--p-border-width-025, 1px) solid var(--p-color-border-secondary); }
+[data-ss-theme='polaris'] .polaris-footer__links { display: flex; flex-wrap: wrap; gap: var(--p-space-100) var(--p-space-400); margin: 0; padding: 0; list-style: none; }
+[data-ss-theme='polaris'] .polaris-footer__free { color: var(--p-color-text-secondary); font-size: var(--p-font-size-325); line-height: 20px; }
+[data-ss-theme='polaris'] .polaris-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--p-space-800) 64px; }
+[data-ss-theme='polaris'] .polaris-footer__brand { display: flex; flex-direction: column; gap: var(--p-space-300); max-inline-size: 320px; }
+[data-ss-theme='polaris'] .polaris-footer__logo { display: inline-flex; color: var(--p-color-text); }
+[data-ss-theme='polaris'] .polaris-footer__sections { display: flex; flex-wrap: wrap; gap: var(--p-space-600) 48px; }
+[data-ss-theme='polaris'] .polaris-footer__section { min-inline-size: 140px; }
+[data-ss-theme='polaris'] .polaris-footer__heading { margin-block-end: var(--p-space-300); color: var(--p-color-text); font-size: var(--p-font-size-325); line-height: 20px; font-weight: var(--p-font-weight-semibold); }
+[data-ss-theme='polaris'] .polaris-footer__list { display: flex; flex-direction: column; gap: var(--p-space-200); margin: 0; padding: 0; list-style: none; font-size: var(--p-font-size-325); line-height: 20px; }
+/* Polaris Link, monochrome (the admin's footer/help links): underline on hover */
+[data-ss-theme='polaris'] .polaris-footer__link {
+  color: var(--p-color-text-secondary);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  outline: none;
+  border-radius: var(--p-border-radius-050);
+}
+[data-ss-theme='polaris'] .polaris-footer__link[data-hovered] { color: var(--p-color-text); text-decoration: underline; }
+[data-ss-theme='polaris'] .polaris-footer__link[data-focus-visible] { outline: var(--p-border-width-050, 2px) solid var(--p-color-border-focus); outline-offset: var(--p-space-025, 1px); }
+
+/* sidebar inside the narrow-shell drawer: the Sheet is the surface */
+[data-ss-theme='polaris'] .polaris-sheet__body .polaris-sidebar { padding: 0; background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='polaris'] .polaris-masthead__item { transition: none; }
+}

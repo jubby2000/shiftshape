@@ -1,1 +1,155 @@
-/* Masthead, Footer, and --ss-shell-* tokens */
+/*
+ * Material 3 Expressive: Masthead (small top app bar), Footer, --ss-shell-* tokens.
+ * Sources: m3.material.io/components/top-app-bar (small: 64dp container, 16dp leading/trailing
+ * padding, title-large 22/28, leading icon 24dp in a 48dp target, surface container),
+ * m3.material.io/components/navigation-drawer (modal drawer 360dp max) and side-sheets
+ * (standard side sheet 256-400dp), m3 shape scale (full-round pills for the nav indicator).
+ * Material has no web footer spec: it is the same surface family, label/body type roles.
+ */
+[data-ss-theme='material'] {
+  /* Nav drawer: 360dp max (m3 navigation drawer); expanded rail starts at 220dp. */
+  --ss-shell-sidebar-sm: 220px;
+  --ss-shell-sidebar-md: 300px;
+  --ss-shell-sidebar-lg: 360px;
+  /* Standard side sheet: 256dp min, 400dp max. */
+  --ss-shell-aside-sm: 256px;
+  --ss-shell-aside-md: 320px;
+  --ss-shell-aside-lg: 400px;
+  /* Calm: M3 standard (emphasized-decelerate-like) curve, no overshoot, 300ms. */
+  --ss-shell-duration: 300ms;
+  --ss-shell-easing: cubic-bezier(0.2, 0, 0, 1);
+  --ss-shell-divider: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* The sidebar and aside live on the surface family; the page behind them is `surface`. */
+[data-ss-theme='material'] [data-ss-shell='sidebar'],
+[data-ss-theme='material'] [data-ss-shell='aside'] { background: var(--md-sys-color-surface); }
+[data-ss-theme='material'] [data-ss-shell='skip']:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+[data-ss-theme='material'] [data-ss-shell='skip']:focus {
+  position: absolute; z-index: 10; inset-block-start: 8px; inset-inline-start: 8px;
+  padding: 10px 16px; border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+}
+
+/* ================================================================ Masthead */
+[data-ss-theme='material'] .material-masthead {
+  container: material-masthead / inline-size;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+[data-ss-theme='material'] .material-masthead__bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  min-height: 64px;
+  padding: 8px 16px;
+}
+[data-ss-theme='material'] .material-masthead__menu { display: flex; flex: none; margin-inline-start: -4px; }
+[data-ss-theme='material'] .material-masthead__brand {
+  display: inline-flex; align-items: center; gap: 12px; flex: none; min-width: 0;
+  min-height: 40px; padding-inline: 4px 12px; margin-inline-start: -4px; border-radius: var(--md-sys-shape-corner-full);
+  color: inherit; text-decoration: none; outline: none;
+}
+[data-ss-theme='material'] a.material-masthead__brand,
+[data-ss-theme='material'] [role='link'].material-masthead__brand { cursor: pointer; }
+[data-ss-theme='material'] .material-masthead__logo { display: inline-flex; align-items: center; flex: none; }
+[data-ss-theme='material'] .material-masthead__title {
+  font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size) / var(--md-sys-typescale-title-large-line-height) var(--md-ref-typeface-brand);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Top-level links: pills, current = secondary container (the M3 navigation indicator). */
+[data-ss-theme='material'] .material-masthead__nav { margin-inline-start: 16px; min-width: 0; }
+[data-ss-theme='material'] .material-masthead__nav ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+[data-ss-theme='material'] .material-masthead__link {
+  display: inline-flex; align-items: center; box-sizing: border-box;
+  height: 40px; padding-inline: 16px; border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant); text-decoration: none; cursor: pointer; outline: none;
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  white-space: nowrap;
+  transition: background-color var(--md-sys-motion-effects-default-duration) var(--md-sys-motion-effects-default-easing);
+}
+[data-ss-theme='material'] .material-masthead__link[data-hovered],
+[data-ss-theme='material'] .material-masthead__link[data-pressed] { color: var(--md-sys-color-on-surface); }
+[data-ss-theme='material'] .material-masthead__link[aria-current='page'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: var(--md-sys-typescale-label-large-emphasized-weight);
+}
+[data-ss-theme='material'] .material-masthead__brand[data-focus-visible],
+[data-ss-theme='material'] .material-masthead__link[data-focus-visible] {
+  outline: var(--md-sys-focus-ring-width) solid var(--md-sys-focus-ring-color);
+  outline-offset: var(--md-sys-focus-ring-offset);
+}
+
+[data-ss-theme='material'] .material-masthead__search { flex: 1 1 240px; min-width: 0; max-width: 480px; margin-inline: auto; }
+[data-ss-theme='material'] .material-masthead__actions { display: flex; align-items: center; gap: 4px; flex: none; margin-inline-start: auto; }
+[data-ss-theme='material'] .material-masthead__search + .material-masthead__actions { margin-inline-start: 0; }
+[data-ss-theme='material'] .material-masthead__nav + .material-masthead__actions { margin-inline-start: auto; }
+
+/* Narrow bar (container query on the masthead itself). */
+@container material-masthead (max-width: 899px) {
+  [data-ss-theme='material'] .material-masthead__nav { display: none; }
+}
+@container material-masthead (max-width: 599px) {
+  [data-ss-theme='material'] .material-masthead__bar { padding-inline: 12px; }
+  [data-ss-theme='material'] .material-masthead__search + .material-masthead__actions { margin-inline-start: auto; }
+  /* The search moves to its own row under the title, like an M3 docked search bar. */
+  [data-ss-theme='material'] .material-masthead__search { order: 9; flex: 1 0 100%; max-width: none; margin: 4px 0 4px; }
+}
+
+/* ================================================================== Footer */
+[data-ss-theme='material'] .material-footer {
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  border-block-start: 1px solid var(--md-sys-color-outline-variant);
+  font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size) / var(--md-sys-typescale-body-medium-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+[data-ss-theme='material'] .material-footer ul { margin: 0; padding: 0; list-style: none; }
+[data-ss-theme='material'] .material-footer .material-link { color: var(--md-sys-color-primary); text-decoration: none; }
+[data-ss-theme='material'] .material-footer .material-link[data-hovered] { text-decoration: underline; }
+[data-ss-theme='material'] .material-footer__legal {
+  font: var(--md-sys-typescale-body-small-weight) var(--md-sys-typescale-body-small-size) / var(--md-sys-typescale-body-small-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+[data-ss-theme='material'] .material-footer__links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+[data-ss-theme='material'] .material-footer__links .material-link {
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+[data-ss-theme='material'] .material-footer--compact {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+  padding: 12px 24px; min-height: 48px;
+}
+[data-ss-theme='material'] .material-footer--compact .material-footer__links { margin-inline-start: auto; }
+
+[data-ss-theme='material'] .material-footer--full { padding: 32px 24px 16px; }
+[data-ss-theme='material'] .material-footer__top { display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between; }
+[data-ss-theme='material'] .material-footer__brand { display: flex; flex-direction: column; gap: 12px; flex: 1 1 240px; max-width: 320px; }
+[data-ss-theme='material'] .material-footer__logo { display: inline-flex; }
+[data-ss-theme='material'] .material-footer__columns { display: flex; flex-wrap: wrap; gap: 24px 48px; flex: 2 1 auto; justify-content: flex-end; }
+[data-ss-theme='material'] .material-footer__column { min-width: 120px; }
+[data-ss-theme='material'] .material-footer__heading {
+  margin: 0 0 12px; color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-title-small-weight) var(--md-sys-typescale-title-small-size) / var(--md-sys-typescale-title-small-line-height) var(--md-ref-typeface-plain);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+}
+[data-ss-theme='material'] .material-footer__list { display: flex; flex-direction: column; gap: 8px; }
+[data-ss-theme='material'] .material-footer__bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+  margin-top: 32px; padding-top: 16px; border-block-start: 1px solid var(--md-sys-color-outline-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='material'] .material-masthead__link { transition: none; }
+}

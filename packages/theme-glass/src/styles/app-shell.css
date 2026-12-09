@@ -1,1 +1,163 @@
-/* Masthead, Footer, and --ss-shell-* tokens */
+/*
+ * Apple: Masthead (macOS unified toolbar / iOS navigation bar), Footer, --ss-shell-* tokens.
+ *
+ * Platform pick idiom (tokens.css): var(--gl-on-mac, <iOS value>) var(--gl-on-ios, <macOS value>)
+ *
+ * SOURCES (Apple publishes no CSS; HIG metrics plus measurements)
+ *  - macOS unified toolbar: 52pt tall (window title + toolbar in one row, macOS 11+), window
+ *    background + 0.5px separator, items 13pt. Nav destinations read as toolbar buttons; the
+ *    current one is the selected (fill) state.
+ *  - iOS navigation bar: 44pt, chrome material (blur 30 / saturate 1.8) + 0.5px hairline,
+ *    17pt semibold title, accent-colored bar items.
+ *  - Sidebar widths: macOS source list 200-320pt (Finder default ~240); iPadOS NavigationSplitView
+ *    sidebar 320pt (270 compact). Inspector (macOS 14 .inspector) 250-400pt, default ~270.
+ *  - Split-view slide: the system sheet/sidebar curve cubic-bezier(.32,.72,0,1), ~350ms, no bounce.
+ *  - Footer: Apple.com footer: 12px (caption1) secondary label text, 0.5px top rule, links in
+ *    secondary label that darken on hover; link columns with 12px semibold headings.
+ */
+[data-ss-theme='glass'] {
+  --ss-shell-sidebar-sm: var(--gl-on-mac, 270px) var(--gl-on-ios, 200px);
+  --ss-shell-sidebar-md: var(--gl-on-mac, 320px) var(--gl-on-ios, 240px);
+  --ss-shell-sidebar-lg: var(--gl-on-mac, 360px) var(--gl-on-ios, 320px);
+  --ss-shell-aside-sm: var(--gl-on-mac, 280px) var(--gl-on-ios, 250px);
+  --ss-shell-aside-md: var(--gl-on-mac, 320px) var(--gl-on-ios, 300px);
+  --ss-shell-aside-lg: var(--gl-on-mac, 400px) var(--gl-on-ios, 400px);
+  --ss-shell-duration: 350ms;
+  --ss-shell-easing: cubic-bezier(0.32, 0.72, 0, 1);
+  --ss-shell-divider: 0.5px solid var(--gl-sep);
+
+  [data-ss-shell='skip']:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [data-ss-shell='skip']:focus {
+    position: absolute; z-index: 10; inset-block-start: 8px; inset-inline-start: 8px; padding: 6px 12px;
+    border-radius: 8px; background: var(--gl-accent); color: var(--gl-on-accent);
+    font: 600 var(--gl-fs-ctl-md) / 1.2 var(--ss-font);
+  }
+
+  /* ============================================================ Masthead */
+  .glass-masthead {
+    --mh-h: var(--gl-on-mac, 44px) var(--gl-on-ios, 52px);
+    container: glass-masthead / inline-size;
+    position: relative;
+    isolation: isolate;
+    color: var(--gl-text);
+  }
+  .glass-masthead__bar {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--gl-on-mac, var(--gl-m-chrome)) var(--gl-on-ios, var(--gl-mac-window));
+    -webkit-backdrop-filter: var(--gl-on-mac, blur(30px) saturate(1.8)) var(--gl-on-ios, none);
+    backdrop-filter: var(--gl-on-mac, blur(30px) saturate(1.8)) var(--gl-on-ios, none);
+    box-shadow: 0 0.5px 0 var(--gl-sep);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    &:not([data-ss-transparency='full']) .glass-masthead__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-system-bg)) var(--gl-on-ios, var(--gl-mac-window)); }
+  }
+  &[data-ss-transparency='reduced'] .glass-masthead__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-on-mac, var(--gl-system-bg)) var(--gl-on-ios, var(--gl-mac-window)); }
+  /* liquid: no bar, only floating glass groups (iOS 26 / macOS 26 toolbars) */
+  &[data-ss-glass='liquid'] .glass-masthead__bar { display: none; }
+
+  .glass-masthead__row {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    min-height: var(--gl-on-mac, 44px) var(--gl-on-ios, 52px);
+    padding-inline: var(--gl-on-mac, 16px) var(--gl-on-ios, 12px);
+    padding-block: var(--gl-on-mac, 0) var(--gl-on-ios, 0);
+  }
+  .glass-masthead__menu,
+  .glass-masthead__actions { display: flex; align-items: center; flex: none; min-width: 0; gap: var(--gl-on-mac, 2px) var(--gl-on-ios, 0); }
+  &[data-ss-glass='liquid'] .glass-masthead__menu.gl-glass,
+  &[data-ss-glass='liquid'] .glass-masthead__actions.gl-glass { padding: var(--gl-on-mac, 0 2px) var(--gl-on-ios, 2px); }
+  .glass-masthead__menu.gl-glass, .glass-masthead__actions.gl-glass { corner-shape: round; }
+  .glass-masthead__actions { margin-inline-start: auto; }
+  .glass-masthead .glass-icon-button--ghost { --b-fg: var(--gl-on-mac, var(--b-c)) var(--gl-on-ios, var(--gl-text-2)); --b-r: var(--gl-on-mac, 999px) var(--gl-on-ios, 6px); }
+  .glass-masthead .glass-icon-button--ghost[data-selected] { --b-fg: var(--b-c); }
+
+  .glass-masthead__brand {
+    display: inline-flex; align-items: center; gap: 8px; flex: none; min-width: 0;
+    color: inherit; text-decoration: none; outline: none; border-radius: 6px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a.glass-masthead__brand, [role='link'].glass-masthead__brand { cursor: default; }
+  .glass-masthead__brand[data-pressed] { opacity: 0.5; }
+  .glass-masthead__brand[data-focus-visible] { box-shadow: 0 0 0 var(--gl-focus-w) var(--gl-focus-ring); }
+  .glass-masthead__logo { display: inline-flex; align-items: center; flex: none; }
+  .glass-masthead__title {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font-display);
+    letter-spacing: var(--gl-tr-headline);
+  }
+
+  /* Top-level links: toolbar buttons; current = selected fill (macOS) or accent tint capsule (iOS). */
+  .glass-masthead__nav { margin-inline-start: 12px; min-width: 0; }
+  .glass-masthead__nav ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .glass-masthead__link {
+    box-sizing: border-box; display: inline-flex; align-items: center; white-space: nowrap;
+    height: var(--gl-on-mac, 36px) var(--gl-on-ios, 24px);
+    padding-inline: var(--gl-on-mac, 14px) var(--gl-on-ios, 9px);
+    border-radius: var(--gl-on-mac, 999px) var(--gl-on-ios, 6px);
+    color: var(--gl-on-mac, var(--gl-text-2)) var(--gl-on-ios, var(--gl-text));
+    font: 400 var(--gl-fs-ctl-md) / 1 var(--ss-font);
+    letter-spacing: var(--gl-tr-body);
+    text-decoration: none; cursor: default; outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--gl-dur-quick) var(--gl-ease-out), opacity var(--gl-dur-quick) var(--gl-ease-out);
+  }
+  .glass-masthead__link[data-hovered] { background: var(--gl-fill-4); }
+  .glass-masthead__link[data-pressed] { background: var(--gl-fill-3); }
+  .glass-masthead__link[aria-current='page'] {
+    background: var(--gl-on-mac, var(--gl-accent-tint)) var(--gl-on-ios, var(--gl-fill-3));
+    color: var(--gl-on-mac, var(--gl-accent)) var(--gl-on-ios, var(--gl-text));
+    font-weight: 600;
+  }
+  .glass-masthead__link[data-focus-visible] { box-shadow: 0 0 0 var(--gl-focus-w) var(--gl-focus-ring); }
+
+  .glass-masthead__search { flex: 1 1 200px; min-width: 0; max-width: var(--gl-on-mac, 360px) var(--gl-on-ios, 280px); margin-inline: auto 8px; }
+  .glass-masthead__search + .glass-masthead__actions { margin-inline-start: 0; }
+
+  @container glass-masthead (max-width: 899px) {
+    .glass-masthead__nav { display: none; }
+  }
+  @container glass-masthead (max-width: 599px) {
+    .glass-masthead__row { row-gap: 6px; padding-block: 0 6px; }
+    .glass-masthead__brand { min-height: var(--gl-on-mac, 44px) var(--gl-on-ios, 44px); }
+    /* the search moves to its own row under the bar, like a search bar under a navigation bar */
+    .glass-masthead__search + .glass-masthead__actions { margin-inline-start: auto; }
+    .glass-masthead__search { order: 9; flex: 1 0 100%; max-width: none; margin: 0; }
+  }
+
+  /* ============================================================== Footer */
+  .glass-footer {
+    box-sizing: border-box;
+    color: var(--gl-text-2);
+    background: transparent;
+    border-block-start: 0.5px solid var(--gl-sep);
+    font: 400 var(--gl-fs-caption1) / var(--gl-lh-caption1) var(--ss-font);
+    letter-spacing: var(--gl-tr-caption1);
+  }
+  .glass-footer ul { margin: 0; padding: 0; list-style: none; }
+  .glass-footer .glass-link { color: var(--gl-text-2); }
+  .glass-footer .glass-link[data-hovered] { color: var(--gl-text); text-decoration: underline; }
+  .glass-footer__links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .glass-footer__legal { color: var(--gl-text-2); }
+
+  .glass-footer--compact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: var(--gl-on-mac, 14px 20px) var(--gl-on-ios, 10px 16px); }
+  .glass-footer--compact .glass-footer__links { margin-inline-start: auto; }
+
+  .glass-footer--full { padding: var(--gl-on-mac, 28px 20px 16px) var(--gl-on-ios, 24px 20px 14px); background: var(--gl-on-mac, var(--gl-system-bg-2)) var(--gl-on-ios, var(--gl-mac-window)); }
+  .glass-footer__top { display: flex; flex-wrap: wrap; gap: 28px 56px; justify-content: space-between; }
+  .glass-footer__brand { display: flex; flex-direction: column; gap: 10px; flex: 1 1 220px; max-width: 300px; }
+  .glass-footer__logo { display: inline-flex; }
+  .glass-footer__note { font-size: var(--gl-fs-subhead); line-height: var(--gl-lh-subhead); letter-spacing: var(--gl-tr-subhead); }
+  .glass-footer__columns { display: flex; flex-wrap: wrap; gap: 20px 44px; flex: 2 1 auto; justify-content: flex-end; }
+  .glass-footer__column { min-width: 110px; }
+  .glass-footer__heading { margin: 0 0 8px; color: var(--gl-text); font: 600 var(--gl-fs-caption1) / var(--gl-lh-caption1) var(--ss-font); letter-spacing: var(--gl-tr-caption1); }
+  .glass-footer__list { display: flex; flex-direction: column; gap: 6px; }
+  .glass-footer__bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px;
+    margin-top: 24px; padding-top: 14px; border-block-start: 0.5px solid var(--gl-sep);
+  }
+}

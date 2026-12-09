@@ -1,1 +1,135 @@
-/* Masthead, Footer, and --ss-shell-* tokens */
+/*
+ * Masthead, Footer, and --ss-shell-* tokens. Tags as in tokens.css: [measured] / [estimate].
+ *
+ * Masthead: Linear's app header row, the same frame as .ln-navbar: 44px tall [measured: --header-height],
+ * panel colour, 1px translucent hairline below. Top-level destinations are Linear's view-tab
+ * chips (the "All issues / Active / Backlog" switcher): 24px tall, 12px medium text, 6px radius,
+ * a 1px border-1 outline, and the current one filled with fill-2 and full-strength text [estimate,
+ * from app screenshots]. Search and actions sit at the end, as in the app header.
+ * Shell widths: Linear's sidebar is resizable; its default reads as about 220px [estimate].
+ * Motion: Linear is quick: --ln-dur 160ms with ease-out-cubic [measured values, no overshoot].
+ * Footer: linear.app's footer: logo column, link columns with 13px medium fg headings and
+ * 13px fg-3 links that brighten on hover, a 12px fg-3 legal row [estimate].
+ */
+[data-ss-theme='linear'] {
+  --ss-shell-sidebar-sm: 200px;
+  --ss-shell-sidebar-md: 220px;
+  --ss-shell-sidebar-lg: 280px;
+  --ss-shell-aside-sm: 280px;
+  --ss-shell-aside-md: 340px;
+  --ss-shell-aside-lg: 420px;
+  --ss-shell-duration: var(--ln-dur);
+  --ss-shell-easing: var(--ln-ease-out);
+  --ss-shell-divider: 1px solid var(--ln-border-1);
+}
+
+/* ================================================================ Masthead */
+[data-ss-theme='linear'] .ln-masthead {
+  container: ln-masthead / inline-size;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px 0 16px;
+  background: var(--ln-panel);
+  border-bottom: 1px solid var(--ln-border-1);
+  color: var(--ln-fg);
+  font: var(--ln-w-regular) var(--ln-fs-sm) / 1.5 var(--ln-font);
+}
+[data-ss-theme='linear'] .ln-masthead__menu { margin-inline-start: -6px; }
+[data-ss-theme='linear'] .ln-masthead__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  height: 28px;
+  padding: 0 6px;
+  margin: 0 0 0 -6px;
+  border: 0;
+  border-radius: var(--ln-r-control);
+  background: transparent;
+  color: var(--ln-fg);
+  font: inherit;
+  outline: none;
+}
+[data-ss-theme='linear'] button.ln-masthead__brand { cursor: default; transition: background-color var(--ln-dur-quick) var(--ln-ease); }
+[data-ss-theme='linear'] button.ln-masthead__brand[data-hovered] { background: var(--ln-fill-2); }
+[data-ss-theme='linear'] button.ln-masthead__brand[data-pressed] { background: var(--ln-fill-3); }
+[data-ss-theme='linear'] .ln-masthead__logo { display: inline-flex; align-items: center; }
+[data-ss-theme='linear'] .ln-masthead__logo > :is(svg, img) { width: 18px; height: 18px; }
+[data-ss-theme='linear'] .ln-masthead__title { font-weight: var(--ln-w-medium); white-space: nowrap; }
+
+[data-ss-theme='linear'] .ln-masthead__nav { display: flex; align-items: center; gap: 4px; margin-inline-start: 8px; }
+[data-ss-theme='linear'] .ln-masthead__item {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--ln-border-1);
+  border-radius: var(--ln-r-control);
+  color: var(--ln-fg-2);
+  font-size: var(--ln-fs-xs);
+  font-weight: var(--ln-w-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: default;
+  transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-masthead__item[data-hovered] { background: var(--ln-fill-1); color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-masthead__item[data-pressed] { background: var(--ln-fill-3); }
+[data-ss-theme='linear'] .ln-masthead__item[aria-current='page'] { background: var(--ln-fill-2); border-color: var(--ln-border-2); color: var(--ln-fg); }
+
+[data-ss-theme='linear'] .ln-masthead__search { flex: 0 1 280px; min-width: 120px; margin-inline-start: auto; }
+[data-ss-theme='linear'] .ln-masthead__actions { display: flex; align-items: center; flex: none; gap: 4px; margin-inline-start: auto; }
+[data-ss-theme='linear'] .ln-masthead__search + .ln-masthead__actions { margin-inline-start: 0; }
+
+@container ln-masthead (max-width: 720px) {
+  [data-ss-theme='linear'] .ln-masthead__nav { display: none; }
+  [data-ss-theme='linear'] .ln-masthead__search { flex-basis: 160px; }
+}
+
+/* ================================================================== Footer */
+[data-ss-theme='linear'] .ln-footer {
+  box-sizing: border-box;
+  width: 100%;
+  border-top: 1px solid var(--ln-border-1);
+  color: var(--ln-fg-3);
+  font: var(--ln-w-regular) var(--ln-fs-xs) / 1.5 var(--ln-font);
+}
+[data-ss-theme='linear'] .ln-footer--compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 24px;
+  min-height: 40px;
+  padding: 8px 24px;
+}
+[data-ss-theme='linear'] .ln-footer--full { display: flex; flex-direction: column; gap: 40px; padding: 48px 24px 24px; background: var(--ln-bg); }
+[data-ss-theme='linear'] .ln-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; flex: 1 1 auto; }
+[data-ss-theme='linear'] .ln-footer__links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+[data-ss-theme='linear'] .ln-footer__free { color: var(--ln-fg-2); font-size: var(--ln-fs-sm); }
+[data-ss-theme='linear'] .ln-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px; }
+[data-ss-theme='linear'] .ln-footer__brand { display: flex; flex-direction: column; gap: 12px; max-width: 280px; }
+[data-ss-theme='linear'] .ln-footer__logo { display: inline-flex; color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-footer__sections { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+[data-ss-theme='linear'] .ln-footer__section { min-width: 120px; }
+[data-ss-theme='linear'] .ln-footer__heading { margin-bottom: 14px; color: var(--ln-fg); font-size: var(--ln-fs-sm); font-weight: var(--ln-w-medium); }
+[data-ss-theme='linear'] .ln-footer__list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: var(--ln-fs-sm); }
+[data-ss-theme='linear'] .ln-footer__link {
+  color: var(--ln-fg-3);
+  text-decoration: none;
+  border-radius: var(--ln-r-tiny);
+  cursor: pointer;
+  transition: color var(--ln-dur-quick) var(--ln-ease);
+}
+[data-ss-theme='linear'] .ln-footer__link[data-hovered] { color: var(--ln-fg); }
+
+/* sidebar inside the narrow-shell drawer: the Sheet is the surface */
+[data-ss-theme='linear'] .ln-sheet__body .ln-sidebar { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-theme='linear'] :is(.ln-masthead__item, .ln-masthead__brand, .ln-footer__link) { transition: none; }
+}
