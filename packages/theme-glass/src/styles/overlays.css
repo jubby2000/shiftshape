@@ -25,7 +25,9 @@
  *    list, icons and section headers.
  *  - Dimming: the brief asks for 0.2 black. Dark scheme uses 0.4, because 0.2 is
  *    invisible on dark content (UIKit's own dim is ~0.4 in both).
- *  - Motion: springs from tokens.css (WWDC23 "Animate with springs").
+ *  - Motion: springs from tokens.css (WWDC23 "Animate with springs"). Surfaces that scale in use the
+ *    non-bouncing quick spring: text drawn at a scale other than 1 is resampled and looks soft, and a
+ *    bouncing spring keeps it a hair off 1 long after the motion looks done (the text 'settles' late).
  */
 
 @keyframes glass-fade-in { from { opacity: 0; } }
@@ -96,7 +98,7 @@
     outline: none;
     overflow: hidden;
     color: var(--gl-text);
-    &[data-entering] { animation: glass-alert-in var(--gl-dur-control) var(--gl-spring-control), glass-fade-in 160ms ease-out; }
+    &[data-entering] { animation: glass-alert-in var(--gl-dur-quick) var(--gl-spring-quick), glass-fade-in 160ms ease-out; }
     &[data-exiting] { animation: glass-alert-out 180ms ease-in forwards; }
   }
   .glass-dialog__root { outline: none; display: flex; flex-direction: column; min-height: 0; max-height: inherit; height: 100%; }
@@ -351,7 +353,7 @@
        opacity/filter on an ancestor would make it the backdrop root and kill the blur, so the layers
        below fade individually with the same timing. */
     transform-origin: var(--gl-tip, var(--trigger-anchor-point, 50% 0));
-    &[data-entering] { animation: glass-pop-scale var(--gl-dur-control) var(--gl-spring-control); }
+    &[data-entering] { animation: glass-pop-scale var(--gl-dur-quick) var(--gl-spring-quick); }
     &[data-exiting] { animation: glass-pop-scale-out 120ms ease-in forwards; }
     &[data-entering] :is(.glass-popover__surface, .glass-popover__outline, .glass-popover__shadow, .glass-popover__body) { animation: glass-fade-in 140ms ease-out; }
     &[data-exiting] :is(.glass-popover__surface, .glass-popover__outline, .glass-popover__shadow, .glass-popover__body) { animation: glass-fade-out 120ms ease-in forwards; }
@@ -427,7 +429,7 @@
     display: flex;
     flex-direction: column;
     transform-origin: var(--trigger-anchor-point, 0 0);
-    &[data-entering] { animation: glass-pop-in var(--gl-dur-control) var(--gl-spring-control), glass-fade-in 120ms ease-out; }
+    &[data-entering] { animation: glass-pop-in var(--gl-dur-quick) var(--gl-spring-quick), glass-fade-in 120ms ease-out; }
     &[data-exiting] { animation: glass-pop-out 120ms ease-in forwards; }
   }
   .glass-menu {
@@ -509,7 +511,7 @@
 
   /* ------------------------------------------------------------ CommandPalette (Spotlight) */
   .glass-cmd { width: min(680px, calc(100vw - 32px)); outline: none; }
-  .glass-cmd[data-entering] { animation: glass-cmd-in var(--gl-dur-control) var(--gl-spring-control); }
+  .glass-cmd[data-entering] { animation: glass-cmd-in var(--gl-dur-quick) var(--gl-spring-quick); }
   .glass-cmd[data-exiting] { animation: glass-fade-out 120ms ease-in forwards; }
   .glass-cmd__dialog { outline: none; display: flex; flex-direction: column; gap: 10px; max-height: calc(100dvh - 28dvh); }
   .glass-cmd__field-wrap { flex: none; height: 56px; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; }
