@@ -256,6 +256,8 @@ export default function MailDemo() {
       </Box>
 
       {/* Message list */}
+      {/* The message list keeps a readable minimum width; the reader shrinks first. */}
+      <Row gap="none" align="stretch" className="min-w-[320px] flex-1">
       <Surface variant="raised" radius="none" padding="none" width="full">
         <Column gap="none" height="full">
           <Box paddingX="md" paddingTop="md" paddingBottom="sm">
@@ -299,10 +301,12 @@ export default function MailDemo() {
           </Box>
         </Column>
       </Surface>
+      </Row>
 
       {/* Reader */}
       {/* A Row stretches its child to full height, which Surface has no prop for. */}
-      <Row gap="none" align="stretch" className="w-[46%] shrink-0">
+      <Row gap="none" align="stretch" className="w-[46%] min-w-[340px] shrink">
+
         <Surface variant="base" radius="none" width="full">
           {current ? (
             <Reader m={current} onArchive={() => remove(current.id, 'archived')} onDelete={() => remove(current.id, 'deleted')} />

@@ -1,6 +1,6 @@
 'use client';
 import {
-  Avatar, AvatarGroup, Badge, Button, Card, Column, Grid, Heading, Icon, List, Meter, ProgressBar, ProgressCircle, Row, Separator, Skeleton, Spacer, Text,
+  Avatar, AvatarGroup, Badge, Button, Card, Column, Grid, Heading, Icon, Link, List, Meter, ProgressBar, ProgressCircle, Row, Separator, Skeleton, Spacer, Text,
 } from '@shapeshift/core';
 import { getMetrics, listActivity, listProjects } from '../api';
 import { seedMembers } from '../data';
@@ -78,7 +78,7 @@ export default function Dashboard({ narrow, openProject, go }: ScreenProps) {
               {active.slice(0, 6).map((p) => (
                 <Column key={p.id} gap="3xs">
                   <Row gap="xs">
-                    <Button variant="ghost" size="sm" onPress={() => openProject(p.id)}>{p.name}</Button>
+                    <Link onPress={() => openProject(p.id)}>{p.name}</Link>
                     <Spacer />
                     <Text variant="caption" tone="muted">Due {p.due.slice(5).replace('-', '/')}</Text>
                   </Row>

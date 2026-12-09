@@ -398,6 +398,11 @@
   letter-spacing: var(--cds-label-01-ls);
   color: var(--cds-text-primary);
 }
+/* The 32px ring has ~23px inside the stroke; 12px "100%" overflowed it. */
+[data-ss-theme='carbon'] .carbon-pcircle:not(.carbon-pcircle--lg) .carbon-pcircle__value {
+  font-size: 0.5625rem;
+  letter-spacing: 0;
+}
 [data-ss-theme='carbon'] .carbon-pcircle--lg .carbon-pcircle__value {
   font: var(--cds-heading-03);
 }

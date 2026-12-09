@@ -635,7 +635,7 @@
   block-size: var(--_d);
   border-radius: 50%;
   background: #8d8d8d;
-  box-shadow: 0 0 0 2px var(--cds-background);
+  box-shadow: 0 0 0 2px var(--cds-surface-n, var(--cds-background));
 }
 [data-ss-theme='carbon'] .carbon-avatar--lg .carbon-avatar__status { --_d: 0.75rem; }
 [data-ss-theme='carbon'] .carbon-avatar--xl .carbon-avatar__status { --_d: 1rem; }
@@ -647,7 +647,7 @@
   align-items: center;
 }
 [data-ss-theme='carbon'] .carbon-avatars .carbon-avatar {
-  box-shadow: 0 0 0 2px var(--cds-background);
+  box-shadow: 0 0 0 2px var(--cds-surface-n, var(--cds-background));
 }
 [data-ss-theme='carbon'] .carbon-avatars .carbon-avatar + .carbon-avatar {
   /* Overlap scales with the avatar so initials stay readable (a fixed -8px ate half of a 24px one). */

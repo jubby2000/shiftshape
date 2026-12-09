@@ -11,7 +11,7 @@
  *   motion            100ms colour ease-out-quad on hover; nothing moves
  * [estimate] = my reading of app screenshots; tune here.
  *   table header 32px / 12px text, density 32 / 40 / 48, tree row 28px / 16px indent,
- *   accordion row 36px, avatar sizes 16 / 20 / 24 / 32, badge 16px.
+ *   accordion row 36px, avatar sizes 20 / 24 / 32 / 40 (sm..xl; was 16..32, initials were 7px), badge 16px.
  */
 
 /* ---- 8 label colours, one hue each. Stable per name (lib/data-display-person.ts). Avatars and
@@ -274,7 +274,7 @@
 
 /* ------------------------------------------------------------------ Avatar */
 [data-ss-theme='linear'] .ln-avatar {
-  --_s: 20px;
+  --_s: 24px;
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -285,16 +285,16 @@
   border-radius: 50%; /* [measured: --radius-circle] */
   background: color-mix(in oklab, var(--_dot) 20%, transparent); /* [measured: accent mixed 80% transparent] */
   color: var(--_c);
-  font-size: calc(var(--_s) * 0.45);
+  font-size: max(10px, calc(var(--_s) * 0.42)); /* never below 10px so initials stay legible */
   font-weight: var(--ln-w-semibold);
   letter-spacing: 0;
   line-height: 1;
   user-select: none;
   vertical-align: middle;
 }
-[data-ss-theme='linear'] .ln-avatar--sm { --_s: 16px; } /* [measured] */
-[data-ss-theme='linear'] .ln-avatar--lg { --_s: 24px; } /* [measured] */
-[data-ss-theme='linear'] .ln-avatar--xl { --_s: 32px; }
+[data-ss-theme='linear'] .ln-avatar--sm { --_s: 20px; } /* Linear assignee avatar in list rows */
+[data-ss-theme='linear'] .ln-avatar--lg { --_s: 32px; }
+[data-ss-theme='linear'] .ln-avatar--xl { --_s: 40px; }
 [data-ss-theme='linear'] .ln-avatar[data-shape='square'] { border-radius: max(3px, calc(var(--_s) * 0.22)); }
 [data-ss-theme='linear'] .ln-avatar__img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; display: block; }
 [data-ss-theme='linear'] .ln-avatar__initials { display: inline-grid; place-items: center; width: 100%; height: 100%; }
@@ -316,12 +316,12 @@
 
 [data-ss-theme='linear'] .ln-avatars { display: inline-flex; align-items: center; }
 [data-ss-theme='linear'] .ln-avatars .ln-avatar { box-shadow: 0 0 0 2px var(--ln-bg); background-clip: padding-box; }
-[data-ss-theme='linear'] .ln-avatars .ln-avatar:not(:first-child) { margin-inline-start: -4px; }
-[data-ss-theme='linear'] .ln-avatars--sm .ln-avatar:not(:first-child) { margin-inline-start: -3px; }
-[data-ss-theme='linear'] .ln-avatars--lg .ln-avatar:not(:first-child) { margin-inline-start: -6px; }
+[data-ss-theme='linear'] .ln-avatars .ln-avatar:not(:first-child) { margin-inline-start: -6px; }
+[data-ss-theme='linear'] .ln-avatars--sm .ln-avatar:not(:first-child) { margin-inline-start: -5px; }
+[data-ss-theme='linear'] :is(.ln-avatars--lg, .ln-avatars--xl) .ln-avatar:not(:first-child) { margin-inline-start: -8px; }
 /* a translucent fill would show the neighbour through it, so grouped avatars sit on the page colour first */
 [data-ss-theme='linear'] .ln-avatars .ln-avatar:not(.ln-avatar--more) { background: color-mix(in oklab, var(--_dot) 20%, var(--ln-bg)); }
-[data-ss-theme='linear'] .ln-avatar--more { background: var(--ln-fill-3); color: var(--ln-fg-2); font-size: calc(var(--_s) * 0.42); }
+[data-ss-theme='linear'] .ln-avatar--more { background: var(--ln-fill-3); color: var(--ln-fg-2); font-size: max(10px, calc(var(--_s) * 0.4)); }
 [data-ss-theme='linear'] .ln-avatars .ln-avatar--more { background: color-mix(in oklab, var(--ln-bg), var(--ln-fill-3)); }
 
 /* ------------------------------------------------------------------- Badge */

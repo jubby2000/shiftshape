@@ -119,7 +119,7 @@ function ComboBox({ label, description, errorMessage, items, selectedKey, defaul
       <Group className="carbon-box">
         <Input className="carbon-input" placeholder={placeholder} />
         <Invalid />
-        <Clear hidden={rest.isReadOnly} />
+        <Clear hidden={rest.isReadOnly || rest.isDisabled} />
         <Button className="carbon-chev-btn" aria-label="Show options">
           <Icon name="chevronDown" size={16} />
         </Button>
