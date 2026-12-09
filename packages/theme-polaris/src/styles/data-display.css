@@ -273,6 +273,7 @@
   padding: 0 var(--_pad) var(--_pad);
 }
 [data-ss-theme='polaris'] .polaris-card__head:not(:has(+ .polaris-card__body)) { padding-block-end: var(--p-space-300); }
+[data-ss-theme='polaris'] .polaris-card__head:last-child { padding-block-end: var(--_pad); }
 [data-ss-theme='polaris'] .polaris-card__press {
   padding: 0;
   border: 0;

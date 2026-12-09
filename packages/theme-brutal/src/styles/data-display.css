@@ -282,6 +282,8 @@
 [data-ss-theme='brutal'] .brutal-card--filled .brutal-card__subtitle { color: inherit; }
 [data-ss-theme='brutal'] .brutal-card__body { padding: var(--b-4); font-size: var(--b-fs-md); line-height: 1.45; }
 [data-ss-theme='brutal'] .brutal-card__head + .brutal-card__body { padding-top: var(--b-3); }
+/* Title-only card: the head closes the card, so it needs the bottom inset too. */
+[data-ss-theme='brutal'] .brutal-card:not(.brutal-card--filled) .brutal-card__head:not(:has(~ .brutal-card__body, ~ .brutal-card__actions, ~ .brutal-card__media)) { padding-bottom: var(--b-4); }
 [data-ss-theme='brutal'] .brutal-card__actions {
   display: flex;
   flex-wrap: wrap;

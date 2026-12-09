@@ -90,6 +90,18 @@
 }
 
 [data-ss-theme='material'] .material-masthead__search { flex: 1 1 240px; min-width: 0; max-width: 480px; margin-inline: auto; }
+/* In the top bar the search is a flat, compact field (Gmail / Drive style), not the 56dp elevated bar. */
+[data-ss-theme='material'] .material-masthead__search .material-search__bar {
+  gap: 12px;
+  height: 40px;
+  padding-inline: 12px;
+  box-shadow: none;
+}
+[data-ss-theme='material'] .material-masthead__search .material-search__input {
+  font: var(--tf-font-body-medium);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+[data-ss-theme='material'] .material-masthead__search .material-search__clear { width: 32px; height: 32px; margin-inline-end: -6px; }
 [data-ss-theme='material'] .material-masthead__actions { display: flex; align-items: center; gap: 4px; flex: none; margin-inline-start: auto; }
 [data-ss-theme='material'] .material-masthead__search + .material-masthead__actions { margin-inline-start: 0; }
 [data-ss-theme='material'] .material-masthead__nav + .material-masthead__actions { margin-inline-start: auto; }

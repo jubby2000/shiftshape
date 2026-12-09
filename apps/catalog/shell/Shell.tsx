@@ -55,6 +55,12 @@ function ShellInner() {
   const isExample = (examples as readonly string[]).includes(component);
   const qs = sp.toString();
 
+  // The shell lives in the root layout, so Next keeps the window scroll between pages. A new page starts at the top
+  // (theme and option changes only touch the query string, so they keep the scroll).
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
   return (
     <div className="flex min-h-screen font-sans text-[13px] text-neutral-900">
       <aside className="sticky top-0 h-screen w-56 shrink-0 overflow-y-auto border-r border-neutral-200 bg-white px-3 py-4">

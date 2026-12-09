@@ -199,6 +199,8 @@
 [data-ss-theme='geist'] .geist-card__subtitle { margin: 0; font-size: 14px; line-height: 20px; color: var(--ds-gray-900); }
 [data-ss-theme='geist'] .geist-card__body { flex: 1; padding: var(--ss-surface-padding); font-size: 14px; line-height: 20px; }
 [data-ss-theme='geist'] .geist-card__head + .geist-card__body { padding-top: 12px; }
+/* Title-only card: the head closes the card, so it needs the bottom inset too. */
+[data-ss-theme='geist'] .geist-card__head:not(:has(~ .geist-card__head, ~ .geist-card__body, ~ .geist-card__actions)) { padding-bottom: var(--ss-surface-padding); }
 [data-ss-theme='geist'] .geist-card__actions {
   display: flex;
   align-items: center;

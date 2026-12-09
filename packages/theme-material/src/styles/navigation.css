@@ -254,6 +254,13 @@
   font-weight: var(--md-sys-typescale-label-large-emphasized-weight);
 }
 [data-ss-theme='material'] .material-sidebar__item[data-focus-visible] { outline: 3px solid var(--md-sys-focus-ring-color); outline-offset: 2px; }
+/* Mouse and trackpad: the dense list Google's own web apps use (Gmail, Drive, Calendar: 32px rows, 20px icons).
+   The 56dp M3 drawer item is a touch target; it stays for touch screens. */
+@media (pointer: fine) {
+  [data-ss-theme='material'] .material-sidebar:not(.material-sidebar--rail) .material-sidebar__item { height: 32px; border-radius: 16px; gap: 16px; padding-inline: 12px 16px; }
+  [data-ss-theme='material'] .material-sidebar:not(.material-sidebar--rail) .material-sidebar__icon > svg { width: 20px; height: 20px; }
+  [data-ss-theme='material'] .material-sidebar:not(.material-sidebar--rail) .material-sidebar__headline { padding: 8px 12px 4px; }
+}
 [data-ss-theme='material'] .material-sidebar__icon { display: flex; flex: none; }
 [data-ss-theme='material'] .material-sidebar__label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-ss-theme='material'] .material-sidebar__badge { flex: none; color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-label-large-weight); }
