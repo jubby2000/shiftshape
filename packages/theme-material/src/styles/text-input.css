@@ -37,7 +37,7 @@
   color: var(--md-sys-color-on-surface);
   text-align: start;
 }
-[data-ss-theme='material'] .material-tf--outlined { --_fy: -25px; } /* centers the floated label on the 1dp outline */
+[data-ss-theme='material'] .material-tf--outlined { --_fy: calc(-1 * (var(--md-field-pad) + 9px)); } /* centers the floated label on the 1dp outline */
 
 /* Label rests while the input is empty and unfocused. Fields with affixes, chips or date segments always float. */
 [data-ss-theme='material'] .material-tf:not(:focus-within):not([data-open]):not(:has(.material-tf__container[data-affix])):not(:has(.material-chip)):is(:has(.material-tf__input:placeholder-shown), :has(.material-tf__select-value[data-placeholder])) {
@@ -55,7 +55,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 56px;
+  min-height: var(--md-field-h);
   padding-inline: 16px;
 }
 [data-ss-theme='material'] .material-tf__container[data-has-leading] { --_lead: 40px; }
@@ -124,14 +124,14 @@
 [data-ss-theme='material'] .material-tf__trailing,
 [data-ss-theme='material'] .material-tf__error-icon { display: inline-flex; flex: none; align-items: center; color: var(--_ic); }
 [data-ss-theme='material'] .material-tf__container[data-multiline] .material-tf__leading,
-[data-ss-theme='material'] .material-tf__container[data-multiline] .material-tf__error-icon { margin-top: 16px; }
+[data-ss-theme='material'] .material-tf__container[data-multiline] .material-tf__error-icon { margin-top: var(--md-field-pad); }
 [data-ss-theme='material'] .material-tf__trailing { margin-inline-end: -8px; }
 [data-ss-theme='material'] .material-tf__error-icon { display: none; color: var(--md-sys-color-error); }
 [data-ss-theme='material'] .material-tf[data-invalid] .material-tf__error-icon { display: inline-flex; }
 
 [data-ss-theme='material'] .material-tf__label {
   position: absolute;
-  top: 16px;
+  top: var(--md-field-pad);
   inset-inline: calc(16px + var(--_lead)) 16px;
   z-index: 1;
   margin: 0;
@@ -155,9 +155,10 @@
   align-self: stretch;
   display: flex;
   align-items: center;
-  padding-block: 16px;
+  padding-block: var(--md-field-pad);
 }
-[data-ss-theme='material'] .material-tf--filled .material-tf__container[data-has-label] .material-tf__body { padding-block: 24px 8px; }
+[data-ss-theme='material'] .material-tf--filled .material-tf__container[data-has-label] .material-tf__body { padding-block: var(--md-field-filled-label-pad); }
+[data-ss-theme='material'] .material-tf--filled .material-tf__container[data-has-label] .material-tf__label { top: var(--md-field-filled-label-top); }
 [data-ss-theme='material'] .material-tf__container[data-multiline] .material-tf__body { align-items: flex-start; }
 [data-ss-theme='material'] .material-tf__row { display: flex; flex: 1; align-items: center; min-width: 0; min-height: 24px; }
 
@@ -262,7 +263,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 56px;
+  height: var(--md-field-h);
   padding-inline: 16px;
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-surface-container-high);
@@ -333,8 +334,8 @@
   box-sizing: border-box;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 56px;
+  width: calc(48px - 8px * var(--md-dense));
+  height: var(--md-field-h);
   border-radius: var(--md-sys-shape-corner-small);
   background: var(--md-sys-color-surface-container-highest);
   color: var(--md-sys-color-on-surface);
@@ -374,7 +375,7 @@
 /* ============================================================ TagField */
 [data-ss-theme='material'] .material-tagfield .material-tf__row { flex-wrap: wrap; gap: 8px; }
 [data-ss-theme='material'] .material-tagfield .material-tf--filled .material-tf__container[data-has-label] .material-tf__body,
-[data-ss-theme='material'] .material-tagfield.material-tf--filled .material-tf__container[data-has-label] .material-tf__body { padding-block: 26px 8px; }
+[data-ss-theme='material'] .material-tagfield.material-tf--filled .material-tf__container[data-has-label] .material-tf__body { padding-block: calc(26px - 2px * var(--md-dense)) calc(8px - 2px * var(--md-dense)); }
 [data-ss-theme='material'] .material-tagfield__group,
 [data-ss-theme='material'] .material-tagfield__list { display: contents; }
 [data-ss-theme='material'] .material-tagfield__input { flex: 1 1 96px; min-width: 96px; }

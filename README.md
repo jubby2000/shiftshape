@@ -34,7 +34,7 @@ npm install      # installs every workspace package
 npm run dev      # starts the catalog at http://127.0.0.1:4317
 ```
 
-Open a component page with the theme and options in the URL, for example `http://127.0.0.1:4317/Button?theme=glass&scheme=dark&glass=liquid`. Supported parameters: `theme`, `scheme` (`light`, `dark`, `system`), `glass`, `platform`, `transparency`, `accent`, `bg` and `toasts`.
+Open a component page with the theme and options in the URL, for example `http://127.0.0.1:4317/Button?theme=glass&scheme=dark&glass=liquid`. Supported parameters: `theme`, `scheme` (`light`, `dark`, `system`), `glass`, `platform`, `transparency`, `density`, `accent`, `bg` and `toasts`.
 
 Other scripts:
 

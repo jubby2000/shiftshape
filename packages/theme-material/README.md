@@ -37,7 +37,7 @@ export function App() {
 ## Notes
 
 - Fonts: Roboto Flex (OFL), bundled via @fontsource-variable/roboto-flex.
-- Material-only option: `expressiveness="baseline"` (default `'expressive'`). `accent` must be a hex string.
+- Material-only options: `expressiveness="baseline"` (default `'expressive'`) and `density` (`'auto'` default, `'compact'`, `'touch'`). `'touch'` is the full M3 size; `'compact'` is 12dp shorter fields, lists, tables and toolbars, and 32px sidebar rows; `'auto'` picks touch on touch screens. `accent` must be a hex string.
 - Every theme option and how this theme reads it: [Theming](../../apps/catalog/docs/pages/Theming.tsx).
 - Sources, fonts and known deviations from the real system: [Themes](../../apps/catalog/docs/pages/Themes.tsx).
 

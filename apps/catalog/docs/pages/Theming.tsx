@@ -54,6 +54,7 @@ import { glass } from '@shapeshift/theme-glass';
   glass="liquid"            // Apple only: 'frosted' (default) | 'liquid'
   platform="ios"            // Apple only: 'auto' (default) | 'ios' | 'macos'
   transparency="reduced"    // 'system' (default) | 'full' | 'reduced'
+  density="touch"           // Material only: 'auto' (default) | 'compact' | 'touch'
 >
   {children}
 </ThemeProvider>`;
@@ -128,6 +129,7 @@ export default function ThemingDoc() {
           [<Code key="g">glass</Code>, "'frosted' | 'liquid'", "'frosted'", 'Apple theme only. The translucent material style.'],
           [<Code key="pl">platform</Code>, "'auto' | 'ios' | 'macos'", "'auto'", 'Apple theme only. Control metrics.'],
           [<Code key="e">expressiveness</Code>, "'baseline' | 'expressive'", "'expressive'", 'Material theme only. Which Material 3 flavor.'],
+          [<Code key="d">density</Code>, "'auto' | 'compact' | 'touch'", "'auto'", "Material theme only. Control sizes. 'touch' is the full M3 size (56dp fields and list rows), 'compact' the desktop size, 'auto' picks touch on touch screens and compact with a mouse."],
           [<Code key="tr">transparency</Code>, "'system' | 'full' | 'reduced'", "'system'", "Translucent materials. 'system' follows the OS Reduce transparency setting, 'full' always shows glass, 'reduced' always uses opaque fallbacks."],
           [<Code key="pa">paint</Code>, 'boolean', 'true', "Paint the theme's page background and text color on the root."],
           [<Code key="st">style</Code>, 'CSSProperties', 'none', 'Inline style for the root div, e.g. minHeight.'],
@@ -135,7 +137,7 @@ export default function ThemingDoc() {
       />
       <p className={p}>
         The options are written to the root as attributes (<Code>data-ss-scheme</Code>, <Code>data-ss-glass</Code>,{' '}
-        <Code>data-ss-platform</Code>, <Code>data-ss-expressiveness</Code>, <Code>data-ss-transparency</Code>) and as{' '}
+        <Code>data-ss-platform</Code>, <Code>data-ss-expressiveness</Code>, <Code>data-ss-transparency</Code>, <Code>data-ss-density</Code>) and as{' '}
         <Code>--ss-accent</Code>, so theme CSS can react to them.
       </p>
       <p className={p}>

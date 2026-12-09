@@ -52,6 +52,12 @@ const themes: ThemeDoc[] = [
         <Code>expressiveness</Code>: <Code>&apos;expressive&apos;</Code> (default) or <Code>&apos;baseline&apos;</Code>, which uses the standard motion
         tokens and the flat progress bar.
       </>,
+      <>
+        <Code>density</Code>: <Code>&apos;auto&apos;</Code> (default) uses the full M3 sizes on touch screens and compact sizes with a mouse.{' '}
+        <Code>&apos;compact&apos;</Code> takes M3 density step -3 (12dp shorter) for text fields, search bars, lists, accordions, tables and
+        toolbars, and 32px sidebar rows as in Gmail and Drive. Filled fields with a label stop at 52px, the MDC minimum. Buttons, chips,
+        checkboxes, menus, dialogs and snackbars keep their size, as M3 asks. <Code>&apos;touch&apos;</Code> is the plain M3 spec.
+      </>,
     ],
     deviations: [
       <>The loading indicator&apos;s shapes are 48-point radial approximations, not the exact RoundedPolygon curves. Its shape morph keeps running under reduced motion (only the rotation stops).</>,

@@ -50,6 +50,7 @@ function ShellInner() {
   const [toastPlacement, setToastPlacement] = useParam<NonNullable<ToastRegionProps['placement']> | 'theme'>('toasts', 'theme');
   const [transparency, setTransparency] = useParam<NonNullable<ThemeOptions['transparency']>>('transparency', 'system');
   const [accent, setAccent] = useParam<string>('accent', '');
+  const [density, setDensity] = useParam<NonNullable<ThemeOptions['density']>>('density', 'auto');
   const theme = themes.find((t) => t.id === themeId) ?? material;
   const Demo = demos[component as keyof typeof demos];
   const isExample = (examples as readonly string[]).includes(component);
@@ -116,6 +117,7 @@ function ShellInner() {
               (bg !== 'none' ? 1 : 0) +
               (accent ? 1 : 0) +
               (themeId === 'glass' ? (glassMode !== 'frosted' ? 1 : 0) + (platform !== 'auto' ? 1 : 0) + (transparency !== 'system' ? 1 : 0) : 0) +
+              (themeId === 'material' && density !== 'auto' ? 1 : 0) +
               (component === 'ToastRegion' && toastPlacement !== 'theme' ? 1 : 0)
             }
             onReset={() => {
@@ -137,6 +139,11 @@ function ShellInner() {
                   <Choice value={transparency} onChange={setTransparency} options={[['system', 'System'], ['full', 'Full'], ['reduced', 'Reduced']]} />
                 </OptionRow>
               </>
+            )}
+            {themeId === 'material' && (
+              <OptionRow label="Density">
+                <Choice value={density} onChange={setDensity} options={[['auto', 'Auto'], ['compact', 'Compact'], ['touch', 'Touch']]} />
+              </OptionRow>
             )}
             {component === 'ToastRegion' && (
               <OptionRow label="Toasts">
@@ -163,6 +170,7 @@ function ShellInner() {
           glass={glassMode}
           platform={platform}
           transparency={transparency}
+          density={density}
           accent={accent || undefined}
           style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
         >

@@ -219,7 +219,7 @@
 /* Divider between sections: md.comp.navigation-drawer.divider (outline-variant here, see report). */
 [data-ss-theme='material'] .material-sidebar__section:not(:first-child) { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--md-sys-color-outline-variant); }
 [data-ss-theme='material'] .material-sidebar__headline {
-  padding: 12px 16px 8px;
+  padding: calc(12px - 4px * var(--md-dense)) calc(16px - 4px * var(--md-dense)) calc(8px - 4px * var(--md-dense));
   color: var(--md-sys-color-on-surface-variant);
   font: var(--md-sys-typescale-title-small-weight) var(--md-sys-typescale-title-small-size) / var(--md-sys-typescale-title-small-line-height) var(--md-ref-typeface-plain);
   letter-spacing: var(--md-sys-typescale-title-small-tracking);
@@ -230,10 +230,10 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 56px;
-  padding: 0 16px;
-  border-radius: 28px;
+  gap: calc(12px + 4px * var(--md-dense));
+  height: var(--md-drawer-item-h);
+  padding: 0 16px 0 calc(16px - 4px * var(--md-dense));
+  border-radius: calc(var(--md-drawer-item-h) / 2);
   background: transparent;
   color: var(--_fg);
   font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size) / var(--md-sys-typescale-label-large-line-height) var(--md-ref-typeface-plain);
@@ -254,14 +254,8 @@
   font-weight: var(--md-sys-typescale-label-large-emphasized-weight);
 }
 [data-ss-theme='material'] .material-sidebar__item[data-focus-visible] { outline: 3px solid var(--md-sys-focus-ring-color); outline-offset: 2px; }
-/* Mouse and trackpad: the dense list Google's own web apps use (Gmail, Drive, Calendar: 32px rows, 20px icons).
-   The 56dp M3 drawer item is a touch target; it stays for touch screens. */
-@media (pointer: fine) {
-  [data-ss-theme='material'] .material-sidebar:not(.material-sidebar--rail) .material-sidebar__item { height: 32px; border-radius: 16px; gap: 16px; padding-inline: 12px 16px; }
-  [data-ss-theme='material'] .material-sidebar:not(.material-sidebar--rail) .material-sidebar__icon > svg { width: 20px; height: 20px; }
-  [data-ss-theme='material'] .material-sidebar:not(.material-sidebar--rail) .material-sidebar__headline { padding: 8px 12px 4px; }
-}
 [data-ss-theme='material'] .material-sidebar__icon { display: flex; flex: none; }
+[data-ss-theme='material'] .material-sidebar:not(.material-sidebar--rail) .material-sidebar__icon > svg { width: var(--md-drawer-icon); height: var(--md-drawer-icon); }
 [data-ss-theme='material'] .material-sidebar__label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-ss-theme='material'] .material-sidebar__badge { flex: none; color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-label-large-weight); }
 [data-ss-theme='material'] .material-sidebar__item[data-selected] .material-sidebar__badge { color: var(--md-sys-color-on-secondary-container); }
@@ -463,8 +457,8 @@
   border-radius: 9999px;
   box-shadow: var(--md-sys-elevation-level3);
 }
-[data-ss-theme='material'] .material-toolbar--horizontal { height: 64px; padding: 0 12px; }
-[data-ss-theme='material'] .material-toolbar--vertical { flex-direction: column; width: 64px; padding: 12px 0; }
+[data-ss-theme='material'] .material-toolbar--horizontal { height: var(--md-toolbar-h); padding: 0 calc(12px - 4px * var(--md-dense)); }
+[data-ss-theme='material'] .material-toolbar--vertical { flex-direction: column; width: var(--md-toolbar-h); padding: calc(12px - 4px * var(--md-dense)) 0; }
 [data-ss-theme='material'] .material-toolbar > .material-separator--vertical { align-self: center; height: 24px; min-height: 0; margin-inline: 4px; }
 [data-ss-theme='material'] .material-toolbar--vertical > .material-separator--horizontal { align-self: center; width: 24px; margin-block: 4px; margin-inline: 0; }
 

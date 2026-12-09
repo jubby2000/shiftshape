@@ -59,6 +59,12 @@ export interface ThemeOptions {
    * setting; 'full' always shows glass; 'reduced' always uses opaque fallbacks.
    */
   transparency?: 'system' | 'full' | 'reduced';
+  /**
+   * Material: control sizes. 'touch' = the full M3 sizes (56dp fields and list rows).
+   * 'compact' = the desktop sizes (fields, list and table rows 12px shorter; 32px sidebar rows).
+   * 'auto' (default) = touch on touch screens, compact with a mouse or trackpad.
+   */
+  density?: 'auto' | 'compact' | 'touch';
 }
 
 interface ThemeContextValue {
@@ -86,6 +92,7 @@ export function ThemeProvider({
   platform = 'auto',
   expressiveness = 'expressive',
   transparency = 'system',
+  density = 'auto',
   paint = true,
   style,
 }: ThemeOptions & {
@@ -104,9 +111,9 @@ export function ThemeProvider({
   const value = useMemo<ThemeContextValue>(
     () => ({
       theme,
-      options: { colorScheme, accent: accent ?? theme.defaultAccent, glass, platform, expressiveness, transparency },
+      options: { colorScheme, accent: accent ?? theme.defaultAccent, glass, platform, expressiveness, transparency, density },
     }),
-    [theme, colorScheme, accent, glass, platform, expressiveness, transparency],
+    [theme, colorScheme, accent, glass, platform, expressiveness, transparency, density],
   );
   const attrs = useThemeRootAttributes(value);
   return (
@@ -144,6 +151,7 @@ function useThemeRootAttributes({ theme, options }: ThemeContextValue) {
     'data-ss-platform': options.platform,
     'data-ss-expressiveness': options.expressiveness,
     'data-ss-transparency': options.transparency,
+    'data-ss-density': options.density,
     // Themes read --ss-accent; Material derives a full scheme from it in JS too.
     style: { '--ss-accent': options.accent, colorScheme: options.colorScheme === 'system' ? 'light dark' : options.colorScheme } as CSSProperties,
   };
