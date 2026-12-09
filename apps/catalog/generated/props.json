@@ -7,7 +7,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The button label."
       },
       {
         "name": "variant",
@@ -19,31 +19,33 @@
         "name": "tone",
         "type": "'accent' | 'critical'",
         "required": false,
-        "description": ""
+        "description": "Color role. 'critical' is for destructive actions. Default 'accent'.",
+        "default": "'accent'"
       },
       {
         "name": "size",
         "type": "'sm' | 'md' | 'lg'",
         "required": false,
-        "description": ""
+        "description": "Button height and text size. Default 'md'.",
+        "default": "'md'"
       },
       {
         "name": "iconStart",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Icon shown before the label."
       },
       {
         "name": "iconEnd",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Icon shown after the label."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the button."
       },
       {
         "name": "isPending",
@@ -55,25 +57,26 @@
         "name": "isFullWidth",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Stretches the button to the width of its container."
       },
       {
         "name": "type",
         "type": "'button' | 'submit' | 'reset'",
         "required": false,
-        "description": ""
+        "description": "HTML button type. Use 'submit' inside a form. Default 'button'.",
+        "default": "'button'"
       },
       {
         "name": "onPress",
         "type": "() => void",
         "required": false,
-        "description": ""
+        "description": "Called when the button is pressed with mouse, touch, keyboard or screen reader."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name. Needed only when the button has no visible text."
       }
     ]
   },
@@ -85,7 +88,7 @@
         "name": "icon",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The icon to show, for example `<Icon name=\"settings\" />`."
       },
       {
         "name": "aria-label",
@@ -97,19 +100,20 @@
         "name": "variant",
         "type": "'primary' | 'secondary' | 'outline' | 'ghost'",
         "required": false,
-        "description": ""
+        "description": "Emphasis level of the button. The default differs per theme."
       },
       {
         "name": "size",
         "type": "'sm' | 'md' | 'lg'",
         "required": false,
-        "description": ""
+        "description": "Button size. Default 'md'.",
+        "default": "'md'"
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the button."
       },
       {
         "name": "isSelected",
@@ -121,13 +125,13 @@
         "name": "onChange",
         "type": "(isSelected: boolean) => void",
         "required": false,
-        "description": ""
+        "description": "Called when the selected state changes. Only used by toggle icon buttons."
       },
       {
         "name": "onPress",
         "type": "() => void",
         "required": false,
-        "description": ""
+        "description": "Called when the button is pressed."
       }
     ]
   },
@@ -139,37 +143,37 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The button label."
       },
       {
         "name": "icon",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Icon shown before the label."
       },
       {
         "name": "isSelected",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Controlled selected state."
       },
       {
         "name": "defaultSelected",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Initial selected state when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(isSelected: boolean) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new selected state when the user toggles the button."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the button."
       }
     ]
   },
@@ -181,7 +185,7 @@
         "name": "icon",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The icon to show."
       },
       {
         "name": "label",
@@ -193,19 +197,19 @@
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name. Set it when `label` is not given."
       },
       {
         "name": "size",
         "type": "'sm' | 'md' | 'lg'",
         "required": false,
-        "description": ""
+        "description": "FAB size."
       },
       {
         "name": "onPress",
         "type": "() => void",
         "required": false,
-        "description": ""
+        "description": "Called when the button is pressed."
       }
     ]
   },
@@ -217,37 +221,37 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "The label shown next to the switch."
       },
       {
         "name": "isSelected",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Controlled on/off state."
       },
       {
         "name": "defaultSelected",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Initial on/off state when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(isSelected: boolean) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new state when the user flips the switch."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the switch."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       }
     ]
   },
@@ -259,49 +263,49 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "The label shown next to the checkbox."
       },
       {
         "name": "isSelected",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Controlled checked state."
       },
       {
         "name": "defaultSelected",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Initial checked state when uncontrolled."
       },
       {
         "name": "isIndeterminate",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Shows the mixed state (a dash). It overrides the checked look."
       },
       {
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the checkbox as invalid."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the checkbox."
       },
       {
         "name": "onChange",
         "type": "(isSelected: boolean) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new checked state when the user toggles it."
       },
       {
         "name": "value",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Value submitted with a form, and the value used when inside a group."
       }
     ]
   },
@@ -313,43 +317,44 @@
         "name": "options",
         "type": "{ value: string; label: string; description?: string; isDisabled?: boolean }[]",
         "required": true,
-        "description": ""
+        "description": "The checkboxes to show, each with a `value` and a `label`."
       },
       {
         "name": "value",
         "type": "string[]",
         "required": false,
-        "description": ""
+        "description": "Controlled list of checked values."
       },
       {
         "name": "defaultValue",
         "type": "string[]",
         "required": false,
-        "description": ""
+        "description": "Initial list of checked values when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: string[]) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the full list of checked values when it changes."
       },
       {
         "name": "orientation",
         "type": "'vertical' | 'horizontal'",
         "required": false,
-        "description": ""
+        "description": "Direction the options are laid out. Default 'vertical'.",
+        "default": "'vertical'"
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -361,31 +366,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -403,43 +408,44 @@
         "name": "options",
         "type": "{ value: string; label: string; description?: string; isDisabled?: boolean }[]",
         "required": true,
-        "description": ""
+        "description": "The radio buttons to show, each with a `value` and a `label`."
       },
       {
         "name": "value",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Controlled selected value."
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Initially selected value when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: string) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new value when the user picks an option."
       },
       {
         "name": "orientation",
         "type": "'vertical' | 'horizontal'",
         "required": false,
-        "description": ""
+        "description": "Direction the options are laid out. Default 'vertical'.",
+        "default": "'vertical'"
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -451,31 +457,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -493,7 +499,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label for the slider."
       },
       {
         "name": "value",
@@ -505,31 +511,34 @@
         "name": "defaultValue",
         "type": "number | number[]",
         "required": false,
-        "description": ""
+        "description": "Initial value when uncontrolled. A number, or a [start, end] pair for a range."
       },
       {
         "name": "onChange",
         "type": "(value: number | number[]) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new value while the user drags a thumb."
       },
       {
         "name": "minValue",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Smallest allowed value. Default 0.",
+        "default": "0"
       },
       {
         "name": "maxValue",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Largest allowed value. Default 100.",
+        "default": "100"
       },
       {
         "name": "step",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Distance between allowed values. Default 1.",
+        "default": "1"
       },
       {
         "name": "showTicks",
@@ -547,13 +556,13 @@
         "name": "formatOptions",
         "type": "Intl.NumberFormatOptions",
         "required": false,
-        "description": ""
+        "description": "`Intl.NumberFormat` options for the displayed value, for example `{ style: 'percent' }`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the slider."
       },
       {
         "name": "iconStart",
@@ -565,19 +574,20 @@
         "name": "iconEnd",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Icon at the end of the track."
       },
       {
         "name": "orientation",
         "type": "'horizontal' | 'vertical'",
         "required": false,
-        "description": ""
+        "description": "Direction of the track. Default 'horizontal'.",
+        "default": "'horizontal'"
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name when there is no visible `label`."
       }
     ]
   },
@@ -589,31 +599,32 @@
         "name": "value",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Controlled value."
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Initial value when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: string) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new text on every edit."
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Hint shown while the field is empty. Do not use it instead of a label."
       },
       {
         "name": "type",
         "type": "'text' | 'email' | 'password' | 'url' | 'tel'",
         "required": false,
-        "description": ""
+        "description": "Kind of text, which sets the mobile keyboard and autofill. Default 'text'.",
+        "default": "'text'"
       },
       {
         "name": "isMultiline",
@@ -625,13 +636,13 @@
         "name": "rows",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Visible lines when `isMultiline` is set. The default differs per theme."
       },
       {
         "name": "iconStart",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Icon shown inside the field before the text."
       },
       {
         "name": "prefix",
@@ -643,13 +654,13 @@
         "name": "suffix",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Text shown after the value, for example \"kg\"."
       },
       {
         "name": "maxLength",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Maximum number of characters."
       },
       {
         "name": "showCount",
@@ -661,19 +672,19 @@
         "name": "autoFocus",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Focuses the field when it first renders."
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -685,31 +696,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -727,67 +738,67 @@
         "name": "value",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Controlled value."
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Initial value when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: string) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new text on every edit."
       },
       {
         "name": "onSubmit",
         "type": "(value: string) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the text when the user presses Enter."
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Hint shown while the field is empty."
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -805,55 +816,55 @@
         "name": "value",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Controlled value."
       },
       {
         "name": "defaultValue",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Initial value when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: number) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new number when the user edits or steps the value."
       },
       {
         "name": "minValue",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Smallest allowed value."
       },
       {
         "name": "maxValue",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Largest allowed value."
       },
       {
         "name": "step",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Amount added or removed by the stepper buttons and arrow keys."
       },
       {
         "name": "formatOptions",
         "type": "Intl.NumberFormatOptions",
         "required": false,
-        "description": ""
+        "description": "`Intl.NumberFormat` options, for example `{ style: 'currency', currency: 'USD' }`."
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -865,31 +876,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -907,25 +918,26 @@
         "name": "length",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Number of boxes. Default 6.",
+        "default": "6"
       },
       {
         "name": "value",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Controlled value."
       },
       {
         "name": "onChange",
         "type": "(value: string) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the current code on every edit."
       },
       {
         "name": "onComplete",
         "type": "(value: string) => void",
         "required": false,
-        "description": ""
+        "description": "Called once with the code when every box is filled."
       },
       {
         "name": "inputMode",
@@ -937,13 +949,13 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -955,31 +967,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -997,37 +1009,37 @@
         "name": "items",
         "type": "Item[]",
         "required": true,
-        "description": ""
+        "description": "The options to choose from."
       },
       {
         "name": "selectedKey",
         "type": "Key | null",
         "required": false,
-        "description": ""
+        "description": "Controlled selected item id, or null for no selection."
       },
       {
         "name": "defaultSelectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Initially selected item id when uncontrolled."
       },
       {
         "name": "onSelectionChange",
         "type": "(key: Key | null) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the newly selected item."
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Text shown while nothing is selected."
       },
       {
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "errorMessage",
@@ -1039,31 +1051,31 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -1081,43 +1093,43 @@
         "name": "items",
         "type": "Item[]",
         "required": true,
-        "description": ""
+        "description": "The suggestions. They are filtered by the text typed."
       },
       {
         "name": "selectedKey",
         "type": "Key | null",
         "required": false,
-        "description": ""
+        "description": "Controlled selected item id, or null for no selection."
       },
       {
         "name": "defaultSelectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Initially selected item id when uncontrolled."
       },
       {
         "name": "onSelectionChange",
         "type": "(key: Key | null) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the newly selected item."
       },
       {
         "name": "inputValue",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Controlled text in the input."
       },
       {
         "name": "onInputChange",
         "type": "(value: string) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the text on every edit."
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Hint shown while the input is empty."
       },
       {
         "name": "allowsCustomValue",
@@ -1129,13 +1141,13 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -1147,31 +1159,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -1195,37 +1207,37 @@
         "name": "value",
         "type": "string[]",
         "required": false,
-        "description": ""
+        "description": "Controlled list of tags."
       },
       {
         "name": "defaultValue",
         "type": "string[]",
         "required": false,
-        "description": ""
+        "description": "Initial list of tags when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: string[]) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the full list of tags when one is added or removed."
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Hint shown while the input is empty."
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -1237,31 +1249,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -1279,31 +1291,31 @@
         "name": "value",
         "type": "DateValue | null",
         "required": false,
-        "description": ""
+        "description": "Controlled date, or null for no date."
       },
       {
         "name": "defaultValue",
         "type": "DateValue",
         "required": false,
-        "description": ""
+        "description": "Initial date when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: DateValue | null) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new date, or null when it is cleared."
       },
       {
         "name": "minValue",
         "type": "DateValue",
         "required": false,
-        "description": ""
+        "description": "Earliest date that can be picked."
       },
       {
         "name": "maxValue",
         "type": "DateValue",
         "required": false,
-        "description": ""
+        "description": "Latest date that can be picked."
       },
       {
         "name": "granularity",
@@ -1315,13 +1327,13 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -1333,31 +1345,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -1375,43 +1387,43 @@
         "name": "value",
         "type": "{ start: DateValue; end: DateValue } | null",
         "required": false,
-        "description": ""
+        "description": "Controlled range, or null for no range."
       },
       {
         "name": "defaultValue",
         "type": "{ start: DateValue; end: DateValue }",
         "required": false,
-        "description": ""
+        "description": "Initial range when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: { start: DateValue; end: DateValue } | null) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new range, or null when it is cleared."
       },
       {
         "name": "minValue",
         "type": "DateValue",
         "required": false,
-        "description": ""
+        "description": "Earliest date that can be picked."
       },
       {
         "name": "maxValue",
         "type": "DateValue",
         "required": false,
-        "description": ""
+        "description": "Latest date that can be picked."
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -1423,31 +1435,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -1465,31 +1477,31 @@
         "name": "value",
         "type": "DateValue | null",
         "required": false,
-        "description": ""
+        "description": "Controlled selected date, or null for none."
       },
       {
         "name": "defaultValue",
         "type": "DateValue",
         "required": false,
-        "description": ""
+        "description": "Initially selected date when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: DateValue) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the date the user picks."
       },
       {
         "name": "minValue",
         "type": "DateValue",
         "required": false,
-        "description": ""
+        "description": "Earliest date that can be picked."
       },
       {
         "name": "maxValue",
         "type": "DateValue",
         "required": false,
-        "description": ""
+        "description": "Latest date that can be picked."
       },
       {
         "name": "isDateUnavailable",
@@ -1507,25 +1519,25 @@
         "name": "rangeValue",
         "type": "DateRange | null",
         "required": false,
-        "description": ""
+        "description": "Controlled range when `isRange` is set."
       },
       {
         "name": "defaultRangeValue",
         "type": "DateRange",
         "required": false,
-        "description": ""
+        "description": "Initial range when `isRange` is set and the calendar is uncontrolled."
       },
       {
         "name": "onRangeChange",
         "type": "(value: DateRange) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the range the user picks when `isRange` is set."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name for the calendar."
       }
     ]
   },
@@ -1537,37 +1549,37 @@
         "name": "value",
         "type": "Time | null",
         "required": false,
-        "description": ""
+        "description": "Controlled time, or null for none."
       },
       {
         "name": "defaultValue",
         "type": "Time",
         "required": false,
-        "description": ""
+        "description": "Initial time when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(value: Time | null) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new time, or null when it is cleared."
       },
       {
         "name": "hourCycle",
         "type": "12 | 24",
         "required": false,
-        "description": ""
+        "description": "12 or 24 hour display."
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label above the field."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Help text shown under the field."
       },
       {
         "name": "errorMessage",
@@ -1579,31 +1591,31 @@
         "name": "isInvalid",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the value as invalid and shows `errorMessage`."
       },
       {
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the field so it cannot be focused or changed."
       },
       {
         "name": "isRequired",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the field as required for the user and for form validation."
       },
       {
         "name": "isReadOnly",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "The value can be read and selected but not changed."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Name of the field when it is submitted in a native HTML form."
       },
       {
         "name": "aria-label",
@@ -1621,7 +1633,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label for the picker."
       },
       {
         "name": "value",
@@ -1633,13 +1645,13 @@
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Initial color when uncontrolled."
       },
       {
         "name": "onChange",
         "type": "(hex: string) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new color as a hex string."
       },
       {
         "name": "swatches",
@@ -1657,37 +1669,37 @@
         "name": "aria-label",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Required accessible name for the group."
       },
       {
         "name": "items",
         "type": "{ id: Key; label?: string; icon?: ReactNode; isDisabled?: boolean }[]",
         "required": true,
-        "description": ""
+        "description": "The segments. Each has an `id`, and a `label`, an `icon`, or both."
       },
       {
         "name": "selectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Controlled selected segment id."
       },
       {
         "name": "defaultSelectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Initially selected segment id when uncontrolled."
       },
       {
         "name": "onSelectionChange",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the newly selected segment."
       },
       {
         "name": "isFullWidth",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Stretches the control to the width of its container."
       }
     ]
   },
@@ -1705,7 +1717,7 @@
         "name": "title",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Heading of the dialog."
       },
       {
         "name": "description",
@@ -1723,7 +1735,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Body content."
       },
       {
         "name": "primaryAction",
@@ -1735,7 +1747,7 @@
         "name": "secondaryAction",
         "type": "{ label: string; onPress?: (close: () => void) => void }",
         "required": false,
-        "description": ""
+        "description": "Secondary footer button, usually \"Cancel\"."
       },
       {
         "name": "role",
@@ -1747,19 +1759,19 @@
         "name": "size",
         "type": "'sm' | 'md' | 'lg' | 'fullscreen'",
         "required": false,
-        "description": ""
+        "description": "Width of the dialog. 'fullscreen' fills the viewport. The default differs per theme."
       },
       {
         "name": "isOpen",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Controlled open state. Use it with `onOpenChange` instead of a trigger click."
       },
       {
         "name": "onOpenChange",
         "type": "(isOpen: boolean) => void",
         "required": false,
-        "description": ""
+        "description": "Called when the dialog opens or closes."
       }
     ]
   },
@@ -1771,25 +1783,25 @@
         "name": "trigger",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The element that opens the sheet, usually a <Button>."
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "Sheet content."
       },
       {
         "name": "title",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Heading of the sheet."
       },
       {
         "name": "placement",
         "type": "'bottom' | 'end' | 'start'",
         "required": false,
-        "description": ""
+        "description": "Edge the sheet attaches to. The default differs per theme."
       },
       {
         "name": "detents",
@@ -1807,13 +1819,13 @@
         "name": "isOpen",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Controlled open state."
       },
       {
         "name": "onOpenChange",
         "type": "(isOpen: boolean) => void",
         "required": false,
-        "description": ""
+        "description": "Called when the sheet opens or closes."
       }
     ]
   },
@@ -1825,31 +1837,32 @@
         "name": "trigger",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The element that opens the popover, usually a <Button>."
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "Popover content."
       },
       {
         "name": "title",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Optional heading inside the popover."
       },
       {
         "name": "placement",
         "type": "'top' | 'bottom' | 'start' | 'end'",
         "required": false,
-        "description": ""
+        "description": "Side of the trigger where the popover appears. Default 'bottom'.",
+        "default": "'bottom'"
       },
       {
         "name": "showArrow",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Shows an arrow pointing at the trigger."
       }
     ]
   },
@@ -1867,7 +1880,7 @@
         "name": "content",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The tooltip text or node."
       },
       {
         "name": "title",
@@ -1879,13 +1892,13 @@
         "name": "action",
         "type": "{ label: string; onPress: () => void }",
         "required": false,
-        "description": ""
+        "description": "Optional action button, shown in rich tooltips."
       },
       {
         "name": "placement",
         "type": "'top' | 'bottom' | 'start' | 'end'",
         "required": false,
-        "description": ""
+        "description": "Side of the trigger where the tooltip appears. The default differs per theme."
       }
     ]
   },
@@ -1897,19 +1910,19 @@
         "name": "trigger",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The element that opens the menu, usually a <Button> or <IconButton>."
       },
       {
         "name": "items",
         "type": "Item[]",
         "required": true,
-        "description": ""
+        "description": "The menu items. An item with `children` opens a submenu."
       },
       {
         "name": "onAction",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the item the user chooses."
       },
       {
         "name": "selectionMode",
@@ -1921,19 +1934,20 @@
         "name": "selectedKeys",
         "type": "Iterable<Key>",
         "required": false,
-        "description": ""
+        "description": "Controlled ids of the checked items when `selectionMode` is set."
       },
       {
         "name": "onSelectionChange",
         "type": "(keys: Selection) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new set of checked items."
       },
       {
         "name": "placement",
         "type": "'bottom start' | 'bottom end' | 'top start' | 'top end'",
         "required": false,
-        "description": ""
+        "description": "Where the menu opens relative to the trigger. Default 'bottom start'.",
+        "default": "'bottom start'"
       }
     ]
   },
@@ -1945,19 +1959,19 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The region that opens the menu on right-click or long press."
       },
       {
         "name": "items",
         "type": "Item[]",
         "required": true,
-        "description": ""
+        "description": "The menu items."
       },
       {
         "name": "onAction",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the item the user chooses."
       }
     ]
   },
@@ -1969,7 +1983,7 @@
         "name": "placement",
         "type": "'top' | 'bottom' | 'top end' | 'bottom end'",
         "required": false,
-        "description": ""
+        "description": "Where the toast stack sits. The default differs per theme."
       }
     ]
   },
@@ -1981,31 +1995,32 @@
         "name": "title",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Heading of the alert."
       },
       {
         "name": "tone",
         "type": "'accent' | 'critical' | 'neutral' | 'positive' | 'warning'",
         "required": false,
-        "description": ""
+        "description": "Color role. Default 'neutral'.",
+        "default": "'neutral'"
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Body text."
       },
       {
         "name": "action",
         "type": "{ label: string; onPress: () => void }",
         "required": false,
-        "description": ""
+        "description": "Optional action button."
       },
       {
         "name": "onDismiss",
         "type": "() => void",
         "required": false,
-        "description": ""
+        "description": "When set, a dismiss button is shown and this is called when it is pressed."
       }
     ]
   },
@@ -2023,13 +2038,13 @@
         "name": "isOpen",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Controlled open state."
       },
       {
         "name": "onOpenChange",
         "type": "(isOpen: boolean) => void",
         "required": false,
-        "description": ""
+        "description": "Called when the palette opens or closes."
       },
       {
         "name": "bindShortcut",
@@ -2042,13 +2057,13 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Hint in the search input. The default differs per theme."
       },
       {
         "name": "onAction",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the command the user runs."
       }
     ]
   },
@@ -2060,25 +2075,25 @@
         "name": "tabs",
         "type": "{ id: Key; label: string; icon?: ReactNode; badge?: number | boolean; isDisabled?: boolean; content: ReactNode }[]",
         "required": true,
-        "description": ""
+        "description": "The tabs. Each has a `label` and its panel `content`."
       },
       {
         "name": "selectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Controlled selected tab id."
       },
       {
         "name": "defaultSelectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Initially selected tab id when uncontrolled."
       },
       {
         "name": "onSelectionChange",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the newly selected tab."
       },
       {
         "name": "variant",
@@ -2090,7 +2105,7 @@
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name for the tab list."
       }
     ]
   },
@@ -2102,31 +2117,31 @@
         "name": "items",
         "type": "{ id: Key; label: string; icon: ReactNode; selectedIcon?: ReactNode; badge?: number | boolean }[]",
         "required": true,
-        "description": ""
+        "description": "The destinations. Each has a `label` and an `icon`."
       },
       {
         "name": "selectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Controlled selected item id."
       },
       {
         "name": "defaultSelectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Initially selected item id when uncontrolled."
       },
       {
         "name": "onSelectionChange",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the newly selected item."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name for the navigation."
       }
     ]
   },
@@ -2138,37 +2153,37 @@
         "name": "sections",
         "type": "{ title?: string; items: { id: Key; label: string; icon?: ReactNode; badge?: number | string }[] }[]",
         "required": true,
-        "description": ""
+        "description": "Groups of navigation items, each group with an optional `title`."
       },
       {
         "name": "selectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Controlled selected item id."
       },
       {
         "name": "defaultSelectedKey",
         "type": "Key",
         "required": false,
-        "description": ""
+        "description": "Initially selected item id when uncontrolled."
       },
       {
         "name": "onSelectionChange",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the newly selected item."
       },
       {
         "name": "header",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Content above the items, such as a logo or an account switcher."
       },
       {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Content below the items."
       },
       {
         "name": "isCollapsed",
@@ -2180,7 +2195,7 @@
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name for the navigation."
       }
     ]
   },
@@ -2192,13 +2207,13 @@
         "name": "items",
         "type": "{ id: Key; label: string; href?: string }[]",
         "required": true,
-        "description": ""
+        "description": "The path, from the root to the current page. The last item is the current page."
       },
       {
         "name": "onAction",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of the item the user presses. Use it for client-side routing."
       }
     ]
   },
@@ -2210,19 +2225,19 @@
         "name": "page",
         "type": "number",
         "required": true,
-        "description": ""
+        "description": "Current page, starting at 1."
       },
       {
         "name": "totalPages",
         "type": "number",
         "required": true,
-        "description": ""
+        "description": "Total number of pages."
       },
       {
         "name": "onPageChange",
         "type": "(page: number) => void",
         "required": true,
-        "description": ""
+        "description": "Called with the page the user chooses."
       },
       {
         "name": "siblingCount",
@@ -2241,7 +2256,7 @@
         "name": "aria-label",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Required accessible name for the toolbar."
       },
       {
         "name": "children",
@@ -2253,7 +2268,8 @@
         "name": "orientation",
         "type": "'horizontal' | 'vertical'",
         "required": false,
-        "description": ""
+        "description": "Direction of the toolbar. Default 'horizontal'.",
+        "default": "'horizontal'"
       }
     ]
   },
@@ -2265,13 +2281,13 @@
         "name": "title",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Title of the current screen."
       },
       {
         "name": "subtitle",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Smaller text under the title."
       },
       {
         "name": "leading",
@@ -2307,25 +2323,26 @@
         "name": "steps",
         "type": "{ id: Key; label: string; description?: string }[]",
         "required": true,
-        "description": ""
+        "description": "The steps, in order."
       },
       {
         "name": "currentKey",
         "type": "Key",
         "required": true,
-        "description": ""
+        "description": "Id of the current step."
       },
       {
         "name": "onStepPress",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the id of a step when the user presses it."
       },
       {
         "name": "orientation",
         "type": "'horizontal' | 'vertical'",
         "required": false,
-        "description": ""
+        "description": "Direction of the step list. Default 'horizontal'.",
+        "default": "'horizontal'"
       },
       {
         "name": "aria-label",
@@ -2344,25 +2361,25 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The link text."
       },
       {
         "name": "href",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Destination URL."
       },
       {
         "name": "onPress",
         "type": "() => void",
         "required": false,
-        "description": ""
+        "description": "Called when the link is pressed. Use it for client-side routing."
       },
       {
         "name": "isExternal",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks the link as external."
       }
     ]
   },
@@ -2374,55 +2391,56 @@
         "name": "aria-label",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Required accessible name for the table."
       },
       {
         "name": "columns",
         "type": "TableColumn<T>[]",
         "required": true,
-        "description": ""
+        "description": "Column definitions."
       },
       {
         "name": "rows",
         "type": "T[]",
         "required": true,
-        "description": ""
+        "description": "The data. Each row needs a unique `id`."
       },
       {
         "name": "selectionMode",
         "type": "'none' | 'single' | 'multiple'",
         "required": false,
-        "description": ""
+        "description": "Whether rows can be selected, and how many. Default 'none'.",
+        "default": "'none'"
       },
       {
         "name": "selectedKeys",
         "type": "Selection",
         "required": false,
-        "description": ""
+        "description": "Controlled selection."
       },
       {
         "name": "onSelectionChange",
         "type": "(keys: Selection) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new selection."
       },
       {
         "name": "sortDescriptor",
         "type": "SortDescriptor",
         "required": false,
-        "description": ""
+        "description": "Current sort: the column id and direction."
       },
       {
         "name": "onSortChange",
         "type": "(d: SortDescriptor) => void",
         "required": false,
-        "description": ""
+        "description": "Called when the user sorts a column."
       },
       {
         "name": "onRowAction",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the row id when the user activates a row."
       },
       {
         "name": "emptyState",
@@ -2434,7 +2452,8 @@
         "name": "density",
         "type": "'compact' | 'regular' | 'spacious'",
         "required": false,
-        "description": ""
+        "description": "Row height. Default 'regular'.",
+        "default": "'regular'"
       },
       {
         "name": "allowsResizing",
@@ -2452,37 +2471,38 @@
         "name": "aria-label",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Required accessible name for the list."
       },
       {
         "name": "items",
         "type": "{ id: Key; title: string; subtitle?: string; leading?: ReactNode; trailing?: ReactNode; /** Show a disclosure chevron (navigates). */ hasChevron?: boolean; isDisabled?: boolean; }[]",
         "required": true,
-        "description": ""
+        "description": "The rows. Each has a `title`, and optional `subtitle`, `leading` and `trailing` content."
       },
       {
         "name": "selectionMode",
         "type": "'none' | 'single' | 'multiple'",
         "required": false,
-        "description": ""
+        "description": "Whether rows can be selected, and how many. Default 'none'.",
+        "default": "'none'"
       },
       {
         "name": "selectedKeys",
         "type": "Selection",
         "required": false,
-        "description": ""
+        "description": "Controlled selection."
       },
       {
         "name": "onSelectionChange",
         "type": "(keys: Selection) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new selection."
       },
       {
         "name": "onAction",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the row id when the user activates a row."
       },
       {
         "name": "variant",
@@ -2500,7 +2520,7 @@
         "name": "footer",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Helper text below the list."
       }
     ]
   },
@@ -2512,43 +2532,44 @@
         "name": "aria-label",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Required accessible name for the tree."
       },
       {
         "name": "items",
         "type": "TreeNode[]",
         "required": true,
-        "description": ""
+        "description": "The top-level nodes."
       },
       {
         "name": "selectionMode",
         "type": "'none' | 'single' | 'multiple'",
         "required": false,
-        "description": ""
+        "description": "Whether nodes can be selected, and how many. Default 'none'.",
+        "default": "'none'"
       },
       {
         "name": "selectedKeys",
         "type": "Selection",
         "required": false,
-        "description": ""
+        "description": "Controlled selection."
       },
       {
         "name": "onSelectionChange",
         "type": "(keys: Selection) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new selection."
       },
       {
         "name": "defaultExpandedKeys",
         "type": "Iterable<Key>",
         "required": false,
-        "description": ""
+        "description": "Ids of the nodes that start expanded."
       },
       {
         "name": "onAction",
         "type": "(key: Key) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the node id when the user activates a node."
       }
     ]
   },
@@ -2560,19 +2581,19 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Card body."
       },
       {
         "name": "title",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Heading of the card."
       },
       {
         "name": "subtitle",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Smaller text under the title."
       },
       {
         "name": "media",
@@ -2608,19 +2629,19 @@
         "name": "items",
         "type": "{ id: Key; title: string; content: ReactNode; isDisabled?: boolean }[]",
         "required": true,
-        "description": ""
+        "description": "The sections. Each has a `title` and its `content`."
       },
       {
         "name": "allowsMultipleExpanded",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Lets more than one section be open at a time."
       },
       {
         "name": "defaultExpandedKeys",
         "type": "Iterable<Key>",
         "required": false,
-        "description": ""
+        "description": "Ids of the sections that start open."
       }
     ]
   },
@@ -2632,19 +2653,19 @@
         "name": "name",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Full name. Used for the initials and the accessible name."
       },
       {
         "name": "src",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Image URL. Initials are shown when there is none."
       },
       {
         "name": "size",
         "type": "Size | 'xl'",
         "required": false,
-        "description": ""
+        "description": "Avatar size."
       },
       {
         "name": "status",
@@ -2669,7 +2690,7 @@
         "name": "people",
         "type": "{ name: string; src?: string }[]",
         "required": true,
-        "description": ""
+        "description": "The people to show, in order."
       },
       {
         "name": "max",
@@ -2681,7 +2702,8 @@
         "name": "size",
         "type": "'sm' | 'md' | 'lg'",
         "required": false,
-        "description": ""
+        "description": "Size of each avatar. Default 'md'.",
+        "default": "'md'"
       },
       {
         "name": "shape",
@@ -2706,7 +2728,7 @@
         "name": "tone",
         "type": "'accent' | 'critical' | 'neutral' | 'positive' | 'warning'",
         "required": false,
-        "description": ""
+        "description": "Color role."
       },
       {
         "name": "max",
@@ -2724,37 +2746,38 @@
         "name": "items",
         "type": "{ id: Key; label: string; icon?: ReactNode }[]",
         "required": true,
-        "description": ""
+        "description": "The tags."
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label for the group."
       },
       {
         "name": "selectionMode",
         "type": "'none' | 'single' | 'multiple'",
         "required": false,
-        "description": ""
+        "description": "Whether tags can be selected, and how many. Default 'none'.",
+        "default": "'none'"
       },
       {
         "name": "selectedKeys",
         "type": "Selection",
         "required": false,
-        "description": ""
+        "description": "Controlled selection."
       },
       {
         "name": "defaultSelectedKeys",
         "type": "Iterable<Key>",
         "required": false,
-        "description": ""
+        "description": "Ids of the tags that start selected."
       },
       {
         "name": "onSelectionChange",
         "type": "(keys: Selection) => void",
         "required": false,
-        "description": ""
+        "description": "Called with the new selection."
       },
       {
         "name": "onRemove",
@@ -2772,7 +2795,7 @@
         "name": "orientation",
         "type": "'horizontal' | 'vertical'",
         "required": false,
-        "description": ""
+        "description": "Direction of the line. Inside a Toolbar it follows the toolbar."
       },
       {
         "name": "isInset",
@@ -2790,7 +2813,7 @@
         "name": "label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Visible label for the bar."
       },
       {
         "name": "value",
@@ -2802,13 +2825,13 @@
         "name": "showValue",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Shows the value as a percentage."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name when there is no visible `label`."
       }
     ]
   },
@@ -2826,13 +2849,14 @@
         "name": "size",
         "type": "'sm' | 'md' | 'lg'",
         "required": false,
-        "description": ""
+        "description": "Size of the circle. Default 'md'.",
+        "default": "'md'"
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name. Describes what is loading."
       }
     ]
   },
@@ -2844,25 +2868,27 @@
         "name": "label",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Visible label for the meter."
       },
       {
         "name": "value",
         "type": "number",
         "required": true,
-        "description": ""
+        "description": "Current value."
       },
       {
         "name": "minValue",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Value at the start of the scale. Default 0.",
+        "default": "0"
       },
       {
         "name": "maxValue",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Value at the end of the scale. Default 100.",
+        "default": "100"
       },
       {
         "name": "thresholds",
@@ -2874,13 +2900,13 @@
         "name": "showValue",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Shows the value next to the label."
       },
       {
         "name": "formatOptions",
         "type": "Intl.NumberFormatOptions",
         "required": false,
-        "description": ""
+        "description": "`Intl.NumberFormat` options for the displayed value."
       }
     ]
   },
@@ -2898,19 +2924,19 @@
         "name": "lines",
         "type": "number",
         "required": false,
-        "description": ""
+        "description": "Number of lines when `shape` is 'text'. The default differs per theme."
       },
       {
         "name": "width",
         "type": "number | string",
         "required": false,
-        "description": ""
+        "description": "Width in px (number) or any CSS length (string)."
       },
       {
         "name": "height",
         "type": "number | string",
         "required": false,
-        "description": ""
+        "description": "Height in px (number) or any CSS length (string)."
       }
     ]
   },
@@ -2922,25 +2948,25 @@
         "name": "title",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Short headline."
       },
       {
         "name": "icon",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Illustration or icon shown above the title."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "One or two sentences that explain what to do next."
       },
       {
         "name": "action",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Call to action, usually a <Button>."
       }
     ]
   },
@@ -2952,7 +2978,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Content of the surface."
       },
       {
         "name": "variant",
@@ -2964,7 +2990,7 @@
         "name": "padding",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Inner spacing step. When omitted, the padding depends on how many surfaces deep this one is (see the layout guide)."
       },
       {
         "name": "radius",
@@ -2977,19 +3003,20 @@
         "name": "as",
         "type": "'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav'",
         "required": false,
-        "description": ""
+        "description": "HTML element to render. Default 'div'.",
+        "default": "'div'"
       },
       {
         "name": "width",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name. Use it with `as=\"section\"` or `as=\"nav\"`."
       }
     ]
   },
@@ -3001,7 +3028,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The text."
       },
       {
         "name": "variant",
@@ -3013,25 +3040,27 @@
         "name": "size",
         "type": "'sm' | 'md' | 'lg'",
         "required": false,
-        "description": ""
+        "description": "Size within the chosen variant. Default 'md'.",
+        "default": "'md'"
       },
       {
         "name": "weight",
         "type": "'regular' | 'medium' | 'bold'",
         "required": false,
-        "description": ""
+        "description": "Font weight. The theme's own weight is used when omitted."
       },
       {
         "name": "tone",
         "type": "'accent' | 'critical' | 'positive' | 'warning' | 'default' | 'muted' | 'subtle'",
         "required": false,
-        "description": ""
+        "description": "Color role. Default 'default'.",
+        "default": "'default'"
       },
       {
         "name": "align",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "description": ""
+        "description": "Text alignment."
       },
       {
         "name": "truncate",
@@ -3043,7 +3072,8 @@
         "name": "as",
         "type": "'span' | 'p' | 'div' | 'label' | 'strong' | 'em' | 'code' | 'small'",
         "required": false,
-        "description": ""
+        "description": "HTML element to render. Default 'span'.",
+        "default": "'span'"
       }
     ]
   },
@@ -3055,7 +3085,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": ""
+        "description": "The heading text."
       },
       {
         "name": "level",
@@ -3074,19 +3104,20 @@
         "name": "tone",
         "type": "'accent' | 'critical' | 'positive' | 'warning' | 'default' | 'muted' | 'subtle'",
         "required": false,
-        "description": ""
+        "description": "Color role. Default 'default'.",
+        "default": "'default'"
       },
       {
         "name": "align",
         "type": "'start' | 'center' | 'end'",
         "required": false,
-        "description": ""
+        "description": "Text alignment."
       },
       {
         "name": "truncate",
         "type": "boolean | number",
         "required": false,
-        "description": ""
+        "description": "true: one line with an ellipsis. A number: clamp to that many lines."
       }
     ]
   },
@@ -3098,7 +3129,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Content of the box."
       },
       {
         "name": "as",
@@ -3111,49 +3142,49 @@
         "name": "padding",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on all sides."
       },
       {
         "name": "paddingX",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the left and right (inline axis)."
       },
       {
         "name": "paddingY",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top and bottom (block axis)."
       },
       {
         "name": "paddingTop",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top."
       },
       {
         "name": "paddingBottom",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the bottom."
       },
       {
         "name": "paddingStart",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the start edge (left in left-to-right text)."
       },
       {
         "name": "paddingEnd",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the end edge (right in left-to-right text)."
       },
       {
         "name": "radius",
         "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
         "required": false,
-        "description": ""
+        "description": "Corner radius step."
       },
       {
         "name": "border",
@@ -3165,13 +3196,13 @@
         "name": "width",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "height",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "grow",
@@ -3183,7 +3214,7 @@
         "name": "shrink",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Set to false to stop the box from shrinking inside a Row or Column."
       },
       {
         "name": "overflow",
@@ -3201,25 +3232,25 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "HTML id of the element."
       },
       {
         "name": "role",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "ARIA role of the element."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name."
       },
       {
         "name": "aria-labelledby",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Id of the element that names this one."
       }
     ]
   },
@@ -3237,8 +3268,7 @@
         "name": "gap",
         "type": "Space",
         "required": false,
-        "description": "Space between children. Default 'sm'.",
-        "default": "'sm'"
+        "description": "Space between children. When omitted, the gap follows the context rules (page, surface, toolbar, form, actions). See the layout guide."
       },
       {
         "name": "align",
@@ -3256,19 +3286,19 @@
         "name": "wrap",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Lets children wrap onto the next line when they do not fit. Row action rows wrap by default."
       },
       {
         "name": "reverse",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Reverses the order of children."
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Content of the box."
       },
       {
         "name": "as",
@@ -3281,49 +3311,49 @@
         "name": "padding",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on all sides."
       },
       {
         "name": "paddingX",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the left and right (inline axis)."
       },
       {
         "name": "paddingY",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top and bottom (block axis)."
       },
       {
         "name": "paddingTop",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top."
       },
       {
         "name": "paddingBottom",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the bottom."
       },
       {
         "name": "paddingStart",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the start edge (left in left-to-right text)."
       },
       {
         "name": "paddingEnd",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the end edge (right in left-to-right text)."
       },
       {
         "name": "radius",
         "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
         "required": false,
-        "description": ""
+        "description": "Corner radius step."
       },
       {
         "name": "border",
@@ -3335,13 +3365,13 @@
         "name": "width",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "height",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "grow",
@@ -3353,7 +3383,7 @@
         "name": "shrink",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Set to false to stop the box from shrinking inside a Row or Column."
       },
       {
         "name": "overflow",
@@ -3371,19 +3401,19 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "HTML id of the element."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name."
       },
       {
         "name": "aria-labelledby",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Id of the element that names this one."
       }
     ]
   },
@@ -3401,8 +3431,7 @@
         "name": "gap",
         "type": "Space",
         "required": false,
-        "description": "Space between children. Default 'sm'.",
-        "default": "'sm'"
+        "description": "Space between children. When omitted, the gap follows the context rules (page, surface, toolbar, form, actions). See the layout guide."
       },
       {
         "name": "align",
@@ -3420,19 +3449,19 @@
         "name": "wrap",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Lets children wrap onto the next line when they do not fit. Row action rows wrap by default."
       },
       {
         "name": "reverse",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Reverses the order of children."
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Content of the box."
       },
       {
         "name": "as",
@@ -3445,49 +3474,49 @@
         "name": "padding",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on all sides."
       },
       {
         "name": "paddingX",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the left and right (inline axis)."
       },
       {
         "name": "paddingY",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top and bottom (block axis)."
       },
       {
         "name": "paddingTop",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top."
       },
       {
         "name": "paddingBottom",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the bottom."
       },
       {
         "name": "paddingStart",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the start edge (left in left-to-right text)."
       },
       {
         "name": "paddingEnd",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the end edge (right in left-to-right text)."
       },
       {
         "name": "radius",
         "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
         "required": false,
-        "description": ""
+        "description": "Corner radius step."
       },
       {
         "name": "border",
@@ -3499,13 +3528,13 @@
         "name": "width",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "height",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "grow",
@@ -3517,7 +3546,7 @@
         "name": "shrink",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Set to false to stop the box from shrinking inside a Row or Column."
       },
       {
         "name": "overflow",
@@ -3535,19 +3564,19 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "HTML id of the element."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name."
       },
       {
         "name": "aria-labelledby",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Id of the element that names this one."
       }
     ]
   },
@@ -3578,31 +3607,32 @@
         "name": "gap",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Space between rows and columns. Default 'md'.",
+        "default": "'md'"
       },
       {
         "name": "rowGap",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Space between rows. Falls back to `gap`."
       },
       {
         "name": "columnGap",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Space between columns. Falls back to `gap`."
       },
       {
         "name": "align",
         "type": "'start' | 'center' | 'end' | 'stretch'",
         "required": false,
-        "description": ""
+        "description": "Vertical alignment of items inside their cells."
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Content of the box."
       },
       {
         "name": "as",
@@ -3615,49 +3645,49 @@
         "name": "padding",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on all sides."
       },
       {
         "name": "paddingX",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the left and right (inline axis)."
       },
       {
         "name": "paddingY",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top and bottom (block axis)."
       },
       {
         "name": "paddingTop",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top."
       },
       {
         "name": "paddingBottom",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the bottom."
       },
       {
         "name": "paddingStart",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the start edge (left in left-to-right text)."
       },
       {
         "name": "paddingEnd",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the end edge (right in left-to-right text)."
       },
       {
         "name": "radius",
         "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
         "required": false,
-        "description": ""
+        "description": "Corner radius step."
       },
       {
         "name": "border",
@@ -3669,13 +3699,13 @@
         "name": "width",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "height",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "grow",
@@ -3687,7 +3717,7 @@
         "name": "shrink",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Set to false to stop the box from shrinking inside a Row or Column."
       },
       {
         "name": "overflow",
@@ -3705,25 +3735,25 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "HTML id of the element."
       },
       {
         "name": "role",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "ARIA role of the element."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name."
       },
       {
         "name": "aria-labelledby",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Id of the element that names this one."
       }
     ]
   },
@@ -3742,7 +3772,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Content of the box."
       },
       {
         "name": "as",
@@ -3755,49 +3785,49 @@
         "name": "padding",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on all sides."
       },
       {
         "name": "paddingX",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the left and right (inline axis)."
       },
       {
         "name": "paddingY",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top and bottom (block axis)."
       },
       {
         "name": "paddingTop",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the top."
       },
       {
         "name": "paddingBottom",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding on the bottom."
       },
       {
         "name": "paddingStart",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the start edge (left in left-to-right text)."
       },
       {
         "name": "paddingEnd",
         "type": "Space",
         "required": false,
-        "description": ""
+        "description": "Padding at the end edge (right in left-to-right text)."
       },
       {
         "name": "radius",
         "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
         "required": false,
-        "description": ""
+        "description": "Corner radius step."
       },
       {
         "name": "border",
@@ -3809,13 +3839,13 @@
         "name": "width",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "height",
         "type": "'auto' | 'full' | 'fit'",
         "required": false,
-        "description": ""
+        "description": "'full' fills the parent, 'fit' shrinks to the content."
       },
       {
         "name": "grow",
@@ -3827,7 +3857,7 @@
         "name": "shrink",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Set to false to stop the box from shrinking inside a Row or Column."
       },
       {
         "name": "overflow",
@@ -3845,25 +3875,25 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "HTML id of the element."
       },
       {
         "name": "role",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "ARIA role of the element."
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Accessible name."
       },
       {
         "name": "aria-labelledby",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Id of the element that names this one."
       }
     ]
   },

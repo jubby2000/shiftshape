@@ -27,25 +27,25 @@
         "name": "id",
         "type": "Key",
         "required": true,
-        "description": ""
+        "description": "Unique key of the item. Passed to `onAction` and selection callbacks."
       },
       {
         "name": "label",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Text shown for the item."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Secondary line of text under the label."
       },
       {
         "name": "icon",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Icon shown before the label."
       },
       {
         "name": "shortcut",
@@ -57,7 +57,7 @@
         "name": "isDisabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the item."
       },
       {
         "name": "isDestructive",
@@ -87,13 +87,13 @@
         "name": "start",
         "type": "DateValue",
         "required": true,
-        "description": ""
+        "description": "First day of the range."
       },
       {
         "name": "end",
         "type": "DateValue",
         "required": true,
-        "description": ""
+        "description": "Last day of the range."
       }
     ]
   },
@@ -105,13 +105,13 @@
         "name": "id",
         "type": "Key",
         "required": true,
-        "description": ""
+        "description": "Unique id of the column. Used as the sort key."
       },
       {
         "name": "title",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Header text."
       },
       {
         "name": "accessor",
@@ -123,19 +123,19 @@
         "name": "allowsSorting",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Makes the header sortable. Pair with `sortDescriptor` and `onSortChange` on the table."
       },
       {
         "name": "isRowHeader",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Marks this column as the row's label for screen readers. Set it on one column."
       },
       {
         "name": "align",
         "type": "'start' | 'end' | 'center'",
         "required": false,
-        "description": ""
+        "description": "Horizontal alignment of the column's cells. Use 'end' for numbers."
       },
       {
         "name": "width",
@@ -153,25 +153,25 @@
         "name": "id",
         "type": "Key",
         "required": true,
-        "description": ""
+        "description": "Unique id of the node."
       },
       {
         "name": "label",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Text shown for the node."
       },
       {
         "name": "icon",
         "type": "ReactNode",
         "required": false,
-        "description": ""
+        "description": "Icon shown before the label."
       },
       {
         "name": "children",
         "type": "TreeNode[]",
         "required": false,
-        "description": ""
+        "description": "Child nodes. A node with children can be expanded."
       }
     ]
   },
@@ -183,25 +183,25 @@
         "name": "title",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Main message of the toast."
       },
       {
         "name": "description",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Secondary line under the title."
       },
       {
         "name": "tone",
         "type": "'accent' | 'critical' | 'neutral' | 'positive' | 'warning'",
         "required": false,
-        "description": ""
+        "description": "Color role."
       },
       {
         "name": "action",
         "type": "{ label: string; onPress: () => void }",
         "required": false,
-        "description": ""
+        "description": "Optional action button in the toast."
       },
       {
         "name": "timeout",

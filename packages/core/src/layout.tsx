@@ -56,31 +56,47 @@ type Tag =
   | 'ul' | 'ol' | 'li' | 'form' | 'fieldset' | 'label';
 
 export interface BoxProps {
+  /** Content of the box. */
   children?: ReactNode;
   /** Element to render. Default 'div'. */
   as?: Tag;
+  /** Padding on all sides. */
   padding?: Space;
+  /** Padding on the left and right (inline axis). */
   paddingX?: Space;
+  /** Padding on the top and bottom (block axis). */
   paddingY?: Space;
+  /** Padding on the top. */
   paddingTop?: Space;
+  /** Padding on the bottom. */
   paddingBottom?: Space;
+  /** Padding at the start edge (left in left-to-right text). */
   paddingStart?: Space;
+  /** Padding at the end edge (right in left-to-right text). */
   paddingEnd?: Space;
+  /** Corner radius step. */
   radius?: Radius;
   /** Theme hairline border. */
   border?: boolean;
+  /** 'full' fills the parent, 'fit' shrinks to the content. */
   width?: 'auto' | 'full' | 'fit';
+  /** 'full' fills the parent, 'fit' shrinks to the content. */
   height?: 'auto' | 'full' | 'fit';
   /** Flex child behavior inside Row / Column. */
   grow?: boolean;
+  /** Set to false to stop the box from shrinking inside a Row or Column. */
   shrink?: boolean;
   /** Clip overflowing content; 'auto' scrolls. */
   overflow?: 'visible' | 'hidden' | 'auto';
   /** Escape hatch for app styles. Not used by themes. */
   className?: string;
+  /** HTML id of the element. */
   id?: string;
+  /** ARIA role of the element. */
   role?: string;
+  /** Accessible name. */
   'aria-label'?: string;
+  /** Id of the element that names this one. */
   'aria-labelledby'?: string;
 }
 
@@ -130,13 +146,15 @@ export const Box = forwardRef<HTMLElement, BoxProps>(function Box(p, ref) {
 });
 
 export interface StackProps extends BoxProps {
-  /** Space between children. Default 'sm'. */
+  /** Space between children. When omitted, the gap follows the context rules (page, surface, toolbar, form, actions). See the layout guide. */
   gap?: Space;
   /** Cross-axis alignment. */
   align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline';
   /** Main-axis distribution. */
   justify?: 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly';
+  /** Lets children wrap onto the next line when they do not fit. Row action rows wrap by default. */
   wrap?: boolean;
+  /** Reverses the order of children. */
   reverse?: boolean;
 }
 
@@ -321,9 +339,13 @@ export interface GridProps extends BoxProps {
    * the rest empty (auto-fill, good for galleries). Default false.
    */
   stretch?: boolean;
+  /** Space between rows and columns. Default 'md'. */
   gap?: Space;
+  /** Space between rows. Falls back to `gap`. */
   rowGap?: Space;
+  /** Space between columns. Falls back to `gap`. */
   columnGap?: Space;
+  /** Vertical alignment of items inside their cells. */
   align?: 'start' | 'center' | 'end' | 'stretch';
 }
 

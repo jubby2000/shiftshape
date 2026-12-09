@@ -170,9 +170,12 @@ function ShellInner() {
               </div>
             ) : (
               <div className="relative mx-auto max-w-5xl">
-                <h1 className="mb-10 text-2xl font-semibold tracking-tight" style={{ fontFamily: 'var(--ss-font-display, inherit)' }}>
-                  {pageTitles[component] ?? component}
-                </h1>
+                {/* Guide pages carry their own title. */}
+                {!(docPages as readonly string[]).includes(component) || component === 'Types' ? (
+                  <h1 className="mb-10 text-2xl font-semibold tracking-tight" style={{ fontFamily: 'var(--ss-font-display, inherit)' }}>
+                    {pageTitles[component] ?? component}
+                  </h1>
+                ) : null}
                 <DemoNameContext.Provider value={component}>
                   <Demo />
                 </DemoNameContext.Provider>
