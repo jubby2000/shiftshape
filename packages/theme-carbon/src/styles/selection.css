@@ -371,7 +371,9 @@
 }
 [data-ss-theme='carbon'] .carbon-slider__number {
   flex: none;
-  inline-size: 4rem;
+  inline-size: 4rem; /* grows with the formatted value (inline style) so '12 hours' fits */
+  min-inline-size: 4rem;
+  box-sizing: border-box;
   block-size: var(--cds-size-md);
   margin: 0;
   padding: 0 var(--cds-spacing-03);

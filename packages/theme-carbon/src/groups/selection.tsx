@@ -176,6 +176,7 @@ function SliderInput({ index, name }: { index: number; name: string }) {
       aria-label={name}
       disabled={state.isDisabled}
       value={shown}
+      style={{ inlineSize: `calc(${shown.length}ch + 1.5rem)` }}
       onChange={(e) => setDraft(e.target.value)}
       onFocus={(e) => e.currentTarget.select()}
       onBlur={commit}

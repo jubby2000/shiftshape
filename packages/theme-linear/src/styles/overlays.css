@@ -312,7 +312,7 @@
   border: 1px solid var(--ln-border-2);
   border-radius: 12px; /* [measured] */
   /* [measured] dark stack / light stack from linear.app */
-  box-shadow: light-dark(0 9px 48px #00000014, 0 4px 40px #0000001a), light-dark(0 6px 24px #0000001a, 0 3px 20px #00000020), light-dark(0 1px 1px #0000000a, 0 3px 12px #00000020);
+  box-shadow: 0 9px 48px light-dark(#00000014, transparent), 0 4px 40px light-dark(transparent, #0000001a), 0 6px 24px light-dark(#0000001a, transparent), 0 3px 20px light-dark(transparent, #00000020), 0 1px 1px light-dark(#0000000a, transparent), 0 3px 12px light-dark(transparent, #00000020);
   color: var(--ln-fg-2);
   overflow: hidden;
 }

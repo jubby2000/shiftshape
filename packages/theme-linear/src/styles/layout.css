@@ -67,7 +67,8 @@
 [data-ss-theme='linear'] .ln-surface[data-variant='raised'] {
   --_r: var(--ln-r-panel);
   background: var(--ln-panel);
-  box-shadow: 0 0 0 1px var(--ln-border-1), var(--ln-shadow-low);
+  /* light: panel == page (both white), so the edge must carry the card; border-2 there, border-1 in dark */
+  box-shadow: 0 0 0 1px light-dark(var(--ln-border-2), var(--ln-border-1)), var(--ln-shadow-low);
 }
 [data-ss-theme='linear'] .ln-surface[data-variant='sunken'] {
   --_r: var(--ln-r-control);

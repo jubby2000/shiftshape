@@ -66,10 +66,11 @@
   --ln-r-panel: 8px; /* [estimate] cards, raised panels */
   --ln-r-float: 12px; /* [measured: --app-radius / --card-radius 12px] popovers, command menu */
 
-  /* ---- elevation [measured: --shadow-low/medium/high, light and dark pairs] */
-  --ln-shadow-low: light-dark(0 1px 4px -1px #00000017, 0 2px 4px #0000001a);
-  --ln-shadow-medium: light-dark(0 3px 12px #00000017, 0 4px 24px #0003);
-  --ln-shadow-high: light-dark(0 7px 24px #0000000f, 0 7px 32px #00000059);
+  /* ---- elevation [measured: --shadow-low/medium/high, light and dark pairs]. light-dark() takes colours only, so each
+     scheme gets its own geometry and the other scheme's layer is transparent. */
+  --ln-shadow-low: 0 1px 4px -1px light-dark(#00000017, transparent), 0 2px 4px light-dark(transparent, #0000001a);
+  --ln-shadow-medium: 0 3px 12px light-dark(#00000017, transparent), 0 4px 24px light-dark(transparent, #0003);
+  --ln-shadow-high: 0 7px 24px light-dark(#0000000f, transparent), 0 7px 32px light-dark(transparent, #00000059);
   /* Linear's edge: a 1px inset-free ring, plus the shadow, on floating panels. */
   --ln-shadow-float: 0 0 0 1px var(--ln-border-2), var(--ln-shadow-high);
 
