@@ -110,7 +110,8 @@
   width: 28px;
   height: 16px;
   border-radius: 9999px;
-  background: var(--ln-fill-3);
+  /* light: fill-3 (~8% black) left the white thumb with no contrast; Linear's light off-track is a mid grey [estimate] */
+  background: light-dark(rgb(0 0 0 / 0.18), var(--ln-fill-3));
   box-shadow: inset 0 0 0 1px var(--ln-border-2);
   transition: background-color var(--ln-dur) var(--ln-ease), box-shadow var(--ln-dur) var(--ln-ease);
 }
@@ -125,7 +126,7 @@
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   transition: transform var(--ln-dur) var(--ln-ease-out), width var(--ln-dur-quick) var(--ln-ease);
 }
-[data-ss-theme='linear'] .ln-switch[data-hovered] .ln-switch__track { background: color-mix(in oklab, var(--ln-fill-3), var(--ln-fill-1)); box-shadow: inset 0 0 0 1px var(--ln-border-3); }
+[data-ss-theme='linear'] .ln-switch[data-hovered] .ln-switch__track { background: light-dark(rgb(0 0 0 / 0.24), color-mix(in oklab, var(--ln-fill-3), var(--ln-fill-1))); box-shadow: inset 0 0 0 1px var(--ln-border-3); }
 [data-ss-theme='linear'] .ln-switch[data-selected] .ln-switch__track { background: var(--ln-accent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ln-accent) 75%, black); }
 [data-ss-theme='linear'] .ln-switch[data-selected][data-hovered] .ln-switch__track { background: var(--ln-accent-hover); }
 [data-ss-theme='linear'] .ln-switch[data-selected] .ln-switch__thumb { transform: translateX(12px); }

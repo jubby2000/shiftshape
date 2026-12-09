@@ -93,6 +93,8 @@
   background: var(--ln-panel);
   box-shadow: 0 0 0 1px var(--ln-border-2);
 }
+/* inside a card or raised/sunken surface the container already draws the frame; a second one reads as a box in a box */
+[data-ss-theme='linear'] :is(.ln-card, .ln-surface:not([data-variant='base'])) .ln-cal--standalone { padding: 0; background: none; box-shadow: none; }
 [data-ss-theme='linear'] .ln-cal__head { display: flex; align-items: center; gap: 2px; height: 28px; margin-bottom: 4px; }
 [data-ss-theme='linear'] .ln-cal__title { flex: 1 1 auto; margin: 0; padding: 0 4px; font-size: var(--ln-fs-sm); font-weight: var(--ln-w-medium); line-height: 28px; }
 [data-ss-theme='linear'] .ln-cal__nav {
