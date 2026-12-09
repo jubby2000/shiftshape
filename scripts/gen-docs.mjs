@@ -18,7 +18,8 @@ const outDir = path.join(root, 'apps/catalog/generated');
 
 /* ------------------------------------------------------------------ props */
 
-const program = ts.createProgram([contractFile, layoutFile], {
+const shellFile = path.join(root, 'packages/core/src/app-shell.tsx');
+const program = ts.createProgram([contractFile, layoutFile, shellFile], {
   jsx: ts.JsxEmit.Preserve,
   strict: true,
   skipLibCheck: true,
@@ -100,9 +101,12 @@ for (const m of map.members) {
     props: propsOf(t, m),
   };
 }
-// Layout primitives.
-for (const [name, iface] of [['Box', 'BoxProps'], ['Row', 'RowProps'], ['Column', 'ColumnProps'], ['Grid', 'GridProps'], ['Container', 'ContainerProps']]) {
-  const decl = interfaceInFile(layoutFile, iface);
+// Theme-neutral core components (layout primitives, AppShell).
+for (const [name, iface, file] of [
+  ['Box', 'BoxProps', layoutFile], ['Row', 'RowProps', layoutFile], ['Column', 'ColumnProps', layoutFile],
+  ['Grid', 'GridProps', layoutFile], ['Container', 'ContainerProps', layoutFile], ['AppShell', 'AppShellProps', shellFile],
+]) {
+  const decl = interfaceInFile(file, iface);
   props[name] = {
     interface: iface,
     description: docOf(checker.getSymbolAtLocation(decl.name)),

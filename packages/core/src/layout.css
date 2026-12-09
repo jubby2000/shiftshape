@@ -9,6 +9,25 @@
  *   </div>
  */
 
+/* ------------------------------------------------------------ AppShell */
+/* Skip link: hidden until focused with the keyboard. */
+[data-ss-shell='skip'] {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 8px;
+  z-index: 10;
+  padding: 8px 12px;
+  border-radius: var(--ss-radius-sm, 4px);
+  background: var(--ss-page-bg, Canvas);
+  color: var(--ss-page-fg, CanvasText);
+  transform: translateY(-200%);
+}
+[data-ss-shell='skip']:focus-visible { transform: none; }
+[data-ss-shell='root'] { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-shell='sidebar'], [data-ss-shell='aside'] { transition: none !important; }
+}
+
 /* Ending a Column inside a surface (card, dialog, sheet, popover): end edge.
    Themes can change the side with --ss-actions-justify. */
 [data-ss-layout='column'] > [data-ss-role='actions-frame'][data-ss-in='surface']:last-child > [data-ss-role='actions'] {

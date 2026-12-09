@@ -2,7 +2,7 @@
 import NextLink from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { catalogGroups, catalogNames, docPages, examples, layoutPrimitives, pageTitles } from './registry';
+import { catalogGroups, catalogNames, coreOnly, docPages, examples, layoutPrimitives, pageTitles } from './registry';
 import { DemoNameContext, PropsTable } from '../docs/DocsParts';
 import { ThemeProvider, ToastRegion, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shapeshift/core';
 import { material } from '@shapeshift/theme-material';
@@ -65,6 +65,7 @@ function ShellInner() {
             {names.map((n) => {
               const built =
                 (layoutPrimitives as readonly string[]).includes(n) ||
+                (coreOnly as readonly string[]).includes(n) ||
                 (examples as readonly string[]).includes(n) ||
                 (docPages as readonly string[]).includes(n) ||
                 !!theme.components[n as ComponentName];

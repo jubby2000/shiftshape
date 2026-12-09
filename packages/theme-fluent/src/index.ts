@@ -12,6 +12,7 @@ import { feedback } from './groups/feedback';
 import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
 import { layout } from './groups/layout';
+import { appShell } from './groups/app-shell';
 
 export { brandRamp, colorVars, brandSteps } from './lib/tokens';
 export { FluentSpinner } from './lib/spinner';
@@ -47,5 +48,5 @@ export const fluent = defineTheme({
   defaultAccent: '#0F6CBD',
   icons,
   Root,
-  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout },
+  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout, ...appShell },
 });

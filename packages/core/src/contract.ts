@@ -470,8 +470,8 @@ export interface SegmentedControlProps {
 /* ---------------------------------------------------------------- overlays */
 
 export interface DialogProps {
-  /** The element that opens the dialog, usually a <Button>. */
-  trigger: ReactNode;
+  /** The element that opens the dialog, usually a <Button>. Omit it when you control `isOpen` yourself. */
+  trigger?: ReactNode;
   /** Heading of the dialog. */
   title: string;
   /** Supporting text under the title. */
@@ -496,8 +496,8 @@ export interface DialogProps {
 
 /** Edge-attached panel: iOS sheet / Material bottom sheet or side sheet. */
 export interface SheetProps {
-  /** The element that opens the sheet, usually a <Button>. */
-  trigger: ReactNode;
+  /** The element that opens the sheet, usually a <Button>. Omit it when you control `isOpen` yourself. */
+  trigger?: ReactNode;
   /** Heading of the sheet. */
   title?: string;
   /** Sheet content. */
@@ -1067,6 +1067,56 @@ export interface HeadingProps {
   truncate?: boolean | number;
 }
 
+/* --------------------------------------------------------------- app shell */
+/*
+ * AppShell itself lives in core (app-shell.tsx): it is layout and behavior, the
+ * same in every theme, and uses the theme's Sheet for the narrow-screen drawer.
+ * Masthead and Footer change look per theme, so they are here.
+ */
+
+/** The app's top bar: brand, top-level navigation, search and actions. */
+export interface MastheadProps {
+  /** App or product name, shown next to the logo. */
+  title?: string;
+  /** Logo or brand mark, shown before the title. */
+  logo?: ReactNode;
+  /** Called when the logo or title is pressed (e.g. go home). */
+  onTitlePress?: () => void;
+  /** Top-level destinations shown in the bar on wide screens. */
+  nav?: { id: Key; label: string; href?: string }[];
+  /** The current destination in `nav`. */
+  currentNavKey?: Key;
+  /** Called when a `nav` item is pressed. */
+  onNavigate?: (key: Key) => void;
+  /** A SearchField (or anything) placed in the bar. */
+  search?: ReactNode;
+  /** Trailing actions, typically IconButtons, a Menu or an Avatar. */
+  actions?: ReactNode;
+  /**
+   * The button that opens and closes the AppShell sidebar. 'auto' shows it only
+   * when the sidebar is a drawer (narrow screens). Default 'auto'.
+   */
+  menuButton?: 'auto' | 'always' | 'never';
+  /** Accessible name of the bar. Default 'Main'. */
+  'aria-label'?: string;
+}
+
+/** The app's footer: a compact single row, or full link columns. */
+export interface FooterProps {
+  /** Free content, rendered before the links. */
+  children?: ReactNode;
+  /** Link columns, shown in the 'full' variant. */
+  sections?: { title: string; links: { label: string; href?: string; onPress?: () => void }[] }[];
+  /** Links in the bottom row (privacy, terms, status...). */
+  links?: { label: string; href?: string; onPress?: () => void }[];
+  /** Legal line, e.g. "© 2026 Orbit, Inc." */
+  legal?: string;
+  /** Logo shown in the 'full' variant. */
+  logo?: ReactNode;
+  /** 'compact' for app screens, 'full' for marketing or docs pages. Default 'compact'. */
+  variant?: 'compact' | 'full';
+}
+
 /* --------------------------------------------------------------- registry */
 
 /**
@@ -1138,6 +1188,9 @@ export interface ComponentPropsMap {
   Surface: SurfaceProps;
   Text: TextProps;
   Heading: HeadingProps;
+
+  Masthead: MastheadProps;
+  Footer: FooterProps;
 }
 
 export type ComponentName = keyof ComponentPropsMap;
@@ -1152,5 +1205,6 @@ export const componentGroups: Record<string, ComponentName[]> = {
   Feedback: ['ToastRegion', 'Alert', 'ProgressBar', 'ProgressCircle', 'Meter', 'Skeleton', 'EmptyState'],
   Navigation: ['Tabs', 'TabBar', 'Sidebar', 'NavBar', 'Breadcrumbs', 'Pagination', 'Toolbar', 'Steps', 'Link'],
   Layout: ['Surface', 'Text', 'Heading'],
+  'App shell': ['Masthead', 'Footer'],
   'Data display': ['Table', 'List', 'Tree', 'Card', 'Accordion', 'Avatar', 'AvatarGroup', 'Badge', 'TagGroup', 'Separator'],
 };

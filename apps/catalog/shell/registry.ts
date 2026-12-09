@@ -6,6 +6,9 @@ export const docPages = ['GettingStarted', 'Theming', 'LayoutGuide', 'ThemeAutho
 /** Theme-neutral layout primitives from core/layout.tsx, plus the layout rules page. */
 export const layoutPrimitives = ['LayoutRules', 'Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container'] as const;
 
+/** Other theme-neutral core components with a catalog page. */
+export const coreOnly = ['AppShell'] as const;
+
 /** Full-screen app examples, rendered edge to edge without the demo page header. */
 export const examples = ['Mail', 'Workspace'] as const;
 
@@ -20,13 +23,13 @@ export const pageTitles: Record<string, string> = {
   LayoutRules: 'Layout rules',
 };
 
-/** Catalog sidebar: Docs, Examples, then the contract groups (layout primitives added to Layout). */
+const extraByGroup: Record<string, readonly string[]> = { Layout: layoutPrimitives, 'App shell': coreOnly };
+
+/** Catalog sidebar: Docs, Examples, then the contract groups (core-only pages added first). */
 export const catalogGroups: Record<string, string[]> = {
   Docs: [...docPages],
   Examples: [...examples],
-  ...Object.fromEntries(
-    Object.entries(componentGroups).map(([g, names]) => [g, g === 'Layout' ? [...layoutPrimitives, ...names] : [...names]]),
-  ),
+  ...Object.fromEntries(Object.entries(componentGroups).map(([g, names]) => [g, [...(extraByGroup[g] ?? []), ...names]])),
 };
 
 export const catalogNames: string[] = Object.values(catalogGroups).flat();

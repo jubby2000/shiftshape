@@ -1,7 +1,10 @@
 'use client';
 import type { ComponentType } from 'react';
 import type { ComponentName } from '@shapeshift/core';
-import type { docPages, examples, layoutPrimitives } from '../shell/registry';
+import type { coreOnly, docPages, examples, layoutPrimitives } from '../shell/registry';
+import AppShell from './AppShell';
+import Masthead from './Masthead';
+import Footer from './Footer';
 import Mail from './Mail';
 import GettingStarted from '../docs/pages/GettingStarted';
 import Theming from '../docs/pages/Theming';
@@ -77,9 +80,12 @@ import TagGroup from './TagGroup';
 import Separator from './Separator';
 
 export const demos: Record<
-  ComponentName | (typeof layoutPrimitives)[number] | (typeof examples)[number] | (typeof docPages)[number],
+  ComponentName | (typeof layoutPrimitives)[number] | (typeof coreOnly)[number] | (typeof examples)[number] | (typeof docPages)[number],
   ComponentType
 > = {
+  AppShell,
+  Masthead,
+  Footer,
   GettingStarted,
   Theming,
   LayoutGuide,

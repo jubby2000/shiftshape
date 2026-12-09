@@ -9,11 +9,12 @@ import { feedback } from './groups/feedback';
 import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
 import { layout } from './groups/layout';
+import { appShell } from './groups/app-shell';
 
 export const carbon = defineTheme({
   id: 'carbon',
   name: 'Carbon',
   defaultAccent: '#0F62FE',
   icons,
-  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout },
+  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout, ...appShell },
 });

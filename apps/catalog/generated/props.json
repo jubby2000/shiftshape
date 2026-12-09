@@ -1711,16 +1711,16 @@
     "description": "",
     "props": [
       {
-        "name": "trigger",
-        "type": "ReactNode",
-        "required": true,
-        "description": "The element that opens the dialog, usually a <Button>."
-      },
-      {
         "name": "title",
         "type": "string",
         "required": true,
         "description": "Heading of the dialog."
+      },
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "required": false,
+        "description": "The element that opens the dialog, usually a <Button>. Omit it when you control `isOpen` yourself."
       },
       {
         "name": "description",
@@ -1784,16 +1784,16 @@
     "description": "Edge-attached panel: iOS sheet / Material bottom sheet or side sheet.",
     "props": [
       {
-        "name": "trigger",
-        "type": "ReactNode",
-        "required": true,
-        "description": "The element that opens the sheet, usually a <Button>."
-      },
-      {
         "name": "children",
         "type": "ReactNode",
         "required": true,
         "description": "Sheet content."
+      },
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "required": false,
+        "description": "The element that opens the sheet, usually a <Button>. Omit it when you control `isOpen` yourself."
       },
       {
         "name": "title",
@@ -3130,6 +3130,117 @@
       }
     ]
   },
+  "Masthead": {
+    "interface": "MastheadProps",
+    "description": "The app's top bar: brand, top-level navigation, search and actions.",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "App or product name, shown next to the logo."
+      },
+      {
+        "name": "logo",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Logo or brand mark, shown before the title."
+      },
+      {
+        "name": "onTitlePress",
+        "type": "() => void",
+        "required": false,
+        "description": "Called when the logo or title is pressed (e.g. go home)."
+      },
+      {
+        "name": "nav",
+        "type": "{ id: Key; label: string; href?: string }[]",
+        "required": false,
+        "description": "Top-level destinations shown in the bar on wide screens."
+      },
+      {
+        "name": "currentNavKey",
+        "type": "Key",
+        "required": false,
+        "description": "The current destination in `nav`."
+      },
+      {
+        "name": "onNavigate",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": "Called when a `nav` item is pressed."
+      },
+      {
+        "name": "search",
+        "type": "ReactNode",
+        "required": false,
+        "description": "A SearchField (or anything) placed in the bar."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Trailing actions, typically IconButtons, a Menu or an Avatar."
+      },
+      {
+        "name": "menuButton",
+        "type": "'auto' | 'always' | 'never'",
+        "required": false,
+        "description": "The button that opens and closes the AppShell sidebar. 'auto' shows it only\nwhen the sidebar is a drawer (narrow screens). Default 'auto'.",
+        "default": "'auto'"
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name of the bar. Default 'Main'.",
+        "default": "'Main'"
+      }
+    ]
+  },
+  "Footer": {
+    "interface": "FooterProps",
+    "description": "The app's footer: a compact single row, or full link columns.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Free content, rendered before the links."
+      },
+      {
+        "name": "sections",
+        "type": "{ title: string; links: { label: string; href?: string; onPress?: () => void }[] }[]",
+        "required": false,
+        "description": "Link columns, shown in the 'full' variant."
+      },
+      {
+        "name": "links",
+        "type": "{ label: string; href?: string; onPress?: () => void }[]",
+        "required": false,
+        "description": "Links in the bottom row (privacy, terms, status...)."
+      },
+      {
+        "name": "legal",
+        "type": "string",
+        "required": false,
+        "description": "Legal line, e.g. \"© 2026 Orbit, Inc.\""
+      },
+      {
+        "name": "logo",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Logo shown in the 'full' variant."
+      },
+      {
+        "name": "variant",
+        "type": "'compact' | 'full'",
+        "required": false,
+        "description": "'compact' for app screens, 'full' for marketing or docs pages. Default 'compact'.",
+        "default": "'compact'"
+      }
+    ]
+  },
   "Box": {
     "interface": "BoxProps",
     "description": "",
@@ -3903,6 +4014,143 @@
         "type": "string",
         "required": false,
         "description": "Id of the element that names this one."
+      }
+    ]
+  },
+  "AppShell": {
+    "interface": "AppShellProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "Main content."
+      },
+      {
+        "name": "header",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Top bar, usually a <Masthead>. Stays at the top while the content scrolls."
+      },
+      {
+        "name": "sidebar",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Left navigation, usually a <Sidebar>. Becomes a sliding drawer on narrow screens."
+      },
+      {
+        "name": "aside",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Right panel (details, inspector, chat). Becomes a drawer from the end on narrow screens."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Bottom content, usually a <Footer>."
+      },
+      {
+        "name": "collapseBelow",
+        "type": "'sm' | 'md' | 'lg' | 'xl'",
+        "required": false,
+        "description": "Shell width below which the sidebar and aside turn into drawers. Measured on\nthe shell itself, not the window. Default 'md'.",
+        "default": "'md'"
+      },
+      {
+        "name": "sidebarOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "Sidebar visible. In drawer mode this is the drawer's open state."
+      },
+      {
+        "name": "defaultSidebarOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "Initial sidebar state when uncontrolled. Default true (inline); drawers start closed.",
+        "default": "true"
+      },
+      {
+        "name": "onSidebarOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "Called when the sidebar opens or closes."
+      },
+      {
+        "name": "asideOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "Aside visible. In drawer mode this is the drawer's open state."
+      },
+      {
+        "name": "defaultAsideOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "Initial aside state when uncontrolled. Default true.",
+        "default": "true"
+      },
+      {
+        "name": "onAsideOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "Called when the aside opens or closes."
+      },
+      {
+        "name": "sidebarWidth",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": "Sidebar width step (theme variable). Default 'md'.",
+        "default": "'md'"
+      },
+      {
+        "name": "asideWidth",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": "Aside width step (theme variable). Default 'md'.",
+        "default": "'md'"
+      },
+      {
+        "name": "footerPlacement",
+        "type": "'content' | 'page'",
+        "required": false,
+        "description": "'content': the footer scrolls with the main content, under it (app pages).\n'page': the footer spans the full width under the sidebar too (sites, docs).\nDefault 'content'.",
+        "default": "'content'"
+      },
+      {
+        "name": "fill",
+        "type": "'viewport' | 'parent'",
+        "required": false,
+        "description": "'viewport': the shell fills the screen (100dvh) and the regions scroll inside it.\n'parent': it fills its parent's height instead. Default 'viewport'.",
+        "default": "'viewport'"
+      },
+      {
+        "name": "closeDrawerOnSelect",
+        "type": "boolean",
+        "required": false,
+        "description": "Close the sidebar drawer when a link or item inside it is chosen. Default true.",
+        "default": "true"
+      },
+      {
+        "name": "sidebarLabel",
+        "type": "string",
+        "required": false,
+        "description": "Title of the sidebar drawer (its accessible name). Default 'Navigation'.",
+        "default": "'Navigation'"
+      },
+      {
+        "name": "asideLabel",
+        "type": "string",
+        "required": false,
+        "description": "Title of the aside drawer (its accessible name). Default 'Details'.",
+        "default": "'Details'"
+      },
+      {
+        "name": "skipLinkLabel",
+        "type": "string",
+        "required": false,
+        "description": "Text of the skip link that jumps to the main content. Default 'Skip to content'.",
+        "default": "'Skip to content'"
       }
     ]
   },

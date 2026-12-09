@@ -73,6 +73,8 @@ export const contractDefaults: { [K in ComponentName]?: Partial<ComponentPropsMa
   Surface: { as: 'div' },
   Text: { size: 'md', tone: 'default', as: 'span' },
   Heading: { level: 2, tone: 'default' },
+  Masthead: { menuButton: 'auto', 'aria-label': 'Main' },
+  Footer: { variant: 'compact' },
 };
 
 /** Merge contract defaults under the given props (undefined props count as unset). */
@@ -182,6 +184,9 @@ export const ProgressCircle = create('ProgressCircle');
 export const Meter = create('Meter');
 export const Skeleton = create('Skeleton');
 export const EmptyState = create('EmptyState');
+
+export const Masthead = create('Masthead');
+export const Footer = create('Footer');
 
 export const Surface = create('Surface');
 export const Text = create('Text');

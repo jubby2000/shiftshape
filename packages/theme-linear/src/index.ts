@@ -10,6 +10,7 @@ import { feedback } from './groups/feedback';
 import { navigation } from './groups/navigation';
 import { dataDisplay } from './groups/data-display';
 import { layout } from './groups/layout';
+import { appShell } from './groups/app-shell';
 
 export const linear = defineTheme({
   id: 'linear',
@@ -17,5 +18,5 @@ export const linear = defineTheme({
   defaultAccent: '#5E6AD2',
   icons,
   Root,
-  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout },
+  components: { ...actions, ...selection, ...textInput, ...pickers, ...overlays, ...feedback, ...navigation, ...dataDisplay, ...layout, ...appShell },
 });

@@ -137,7 +137,13 @@ export function PropsTable({ name }: { name: string }) {
           </table>
         </div>
         <p className="font-mono text-[11px] opacity-60">
-          Generated from packages/core/src/{doc.interface.includes('Props') && ['BoxProps', 'RowProps', 'ColumnProps', 'GridProps', 'ContainerProps'].includes(doc.interface) ? 'layout.tsx' : 'contract.ts'}. <span className="text-red-600">*</span> required.
+          Generated from packages/core/src/
+          {doc.interface === 'AppShellProps'
+            ? 'app-shell.tsx'
+            : ['BoxProps', 'RowProps', 'ColumnProps', 'GridProps', 'ContainerProps'].includes(doc.interface)
+              ? 'layout.tsx'
+              : 'contract.ts'}
+          . <span className="text-red-600">*</span> required.
         </p>
       </div>
     </section>
