@@ -49,9 +49,8 @@ export function CompactRegion({ children, region }: { children: ReactNode; regio
   return <LayoutProvider value={value}>{children}</LayoutProvider>;
 }
 
-/** Reset to page layout, e.g. inside a full-screen overlay. */
-export function LayoutRegion({ region, children }: { region: 'page'; children: ReactNode }) {
-  void region;
+/** Reset to page layout rules, e.g. inside a full-screen overlay that should lay out like a page. */
+export function LayoutRegion({ children }: { children: ReactNode }) {
   return <LayoutProvider value={root}>{children}</LayoutProvider>;
 }
 

@@ -139,7 +139,7 @@ const regionCode = `import { LayoutRegion } from '@shapeshift/core';
 
 // A full-screen overlay you render yourself should lay out like a page again.
 <MyFullScreenOverlay>
-  <LayoutRegion region="page">
+  <LayoutRegion>
     <Column>
       <Heading level={1}>Onboarding</Heading>
       ...

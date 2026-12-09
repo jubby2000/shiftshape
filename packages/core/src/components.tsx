@@ -35,6 +35,55 @@ function Missing({ name }: { name: string }) {
   );
 }
 
+/**
+ * Contract defaults: what a component IS (variant, size, shape...) is the same in
+ * every theme, so switching themes never changes behavior. Where something
+ * appears by platform convention (Sheet and ToastRegion placement) stays the
+ * theme's choice and is not listed. scripts/gen-docs.mjs fails if this table and
+ * the "Default X." comments in contract.ts disagree.
+ */
+export const contractDefaults: { [K in ComponentName]?: Partial<ComponentPropsMap[K]> } = {
+  Button: { variant: 'primary', tone: 'accent', size: 'md', type: 'button' },
+  IconButton: { variant: 'ghost', size: 'md' },
+  CheckboxGroup: { orientation: 'vertical' },
+  RadioGroup: { orientation: 'vertical' },
+  Slider: { minValue: 0, maxValue: 100, step: 1, orientation: 'horizontal' },
+  TextField: { type: 'text', rows: 3 },
+  OtpField: { length: 6 },
+  Dialog: { size: 'md' },
+  Popover: { placement: 'bottom' },
+  Tooltip: { placement: 'top' },
+  Menu: { placement: 'bottom start' },
+  Alert: { tone: 'neutral' },
+  CommandPalette: { bindShortcut: true, placeholder: 'Search or type a command…' },
+  Pagination: { siblingCount: 1 },
+  Toolbar: { orientation: 'horizontal' },
+  NavBar: { size: 'small' },
+  Steps: { orientation: 'horizontal', 'aria-label': 'Progress' },
+  Table: { selectionMode: 'none', density: 'regular' },
+  List: { selectionMode: 'none' },
+  Tree: { selectionMode: 'none' },
+  Card: { variant: 'elevated' },
+  Avatar: { shape: 'circle' },
+  AvatarGroup: { size: 'md', shape: 'circle' },
+  TagGroup: { selectionMode: 'none' },
+  ProgressCircle: { size: 'md' },
+  Meter: { minValue: 0, maxValue: 100 },
+  Skeleton: { shape: 'text', lines: 3 },
+  Surface: { as: 'div' },
+  Text: { size: 'md', tone: 'default', as: 'span' },
+  Heading: { level: 2, tone: 'default' },
+};
+
+/** Merge contract defaults under the given props (undefined props count as unset). */
+function withContractDefaults<K extends ComponentName>(name: K, props: ComponentPropsMap[K]): ComponentPropsMap[K] {
+  const d = contractDefaults[name] as Record<string, unknown> | undefined;
+  if (!d) return props;
+  const out: Record<string, unknown> = { ...d };
+  for (const [k, v] of Object.entries(props as Record<string, unknown>)) if (v !== undefined) out[k] = v;
+  return out as unknown as ComponentPropsMap[K];
+}
+
 /** Context defaults (rules 11, 13, 14). Explicit props always win. */
 function withContextDefaults<K extends ComponentName>(name: K, props: ComponentPropsMap[K], ctx: ReturnType<typeof useLayout>) {
   const p = props as Record<string, unknown>;
@@ -56,7 +105,8 @@ function create<K extends ComponentName>(name: K): ComponentType<ComponentPropsM
     const Impl = useTheme().components[name] as ComponentType<ComponentPropsMap[K]> | undefined;
     const ctx = useLayout();
     if (!Impl) return <Missing name={name} />;
-    const el = <Impl {...(withContextDefaults(name, props, ctx) as ComponentPropsMap[K] & object)} />;
+    // Context defaults first (they only fill unset props), then contract defaults.
+    const el = <Impl {...(withContractDefaults(name, withContextDefaults(name, props, ctx)) as ComponentPropsMap[K] & object)} />;
     if (surfaceRegions.has(name) && !(name === 'Surface' && isBaseSurface(props as Record<string, unknown>))) {
       return <SurfaceRegion>{el}</SurfaceRegion>;
     }

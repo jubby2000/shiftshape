@@ -1,5 +1,6 @@
-import { createElement, useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
-import { defineTheme, type ThemeOptions } from '@shapeshift/core';
+'use client';
+import { createElement, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { colorToHex, defineTheme, type ThemeOptions } from '@shapeshift/core';
 import { icons } from './icons';
 import { colorVars } from './lib/scheme';
 import { motionVars } from './lib/spring';
@@ -20,9 +21,15 @@ import { layout } from './groups/layout';
  * `--ss-page-bg` / `--ss-page-fg` resolve there too.
  */
 function Root({ children, options }: { children: ReactNode; options: Required<ThemeOptions> }) {
+  // Any CSS color works as the accent. Hex/rgb/hsl resolve identically on server and
+  // client; named colors, oklch() etc. resolve after mount (no hydration mismatch).
+  const [seed, setSeed] = useState(() => colorToHex(options.accent, { dom: false }) ?? '#6750A4');
+  useEffect(() => {
+    setSeed(colorToHex(options.accent) ?? '#6750A4');
+  }, [options.accent]);
   const vars = useMemo(
-    () => ({ ...colorVars(options.accent), ...motionVars(options.expressiveness === 'expressive') }),
-    [options.accent, options.expressiveness],
+    () => ({ ...colorVars(seed), ...motionVars(options.expressiveness === 'expressive') }),
+    [seed, options.expressiveness],
   );
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {

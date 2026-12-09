@@ -24,7 +24,7 @@ import { linear } from '@shapeshift/theme-linear';
 
 export function App() {
   return (
-    <ThemeProvider theme={linear} style={{ minHeight: '100vh', background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' }}>
+    <ThemeProvider theme={linear} style={{ minHeight: '100vh' }}>
       <Column>
         <Heading level={1}>Hello</Heading>
         <Button>Continue</Button>

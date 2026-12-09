@@ -24,7 +24,7 @@ import { polaris } from '@shapeshift/theme-polaris';
 
 export function App() {
   return (
-    <ThemeProvider theme={polaris} style={{ minHeight: '100vh', background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' }}>
+    <ThemeProvider theme={polaris} style={{ minHeight: '100vh' }}>
       <Column>
         <Heading level={1}>Hello</Heading>
         <Button>Continue</Button>

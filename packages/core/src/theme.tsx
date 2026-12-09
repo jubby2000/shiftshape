@@ -86,8 +86,19 @@ export function ThemeProvider({
   platform = 'auto',
   expressiveness = 'expressive',
   transparency = 'system',
+  paint = true,
   style,
-}: ThemeOptions & { theme: Theme; children: ReactNode; style?: CSSProperties }) {
+}: ThemeOptions & {
+  theme: Theme;
+  children: ReactNode;
+  /**
+   * Paint the theme's page background, text color and font on the root
+   * (`--ss-page-bg`, `--ss-page-fg`). Turn off when the provider wraps only part
+   * of a page that keeps its own background. Default true.
+   */
+  paint?: boolean;
+  style?: CSSProperties;
+}) {
   const portalRef = useRef<HTMLDivElement>(null);
   const getContainer = useCallback(() => portalRef.current, []);
   const value = useMemo<ThemeContextValue>(
@@ -101,7 +112,15 @@ export function ThemeProvider({
   return (
     <ThemeContext.Provider value={value}>
       <UNSAFE_PortalProvider getContainer={getContainer}>
-        <div {...attrs} style={{ ...attrs.style, ...style }}>
+        <div
+          {...attrs}
+          data-ss-paint={paint ? '' : undefined}
+          style={{
+            ...attrs.style,
+            ...(paint ? { background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' } : null),
+            ...style,
+          }}
+        >
           <RootWrap theme={theme} options={value.options}>
             {children}
             <div ref={portalRef} data-ss-portal="" />

@@ -79,6 +79,7 @@ export interface ButtonProps {
    * Emphasis ladder. Themes map to their native kinds:
    * Material: filled / tonal / outlined / text / elevated.
    * Apple: filled / tinted / bordered / plain / gray.
+   * Default 'primary'.
    */
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'elevated';
   /** Color role. 'critical' is for destructive actions. Default 'accent'. */
@@ -108,7 +109,7 @@ export interface IconButtonProps {
   icon: ReactNode;
   /** Required: icon buttons have no visible text. */
   'aria-label': string;
-  /** Emphasis level of the button. The default differs per theme. */
+  /** Emphasis level of the button. Default 'ghost'. */
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
   /** Button size. Default 'md'. */
   size?: Size;
@@ -257,7 +258,7 @@ export interface TextFieldProps extends FieldBase {
   type?: 'text' | 'email' | 'password' | 'url' | 'tel';
   /** Renders a growing textarea. */
   isMultiline?: boolean;
-  /** Visible lines when `isMultiline` is set. The default differs per theme. */
+  /** Visible lines when `isMultiline` is set. Default 3. */
   rows?: number;
   /** Icon shown inside the field before the text. */
   iconStart?: ReactNode;
@@ -485,7 +486,7 @@ export interface DialogProps {
   secondaryAction?: { label: string; onPress?: (close: () => void) => void };
   /** 'alert' blocks outside click and Escape until an action is chosen. */
   role?: 'dialog' | 'alertdialog';
-  /** Width of the dialog. 'fullscreen' fills the viewport. The default differs per theme. */
+  /** Width of the dialog. 'fullscreen' fills the viewport. Default 'md'. */
   size?: 'sm' | 'md' | 'lg' | 'fullscreen';
   /** Controlled open state. Use it with `onOpenChange` instead of a trigger click. */
   isOpen?: boolean;
@@ -501,9 +502,13 @@ export interface SheetProps {
   title?: string;
   /** Sheet content. */
   children: ReactNode;
-  /** Edge the sheet attaches to. The default differs per theme. */
+  /** Edge the sheet attaches to. Defaults to the theme's convention (e.g. bottom on iOS, end on desktop systems). */
   placement?: 'bottom' | 'end' | 'start';
-  /** Bottom sheets: heights the sheet snaps to, as fractions of the viewport. */
+  /**
+   * Bottom sheets: allowed heights as fractions of the viewport. Today every theme
+   * uses the smallest as the minimum and the largest as the maximum height; drag
+   * snapping between detents is not implemented yet.
+   */
   detents?: number[];
   /** Show the drag handle (bottom placement). */
   showHandle?: boolean;
@@ -522,7 +527,10 @@ export interface PopoverProps {
   title?: string;
   /** Side of the trigger where the popover appears. Default 'bottom'. */
   placement?: 'top' | 'bottom' | 'start' | 'end';
-  /** Shows an arrow pointing at the trigger. */
+  /**
+   * Shows an arrow pointing at the trigger. Themes whose real system never draws
+   * one ignore it (Polaris; Apple in Liquid Glass mode).
+   */
   showArrow?: boolean;
 }
 
@@ -535,7 +543,7 @@ export interface TooltipProps {
   title?: string;
   /** Optional action button, shown in rich tooltips. */
   action?: { label: string; onPress: () => void };
-  /** Side of the trigger where the tooltip appears. The default differs per theme. */
+  /** Side of the trigger where the tooltip appears. Default 'top'. */
   placement?: 'top' | 'bottom' | 'start' | 'end';
 }
 
@@ -581,7 +589,7 @@ export interface ToastOptions {
 
 /** Renders the toast stack. Place once near the app root. */
 export interface ToastRegionProps {
-  /** Where the toast stack sits. The default differs per theme. */
+  /** Where the toast stack sits. Defaults to the theme's convention (e.g. bottom on Material, top on iOS). */
   placement?: 'top' | 'bottom' | 'top end' | 'bottom end';
 }
 
@@ -607,7 +615,7 @@ export interface CommandPaletteProps {
   onOpenChange?: (isOpen: boolean) => void;
   /** Open on ⌘K / Ctrl+K. Default true. */
   bindShortcut?: boolean;
-  /** Hint in the search input. The default differs per theme. */
+  /** Hint in the search input. Default 'Search or type a command…'. */
   placeholder?: string;
   /** Top-level items with children render as titled sections. */
   items: Item[];
@@ -680,7 +688,10 @@ export interface PaginationProps {
   totalPages: number;
   /** Called with the page the user chooses. */
   onPageChange: (page: number) => void;
-  /** Pages shown on each side of the current page. Default 1. */
+  /**
+   * Pages shown on each side of the current page. Ignored by themes whose real
+   * pagination is a previous/next pair with no page numbers (Polaris). Default 1.
+   */
   siblingCount?: number;
 }
 
@@ -703,7 +714,7 @@ export interface NavBarProps {
   leading?: ReactNode;
   /** Trailing actions, typically IconButtons. */
   actions?: ReactNode;
-  /** 'large': iOS large title / Material large top app bar. */
+  /** 'large': iOS large title / Material large top app bar. Default 'small'. */
   size?: 'small' | 'medium' | 'large';
   /** Embedded search field under the title. */
   search?: ReactNode;
@@ -850,7 +861,7 @@ export interface CardProps {
   media?: ReactNode;
   /** Footer actions. */
   actions?: ReactNode;
-  /** Material: elevated / filled / outlined. Apple: glass / plain. */
+  /** Material: elevated / filled / outlined. Apple: glass / plain. Default 'elevated'. */
   variant?: 'elevated' | 'filled' | 'outlined';
   /** Whole card is pressable. */
   onPress?: () => void;
@@ -963,9 +974,9 @@ export interface MeterProps {
 }
 
 export interface SkeletonProps {
-  /** 'text' renders `lines` lines with a short last line. */
+  /** 'text' renders `lines` lines with a short last line. Default 'text'. */
   shape?: 'text' | 'rect' | 'circle';
-  /** Number of lines when `shape` is 'text'. The default differs per theme. */
+  /** Number of lines when `shape` is 'text'. Default 3. */
   lines?: number;
   /** Width in px (number) or any CSS length (string). */
   width?: number | string;

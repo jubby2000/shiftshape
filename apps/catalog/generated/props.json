@@ -13,7 +13,8 @@
         "name": "variant",
         "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'elevated'",
         "required": false,
-        "description": "Emphasis ladder. Themes map to their native kinds:\nMaterial: filled / tonal / outlined / text / elevated.\nApple: filled / tinted / bordered / plain / gray."
+        "description": "Emphasis ladder. Themes map to their native kinds:\nMaterial: filled / tonal / outlined / text / elevated.\nApple: filled / tinted / bordered / plain / gray.\nDefault 'primary'.",
+        "default": "'primary'"
       },
       {
         "name": "tone",
@@ -100,7 +101,8 @@
         "name": "variant",
         "type": "'primary' | 'secondary' | 'outline' | 'ghost'",
         "required": false,
-        "description": "Emphasis level of the button. The default differs per theme."
+        "description": "Emphasis level of the button. Default 'ghost'.",
+        "default": "'ghost'"
       },
       {
         "name": "size",
@@ -636,7 +638,8 @@
         "name": "rows",
         "type": "number",
         "required": false,
-        "description": "Visible lines when `isMultiline` is set. The default differs per theme."
+        "description": "Visible lines when `isMultiline` is set. Default 3.",
+        "default": "3"
       },
       {
         "name": "iconStart",
@@ -1759,7 +1762,8 @@
         "name": "size",
         "type": "'sm' | 'md' | 'lg' | 'fullscreen'",
         "required": false,
-        "description": "Width of the dialog. 'fullscreen' fills the viewport. The default differs per theme."
+        "description": "Width of the dialog. 'fullscreen' fills the viewport. Default 'md'.",
+        "default": "'md'"
       },
       {
         "name": "isOpen",
@@ -1801,13 +1805,13 @@
         "name": "placement",
         "type": "'bottom' | 'end' | 'start'",
         "required": false,
-        "description": "Edge the sheet attaches to. The default differs per theme."
+        "description": "Edge the sheet attaches to. Defaults to the theme's convention (e.g. bottom on iOS, end on desktop systems)."
       },
       {
         "name": "detents",
         "type": "number[]",
         "required": false,
-        "description": "Bottom sheets: heights the sheet snaps to, as fractions of the viewport."
+        "description": "Bottom sheets: allowed heights as fractions of the viewport. Today every theme\nuses the smallest as the minimum and the largest as the maximum height; drag\nsnapping between detents is not implemented yet."
       },
       {
         "name": "showHandle",
@@ -1862,7 +1866,7 @@
         "name": "showArrow",
         "type": "boolean",
         "required": false,
-        "description": "Shows an arrow pointing at the trigger."
+        "description": "Shows an arrow pointing at the trigger. Themes whose real system never draws\none ignore it (Polaris; Apple in Liquid Glass mode)."
       }
     ]
   },
@@ -1898,7 +1902,8 @@
         "name": "placement",
         "type": "'top' | 'bottom' | 'start' | 'end'",
         "required": false,
-        "description": "Side of the trigger where the tooltip appears. The default differs per theme."
+        "description": "Side of the trigger where the tooltip appears. Default 'top'.",
+        "default": "'top'"
       }
     ]
   },
@@ -1983,7 +1988,7 @@
         "name": "placement",
         "type": "'top' | 'bottom' | 'top end' | 'bottom end'",
         "required": false,
-        "description": "Where the toast stack sits. The default differs per theme."
+        "description": "Where the toast stack sits. Defaults to the theme's convention (e.g. bottom on Material, top on iOS)."
       }
     ]
   },
@@ -2057,7 +2062,8 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": "Hint in the search input. The default differs per theme."
+        "description": "Hint in the search input. Default 'Search or type a command…'.",
+        "default": "'Search or type a command…'"
       },
       {
         "name": "onAction",
@@ -2243,7 +2249,7 @@
         "name": "siblingCount",
         "type": "number",
         "required": false,
-        "description": "Pages shown on each side of the current page. Default 1.",
+        "description": "Pages shown on each side of the current page. Ignored by themes whose real\npagination is a previous/next pair with no page numbers (Polaris). Default 1.",
         "default": "1"
       }
     ]
@@ -2305,7 +2311,8 @@
         "name": "size",
         "type": "'small' | 'medium' | 'large'",
         "required": false,
-        "description": "'large': iOS large title / Material large top app bar."
+        "description": "'large': iOS large title / Material large top app bar. Default 'small'.",
+        "default": "'small'"
       },
       {
         "name": "search",
@@ -2611,7 +2618,8 @@
         "name": "variant",
         "type": "'elevated' | 'filled' | 'outlined'",
         "required": false,
-        "description": "Material: elevated / filled / outlined. Apple: glass / plain."
+        "description": "Material: elevated / filled / outlined. Apple: glass / plain. Default 'elevated'.",
+        "default": "'elevated'"
       },
       {
         "name": "onPress",
@@ -2918,13 +2926,15 @@
         "name": "shape",
         "type": "'text' | 'rect' | 'circle'",
         "required": false,
-        "description": "'text' renders `lines` lines with a short last line."
+        "description": "'text' renders `lines` lines with a short last line. Default 'text'.",
+        "default": "'text'"
       },
       {
         "name": "lines",
         "type": "number",
         "required": false,
-        "description": "Number of lines when `shape` is 'text'. The default differs per theme."
+        "description": "Number of lines when `shape` is 'text'. Default 3.",
+        "default": "3"
       },
       {
         "name": "width",
@@ -2996,8 +3006,7 @@
         "name": "radius",
         "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
         "required": false,
-        "description": "Default: the theme's own corner for this variant.",
-        "default": "the theme's own corner for this variant"
+        "description": "Default: the theme's own corner for this variant."
       },
       {
         "name": "as",

@@ -39,7 +39,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <ThemeProvider
       theme={material}
       colorScheme="system"
-      style={{ minHeight: '100vh', background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' }}
+      style={{ minHeight: '100vh' }}
     >
       {children}
       <ToastRegion />
@@ -89,7 +89,7 @@ type ThemeId = keyof typeof themes;
 export function ThemedApp({ children }: { children: ReactNode }) {
   const [id, setId] = useState<ThemeId>('material');
   return (
-    <ThemeProvider theme={themes[id]} style={{ minHeight: '100vh', background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' }}>
+    <ThemeProvider theme={themes[id]} style={{ minHeight: '100vh' }}>
       <SegmentedControl
         aria-label="Theme"
         items={Object.keys(themes).map((key) => ({ id: key, label: key }))}
@@ -166,9 +166,9 @@ export default function GettingStartedDoc() {
         Shapeshift component must be inside one.
       </p>
       <p className={p}>
-        The provider does not paint the page. Give it a background and text color from the variables every theme defines,{' '}
-        <Code>--ss-page-bg</Code> and <Code>--ss-page-fg</Code>. Render <Code>ToastRegion</Code> once inside it if you use{' '}
-        <Code>toast()</Code>.
+        The provider paints the theme's page background and text color (<Code>--ss-page-bg</Code>,{' '}
+        <Code>--ss-page-fg</Code>); pass <Code>paint={'{false}'}</Code> if it wraps only part of a page with its own
+        background. Render <Code>ToastRegion</Code> once inside it if you use <Code>toast()</Code>.
       </p>
       <Block code={providers} label="providers.tsx" />
 

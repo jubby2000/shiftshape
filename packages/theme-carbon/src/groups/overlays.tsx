@@ -285,7 +285,7 @@ function CommandPalette({ isOpen, onOpenChange, bindShortcut = true, placeholder
     <ModalOverlay className="carbon-scrim carbon-scrim--palette" isOpen={open} onOpenChange={setOpen} isDismissable>
       <Modal className="carbon-palette">
         <RDialog className="carbon-palette__dialog" data-cds-layer="1" aria-label="Command palette">
-          <LayoutRegion region="page">
+          <LayoutRegion>
             <Autocomplete filter={contains}>
               <SearchField className="carbon-palette__search" aria-label="Search commands" autoFocus>
                 <span className="carbon-palette__glyph" aria-hidden>

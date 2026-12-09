@@ -15,7 +15,7 @@ import {
  * Success/warning are extended (custom) colors, tones per the M3 "custom color" recipe
  * (light 40/100/90/10, dark 80/20/30/90), exposed as --md-ext-color-*.
  *
- * shortcut: accent must be a hex string (#rgb, #rrggbb); anything else falls back to the default seed.
+ * The Root normalizes any CSS color to hex first (core colorToHex).
  */
 
 const ROLES: [string, string][] = [
@@ -38,12 +38,9 @@ const ROLES: [string, string][] = [
 
 const DEFAULT_SEED = '#6750A4';
 
+/** `accent` is already normalized to #rrggbb by the Root (core colorToHex); anything else falls back. */
 function seedToArgb(accent: string): number {
-  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})([0-9a-f]{2})?$/i.exec(accent.trim());
-  if (!m) return argbFromHex(DEFAULT_SEED);
-  let h = m[1];
-  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
-  return argbFromHex('#' + h);
+  return argbFromHex(/^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_SEED);
 }
 
 export function colorVars(accent: string): Record<string, string> {

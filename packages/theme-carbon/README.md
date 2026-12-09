@@ -24,7 +24,7 @@ import { carbon } from '@shapeshift/theme-carbon';
 
 export function App() {
   return (
-    <ThemeProvider theme={carbon} style={{ minHeight: '100vh', background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' }}>
+    <ThemeProvider theme={carbon} style={{ minHeight: '100vh' }}>
       <Column>
         <Heading level={1}>Hello</Heading>
         <Button>Continue</Button>

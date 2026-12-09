@@ -265,7 +265,7 @@ function CommandPalette({ isOpen, onOpenChange, bindShortcut = true, placeholder
     <ModalOverlay className="polaris-scrim polaris-scrim--palette" isOpen={open} onOpenChange={setOpen} isDismissable>
       <Modal className="polaris-palette">
         <RDialog className="polaris-palette__frame" aria-label="Search">
-          <LayoutRegion region="page">
+          <LayoutRegion>
             <Autocomplete filter={contains}>
               <SearchField className="polaris-palette__search" aria-label="Search" autoFocus>
                 <span className="polaris-palette__glyph" aria-hidden>

@@ -23,7 +23,7 @@ import { material } from '@shapeshift/theme-material';
 
 export function App() {
   return (
-    <ThemeProvider theme={material} style={{ minHeight: '100vh', background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' }}>
+    <ThemeProvider theme={material} style={{ minHeight: '100vh' }}>
       <Column>
         <Heading level={1}>Sign in</Heading>
         <TextField label="Email" type="email" />

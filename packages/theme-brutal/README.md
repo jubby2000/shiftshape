@@ -24,7 +24,7 @@ import { brutal } from '@shapeshift/theme-brutal';
 
 export function App() {
   return (
-    <ThemeProvider theme={brutal} style={{ minHeight: '100vh', background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' }}>
+    <ThemeProvider theme={brutal} style={{ minHeight: '100vh' }}>
       <Column>
         <Heading level={1}>Hello</Heading>
         <Button>Continue</Button>

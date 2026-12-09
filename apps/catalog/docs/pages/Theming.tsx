@@ -129,7 +129,8 @@ export default function ThemingDoc() {
           [<Code key="pl">platform</Code>, "'auto' | 'ios' | 'macos'", "'auto'", 'Apple theme only. Control metrics.'],
           [<Code key="e">expressiveness</Code>, "'baseline' | 'expressive'", "'expressive'", 'Material theme only. Which Material 3 flavor.'],
           [<Code key="tr">transparency</Code>, "'system' | 'full' | 'reduced'", "'system'", "Translucent materials. 'system' follows the OS Reduce transparency setting, 'full' always shows glass, 'reduced' always uses opaque fallbacks."],
-          [<Code key="st">style</Code>, 'CSSProperties', 'none', 'Inline style for the root div. Use it to paint the page (see below).'],
+          [<Code key="pa">paint</Code>, 'boolean', 'true', "Paint the theme's page background and text color on the root."],
+          [<Code key="st">style</Code>, 'CSSProperties', 'none', 'Inline style for the root div, e.g. minHeight.'],
         ]}
       />
       <p className={p}>
@@ -138,9 +139,9 @@ export default function ThemingDoc() {
         <Code>--ss-accent</Code>, so theme CSS can react to them.
       </p>
       <p className={p}>
-        The root is a plain <Code>div</Code> and no theme paints the page background for you. Every theme defines{' '}
-        <Code>--ss-page-bg</Code> and <Code>--ss-page-fg</Code> for that. Use them in the <Code>style</Code> prop, with{' '}
-        <Code>minHeight</Code> so it covers the screen.
+        The root is a <Code>div</Code> painted with the theme's <Code>--ss-page-bg</Code> and <Code>--ss-page-fg</Code>.
+        Give it <Code>minHeight: '100vh'</Code> through <Code>style</Code> so it covers the screen, or turn painting off
+        with <Code>paint={'{false}'}</Code> when the provider wraps only part of a page.
       </p>
 
       <h3 className={h3}>colorScheme</h3>

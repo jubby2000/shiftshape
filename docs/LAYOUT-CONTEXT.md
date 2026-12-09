@@ -57,5 +57,5 @@ own radius, so each theme implements it in CSS with the variables
 
 - Pass `gap`, `padding`, `size`, `justify` and so on to override any default.
 - `useLayout()` returns the current context for custom components.
-- `<LayoutRegion region="page">` resets the context (for example inside a
+- `<LayoutRegion>` resets the context (for example inside a
   full-screen overlay that should lay out like a page).

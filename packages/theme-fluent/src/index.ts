@@ -1,5 +1,6 @@
-import { createElement, useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
-import { defineTheme, type ThemeOptions } from '@shapeshift/core';
+'use client';
+import { createElement, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { colorToHex, defineTheme, type ThemeOptions } from '@shapeshift/core';
 import { icons } from './icons';
 import { colorVars } from './lib/tokens';
 import { actions } from './groups/actions';
@@ -22,7 +23,12 @@ export { FluentSpinner } from './lib/spinner';
  * onto the themed root element so `--ss-page-bg` / `--ss-page-fg` resolve there too.
  */
 function Root({ children, options }: { children: ReactNode; options: Required<ThemeOptions> }) {
-  const vars = useMemo(() => colorVars(options.accent), [options.accent]);
+  // Any CSS color works as the accent (see Material's Root for the SSR-safe pattern).
+  const [seed, setSeed] = useState(() => colorToHex(options.accent, { dom: false }) ?? '#0F6CBD');
+  useEffect(() => {
+    setSeed(colorToHex(options.accent) ?? '#0F6CBD');
+  }, [options.accent]);
+  const vars = useMemo(() => colorVars(seed), [seed]);
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const host = ref.current?.parentElement;

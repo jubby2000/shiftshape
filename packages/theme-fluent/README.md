@@ -24,7 +24,7 @@ import { fluent } from '@shapeshift/theme-fluent';
 
 export function App() {
   return (
-    <ThemeProvider theme={fluent} style={{ minHeight: '100vh', background: 'var(--ss-page-bg)', color: 'var(--ss-page-fg)' }}>
+    <ThemeProvider theme={fluent} style={{ minHeight: '100vh' }}>
       <Column>
         <Heading level={1}>Hello</Heading>
         <Button>Continue</Button>

@@ -34,8 +34,10 @@ function docOf(symbol) {
 
 /** "Default 'sm'." / "Default true." in the comment -> default value text. */
 function defaultOf(doc) {
-  const m = doc.match(/Default(?:s)?(?: is| to)?:?\s+([^.\n]+?)(?:\.|\n|$)/);
-  return m ? m[1].trim() : undefined;
+  // Literal defaults only: 'text', "text", numbers, true/false. "Defaults to the theme's
+  // convention" is prose, shown in the description, not in the Default column.
+  const m = doc.match(/\bDefault(?: is)?:?\s+('[^']*'|"[^"]*"|-?\d+(?:\.\d+)?|true|false)(?=[.\s]|$)/);
+  return m ? m[1] : undefined;
 }
 
 /** Spell out aliases of literal unions (Size, Space, Radius...) so readers see the values. */
@@ -112,6 +114,43 @@ props.Spacer = {
   description: 'Flexible gap inside Row / Column: pushes siblings apart. With size, a fixed gap.',
   props: [{ name: 'size', type: "'none' | '3xs' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'", required: false, description: 'Fixed gap instead of a flexible one.' }],
 };
+
+/* ------------------------------------- drift guard: runtime vs documented defaults */
+
+{
+  const file = path.join(root, 'packages/core/src/components.tsx');
+  const sf = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const runtime = {};
+  ts.forEachChild(sf, (n) => {
+    if (!ts.isVariableStatement(n)) return;
+    for (const d of n.declarationList.declarations) {
+      if (d.name.getText(sf) !== 'contractDefaults' || !d.initializer || !ts.isObjectLiteralExpression(d.initializer)) continue;
+      for (const comp of d.initializer.properties) {
+        const cname = comp.name.getText(sf);
+        runtime[cname] = {};
+        for (const pr of comp.initializer.properties) runtime[cname][pr.name.getText(sf).replace(/^'|'$/g, '')] = pr.initializer.getText(sf);
+      }
+    }
+  });
+  const norm = (v) => v.replace(/^"(.*)"$/, "'$1'");
+  const problems = [];
+  for (const [cname, doc] of Object.entries(props)) {
+    if (!map.members.some((m) => m.name.getText() === cname)) continue; // layout primitives handled in layout.tsx
+    for (const p of doc.props) {
+      const r = runtime[cname]?.[p.name];
+      if (p.default && r === undefined) problems.push(`${cname}.${p.name}: documented Default ${p.default}, missing from contractDefaults`);
+      else if (p.default && norm(r) !== norm(p.default)) problems.push(`${cname}.${p.name}: documented ${p.default}, runtime ${r}`);
+    }
+    for (const k of Object.keys(runtime[cname] ?? {})) {
+      const p = doc.props.find((x) => x.name === k);
+      if (!p?.default) problems.push(`${cname}.${k}: in contractDefaults but its comment has no "Default X."`);
+    }
+  }
+  if (problems.length) {
+    console.error('gen-docs: contract defaults out of sync:\n  ' + problems.join('\n  '));
+    process.exit(1);
+  }
+}
 
 /* ----------------------------------------------------- shared type glossary */
 
