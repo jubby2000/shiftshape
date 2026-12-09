@@ -63,7 +63,7 @@ function ShellInner() {
 
   return (
     <div className="flex min-h-screen font-sans text-[13px] text-neutral-900">
-      <aside className="sticky top-0 h-screen w-56 shrink-0 overflow-y-auto border-r border-neutral-200 bg-white px-3 py-4">
+      <aside className="sticky top-0 h-screen w-56 shrink-0 overflow-y-auto overscroll-contain border-r border-neutral-200 bg-white px-3 py-4">
         <div className="mb-4 px-2 font-mono text-xs font-semibold tracking-tight">shapeshift</div>
         {Object.entries(catalogGroups).map(([group, names]) => (
           <div key={group} className="mb-4">
