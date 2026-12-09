@@ -1,0 +1,3882 @@
+{
+  "Button": {
+    "interface": "ButtonProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'elevated'",
+        "required": false,
+        "description": "Emphasis ladder. Themes map to their native kinds:\nMaterial: filled / tonal / outlined / text / elevated.\nApple: filled / tinted / bordered / plain / gray."
+      },
+      {
+        "name": "tone",
+        "type": "'accent' | 'critical'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "iconStart",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "iconEnd",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isPending",
+        "type": "boolean",
+        "required": false,
+        "description": "Shows a progress indicator and blocks presses, keeping width stable."
+      },
+      {
+        "name": "isFullWidth",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "'button' | 'submit' | 'reset'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "IconButton": {
+    "interface": "IconButtonProps",
+    "description": "",
+    "props": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": true,
+        "description": "Required: icon buttons have no visible text."
+      },
+      {
+        "name": "variant",
+        "type": "'primary' | 'secondary' | 'outline' | 'ghost'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isSelected",
+        "type": "boolean",
+        "required": false,
+        "description": "Toggle icon buttons (bold, favorite)."
+      },
+      {
+        "name": "onChange",
+        "type": "(isSelected: boolean) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "ToggleButton": {
+    "interface": "ToggleButtonProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isSelected",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelected",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(isSelected: boolean) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Fab": {
+    "interface": "FabProps",
+    "description": "Floating action button (Material FAB / Apple prominent round button).",
+    "props": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "When set, the FAB is \"extended\" and shows this text."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Switch": {
+    "interface": "SwitchProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isSelected",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelected",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(isSelected: boolean) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Checkbox": {
+    "interface": "CheckboxProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isSelected",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelected",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isIndeterminate",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(isSelected: boolean) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "CheckboxGroup": {
+    "interface": "CheckboxGroupProps",
+    "description": "",
+    "props": [
+      {
+        "name": "options",
+        "type": "{ value: string; label: string; description?: string; isDisabled?: boolean }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string[]) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "orientation",
+        "type": "'vertical' | 'horizontal'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "RadioGroup": {
+    "interface": "RadioGroupProps",
+    "description": "",
+    "props": [
+      {
+        "name": "options",
+        "type": "{ value: string; label: string; description?: string; isDisabled?: boolean }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "orientation",
+        "type": "'vertical' | 'horizontal'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "Slider": {
+    "interface": "SliderProps",
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number | number[]",
+        "required": false,
+        "description": "A number for one thumb, a [start, end] pair for a range slider."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number | number[]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: number | number[]) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "minValue",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "maxValue",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "showTicks",
+        "type": "boolean",
+        "required": false,
+        "description": "Show tick marks at each step."
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "required": false,
+        "description": "Show the value next to the label."
+      },
+      {
+        "name": "formatOptions",
+        "type": "Intl.NumberFormatOptions",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "iconStart",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Icons at each end (volume low / high, brightness...)."
+      },
+      {
+        "name": "iconEnd",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "orientation",
+        "type": "'horizontal' | 'vertical'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "TextField": {
+    "interface": "TextFieldProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "'text' | 'email' | 'password' | 'url' | 'tel'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isMultiline",
+        "type": "boolean",
+        "required": false,
+        "description": "Renders a growing textarea."
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "iconStart",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "required": false,
+        "description": "Text adornments, e.g. \"$\" or \"kg\"."
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "showCount",
+        "type": "boolean",
+        "required": false,
+        "description": "Shows \"12 / 80\" when maxLength is set."
+      },
+      {
+        "name": "autoFocus",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "SearchField": {
+    "interface": "SearchFieldProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSubmit",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "NumberField": {
+    "interface": "NumberFieldProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: number) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "minValue",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "maxValue",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "formatOptions",
+        "type": "Intl.NumberFormatOptions",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "OtpField": {
+    "interface": "OtpFieldProps",
+    "description": "One-time code input: N single-character boxes acting as one field.",
+    "props": [
+      {
+        "name": "length",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onComplete",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "inputMode",
+        "type": "'numeric' | 'text'",
+        "required": false,
+        "description": "'numeric' restricts to digits."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "Select": {
+    "interface": "SelectProps",
+    "description": "RAC Select has no read-only mode, so the prop is not offered.",
+    "props": [
+      {
+        "name": "items",
+        "type": "Item[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectedKey",
+        "type": "Key | null",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(key: Key | null) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "ComboBox": {
+    "interface": "ComboBoxProps",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "type": "Item[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectedKey",
+        "type": "Key | null",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(key: Key | null) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "inputValue",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onInputChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "allowsCustomValue",
+        "type": "boolean",
+        "required": false,
+        "description": "Allow a value not in the list."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "TagField": {
+    "interface": "TagFieldProps",
+    "description": "Multi-value input that turns entries into removable chips.",
+    "props": [
+      {
+        "name": "suggestions",
+        "type": "Item[]",
+        "required": false,
+        "description": "Suggestions shown in a popover while typing."
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: string[]) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "DatePicker": {
+    "interface": "DatePickerProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "DateValue | null",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "DateValue",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: DateValue | null) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "minValue",
+        "type": "DateValue",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "maxValue",
+        "type": "DateValue",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "granularity",
+        "type": "'day' | 'hour' | 'minute'",
+        "required": false,
+        "description": "Include a time segment."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "DateRangePicker": {
+    "interface": "DateRangePickerProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "{ start: DateValue; end: DateValue } | null",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "{ start: DateValue; end: DateValue }",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: { start: DateValue; end: DateValue } | null) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "minValue",
+        "type": "DateValue",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "maxValue",
+        "type": "DateValue",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "Calendar": {
+    "interface": "CalendarProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "DateValue | null",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "DateValue",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: DateValue) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "minValue",
+        "type": "DateValue",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "maxValue",
+        "type": "DateValue",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDateUnavailable",
+        "type": "(date: DateValue) => boolean",
+        "required": false,
+        "description": "Dates that cannot be picked."
+      },
+      {
+        "name": "isRange",
+        "type": "boolean",
+        "required": false,
+        "description": "Pick a range instead of one day. Uses the range props below; value/onChange are ignored."
+      },
+      {
+        "name": "rangeValue",
+        "type": "DateRange | null",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultRangeValue",
+        "type": "DateRange",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onRangeChange",
+        "type": "(value: DateRange) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "TimeField": {
+    "interface": "TimeFieldProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "Time | null",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "Time",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(value: Time | null) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "hourCycle",
+        "type": "12 | 24",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isReadOnly",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "For fields placed without a visible label (toolbars, tables)."
+      }
+    ]
+  },
+  "ColorPicker": {
+    "interface": "ColorPickerProps",
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "Any CSS color string, e.g. \"#3b82f6\"."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "type": "(hex: string) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "swatches",
+        "type": "string[]",
+        "required": false,
+        "description": "Preset swatches shown under the picker."
+      }
+    ]
+  },
+  "SegmentedControl": {
+    "interface": "SegmentedControlProps",
+    "description": "Material segmented button / Apple segmented control. Single select.",
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "{ id: Key; label?: string; icon?: ReactNode; isDisabled?: boolean }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isFullWidth",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Dialog": {
+    "interface": "DialogProps",
+    "description": "",
+    "props": [
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The element that opens the dialog, usually a <Button>."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Supporting text under the title."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Hero icon shown above the title (Material) or beside it."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "primaryAction",
+        "type": "{ label: string; onPress?: (close: () => void) => void; tone?: 'accent' | 'critical' }",
+        "required": false,
+        "description": "Footer actions. `close` dismisses the dialog."
+      },
+      {
+        "name": "secondaryAction",
+        "type": "{ label: string; onPress?: (close: () => void) => void }",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "role",
+        "type": "'dialog' | 'alertdialog'",
+        "required": false,
+        "description": "'alert' blocks outside click and Escape until an action is chosen."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg' | 'fullscreen'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isOpen",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(isOpen: boolean) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Sheet": {
+    "interface": "SheetProps",
+    "description": "Edge-attached panel: iOS sheet / Material bottom sheet or side sheet.",
+    "props": [
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placement",
+        "type": "'bottom' | 'end' | 'start'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "detents",
+        "type": "number[]",
+        "required": false,
+        "description": "Bottom sheets: heights the sheet snaps to, as fractions of the viewport."
+      },
+      {
+        "name": "showHandle",
+        "type": "boolean",
+        "required": false,
+        "description": "Show the drag handle (bottom placement)."
+      },
+      {
+        "name": "isOpen",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(isOpen: boolean) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Popover": {
+    "interface": "PopoverProps",
+    "description": "",
+    "props": [
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placement",
+        "type": "'top' | 'bottom' | 'start' | 'end'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "showArrow",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Tooltip": {
+    "interface": "TooltipProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The element that shows the tooltip on hover/focus. Must be focusable."
+      },
+      {
+        "name": "content",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "Material \"rich tooltip\": title + body + optional action."
+      },
+      {
+        "name": "action",
+        "type": "{ label: string; onPress: () => void }",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placement",
+        "type": "'top' | 'bottom' | 'start' | 'end'",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Menu": {
+    "interface": "MenuProps",
+    "description": "",
+    "props": [
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "Item[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "selectionMode",
+        "type": "'none' | 'single' | 'multiple'",
+        "required": false,
+        "description": "Checkable menu: shows check marks on selected items."
+      },
+      {
+        "name": "selectedKeys",
+        "type": "Iterable<Key>",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(keys: Selection) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "placement",
+        "type": "'bottom start' | 'bottom end' | 'top start' | 'top end'",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "ContextMenu": {
+    "interface": "ContextMenuProps",
+    "description": "Right-click / long-press menu on a region.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "Item[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "ToastRegion": {
+    "interface": "ToastRegionProps",
+    "description": "Renders the toast stack. Place once near the app root.",
+    "props": [
+      {
+        "name": "placement",
+        "type": "'top' | 'bottom' | 'top end' | 'bottom end'",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Alert": {
+    "interface": "AlertProps",
+    "description": "Inline, in-flow message (not floating).",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "'accent' | 'critical' | 'neutral' | 'positive' | 'warning'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "action",
+        "type": "{ label: string; onPress: () => void }",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "CommandPalette": {
+    "interface": "CommandPaletteProps",
+    "description": "⌘K launcher: a searchable list of commands in a modal.",
+    "props": [
+      {
+        "name": "items",
+        "type": "Item[]",
+        "required": true,
+        "description": "Top-level items with children render as titled sections."
+      },
+      {
+        "name": "isOpen",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(isOpen: boolean) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "bindShortcut",
+        "type": "boolean",
+        "required": false,
+        "description": "Open on ⌘K / Ctrl+K. Default true.",
+        "default": "true"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Tabs": {
+    "interface": "TabsProps",
+    "description": "",
+    "props": [
+      {
+        "name": "tabs",
+        "type": "{ id: Key; label: string; icon?: ReactNode; badge?: number | boolean; isDisabled?: boolean; content: ReactNode }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "'primary' | 'secondary'",
+        "required": false,
+        "description": "Material primary (under-line indicator) vs secondary; ignored where a theme has one style."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "TabBar": {
+    "interface": "TabBarProps",
+    "description": "App-level destinations at the bottom (iOS tab bar / Material navigation bar).",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ id: Key; label: string; icon: ReactNode; selectedIcon?: ReactNode; badge?: number | boolean }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Sidebar": {
+    "interface": "SidebarProps",
+    "description": "Vertical app navigation (macOS source list / Material navigation drawer or rail).",
+    "props": [
+      {
+        "name": "sections",
+        "type": "{ title?: string; items: { id: Key; label: string; icon?: ReactNode; badge?: number | string }[] }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelectedKey",
+        "type": "Key",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "header",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isCollapsed",
+        "type": "boolean",
+        "required": false,
+        "description": "Material: rail (icons + small labels). Apple: icon-only."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Breadcrumbs": {
+    "interface": "BreadcrumbsProps",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ id: Key; label: string; href?: string }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Pagination": {
+    "interface": "PaginationProps",
+    "description": "",
+    "props": [
+      {
+        "name": "page",
+        "type": "number",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "totalPages",
+        "type": "number",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onPageChange",
+        "type": "(page: number) => void",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "siblingCount",
+        "type": "number",
+        "required": false,
+        "description": "Pages shown on each side of the current page. Default 1.",
+        "default": "1"
+      }
+    ]
+  },
+  "Toolbar": {
+    "interface": "ToolbarProps",
+    "description": "",
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "Use IconButton, ToggleButton, Button, Separator as children."
+      },
+      {
+        "name": "orientation",
+        "type": "'horizontal' | 'vertical'",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "NavBar": {
+    "interface": "NavBarProps",
+    "description": "Top app bar / iOS navigation bar.",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "leading",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Leading control, typically a back IconButton."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Trailing actions, typically IconButtons."
+      },
+      {
+        "name": "size",
+        "type": "'small' | 'medium' | 'large'",
+        "required": false,
+        "description": "'large': iOS large title / Material large top app bar."
+      },
+      {
+        "name": "search",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Embedded search field under the title."
+      }
+    ]
+  },
+  "Steps": {
+    "interface": "StepsProps",
+    "description": "Multi-step progress (wizard / checkout). Display + navigation only.",
+    "props": [
+      {
+        "name": "steps",
+        "type": "{ id: Key; label: string; description?: string }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "currentKey",
+        "type": "Key",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onStepPress",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "orientation",
+        "type": "'horizontal' | 'vertical'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "Names the step list for screen readers. Default \"Progress\".",
+        "default": "\"Progress\""
+      }
+    ]
+  },
+  "Link": {
+    "interface": "LinkProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isExternal",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Table": {
+    "interface": "TableProps",
+    "description": "",
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "columns",
+        "type": "TableColumn<T>[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "rows",
+        "type": "T[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectionMode",
+        "type": "'none' | 'single' | 'multiple'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "selectedKeys",
+        "type": "Selection",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(keys: Selection) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "sortDescriptor",
+        "type": "SortDescriptor",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSortChange",
+        "type": "(d: SortDescriptor) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onRowAction",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "emptyState",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Shown when rows is empty."
+      },
+      {
+        "name": "density",
+        "type": "'compact' | 'regular' | 'spacious'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "allowsResizing",
+        "type": "boolean",
+        "required": false,
+        "description": "Allow column resizing by drag."
+      }
+    ]
+  },
+  "List": {
+    "interface": "ListProps",
+    "description": "Interactive list (iOS grouped list / Material list).",
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "{ id: Key; title: string; subtitle?: string; leading?: ReactNode; trailing?: ReactNode; /** Show a disclosure chevron (navigates). */ hasChevron?: boolean; isDisabled?: boolean; }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectionMode",
+        "type": "'none' | 'single' | 'multiple'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "selectedKeys",
+        "type": "Selection",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(keys: Selection) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "'plain' | 'inset'",
+        "required": false,
+        "description": "Apple: inset grouped. Material: ignored or adds dividers."
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "required": false,
+        "description": "Section header above the list."
+      },
+      {
+        "name": "footer",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Tree": {
+    "interface": "TreeProps",
+    "description": "",
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "TreeNode[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "selectionMode",
+        "type": "'none' | 'single' | 'multiple'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "selectedKeys",
+        "type": "Selection",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(keys: Selection) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultExpandedKeys",
+        "type": "Iterable<Key>",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "type": "(key: Key) => void",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Card": {
+    "interface": "CardProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "media",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Top media: an <img> or any node."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Footer actions."
+      },
+      {
+        "name": "variant",
+        "type": "'elevated' | 'filled' | 'outlined'",
+        "required": false,
+        "description": "Material: elevated / filled / outlined. Apple: glass / plain."
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": "Whole card is pressable."
+      }
+    ]
+  },
+  "Accordion": {
+    "interface": "AccordionProps",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ id: Key; title: string; content: ReactNode; isDisabled?: boolean }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "allowsMultipleExpanded",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultExpandedKeys",
+        "type": "Iterable<Key>",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Avatar": {
+    "interface": "AvatarProps",
+    "description": "",
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "Size | 'xl'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "status",
+        "type": "'online' | 'away' | 'busy' | 'offline'",
+        "required": false,
+        "description": "Presence dot."
+      },
+      {
+        "name": "shape",
+        "type": "'circle' | 'square'",
+        "required": false,
+        "description": "'square' for teams, apps and organizations. Default 'circle'.",
+        "default": "'circle'"
+      }
+    ]
+  },
+  "AvatarGroup": {
+    "interface": "AvatarGroupProps",
+    "description": "",
+    "props": [
+      {
+        "name": "people",
+        "type": "{ name: string; src?: string }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "Show at most this many, then \"+N\"."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "shape",
+        "type": "'circle' | 'square'",
+        "required": false,
+        "description": "Default 'circle'.",
+        "default": "'circle'"
+      }
+    ]
+  },
+  "Badge": {
+    "interface": "BadgeProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Number, short text, or omit for a dot."
+      },
+      {
+        "name": "tone",
+        "type": "'accent' | 'critical' | 'neutral' | 'positive' | 'warning'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "Max number before \"99+\"."
+      }
+    ]
+  },
+  "TagGroup": {
+    "interface": "TagGroupProps",
+    "description": "Selectable/removable chips (filter chips, input chips, tags).",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ id: Key; label: string; icon?: ReactNode }[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "selectionMode",
+        "type": "'none' | 'single' | 'multiple'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "selectedKeys",
+        "type": "Selection",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultSelectedKeys",
+        "type": "Iterable<Key>",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(keys: Selection) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onRemove",
+        "type": "(keys: Set<ReactKey>) => void",
+        "required": false,
+        "description": "Shows a remove button on each chip."
+      }
+    ]
+  },
+  "Separator": {
+    "interface": "SeparatorProps",
+    "description": "",
+    "props": [
+      {
+        "name": "orientation",
+        "type": "'horizontal' | 'vertical'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isInset",
+        "type": "boolean",
+        "required": false,
+        "description": "Material inset divider."
+      }
+    ]
+  },
+  "ProgressBar": {
+    "interface": "ProgressBarProps",
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "0-100. Omit for indeterminate."
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "ProgressCircle": {
+    "interface": "ProgressCircleProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "0-100. Omit for indeterminate (spinner)."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Meter": {
+    "interface": "MeterProps",
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "minValue",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "maxValue",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "thresholds",
+        "type": "{ warning?: number; critical?: number }",
+        "required": false,
+        "description": "Values at or above these switch tone."
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "formatOptions",
+        "type": "Intl.NumberFormatOptions",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Skeleton": {
+    "interface": "SkeletonProps",
+    "description": "",
+    "props": [
+      {
+        "name": "shape",
+        "type": "'text' | 'rect' | 'circle'",
+        "required": false,
+        "description": "'text' renders `lines` lines with a short last line."
+      },
+      {
+        "name": "lines",
+        "type": "number",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "width",
+        "type": "number | string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "number | string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "EmptyState": {
+    "interface": "EmptyStateProps",
+    "description": "",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Surface": {
+    "interface": "SurfaceProps",
+    "description": "A panel in the theme's own material.\nMaterial: surface-container roles + elevation. Apple: grouped backgrounds,\nfrosted or Liquid Glass for 'floating'. Brutal: framed slab with hard shadow.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "'base' | 'raised' | 'sunken' | 'floating'",
+        "required": false,
+        "description": "base: same as the page. raised: a card above the page. sunken: an inset\nwell. floating: an overlay-style panel (glass on Apple, high elevation on Material)."
+      },
+      {
+        "name": "padding",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+        "required": false,
+        "description": "Default: the theme's own corner for this variant.",
+        "default": "the theme's own corner for this variant"
+      },
+      {
+        "name": "as",
+        "type": "'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "width",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Text": {
+    "interface": "TextProps",
+    "description": "Body text in the theme's type scale (size, line height, tracking, font).",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "'body' | 'label' | 'caption' | 'code'",
+        "required": false,
+        "description": "body: running text. label: UI labels. caption: small supporting text. code: monospace."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "weight",
+        "type": "'regular' | 'medium' | 'bold'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "'accent' | 'critical' | 'positive' | 'warning' | 'default' | 'muted' | 'subtle'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'center' | 'end'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "truncate",
+        "type": "boolean | number",
+        "required": false,
+        "description": "true: one line with ellipsis. A number: clamp to that many lines."
+      },
+      {
+        "name": "as",
+        "type": "'span' | 'p' | 'div' | 'label' | 'strong' | 'em' | 'code' | 'small'",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Heading": {
+    "interface": "HeadingProps",
+    "description": "Headings in the theme's type scale. level sets semantics; size sets looks.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "level",
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "required": false,
+        "description": "h1-h6. Default 2.",
+        "default": "2"
+      },
+      {
+        "name": "size",
+        "type": "'display' | 'xl' | 'lg' | 'md' | 'sm' | 'xs'",
+        "required": false,
+        "description": "Visual size; defaults from level (1: xl, 2: lg, 3: md, 4: sm, 5-6: xs).\nMaterial: display/headline/title roles. Apple: largeTitle/title1-3/headline."
+      },
+      {
+        "name": "tone",
+        "type": "'accent' | 'critical' | 'positive' | 'warning' | 'default' | 'muted' | 'subtle'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'center' | 'end'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "truncate",
+        "type": "boolean | number",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Box": {
+    "interface": "BoxProps",
+    "description": "",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "as",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "required": false,
+        "description": "Element to render. Default 'div'.",
+        "default": "'div'"
+      },
+      {
+        "name": "padding",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingX",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingY",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingTop",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingBottom",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingStart",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingEnd",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false,
+        "description": "Theme hairline border."
+      },
+      {
+        "name": "width",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "grow",
+        "type": "boolean",
+        "required": false,
+        "description": "Flex child behavior inside Row / Column."
+      },
+      {
+        "name": "shrink",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "overflow",
+        "type": "'visible' | 'hidden' | 'auto'",
+        "required": false,
+        "description": "Clip overflowing content; 'auto' scrolls."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Escape hatch for app styles. Not used by themes."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Row": {
+    "interface": "RowProps",
+    "description": "",
+    "props": [
+      {
+        "name": "role",
+        "type": "'actions' | 'none' | (string & {})",
+        "required": false,
+        "description": "'actions': a button row (rule 9). Detected automatically when every child\nis a Button, IconButton, ToggleButton, Menu, Dialog, Popover, Tooltip, Link\nor Spacer; set it when your buttons are wrapped in your own components.\n'none' turns detection off."
+      },
+      {
+        "name": "gap",
+        "type": "Space",
+        "required": false,
+        "description": "Space between children. Default 'sm'.",
+        "default": "'sm'"
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'center' | 'end' | 'stretch' | 'baseline'",
+        "required": false,
+        "description": "Cross-axis alignment."
+      },
+      {
+        "name": "justify",
+        "type": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'",
+        "required": false,
+        "description": "Main-axis distribution."
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "reverse",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "as",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "required": false,
+        "description": "Element to render. Default 'div'.",
+        "default": "'div'"
+      },
+      {
+        "name": "padding",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingX",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingY",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingTop",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingBottom",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingStart",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingEnd",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false,
+        "description": "Theme hairline border."
+      },
+      {
+        "name": "width",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "grow",
+        "type": "boolean",
+        "required": false,
+        "description": "Flex child behavior inside Row / Column."
+      },
+      {
+        "name": "shrink",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "overflow",
+        "type": "'visible' | 'hidden' | 'auto'",
+        "required": false,
+        "description": "Clip overflowing content; 'auto' scrolls."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Escape hatch for app styles. Not used by themes."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Column": {
+    "interface": "ColumnProps",
+    "description": "",
+    "props": [
+      {
+        "name": "role",
+        "type": "'form' | 'none' | (string & {})",
+        "required": false,
+        "description": "'form': field spacing (rule 6). Detected automatically when two or more\nchildren are fields; set it when fields are wrapped in your own components.\n'none' turns detection (and heading grouping) off."
+      },
+      {
+        "name": "gap",
+        "type": "Space",
+        "required": false,
+        "description": "Space between children. Default 'sm'.",
+        "default": "'sm'"
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'center' | 'end' | 'stretch' | 'baseline'",
+        "required": false,
+        "description": "Cross-axis alignment."
+      },
+      {
+        "name": "justify",
+        "type": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'",
+        "required": false,
+        "description": "Main-axis distribution."
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "reverse",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "as",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "required": false,
+        "description": "Element to render. Default 'div'.",
+        "default": "'div'"
+      },
+      {
+        "name": "padding",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingX",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingY",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingTop",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingBottom",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingStart",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingEnd",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false,
+        "description": "Theme hairline border."
+      },
+      {
+        "name": "width",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "grow",
+        "type": "boolean",
+        "required": false,
+        "description": "Flex child behavior inside Row / Column."
+      },
+      {
+        "name": "shrink",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "overflow",
+        "type": "'visible' | 'hidden' | 'auto'",
+        "required": false,
+        "description": "Clip overflowing content; 'auto' scrolls."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Escape hatch for app styles. Not used by themes."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Grid": {
+    "interface": "GridProps",
+    "description": "",
+    "props": [
+      {
+        "name": "columns",
+        "type": "number",
+        "required": false,
+        "description": "A fixed column count."
+      },
+      {
+        "name": "minColumnWidth",
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+        "required": false,
+        "description": "Or: as many columns as fit, each at least this wide (ignored when columns is set)."
+      },
+      {
+        "name": "stretch",
+        "type": "boolean",
+        "required": false,
+        "description": "With minColumnWidth: when there are fewer items than columns fit,\ntrue stretches the items to fill the row (CSS auto-fit, good for a fixed\nset like dashboard stats); false keeps every tile the same width and leaves\nthe rest empty (auto-fill, good for galleries). Default false.",
+        "default": "false"
+      },
+      {
+        "name": "gap",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "rowGap",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "columnGap",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'center' | 'end' | 'stretch'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "as",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "required": false,
+        "description": "Element to render. Default 'div'.",
+        "default": "'div'"
+      },
+      {
+        "name": "padding",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingX",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingY",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingTop",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingBottom",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingStart",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingEnd",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false,
+        "description": "Theme hairline border."
+      },
+      {
+        "name": "width",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "grow",
+        "type": "boolean",
+        "required": false,
+        "description": "Flex child behavior inside Row / Column."
+      },
+      {
+        "name": "shrink",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "overflow",
+        "type": "'visible' | 'hidden' | 'auto'",
+        "required": false,
+        "description": "Clip overflowing content; 'auto' scrolls."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Escape hatch for app styles. Not used by themes."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Container": {
+    "interface": "ContainerProps",
+    "description": "",
+    "props": [
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg' | 'xl' | 'full'",
+        "required": false,
+        "description": "Max content width. Default 'lg'.",
+        "default": "'lg'"
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "as",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "required": false,
+        "description": "Element to render. Default 'div'.",
+        "default": "'div'"
+      },
+      {
+        "name": "padding",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingX",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingY",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingTop",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingBottom",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingStart",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paddingEnd",
+        "type": "Space",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false,
+        "description": "Theme hairline border."
+      },
+      {
+        "name": "width",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "'auto' | 'full' | 'fit'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "grow",
+        "type": "boolean",
+        "required": false,
+        "description": "Flex child behavior inside Row / Column."
+      },
+      {
+        "name": "shrink",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "overflow",
+        "type": "'visible' | 'hidden' | 'auto'",
+        "required": false,
+        "description": "Clip overflowing content; 'auto' scrolls."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "Escape hatch for app styles. Not used by themes."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "Spacer": {
+    "interface": "{ size?: Space }",
+    "description": "Flexible gap inside Row / Column: pushes siblings apart. With size, a fixed gap.",
+    "props": [
+      {
+        "name": "size",
+        "type": "'none' | '3xs' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'",
+        "required": false,
+        "description": "Fixed gap instead of a flexible one."
+      }
+    ]
+  }
+}

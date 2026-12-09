@@ -2,7 +2,8 @@
 import NextLink from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { catalogGroups, catalogNames, examples, layoutPrimitives } from './registry';
+import { catalogGroups, catalogNames, docPages, examples, layoutPrimitives, pageTitles } from './registry';
+import { DemoNameContext, PropsTable } from '../docs/DocsParts';
 import { ThemeProvider, ToastRegion, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shapeshift/core';
 import { material } from '@shapeshift/theme-material';
 import { glass } from '@shapeshift/theme-glass';
@@ -65,6 +66,7 @@ function ShellInner() {
               const built =
                 (layoutPrimitives as readonly string[]).includes(n) ||
                 (examples as readonly string[]).includes(n) ||
+                (docPages as readonly string[]).includes(n) ||
                 !!theme.components[n as ComponentName];
               return (
                 <NextLink
@@ -72,7 +74,7 @@ function ShellInner() {
                   href={`/${n}${qs ? `?${qs}` : ''}`}
                   className={`flex items-center justify-between rounded px-2 py-1 ${n === component ? 'bg-neutral-900 text-white' : 'hover:bg-neutral-100'}`}
                 >
-                  {n}
+                  {pageTitles[n] ?? n}
                   {!built && <span className="h-1.5 w-1.5 rounded-full bg-neutral-300" title="Not built in this theme" />}
                 </NextLink>
               );
@@ -169,9 +171,12 @@ function ShellInner() {
             ) : (
               <div className="relative mx-auto max-w-5xl">
                 <h1 className="mb-10 text-2xl font-semibold tracking-tight" style={{ fontFamily: 'var(--ss-font-display, inherit)' }}>
-                  {component}
+                  {pageTitles[component] ?? component}
                 </h1>
-                <Demo />
+                <DemoNameContext.Provider value={component}>
+                  <Demo />
+                </DemoNameContext.Provider>
+                {!(docPages as readonly string[]).includes(component) && <PropsTable name={component} />}
               </div>
             )}
           </main>

@@ -1,7 +1,14 @@
 {
   "name": "catalog",
   "private": true,
-  "scripts": { "dev": "next dev -p 4317", "start": "next start -p 4317", "build": "next build" },
+  "scripts": {
+    "docs": "node ../../scripts/gen-docs.mjs",
+    "predev": "node ../../scripts/gen-docs.mjs",
+    "dev": "next dev -p 4317",
+    "start": "next start -p 4317",
+    "prebuild": "node ../../scripts/gen-docs.mjs",
+    "build": "next build"
+  },
   "dependencies": {
     "next": "^15.3.0", "react": "^19.0.0", "react-dom": "^19.0.0",
     "@shapeshift/core": "*", "@shapeshift/theme-material": "*",

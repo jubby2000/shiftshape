@@ -1,13 +1,28 @@
 import { componentGroups } from '@shapeshift/core';
 
+/** Long-form documentation pages (apps/catalog/docs/pages). */
+export const docPages = ['GettingStarted', 'Theming', 'LayoutGuide', 'ThemeAuthoring', 'Themes', 'Types'] as const;
+
 /** Theme-neutral layout primitives from core/layout.tsx, plus the layout rules page. */
 export const layoutPrimitives = ['LayoutRules', 'Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container'] as const;
 
 /** Full-screen app examples, rendered edge to edge without the demo page header. */
 export const examples = ['Mail', 'Workspace'] as const;
 
-/** Catalog sidebar: Examples first, then the contract groups (layout primitives added to Layout). */
+/** Display titles where the URL name is not the title. */
+export const pageTitles: Record<string, string> = {
+  GettingStarted: 'Getting started',
+  Theming: 'Theming',
+  LayoutGuide: 'Layout',
+  ThemeAuthoring: 'Writing a theme',
+  Themes: 'Themes',
+  Types: 'Shared types',
+  LayoutRules: 'Layout rules',
+};
+
+/** Catalog sidebar: Docs, Examples, then the contract groups (layout primitives added to Layout). */
 export const catalogGroups: Record<string, string[]> = {
+  Docs: [...docPages],
   Examples: [...examples],
   ...Object.fromEntries(
     Object.entries(componentGroups).map(([g, names]) => [g, g === 'Layout' ? [...layoutPrimitives, ...names] : [...names]]),

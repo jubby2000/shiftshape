@@ -1,0 +1,235 @@
+{
+  "Size": {
+    "kind": "alias",
+    "description": "",
+    "type": "'sm' | 'md' | 'lg'"
+  },
+  "Tone": {
+    "kind": "alias",
+    "description": "Semantic intent. Themes map these to their own color roles.",
+    "type": "'accent' | 'critical' | 'neutral' | 'positive' | 'warning'"
+  },
+  "TextTone": {
+    "kind": "alias",
+    "description": "",
+    "type": "'accent' | 'critical' | 'positive' | 'warning' | 'default' | 'muted' | 'subtle'"
+  },
+  "Key": {
+    "kind": "alias",
+    "description": "",
+    "type": "string | number"
+  },
+  "Item": {
+    "kind": "interface",
+    "description": "A generic item for collection components (Select, Menu, ListBox...).",
+    "props": [
+      {
+        "name": "id",
+        "type": "Key",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "shortcut",
+        "type": "string",
+        "required": false,
+        "description": "Keyboard shortcut text, e.g. \"⌘K\". Menus only."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isDestructive",
+        "type": "boolean",
+        "required": false,
+        "description": "Critical styling for destructive menu items."
+      },
+      {
+        "name": "children",
+        "type": "Item[]",
+        "required": false,
+        "description": "Nested items: a submenu in Menu, a group heading in Select/ComboBox."
+      },
+      {
+        "name": "separatorBefore",
+        "type": "boolean",
+        "required": false,
+        "description": "Section separator before this item."
+      }
+    ]
+  },
+  "DateRange": {
+    "kind": "interface",
+    "description": "",
+    "props": [
+      {
+        "name": "start",
+        "type": "DateValue",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "end",
+        "type": "DateValue",
+        "required": true,
+        "description": ""
+      }
+    ]
+  },
+  "TableColumn": {
+    "kind": "interface",
+    "description": "",
+    "props": [
+      {
+        "name": "id",
+        "type": "Key",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "accessor",
+        "type": "(row: T) => ReactNode",
+        "required": true,
+        "description": "Read the cell value for sorting and default rendering."
+      },
+      {
+        "name": "allowsSorting",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "isRowHeader",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'end' | 'center'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "required": false,
+        "description": "Initial width in px; columns are resizable when any width is set."
+      }
+    ]
+  },
+  "TreeNode": {
+    "kind": "interface",
+    "description": "",
+    "props": [
+      {
+        "name": "id",
+        "type": "Key",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "children",
+        "type": "TreeNode[]",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "ToastOptions": {
+    "kind": "interface",
+    "description": "",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "'accent' | 'critical' | 'neutral' | 'positive' | 'warning'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "action",
+        "type": "{ label: string; onPress: () => void }",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "timeout",
+        "type": "number",
+        "required": false,
+        "description": "Milliseconds. Default 5000. 0 keeps it until dismissed.",
+        "default": "5000"
+      }
+    ]
+  },
+  "Space": {
+    "kind": "alias",
+    "description": "",
+    "type": "'none' | '3xs' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'"
+  },
+  "Radius": {
+    "kind": "alias",
+    "description": "",
+    "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'"
+  },
+  "ContainerSize": {
+    "kind": "alias",
+    "description": "",
+    "type": "'sm' | 'md' | 'lg' | 'xl' | 'full'"
+  },
+  "ColumnWidth": {
+    "kind": "alias",
+    "description": "",
+    "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+  }
+}

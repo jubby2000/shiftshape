@@ -1,6 +1,8 @@
 /* Tailwind is for the catalog's own chrome only. Themes ship plain CSS. */
 @import "tailwindcss";
 @source "../demos";
+@source "../docs";
+@source "../shell";
 @source "../app";
 
 html, body { margin: 0; background: #f6f6f4; color: #1a1a1a; }
