@@ -506,6 +506,11 @@
   --ss-tone-positive: light-dark(#014b40, #92fcac);
   --ss-tone-warning: light-dark(#5e4200, #ffc879);
   --ss-tone-critical: var(--p-color-text-critical);
+  /* Public tokens for app UI (muted text, a card background, code). */
+  --ss-text-muted: var(--ss-tone-neutral);
+  --ss-surface-raised: var(--p-color-bg-surface);
+  --ss-code-bg: var(--p-color-bg-surface-secondary);
+  --ss-font-mono: var(--p-font-family-mono);
   --ss-border-width: var(--p-border-width-025);
   --ss-form-gap: var(--p-space-400);
   --ss-actions-justify: flex-end;

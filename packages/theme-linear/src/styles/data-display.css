@@ -412,3 +412,10 @@
 [data-ss-theme='linear'] .ln-sep { flex: none; border: 0; margin: 0; height: 1px; width: auto; align-self: stretch; background: var(--ln-border-1); }
 [data-ss-theme='linear'] .ln-sep--v { height: auto; width: 1px; }
 [data-ss-theme='linear'] .ln-sep--inset { margin-inline-start: 16px; }
+
+/* Badge variant="subtle": Linear's label chip: no fill, 1px border, muted text, tone kept in the text. */
+[data-ss-theme='linear'] [data-ss-badge='subtle'] > .ln-badge:not(.ln-badge--dot) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ln-border-2, var(--ln-border-1));
+}
+[data-ss-theme='linear'] [data-ss-badge='subtle'] > .ln-badge--neutral:not(.ln-badge--dot) { color: var(--ln-fg-2); }

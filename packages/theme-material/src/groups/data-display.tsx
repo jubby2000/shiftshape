@@ -205,7 +205,7 @@ const List: ThemeComponents['List'] = ({
         <GridListItem
           key={it.id}
           id={it.id}
-          textValue={it.title}
+          textValue={it.title} href={it.href}
           className={`material-list__item md-stateful${it.subtitle ? ' material-list__item--two' : ''}`}
         >
           <Ripple />
@@ -214,7 +214,7 @@ const List: ThemeComponents['List'] = ({
             <span className="material-list__title">{it.title}</span>
             {it.subtitle && <span className="material-list__subtitle">{it.subtitle}</span>}
           </span>
-          {it.trailing && <span className="material-list__trailing">{it.trailing}</span>}
+          {it.trailing && <span className="material-list__trailing" data-ss-list-trailing="">{it.trailing}</span>}
           {it.hasChevron && (
             <span className="material-list__chevron" aria-hidden>
               <ChevronEndIcon />

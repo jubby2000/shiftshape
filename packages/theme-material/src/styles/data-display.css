@@ -594,3 +594,14 @@
   [data-ss-theme='material'] .material-table__sort,
   [data-ss-theme='material'] .material-tree__chevron svg { transition: opacity 100ms linear; }
 }
+
+/* Badge variant="subtle" (core wraps the badge in [data-ss-badge='subtle']): a tonal pill in the badge color. */
+[data-ss-theme='material'] [data-ss-badge='subtle'] > .material-badge:not(.material-badge--dot) {
+  background: color-mix(in srgb, var(--_bg) 16%, transparent);
+  color: var(--_bg);
+}
+[data-ss-theme='material'] [data-ss-badge='subtle'] > .material-badge--neutral:not(.material-badge--dot) {
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+}

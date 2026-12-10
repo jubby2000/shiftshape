@@ -213,7 +213,7 @@ function List({
         onAction={onAction ? (k) => onAction(k as Key) : undefined}
       >
         {items.map((it) => (
-          <ListBoxItem key={it.id} id={it.id} textValue={it.title} isDisabled={it.isDisabled} className="carbon-list__item">
+          <ListBoxItem key={it.id} id={it.id} textValue={it.title} href={it.href} isDisabled={it.isDisabled} className="carbon-list__item">
             {({ isSelected }) => (
               <>
                 {selectionMode !== 'none' && (
@@ -232,7 +232,7 @@ function List({
                     </Text>
                   )}
                 </span>
-                {it.trailing && <span className="carbon-list__trail">{it.trailing}</span>}
+                {it.trailing && <span className="carbon-list__trail" data-ss-list-trailing="">{it.trailing}</span>}
                 {it.hasChevron && (
                   <span className="carbon-list__chev" aria-hidden>
                     <Icon name="chevronEnd" size={16} />

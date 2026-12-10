@@ -1,5 +1,5 @@
 'use client';
-import { Accordion, Card, Switch, TextField, Link } from '@shiftshape/core';
+import { Accordion, Badge, Card, Switch, TextField, Link } from '@shiftshape/core';
 import { Section } from './Section';
 
 const faq = [
@@ -15,6 +15,16 @@ export default function AccordionDemo() {
       <Section title="Single expanded" layout="block">
         <div className="max-w-xl">
           <Accordion items={faq} />
+        </div>
+      </Section>
+      <Section title="Rich titles" note="Titles can hold counts or a Badge; textValue keeps type-ahead working" layout="block">
+        <div className="max-w-xl">
+          <Accordion
+            items={[
+              { id: 'check', textValue: 'Review checklist', title: <>Review checklist <Badge tone="accent">3/12</Badge></>, content: 'Naming, error handling, tests.' },
+              { id: 'db', textValue: 'Databases', title: <>Databases <Badge tone="critical" variant="subtle">-14</Badge></>, content: 'Indexes and query plans need another pass.' },
+            ]}
+          />
         </div>
       </Section>
       <Section title="Multiple + default expanded" layout="block">

@@ -60,7 +60,13 @@ function Button({
   target,
   rel,
   'aria-label': ariaLabel,
+  'aria-expanded': ariaExpanded,
+  'aria-controls': ariaControls,
+  'aria-describedby': ariaDescribedby,
+  ref,
 }: ButtonProps) {
+  // Passed to the real element: disclosure state, description and the ref (React 19 ref prop).
+  const pass = { 'aria-expanded': ariaExpanded, 'aria-controls': ariaControls, 'aria-describedby': ariaDescribedby, ref } as object;
   // Carbon puts the icon at the trailing edge, whatever the app calls it.
   const icon = iconEnd ?? iconStart;
   const kind = buttonKind(variant, tone);
@@ -74,14 +80,14 @@ function Button({
   );
   if (href) {
     return (
-      <RLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+      <RLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} {...pass} data-ss-link-button="">
         <span className="carbon-btn__label">{children}</span>
         {icon && <span className="carbon-btn__icon">{icon}</span>}
       </RLink>
     );
   }
   return (
-    <RButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+    <RButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel} {...pass}>
       <span className="carbon-btn__label">{children}</span>
       {isPending ? (
         <span className="carbon-btn__icon carbon-btn__icon--loading">

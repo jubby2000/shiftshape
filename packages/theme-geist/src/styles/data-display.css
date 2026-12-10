@@ -421,3 +421,9 @@
   [data-ss-theme='geist'] .geist-tag { transition: none; }
   [data-ss-theme='geist'] .geist-acc__item[data-expanded] > .geist-acc__panel { animation: none; }
 }
+
+/* Badge variant="subtle": Geist's badge is already tinted, so subtle is the outline: no fill, a ring in the tone. */
+[data-ss-theme='geist'] [data-ss-badge='subtle'] > .geist-badge:not(.geist-badge--dot) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--b-bg, var(--ds-gray-alpha-400));
+}

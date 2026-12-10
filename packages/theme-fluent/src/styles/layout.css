@@ -57,6 +57,16 @@
   --ss-tone-warning: var(--colorStatusWarningForeground1);
 
   --ss-tone-critical: var(--colorStatusDangerForeground1);
+
+  /* Public tokens for app UI (muted text, a card background, code). */
+
+  --ss-text-muted: var(--ss-tone-neutral);
+
+  --ss-surface-raised: var(--colorNeutralBackground1);
+
+  --ss-code-bg: var(--colorNeutralBackground3);
+
+  --ss-font-mono: var(--fontFamilyMonospace);
   --ss-border-width: var(--strokeWidthThin);
   --ss-form-gap: var(--ss-space-md);
   --ss-actions-justify: flex-end;

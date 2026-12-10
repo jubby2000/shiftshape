@@ -456,3 +456,9 @@
 @media (prefers-reduced-motion: reduce) {
   [data-ss-theme='polaris'] :is(.polaris-table__row, .polaris-list__item, .polaris-tree__chev, .polaris-acc__toggle, .polaris-acc__panel, .polaris-tag) { transition: none; }
 }
+
+/* Badge variant="subtle": Polaris' badge is already tinted, so subtle drops the fill and keeps a hairline. */
+[data-ss-theme='polaris'] [data-ss-badge='subtle'] > .polaris-badge:not(.polaris-badge--dot) {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--p-border-width-025, 1px) var(--p-color-border);
+}

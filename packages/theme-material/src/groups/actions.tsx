@@ -35,7 +35,13 @@ const Button: ThemeComponents['Button'] = ({
   target,
   rel,
   'aria-label': ariaLabel,
+  'aria-expanded': ariaExpanded,
+  'aria-controls': ariaControls,
+  'aria-describedby': ariaDescribedby,
+  ref,
 }) => {
+  // Passed to the real element: disclosure state, description and the ref (React 19 ref prop).
+  const pass = { 'aria-expanded': ariaExpanded, 'aria-controls': ariaControls, 'aria-describedby': ariaDescribedby, ref } as object;
   const s = BUTTON_SIZE[size];
   const cls = [
     'material-button md-stateful',
@@ -58,13 +64,13 @@ const Button: ThemeComponents['Button'] = ({
   );
   if (href) {
     return (
-      <RACLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+      <RACLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} {...pass} data-ss-link-button="">
         {inner}
       </RACLink>
     );
   }
   return (
-    <RACButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+    <RACButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel} {...pass}>
       {inner}
       {isPending && (
         <span className="material-button__spinner">

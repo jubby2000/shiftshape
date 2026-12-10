@@ -101,7 +101,7 @@ const Alert: ThemeComponents['Alert'] = ({ tone = 'neutral', title, children, ac
   >
     <span className="material-alert__icon" aria-hidden>{tone === 'neutral' ? <InfoIcon size={24} /> : TONE_ICON[tone]}</span>
     <div className="material-alert__content">
-      <div className="material-alert__title">{title}</div>
+      {title && <div className="material-alert__title">{title}</div>}
       {children && <div className="material-alert__text">{children}</div>}
       {action && (
         <div className="material-alert__actions">

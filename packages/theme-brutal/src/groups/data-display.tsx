@@ -179,7 +179,7 @@ function List({
         onAction={onAction ? (k) => onAction(k as Key) : undefined}
       >
         {items.map((it) => (
-          <ListBoxItem key={it.id} id={it.id} textValue={it.title} isDisabled={it.isDisabled} className="brutal-list__item">
+          <ListBoxItem key={it.id} id={it.id} textValue={it.title} href={it.href} isDisabled={it.isDisabled} className="brutal-list__item">
             {it.leading && <span className="brutal-list__lead">{it.leading}</span>}
             <span className="brutal-list__text">
               <Text slot="label" className="brutal-list__title">
@@ -191,7 +191,7 @@ function List({
                 </Text>
               )}
             </span>
-            {it.trailing && <span className="brutal-list__trail">{it.trailing}</span>}
+            {it.trailing && <span className="brutal-list__trail" data-ss-list-trailing="">{it.trailing}</span>}
             {it.hasChevron && (
               <span className="brutal-list__chev" aria-hidden>
                 <Icon name="chevronEnd" size={18} />

@@ -53,7 +53,8 @@ export const radius = (r: Radius) => (r === 'none' ? '0px' : `var(--ss-radius-${
 
 type Tag =
   | 'div' | 'span' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'nav'
-  | 'ul' | 'ol' | 'li' | 'form' | 'fieldset' | 'label';
+  | 'ul' | 'ol' | 'li' | 'dl' | 'dt' | 'dd' | 'p' | 'pre' | 'figure' | 'figcaption'
+  | 'form' | 'fieldset' | 'label';
 
 export interface BoxProps {
   /** Content of the box. */
@@ -88,6 +89,11 @@ export interface BoxProps {
   shrink?: boolean;
   /** Clip overflowing content; 'auto' scrolls. */
   overflow?: 'visible' | 'hidden' | 'auto';
+  /**
+   * Keeps the box in view while its scroll container scrolls (position: sticky).
+   * true sticks to the top edge; a space step sets the offset from it.
+   */
+  sticky?: boolean | Space;
   /** Escape hatch for app styles. Not used by themes. */
   className?: string;
   /** HTML id of the element. */
@@ -98,6 +104,14 @@ export interface BoxProps {
   'aria-label'?: string;
   /** Id of the element that names this one. */
   'aria-labelledby'?: string;
+  /** Id of the element that describes this one. */
+  'aria-describedby'?: string;
+  /** Announces changes inside this box to screen readers ('polite' for results, 'assertive' for urgent errors). */
+  'aria-live'?: 'off' | 'polite' | 'assertive';
+  /** With aria-live: read the whole box, not only the part that changed. */
+  'aria-atomic'?: boolean;
+  /** Marks the box as loading or updating. */
+  'aria-busy'?: boolean;
 }
 
 function boxStyle(p: BoxProps): CSSProperties {
@@ -117,12 +131,18 @@ function boxStyle(p: BoxProps): CSSProperties {
   if (p.grow) s.flexGrow = 1;
   if (p.shrink === false) s.flexShrink = 0;
   if (p.overflow) s.overflow = p.overflow;
+  if (p.sticky) {
+    s.position = 'sticky';
+    s.top = p.sticky === true ? 0 : space(p.sticky);
+    s.alignSelf = 'start';
+    s.zIndex = 1;
+  }
   return s;
 }
 
 const boxKeys = new Set([
   'children', 'as', 'padding', 'paddingX', 'paddingY', 'paddingTop', 'paddingBottom', 'paddingStart', 'paddingEnd',
-  'radius', 'border', 'width', 'height', 'grow', 'shrink', 'overflow', 'className',
+  'radius', 'border', 'width', 'height', 'grow', 'shrink', 'overflow', 'sticky', 'className', 'collapseBelow',
   'gap', 'rowGap', 'columnGap', 'align', 'justify', 'wrap', 'reverse', 'columns', 'minColumnWidth', 'stretch', 'size',
 ]);
 
@@ -343,8 +363,14 @@ export const Column = forwardRef<HTMLElement, ColumnProps>(function Column({ rol
 });
 
 export interface GridProps extends BoxProps {
-  /** A fixed column count. */
-  columns?: number;
+  /**
+   * Fixed columns. A number gives that many equal columns. An array gives fr ratios
+   * ([2, 3]) or mixes in CSS sizes ([1, '300px']). A string is a CSS template
+   * ('minmax(0, 1fr) 300px'). Overrides minColumnWidth.
+   */
+  columns?: number | (number | string)[] | string;
+  /** Stack into one column on viewports narrower than this: sm 640, md 900, lg 1100 px. */
+  collapseBelow?: 'sm' | 'md' | 'lg';
   /** Or: as many columns as fit, each at least this wide (ignored when columns is set). */
   minColumnWidth?: ColumnWidth;
   /**
@@ -364,14 +390,21 @@ export interface GridProps extends BoxProps {
   align?: 'start' | 'center' | 'end' | 'stretch';
 }
 
+/** Grid `columns` as a CSS template: a count, fr ratios, or a template string. */
+function columnsTemplate(c: NonNullable<GridProps['columns']>) {
+  if (typeof c === 'number') return `repeat(${c}, minmax(0, 1fr))`;
+  if (Array.isArray(c)) return c.map((x) => (typeof x === 'number' ? `minmax(0, ${x}fr)` : x)).join(' ');
+  return c;
+}
+
 export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(p, ref) {
   const min = p.minColumnWidth ?? 'md';
-  return render(
+  const el = render(
     p,
     {
       display: 'grid',
       gridTemplateColumns: p.columns
-        ? `repeat(${p.columns}, minmax(0, 1fr))`
+        ? columnsTemplate(p.columns)
         : `repeat(${p.stretch ? 'auto-fit' : 'auto-fill'}, minmax(min(100%, var(--ss-column-${min}, ${columnFallback[min]})), 1fr))`,
       // Longhands only: mixing the `gap` shorthand with longhands that React later
       // sets to '' can wipe the gap on re-render (seen as `gap: normal`).
@@ -382,6 +415,8 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(p, ref) {
     ref,
     'grid',
   );
+  // collapseBelow: one column under a viewport width (layout.css reads the attribute).
+  return p.collapseBelow ? cloneElement(el, { 'data-ss-collapse': p.collapseBelow } as Record<string, unknown>) : el;
 });
 
 /** Flexible gap inside Row / Column: pushes siblings apart. With size, a fixed gap. */

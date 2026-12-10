@@ -14,6 +14,9 @@ export default function SliderDemo() {
           <Slider aria-label="Progress" defaultValue={30} />
         </div>
       </Section>
+      <Section title="Units" note="formatOptions puts the unit in the value, so the label stays plain" layout="grid">
+        <Slider label="Time limit" defaultValue={45} minValue={15} maxValue={90} step={5} showValue formatOptions={{ style: 'unit', unit: 'minute' }} />
+      </Section>
       <Section title="Range" layout="block">
         <div className="max-w-sm">
           <Slider

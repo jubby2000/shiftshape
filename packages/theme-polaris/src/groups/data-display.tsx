@@ -191,7 +191,7 @@ function List({ 'aria-label': ariaLabel, items, selectionMode = 'none', selected
         onAction={onAction ? (k) => onAction(k as Key) : undefined}
       >
         {items.map((it) => (
-          <ListBoxItem key={it.id} id={it.id} textValue={it.title} isDisabled={it.isDisabled} className="polaris-list__item">
+          <ListBoxItem key={it.id} id={it.id} textValue={it.title} href={it.href} isDisabled={it.isDisabled} className="polaris-list__item">
             {({ isSelected }) => (
               <>
                 {selectionMode === 'multiple' && (
@@ -210,7 +210,7 @@ function List({ 'aria-label': ariaLabel, items, selectionMode = 'none', selected
                     </Text>
                   )}
                 </span>
-                {it.trailing && <span className="polaris-list__trail">{it.trailing}</span>}
+                {it.trailing && <span className="polaris-list__trail" data-ss-list-trailing="">{it.trailing}</span>}
                 {it.hasChevron && (
                   <span className="polaris-list__chev" aria-hidden>
                     <Icon name="chevronEnd" size={20} />

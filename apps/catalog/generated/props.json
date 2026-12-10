@@ -96,6 +96,30 @@
         "type": "string",
         "required": false,
         "description": "Accessible name. Needed only when the button has no visible text."
+      },
+      {
+        "name": "aria-expanded",
+        "type": "boolean",
+        "required": false,
+        "description": "For a button that shows and hides something: whether it is shown now."
+      },
+      {
+        "name": "aria-controls",
+        "type": "string",
+        "required": false,
+        "description": "Id of the element this button controls (with aria-expanded)."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "description": "Id of the element that describes the button."
+      },
+      {
+        "name": "ref",
+        "type": "Ref<HTMLButtonElement | HTMLAnchorElement>",
+        "required": false,
+        "description": "The real <button> (or <a> with href), for focus return and measuring."
       }
     ]
   },
@@ -576,7 +600,7 @@
         "name": "formatOptions",
         "type": "Intl.NumberFormatOptions",
         "required": false,
-        "description": "`Intl.NumberFormat` options for the displayed value, for example `{ style: 'percent' }`."
+        "description": "`Intl.NumberFormat` options for the displayed value. Units go here too, so the label stays\nplain: `{ style: 'unit', unit: 'minute' }` shows \"45 min\", `{ style: 'percent' }` a percentage."
       },
       {
         "name": "isDisabled",
@@ -1067,6 +1091,12 @@
         "type": "string",
         "required": false,
         "description": "Text shown while nothing is selected."
+      },
+      {
+        "name": "isClearable",
+        "type": "boolean",
+        "required": false,
+        "description": "Adds a first option that clears the choice (labelled with the placeholder, or 'None')."
       },
       {
         "name": "isInvalid",
@@ -1860,6 +1890,13 @@
         "type": "(isOpen: boolean) => void",
         "required": false,
         "description": "Called when the sheet opens or closes."
+      },
+      {
+        "name": "isModal",
+        "type": "boolean",
+        "required": false,
+        "description": "false: a side panel that sits over the page without a scrim or focus trap, so the page\nstays usable (a study panel beside an editor). Escape still closes it while it has focus.\nBottom placement always stays modal. For a panel that should push the page over instead\nof covering it, use AppShell's `aside` (with `asideOpen`). Default true.",
+        "default": "true"
       }
     ]
   },
@@ -2027,17 +2064,17 @@
     "description": "Inline, in-flow message (not floating).",
     "props": [
       {
-        "name": "title",
-        "type": "string",
-        "required": true,
-        "description": "Heading of the alert."
-      },
-      {
         "name": "tone",
         "type": "'accent' | 'critical' | 'neutral' | 'positive' | 'warning'",
         "required": false,
         "description": "Color role. Default 'neutral'.",
         "default": "'neutral'"
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Heading of the alert. Can hold counts or a Badge. Omit it for a one-line alert with only `children`."
       },
       {
         "name": "children",
@@ -2509,6 +2546,12 @@
         "type": "(row: T) => Tone | undefined",
         "required": false,
         "description": "Tints a row by status: return a tone, or undefined for a plain row. 'neutral'\ndims the row (closed or archived items); the others add a light wash of the tone color."
+      },
+      {
+        "name": "footerRow",
+        "type": "Partial<Record<Key, ReactNode>>",
+        "required": false,
+        "description": "A totals row after the data, keyed by column id, for example `{ client: 'Total', amount: '$2,310' }`.\nIt stays last when sorting and cannot be selected."
       }
     ]
   },
@@ -2524,7 +2567,7 @@
       },
       {
         "name": "items",
-        "type": "{ id: Key; title: string; subtitle?: string; leading?: ReactNode; trailing?: ReactNode; /** Show a disclosure chevron (navigates). */ hasChevron?: boolean; isDisabled?: boolean; }[]",
+        "type": "{ id: Key; title: string; subtitle?: string; leading?: ReactNode; trailing?: ReactNode; /** Show a disclosure chevron (navigates). */ hasChevron?: boolean; /** Makes the row a link. Use React Aria's RouterProvider for client-side routing. */ href?: string; isDisabled?: boolean; }[]",
         "required": true,
         "description": "The rows. Each has a `title`, and optional `subtitle`, `leading` and `trailing` content."
       },
@@ -2683,9 +2726,9 @@
     "props": [
       {
         "name": "items",
-        "type": "{ id: Key; title: string; content: ReactNode; isDisabled?: boolean }[]",
+        "type": "{ id: Key; title: ReactNode; textValue?: string; content: ReactNode; isDisabled?: boolean }[]",
         "required": true,
-        "description": "The sections. Each has a `title` and its `content`."
+        "description": "The sections. Each has a `title` (text, or text with a count or Badge) and its `content`.\n`textValue` is the plain name used for type-ahead; set it when the title is not a string."
       },
       {
         "name": "allowsMultipleExpanded",
@@ -2791,6 +2834,13 @@
         "type": "number",
         "required": false,
         "description": "Max number before \"99+\"."
+      },
+      {
+        "name": "variant",
+        "type": "'solid' | 'subtle'",
+        "required": false,
+        "description": "'subtle' is one step quieter than the theme's own badge: a tinted fill where the theme's\nbadge is solid, an outline where it is already tinted. Use it for labels such as difficulty.\nDefault 'solid'.",
+        "default": "'solid'"
       }
     ]
   },
@@ -2834,6 +2884,12 @@
         "type": "(keys: Selection) => void",
         "required": false,
         "description": "Called with the new selection."
+      },
+      {
+        "name": "disallowEmptySelection",
+        "type": "boolean",
+        "required": false,
+        "description": "Keeps at least one tag selected: pressing the only selected tag does nothing."
       },
       {
         "name": "onRemove",
@@ -2962,7 +3018,13 @@
         "name": "formatOptions",
         "type": "Intl.NumberFormatOptions",
         "required": false,
-        "description": "`Intl.NumberFormat` options for the displayed value."
+        "description": "`Intl.NumberFormat` options for the displayed value. The value shows as a percentage of the\nscale by default; pass `{ style: 'decimal' }` for the raw number, or\n`{ style: 'unit', unit: 'minute' }` for a unit."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help text under the meter."
       }
     ]
   },
@@ -3115,7 +3177,7 @@
       },
       {
         "name": "tone",
-        "type": "'accent' | 'critical' | 'positive' | 'warning' | 'default' | 'muted' | 'subtle'",
+        "type": "'accent' | 'critical' | 'positive' | 'warning' | 'subtle' | 'default' | 'muted'",
         "required": false,
         "description": "Color role. Default 'default'.",
         "default": "'default'"
@@ -3138,6 +3200,18 @@
         "required": false,
         "description": "HTML element to render. Default 'span'.",
         "default": "'span'"
+      },
+      {
+        "name": "numeric",
+        "type": "'tabular'",
+        "required": false,
+        "description": "'tabular': every digit the same width, so clocks and counters do not jitter."
+      },
+      {
+        "name": "whiteSpace",
+        "type": "'pre-wrap' | 'nowrap'",
+        "required": false,
+        "description": "'pre-wrap' keeps line breaks and spaces from the text; 'nowrap' keeps it on one line."
       }
     ]
   },
@@ -3166,7 +3240,7 @@
       },
       {
         "name": "tone",
-        "type": "'accent' | 'critical' | 'positive' | 'warning' | 'default' | 'muted' | 'subtle'",
+        "type": "'accent' | 'critical' | 'positive' | 'warning' | 'subtle' | 'default' | 'muted'",
         "required": false,
         "description": "Color role. Default 'default'.",
         "default": "'default'"
@@ -3182,6 +3256,12 @@
         "type": "boolean | number",
         "required": false,
         "description": "true: one line with an ellipsis. A number: clamp to that many lines."
+      },
+      {
+        "name": "numeric",
+        "type": "'tabular'",
+        "required": false,
+        "description": "'tabular': every digit the same width, so timers and scores do not jitter."
       }
     ]
   },
@@ -3308,7 +3388,7 @@
       },
       {
         "name": "as",
-        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'p' | 'main' | 'ul' | 'ol' | 'li' | 'dl' | 'dt' | 'dd' | 'pre' | 'figure' | 'figcaption' | 'form' | 'fieldset'",
         "required": false,
         "description": "Element to render. Default 'div'.",
         "default": "'div'"
@@ -3398,6 +3478,12 @@
         "description": "Clip overflowing content; 'auto' scrolls."
       },
       {
+        "name": "sticky",
+        "type": "boolean | Space",
+        "required": false,
+        "description": "Keeps the box in view while its scroll container scrolls (position: sticky).\ntrue sticks to the top edge; a space step sets the offset from it."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -3426,6 +3512,30 @@
         "type": "string",
         "required": false,
         "description": "Id of the element that names this one."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "description": "Id of the element that describes this one."
+      },
+      {
+        "name": "aria-live",
+        "type": "'off' | 'polite' | 'assertive'",
+        "required": false,
+        "description": "Announces changes inside this box to screen readers ('polite' for results, 'assertive' for urgent errors)."
+      },
+      {
+        "name": "aria-atomic",
+        "type": "boolean",
+        "required": false,
+        "description": "With aria-live: read the whole box, not only the part that changed."
+      },
+      {
+        "name": "aria-busy",
+        "type": "boolean",
+        "required": false,
+        "description": "Marks the box as loading or updating."
       }
     ]
   },
@@ -3477,7 +3587,7 @@
       },
       {
         "name": "as",
-        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'p' | 'main' | 'ul' | 'ol' | 'li' | 'dl' | 'dt' | 'dd' | 'pre' | 'figure' | 'figcaption' | 'form' | 'fieldset'",
         "required": false,
         "description": "Element to render. Default 'div'.",
         "default": "'div'"
@@ -3567,6 +3677,12 @@
         "description": "Clip overflowing content; 'auto' scrolls."
       },
       {
+        "name": "sticky",
+        "type": "boolean | Space",
+        "required": false,
+        "description": "Keeps the box in view while its scroll container scrolls (position: sticky).\ntrue sticks to the top edge; a space step sets the offset from it."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -3589,6 +3705,30 @@
         "type": "string",
         "required": false,
         "description": "Id of the element that names this one."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "description": "Id of the element that describes this one."
+      },
+      {
+        "name": "aria-live",
+        "type": "'off' | 'polite' | 'assertive'",
+        "required": false,
+        "description": "Announces changes inside this box to screen readers ('polite' for results, 'assertive' for urgent errors)."
+      },
+      {
+        "name": "aria-atomic",
+        "type": "boolean",
+        "required": false,
+        "description": "With aria-live: read the whole box, not only the part that changed."
+      },
+      {
+        "name": "aria-busy",
+        "type": "boolean",
+        "required": false,
+        "description": "Marks the box as loading or updating."
       }
     ]
   },
@@ -3640,7 +3780,7 @@
       },
       {
         "name": "as",
-        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'p' | 'main' | 'ul' | 'ol' | 'li' | 'dl' | 'dt' | 'dd' | 'pre' | 'figure' | 'figcaption' | 'form' | 'fieldset'",
         "required": false,
         "description": "Element to render. Default 'div'.",
         "default": "'div'"
@@ -3730,6 +3870,12 @@
         "description": "Clip overflowing content; 'auto' scrolls."
       },
       {
+        "name": "sticky",
+        "type": "boolean | Space",
+        "required": false,
+        "description": "Keeps the box in view while its scroll container scrolls (position: sticky).\ntrue sticks to the top edge; a space step sets the offset from it."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -3752,6 +3898,30 @@
         "type": "string",
         "required": false,
         "description": "Id of the element that names this one."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "description": "Id of the element that describes this one."
+      },
+      {
+        "name": "aria-live",
+        "type": "'off' | 'polite' | 'assertive'",
+        "required": false,
+        "description": "Announces changes inside this box to screen readers ('polite' for results, 'assertive' for urgent errors)."
+      },
+      {
+        "name": "aria-atomic",
+        "type": "boolean",
+        "required": false,
+        "description": "With aria-live: read the whole box, not only the part that changed."
+      },
+      {
+        "name": "aria-busy",
+        "type": "boolean",
+        "required": false,
+        "description": "Marks the box as loading or updating."
       }
     ]
   },
@@ -3761,9 +3931,15 @@
     "props": [
       {
         "name": "columns",
-        "type": "number",
+        "type": "number | (number | string)[] | string",
         "required": false,
-        "description": "A fixed column count."
+        "description": "Fixed columns. A number gives that many equal columns. An array gives fr ratios\n([2, 3]) or mixes in CSS sizes ([1, '300px']). A string is a CSS template\n('minmax(0, 1fr) 300px'). Overrides minColumnWidth."
+      },
+      {
+        "name": "collapseBelow",
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": "Stack into one column on viewports narrower than this: sm 640, md 900, lg 1100 px."
       },
       {
         "name": "minColumnWidth",
@@ -3811,7 +3987,7 @@
       },
       {
         "name": "as",
-        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'p' | 'main' | 'ul' | 'ol' | 'li' | 'dl' | 'dt' | 'dd' | 'pre' | 'figure' | 'figcaption' | 'form' | 'fieldset'",
         "required": false,
         "description": "Element to render. Default 'div'.",
         "default": "'div'"
@@ -3901,6 +4077,12 @@
         "description": "Clip overflowing content; 'auto' scrolls."
       },
       {
+        "name": "sticky",
+        "type": "boolean | Space",
+        "required": false,
+        "description": "Keeps the box in view while its scroll container scrolls (position: sticky).\ntrue sticks to the top edge; a space step sets the offset from it."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -3929,6 +4111,30 @@
         "type": "string",
         "required": false,
         "description": "Id of the element that names this one."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "description": "Id of the element that describes this one."
+      },
+      {
+        "name": "aria-live",
+        "type": "'off' | 'polite' | 'assertive'",
+        "required": false,
+        "description": "Announces changes inside this box to screen readers ('polite' for results, 'assertive' for urgent errors)."
+      },
+      {
+        "name": "aria-atomic",
+        "type": "boolean",
+        "required": false,
+        "description": "With aria-live: read the whole box, not only the part that changed."
+      },
+      {
+        "name": "aria-busy",
+        "type": "boolean",
+        "required": false,
+        "description": "Marks the box as loading or updating."
       }
     ]
   },
@@ -3951,7 +4157,7 @@
       },
       {
         "name": "as",
-        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'main' | 'ul' | 'ol' | 'li' | 'form' | 'fieldset'",
+        "type": "'label' | 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'nav' | 'span' | 'p' | 'main' | 'ul' | 'ol' | 'li' | 'dl' | 'dt' | 'dd' | 'pre' | 'figure' | 'figcaption' | 'form' | 'fieldset'",
         "required": false,
         "description": "Element to render. Default 'div'.",
         "default": "'div'"
@@ -4041,6 +4247,12 @@
         "description": "Clip overflowing content; 'auto' scrolls."
       },
       {
+        "name": "sticky",
+        "type": "boolean | Space",
+        "required": false,
+        "description": "Keeps the box in view while its scroll container scrolls (position: sticky).\ntrue sticks to the top edge; a space step sets the offset from it."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -4069,6 +4281,30 @@
         "type": "string",
         "required": false,
         "description": "Id of the element that names this one."
+      },
+      {
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "description": "Id of the element that describes this one."
+      },
+      {
+        "name": "aria-live",
+        "type": "'off' | 'polite' | 'assertive'",
+        "required": false,
+        "description": "Announces changes inside this box to screen readers ('polite' for results, 'assertive' for urgent errors)."
+      },
+      {
+        "name": "aria-atomic",
+        "type": "boolean",
+        "required": false,
+        "description": "With aria-live: read the whole box, not only the part that changed."
+      },
+      {
+        "name": "aria-busy",
+        "type": "boolean",
+        "required": false,
+        "description": "Marks the box as loading or updating."
       }
     ]
   },
@@ -4247,7 +4483,7 @@
         "name": "variant",
         "type": "'raised' | 'sunken' | 'base'",
         "required": false,
-        "description": "The tile's surface. 'base' drops the card, for stats inside another card. Default 'raised'.",
+        "description": "The tile's surface. 'base' drops the tile. Default 'raised' on a page and 'base' inside a\nCard, Dialog or other surface, so a Stat in a Card does not draw a second card.",
         "default": "'raised'"
       },
       {
@@ -4410,6 +4646,130 @@
         "required": false,
         "description": "Label of the pick button. Default 'Choose file' or 'Choose files'.",
         "default": "'Choose file'"
+      }
+    ]
+  },
+  "CodeBlock": {
+    "interface": "CodeBlockProps",
+    "description": "",
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": true,
+        "description": "The code, as plain text. Line breaks and indentation are kept."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "required": false,
+        "description": "Language name shown in the corner, for example 'tsx'. Display only: no syntax colors."
+      },
+      {
+        "name": "showCopy",
+        "type": "boolean",
+        "required": false,
+        "description": "Shows a copy button. Default true.",
+        "default": "true"
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "required": false,
+        "description": "Wraps long lines instead of scrolling sideways. Default false.",
+        "default": "false"
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name, for example 'Solution'."
+      }
+    ]
+  },
+  "BulletList": {
+    "interface": "BulletListProps",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "type": "ReactNode[]",
+        "required": true,
+        "description": "The items. Text or inline content; nest another BulletList for sub-points."
+      },
+      {
+        "name": "ordered",
+        "type": "boolean",
+        "required": false,
+        "description": "Numbers instead of bullets."
+      },
+      {
+        "name": "gap",
+        "type": "'none' | '2xs' | 'xs' | 'sm'",
+        "required": false,
+        "description": "Space between items. Default 'xs'.",
+        "default": "'xs'"
+      }
+    ]
+  },
+  "DescriptionList": {
+    "interface": "DescriptionListProps",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ term: ReactNode; description: ReactNode }[]",
+        "required": true,
+        "description": "Term and description pairs."
+      },
+      {
+        "name": "layout",
+        "type": "'columns' | 'stacked'",
+        "required": false,
+        "description": "'columns': term beside its description (settings, specs). 'stacked': term above. Default 'columns'.",
+        "default": "'columns'"
+      }
+    ]
+  },
+  "Disclosure": {
+    "interface": "DisclosureProps",
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Label of the toggle while the content is hidden, for example 'Show answer'."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The content that shows and hides."
+      },
+      {
+        "name": "openLabel",
+        "type": "string",
+        "required": false,
+        "description": "Label while the content is shown, for example 'Hide answer'. Default: `label`."
+      },
+      {
+        "name": "isOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "Controlled open state."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "Initial state when uncontrolled."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(isOpen: boolean) => void",
+        "required": false,
+        "description": "Called when it opens or closes."
       }
     ]
   },

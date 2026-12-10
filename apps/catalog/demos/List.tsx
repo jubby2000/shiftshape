@@ -19,6 +19,17 @@ export default function ListDemo() {
         <List aria-label="Plain" variant="plain" items={people.slice(0, 3)} />
         <List aria-label="Inset" variant="inset" items={people.slice(0, 3)} />
       </Section>
+      <Section title="Row links" note="href makes a row a link (RouterProvider routes it on the client)" layout="block">
+        <div className="max-w-md">
+          <List
+            aria-label="Problems"
+            items={[
+              { id: 'two-sum', title: 'Two Sum', subtitle: 'Arrays', href: '#two-sum', hasChevron: true, trailing: <><Badge tone="positive" variant="subtle">Easy</Badge></> },
+              { id: 'lru', title: 'LRU Cache', subtitle: 'Design', href: '#lru', hasChevron: true, trailing: <><Badge tone="warning" variant="subtle">Medium</Badge></> },
+            ]}
+          />
+        </div>
+      </Section>
       <Section title="Header, footer, chevrons, trailing" layout="block">
         <div className="max-w-md">
           <List

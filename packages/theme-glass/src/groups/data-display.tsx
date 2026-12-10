@@ -164,7 +164,7 @@ const List: ThemeComponents['List'] = ({
       onAction={onAction ? (k) => onAction(k as Key) : undefined}
     >
       {items.map((it) => (
-        <ListBoxItem key={it.id} id={it.id} textValue={it.title} isDisabled={it.isDisabled} className="glass-list__item">
+        <ListBoxItem key={it.id} id={it.id} textValue={it.title} href={it.href} isDisabled={it.isDisabled} className="glass-list__item">
           {({ isSelected }) => (
             <>
               {it.leading && <span className="glass-list__lead">{it.leading}</span>}
@@ -173,7 +173,7 @@ const List: ThemeComponents['List'] = ({
                   <Text slot="label" className="glass-list__title">{it.title}</Text>
                   {it.subtitle && <Text slot="description" className="glass-list__sub">{it.subtitle}</Text>}
                 </span>
-                {it.trailing && <span className="glass-list__trail">{it.trailing}</span>}
+                {it.trailing && <span className="glass-list__trail" data-ss-list-trailing="">{it.trailing}</span>}
                 {selectionMode !== 'none' && isSelected && (
                   <span className="glass-list__check" aria-hidden>
                     <Icon name="check" />

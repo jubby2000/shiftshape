@@ -88,7 +88,7 @@ function Alert({ tone = 'neutral', title, children, action, onDismiss }: AlertPr
         <Icon name={toneIcon[tone]} size={20} />
       </span>
       <div className="polaris-banner__body">
-        <div className="polaris-banner__title">{title}</div>
+        {title && <div className="polaris-banner__title">{title}</div>}
         {children && <div className="polaris-banner__text">{children}</div>}
         {action && (
           <div className="polaris-banner__actions">

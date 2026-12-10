@@ -61,26 +61,27 @@
 [data-ss-theme='linear'] .ln-masthead__logo > :is(svg, img) { width: 18px; height: 18px; }
 [data-ss-theme='linear'] .ln-masthead__title { font-weight: var(--ln-w-medium); white-space: nowrap; }
 
-[data-ss-theme='linear'] .ln-masthead__nav { display: flex; align-items: center; gap: 4px; margin-inline-start: 8px; }
+[data-ss-theme='linear'] .ln-masthead__nav { display: flex; align-items: center; gap: 2px; margin-inline-start: 12px; }
 [data-ss-theme='linear'] .ln-masthead__item {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  height: 24px;
-  padding: 0 10px;
-  border: 1px solid var(--ln-border-1);
+  height: 28px;
+  padding: 0 8px;
   border-radius: var(--ln-r-control);
-  color: var(--ln-fg-2);
-  font-size: var(--ln-fs-xs);
+  color: var(--ln-fg-3);
+  font-size: var(--ln-fs-sm);
   font-weight: var(--ln-w-medium);
   text-decoration: none;
   white-space: nowrap;
   cursor: default;
   transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease);
 }
-[data-ss-theme='linear'] .ln-masthead__item[data-hovered] { background: var(--ln-fill-1); color: var(--ln-fg); }
-[data-ss-theme='linear'] .ln-masthead__item[data-pressed] { background: var(--ln-fill-3); }
-[data-ss-theme='linear'] .ln-masthead__item[aria-current='page'] { background: var(--ln-fill-2); border-color: var(--ln-border-2); color: var(--ln-fg); }
+/* Plain text links as on linear.app (muted, brighter on hover). The current page gets the
+   quiet filled pill of Linear's view switcher, without a border. */
+[data-ss-theme='linear'] .ln-masthead__item[data-hovered] { color: var(--ln-fg); }
+[data-ss-theme='linear'] .ln-masthead__item[data-pressed] { background: var(--ln-fill-2); }
+[data-ss-theme='linear'] .ln-masthead__item[aria-current='page'] { background: var(--ln-fill-2); color: var(--ln-fg); }
 
 [data-ss-theme='linear'] .ln-masthead__search { flex: 0 1 280px; min-width: 120px; margin-inline-start: auto; }
 [data-ss-theme='linear'] .ln-masthead__actions { display: flex; align-items: center; flex: none; gap: 4px; margin-inline-start: auto; }

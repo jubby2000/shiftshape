@@ -179,6 +179,14 @@ you could not match. Then any contract gaps. Keep it short.
 - TextField and SearchField `inputRef`: pass it to the real `Input` or
   `TextArea` (use `mergeRefs` from `react-aria` if you keep your own ref).
 - Icons: also draw `upload`, `sun`, `moon`, `arrowUp` and `arrowDown`.
+- Public tokens for app UI: `--ss-text-muted`, `--ss-surface-raised`, `--ss-code-bg`
+  and `--ss-font-mono`. Apps read them for custom UI; CodeBlock uses the last two.
+- Badge `variant="subtle"`: core wraps the badge in `[data-ss-badge='subtle']`
+  (display: contents). Restyle your badge inside it one step quieter.
+- List rows: pass `href={it.href}` to the item, and mark the trailing slot
+  `data-ss-list-trailing` (core gives it a gap).
+- Button: pass `aria-expanded`, `aria-controls`, `aria-describedby` and `ref` to
+  the real element. Alert: render the title element only when there is a title.
 
 ## Fidelity sources per theme
 

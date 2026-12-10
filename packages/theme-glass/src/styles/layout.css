@@ -67,6 +67,14 @@
   --ss-tone-warning: var(--gl-orange);
 
   --ss-tone-critical: var(--gl-red);
+
+  /* Public tokens for app UI (muted text, a card background, code). */
+
+  --ss-text-muted: var(--ss-tone-neutral);
+
+  --ss-surface-raised: var(--gl-surface);
+
+  --ss-code-bg: var(--gl-fill-4);
   --ss-border-width: 1px;
 }
 @media (min-resolution: 2dppx) {

@@ -232,6 +232,11 @@
   --ss-tone-positive: var(--ds-green-900);
   --ss-tone-warning: var(--ds-amber-900);
   --ss-tone-critical: var(--ds-red-900);
+  /* Public tokens for app UI (muted text, a card background, code). */
+  --ss-text-muted: var(--ss-tone-neutral);
+  --ss-surface-raised: var(--ds-background-100);
+  --ss-code-bg: var(--ds-background-200);
+  --ss-font-mono: var(--geist-font-mono);
   --ss-border-width: 1px;
   --ss-form-gap: 24px; /* --geist-gap */
 

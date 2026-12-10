@@ -13,6 +13,10 @@ export default function MeterDemo() {
           <Meter label="Battery" value={82} />
         </div>
       </Section>
+      <Section title="Description and units" note="description adds help text; formatOptions sets a raw number or a unit" layout="grid">
+        <Meter label="Storage" value={72} showValue description="18 of 25 GB used" />
+        <Meter label="Practice this week" value={140} maxValue={300} showValue formatOptions={{ style: 'unit', unit: 'minute' }} description="Goal: 300 minutes" />
+      </Section>
       <Section title="Thresholds" note="warning at 70, critical at 90" layout="column">
         {[45, 75, 95].map((v) => (
           <div key={v} className="w-full max-w-sm">

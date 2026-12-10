@@ -64,7 +64,11 @@ export interface Item {
   isDisabled?: boolean;
   /** Critical styling for destructive menu items. */
   isDestructive?: boolean;
-  /** Nested items: a submenu in Menu, a group heading in Select/ComboBox. */
+  /**
+   * Nested items: a submenu in Menu, a group in Select/ComboBox. For a group, this item is the
+   * heading: it is not selectable, and its `id` must be unique across all items (for example
+   * 'group:frontend'), because headings and options share one id space.
+   */
   children?: Item[];
   /** Section separator before this item. */
   separatorBefore?: boolean;
@@ -111,6 +115,14 @@ export interface ButtonProps {
   rel?: string;
   /** Accessible name. Needed only when the button has no visible text. */
   'aria-label'?: string;
+  /** For a button that shows and hides something: whether it is shown now. */
+  'aria-expanded'?: boolean;
+  /** Id of the element this button controls (with aria-expanded). */
+  'aria-controls'?: string;
+  /** Id of the element that describes the button. */
+  'aria-describedby'?: string;
+  /** The real <button> (or <a> with href), for focus return and measuring. */
+  ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
 }
 
 export interface IconButtonProps {
@@ -240,7 +252,10 @@ export interface SliderProps {
   showTicks?: boolean;
   /** Show the value next to the label. */
   showValue?: boolean;
-  /** `Intl.NumberFormat` options for the displayed value, for example `{ style: 'percent' }`. */
+  /**
+   * `Intl.NumberFormat` options for the displayed value. Units go here too, so the label stays
+   * plain: `{ style: 'unit', unit: 'minute' }` shows "45 min", `{ style: 'percent' }` a percentage.
+   */
   formatOptions?: Intl.NumberFormatOptions;
   /** Disables the slider. */
   isDisabled?: boolean;
@@ -348,6 +363,8 @@ export interface SelectProps extends Omit<FieldBase, 'isReadOnly'> {
   onSelectionChange?: (key: Key | null) => void;
   /** Text shown while nothing is selected. */
   placeholder?: string;
+  /** Adds a first option that clears the choice (labelled with the placeholder, or 'None'). */
+  isClearable?: boolean;
 }
 
 export interface ComboBoxProps extends FieldBase {
@@ -532,6 +549,13 @@ export interface SheetProps {
   isOpen?: boolean;
   /** Called when the sheet opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
+  /**
+   * false: a side panel that sits over the page without a scrim or focus trap, so the page
+   * stays usable (a study panel beside an editor). Escape still closes it while it has focus.
+   * Bottom placement always stays modal. For a panel that should push the page over instead
+   * of covering it, use AppShell's `aside` (with `asideOpen`). Default true.
+   */
+  isModal?: boolean;
 }
 
 export interface PopoverProps {
@@ -613,8 +637,8 @@ export interface ToastRegionProps {
 export interface AlertProps {
   /** Color role. Default 'neutral'. */
   tone?: Tone;
-  /** Heading of the alert. */
-  title: string;
+  /** Heading of the alert. Can hold counts or a Badge. Omit it for a one-line alert with only `children`. */
+  title?: ReactNode;
   /** Body text. */
   children?: ReactNode;
   /** Optional action button. */
@@ -815,6 +839,11 @@ export interface TableProps<T extends { id: Key } = { id: Key } & Record<string,
    * dims the row (closed or archived items); the others add a light wash of the tone color.
    */
   rowTone?: (row: T) => Tone | undefined;
+  /**
+   * A totals row after the data, keyed by column id, for example `{ client: 'Total', amount: '$2,310' }`.
+   * It stays last when sorting and cannot be selected.
+   */
+  footerRow?: Partial<Record<Key, ReactNode>>;
 }
 
 /** Interactive list (iOS grouped list / Material list). */
@@ -830,6 +859,8 @@ export interface ListProps {
     trailing?: ReactNode;
     /** Show a disclosure chevron (navigates). */
     hasChevron?: boolean;
+    /** Makes the row a link. Use React Aria's RouterProvider for client-side routing. */
+    href?: string;
     isDisabled?: boolean;
   }[];
   /** Whether rows can be selected, and how many. Default 'none'. */
@@ -896,8 +927,11 @@ export interface CardProps {
 }
 
 export interface AccordionProps {
-  /** The sections. Each has a `title` and its `content`. */
-  items: { id: Key; title: string; content: ReactNode; isDisabled?: boolean }[];
+  /**
+   * The sections. Each has a `title` (text, or text with a count or Badge) and its `content`.
+   * `textValue` is the plain name used for type-ahead; set it when the title is not a string.
+   */
+  items: { id: Key; title: ReactNode; textValue?: string; content: ReactNode; isDisabled?: boolean }[];
   /** Lets more than one section be open at a time. */
   allowsMultipleExpanded?: boolean;
   /** Ids of the sections that start open. */
@@ -935,6 +969,12 @@ export interface BadgeProps {
   tone?: Tone;
   /** Max number before "99+". */
   max?: number;
+  /**
+   * 'subtle' is one step quieter than the theme's own badge: a tinted fill where the theme's
+   * badge is solid, an outline where it is already tinted. Use it for labels such as difficulty.
+   * Default 'solid'.
+   */
+  variant?: 'solid' | 'subtle';
 }
 
 /** Selectable/removable chips (filter chips, input chips, tags). */
@@ -951,6 +991,8 @@ export interface TagGroupProps {
   defaultSelectedKeys?: Iterable<Key>;
   /** Called with the new selection. */
   onSelectionChange?: (keys: Selection) => void;
+  /** Keeps at least one tag selected: pressing the only selected tag does nothing. */
+  disallowEmptySelection?: boolean;
   /** Shows a remove button on each chip. */
   onRemove?: (keys: Set<ReactKey>) => void;
 }
@@ -997,8 +1039,14 @@ export interface MeterProps {
   thresholds?: { warning?: number; critical?: number };
   /** Shows the value next to the label. */
   showValue?: boolean;
-  /** `Intl.NumberFormat` options for the displayed value. */
+  /**
+   * `Intl.NumberFormat` options for the displayed value. The value shows as a percentage of the
+   * scale by default; pass `{ style: 'decimal' }` for the raw number, or
+   * `{ style: 'unit', unit: 'minute' }` for a unit.
+   */
   formatOptions?: Intl.NumberFormatOptions;
+  /** Help text under the meter. */
+  description?: string;
 }
 
 export interface SkeletonProps {
@@ -1076,6 +1124,10 @@ export interface TextProps {
   truncate?: boolean | number;
   /** HTML element to render. Default 'span'. */
   as?: 'span' | 'p' | 'div' | 'label' | 'strong' | 'em' | 'code' | 'small';
+  /** 'tabular': every digit the same width, so clocks and counters do not jitter. */
+  numeric?: 'tabular';
+  /** 'pre-wrap' keeps line breaks and spaces from the text; 'nowrap' keeps it on one line. */
+  whiteSpace?: 'pre-wrap' | 'nowrap';
 }
 
 /** Headings in the theme's type scale. level sets semantics; size sets looks. */
@@ -1095,6 +1147,8 @@ export interface HeadingProps {
   align?: 'start' | 'center' | 'end';
   /** true: one line with an ellipsis. A number: clamp to that many lines. */
   truncate?: boolean | number;
+  /** 'tabular': every digit the same width, so timers and scores do not jitter. */
+  numeric?: 'tabular';
 }
 
 /* --------------------------------------------------------------- app shell */

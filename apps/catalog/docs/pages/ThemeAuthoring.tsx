@@ -359,6 +359,7 @@ export default function ThemeAuthoringDoc() {
           [<Code key="8">--ss-actions-justify</Code>, 'Only if actions should not be flex-end in a surface.'],
           [<Code key="9">--ss-surface-radius, --ss-surface-padding</Code>, 'Set by every Surface and Card on its root. Used for concentric corners.'],
           [<Code key="10">--ss-tone-neutral, accent, positive, warning, critical</Code>, 'Status colors, the same as your Text tones. Core composites (Stat, Timeline, FileField) and Table rowTone use them.'],
+          [<Code key="11">--ss-text-muted, --ss-surface-raised, --ss-code-bg, --ss-font-mono</Code>, 'Public tokens for app UI: muted text, a card background, a code background and the mono font. CodeBlock uses the last two.'],
         ]}
       />
       <p className={p}>

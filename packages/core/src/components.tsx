@@ -1,6 +1,10 @@
 'use client';
-import type { ComponentType } from 'react';
-import type { ComponentName, ComponentPropsMap, TableProps, Key, HeadingProps } from './contract';
+import { useId, useMemo, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import type { Selection, SortDescriptor } from 'react-aria-components';
+import type {
+  ComponentName, ComponentPropsMap, TableProps, Key, HeadingProps, SelectProps, SheetProps, TagGroupProps, TableColumn, BadgeProps, MeterProps,
+} from './contract';
+import { SheetPanel } from './sheet-panel';
 import { useTheme } from './theme';
 import { CompactRegion, SurfaceRegion, surfacePadding, useLayout } from './layout-context';
 
@@ -51,6 +55,7 @@ export const contractDefaults: { [K in ComponentName]?: Partial<ComponentPropsMa
   TextField: { type: 'text', rows: 3 },
   OtpField: { length: 6 },
   Dialog: { size: 'md' },
+  Sheet: { isModal: true },
   Popover: { placement: 'bottom' },
   Tooltip: { placement: 'top' },
   Menu: { placement: 'bottom start' },
@@ -66,6 +71,7 @@ export const contractDefaults: { [K in ComponentName]?: Partial<ComponentPropsMa
   Card: { variant: 'elevated' },
   EmptyState: { size: 'md' },
   Avatar: { shape: 'circle' },
+  Badge: { variant: 'solid' },
   AvatarGroup: { size: 'md', shape: 'circle' },
   TagGroup: { selectionMode: 'none' },
   ProgressCircle: { size: 'md' },
@@ -87,6 +93,18 @@ function withContractDefaults<K extends ComponentName>(name: K, props: Component
   return out as unknown as ComponentPropsMap[K];
 }
 
+/**
+ * Text/Heading numeric and whiteSpace: core wraps the children in a span with the
+ * style, so every theme gets them without changing its own markup.
+ */
+function withTextOptions<K extends ComponentName>(name: K, props: ComponentPropsMap[K]): ComponentPropsMap[K] {
+  if (name !== 'Text' && name !== 'Heading') return props;
+  const { numeric, whiteSpace, children, ...rest } = props as unknown as { numeric?: 'tabular'; whiteSpace?: string; children: ReactNode };
+  if (!numeric && !whiteSpace) return props;
+  const style = { fontVariantNumeric: numeric === 'tabular' ? 'tabular-nums' : undefined, whiteSpace } as const;
+  return { ...rest, children: <span style={style as CSSProperties}>{children}</span> } as unknown as ComponentPropsMap[K];
+}
+
 /** Context defaults (rules 11, 13, 14). Explicit props always win. */
 function withContextDefaults<K extends ComponentName>(name: K, props: ComponentPropsMap[K], ctx: ReturnType<typeof useLayout>) {
   const p = props as Record<string, unknown>;
@@ -103,13 +121,19 @@ function isBaseSurface(p: Record<string, unknown>) {
   return p.variant === undefined || p.variant === 'base';
 }
 
+/** Tag a wrapper with its contract name so Row/Column rules still recognize it. */
+function mark(c: unknown, name: ComponentName) {
+  (c as Record<symbol, ComponentName>)[SS_NAME] = name;
+  (c as { displayName?: string }).displayName = `Shiftshape(${name})`;
+}
+
 function create<K extends ComponentName>(name: K): ComponentType<ComponentPropsMap[K]> {
   function Themed(props: ComponentPropsMap[K]) {
     const Impl = useTheme().components[name] as ComponentType<ComponentPropsMap[K]> | undefined;
     const ctx = useLayout();
     if (!Impl) return <Missing name={name} />;
     // Context defaults first (they only fill unset props), then contract defaults.
-    const el = <Impl {...(withContractDefaults(name, withContextDefaults(name, props, ctx)) as ComponentPropsMap[K] & object)} />;
+    const el = <Impl {...(withContractDefaults(name, withContextDefaults(name, withTextOptions(name, props), ctx)) as ComponentPropsMap[K] & object)} />;
     if (surfaceRegions.has(name) && !(name === 'Surface' && isBaseSurface(props as Record<string, unknown>))) {
       return <SurfaceRegion>{el}</SurfaceRegion>;
     }
@@ -135,7 +159,22 @@ export const SearchField = create('SearchField');
 export const NumberField = create('NumberField');
 export const OtpField = create('OtpField');
 
-export const Select = create('Select');
+const SelectBase = create('Select');
+const CLEAR = '__ss_clear__';
+/** isClearable: a first option that sets the value back to null. */
+export function Select(props: SelectProps) {
+  const { isClearable, ...rest } = props;
+  if (!isClearable) return <SelectBase {...rest} />;
+  return (
+    <SelectBase
+      {...rest}
+      items={[{ id: CLEAR, label: rest.placeholder ?? 'None' }, ...rest.items]}
+      selectedKey={rest.selectedKey === undefined ? undefined : (rest.selectedKey ?? null)}
+      onSelectionChange={(k) => rest.onSelectionChange?.(k === CLEAR ? null : k)}
+    />
+  );
+}
+mark(Select, 'Select');
 export const ComboBox = create('ComboBox');
 export const TagField = create('TagField');
 export const DatePicker = create('DatePicker');
@@ -146,7 +185,14 @@ export const ColorPicker = create('ColorPicker');
 export const SegmentedControl = create('SegmentedControl');
 
 export const Dialog = create('Dialog');
-export const Sheet = create('Sheet');
+const SheetBase = create('Sheet');
+/** isModal={false} renders core's non-modal side panel (sheet-panel.tsx); bottom sheets stay modal. */
+export function Sheet(props: SheetProps) {
+  const { isModal, ...rest } = props;
+  if (isModal === false && rest.placement !== 'bottom') return <SheetPanel {...rest} />;
+  return <SheetBase {...rest} />;
+}
+mark(Sheet, 'Sheet');
 export const Popover = create('Popover');
 export const Tooltip = create('Tooltip');
 export const Menu = create('Menu');
@@ -168,7 +214,56 @@ export const Link = create('Link');
 const TableBase = create('Table');
 /** Generic so row types flow into column accessors. */
 export function Table<T extends { id: Key }>(props: TableProps<T>) {
+  if (props.footerRow) return <TableWithFooter {...(props as unknown as TableProps)} />;
   return <TableBase {...(props as unknown as TableProps)} />;
+}
+mark(Table, 'Table');
+
+const FOOT = '__ss_footer__';
+type AnyRow = { id: Key } & Record<string, unknown>;
+const sortValue = (v: ReactNode) => (typeof v === 'number' ? v : typeof v === 'string' ? v.toLowerCase() : '');
+
+/**
+ * footerRow: core appends a totals row and does the sorting itself, so the totals row
+ * stays last whatever the theme does. It is marked data-ss-row-tone="total" (layout.css)
+ * and filtered out of selection and row actions.
+ */
+function TableWithFooter(props: TableProps) {
+  const { footerRow, rows, columns, sortDescriptor, onSortChange, onSelectionChange, onRowAction, rowTone, rowHref, ...rest } = props;
+  const [innerSort, setInnerSort] = useState<SortDescriptor | undefined>();
+  const sorted = useMemo(() => {
+    if (sortDescriptor || !innerSort) return rows;
+    const col = columns.find((c) => c.id === innerSort.column);
+    if (!col) return rows;
+    const dir = innerSort.direction === 'descending' ? -1 : 1;
+    return [...rows].sort((a, b) => {
+      const x = sortValue(col.accessor(a));
+      const y = sortValue(col.accessor(b));
+      return (x < y ? -1 : x > y ? 1 : 0) * dir;
+    });
+  }, [rows, columns, sortDescriptor, innerSort]);
+  const cols = useMemo<TableColumn<AnyRow>[]>(
+    () => columns.map((c) => ({ ...c, accessor: (r: AnyRow) => (r.id === FOOT ? (footerRow?.[c.id] ?? '') : c.accessor(r)) })),
+    [columns, footerRow],
+  );
+  const strip = (keys: Selection): Selection => (keys === 'all' ? keys : new Set([...keys].filter((k) => k !== FOOT)));
+  return (
+    <TableBase
+      {...rest}
+      columns={cols}
+      rows={[...sorted, { id: FOOT } as AnyRow]}
+      sortDescriptor={sortDescriptor ?? innerSort}
+      onSortChange={(d) => {
+        setInnerSort(d);
+        onSortChange?.(d);
+      }}
+      onSelectionChange={onSelectionChange ? (k) => onSelectionChange(strip(k)) : undefined}
+      selectedKeys={rest.selectedKeys === undefined || rest.selectedKeys === 'all' ? rest.selectedKeys : strip(rest.selectedKeys)}
+      onRowAction={onRowAction ? (k) => k !== FOOT && onRowAction(k) : undefined}
+      rowTone={(r) => (r.id === FOOT ? ('total' as never) : rowTone?.(r))}
+      rowHref={(r) => (r.id === FOOT ? undefined : rowHref?.(r))}
+    />
+  );
 }
 export const List = create('List');
 export const Tree = create('Tree');
@@ -176,13 +271,59 @@ export const Card = create('Card');
 export const Accordion = create('Accordion');
 export const Avatar = create('Avatar');
 export const AvatarGroup = create('AvatarGroup');
-export const Badge = create('Badge');
-export const TagGroup = create('TagGroup');
+const BadgeBase = create('Badge');
+/** variant='subtle': themes restyle their badge inside [data-ss-badge='subtle'] (display: contents, no box). */
+export function Badge(props: BadgeProps) {
+  const { variant, ...rest } = props;
+  if (variant !== 'subtle') return <BadgeBase {...rest} />;
+  return (
+    <span data-ss-badge="subtle" style={{ display: 'contents' }}>
+      <BadgeBase {...rest} />
+    </span>
+  );
+}
+mark(Badge, 'Badge');
+const TagGroupBase = create('TagGroup');
+/** disallowEmptySelection: ignore the change that would leave nothing selected. */
+export function TagGroup(props: TagGroupProps) {
+  const { disallowEmptySelection, ...rest } = props;
+  const [inner, setInner] = useState<Selection>(() => new Set(rest.defaultSelectedKeys ?? []));
+  if (!disallowEmptySelection) return <TagGroupBase {...rest} />;
+  const selected = rest.selectedKeys ?? inner;
+  return (
+    <TagGroupBase
+      {...rest}
+      defaultSelectedKeys={undefined}
+      selectedKeys={selected}
+      onSelectionChange={(keys) => {
+        if (keys !== 'all' && keys.size === 0) return;
+        if (rest.selectedKeys === undefined) setInner(keys);
+        rest.onSelectionChange?.(keys);
+      }}
+    />
+  );
+}
+mark(TagGroup, 'TagGroup');
 export const Separator = create('Separator');
 
 export const ProgressBar = create('ProgressBar');
 export const ProgressCircle = create('ProgressCircle');
-export const Meter = create('Meter');
+const MeterBase = create('Meter');
+/** description: help text under the theme's meter, tied to it as a described group. */
+export function Meter(props: MeterProps) {
+  const { description, ...rest } = props;
+  const id = useId();
+  if (!description) return <MeterBase {...rest} />;
+  return (
+    <div role="group" aria-describedby={id} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ss-space-2xs, 4px)', minWidth: 0 }}>
+      <MeterBase {...rest} />
+      <Text size="sm" tone="muted">
+        <span id={id}>{description}</span>
+      </Text>
+    </div>
+  );
+}
+mark(Meter, 'Meter');
 export const Skeleton = create('Skeleton');
 export const EmptyState = create('EmptyState');
 

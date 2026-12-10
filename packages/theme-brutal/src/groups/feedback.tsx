@@ -90,7 +90,7 @@ function Alert({ tone = 'neutral', title, children, action, onDismiss }: AlertPr
         <Icon name={toneIcon[tone]} size={26} />
       </span>
       <div className="brutal-alert__body">
-        <div className="brutal-alert__title">{title}</div>
+        {title && <div className="brutal-alert__title">{title}</div>}
         {children && <div className="brutal-alert__text">{children}</div>}
       </div>
       {action && (

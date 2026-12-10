@@ -7,7 +7,7 @@ export const docPages = ['GettingStarted', 'Theming', 'LayoutGuide', 'ThemeAutho
 export const layoutPrimitives = ['LayoutRules', 'Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container', 'HeadingGroup'] as const;
 
 /** Other theme-neutral core components with a catalog page. */
-export const coreOnly = ['AppShell', 'ColorSchemeToggle', 'FileField', 'Stat', 'Timeline'] as const;
+export const coreOnly = ['AppShell', 'ColorSchemeToggle', 'FileField', 'Stat', 'Timeline', 'CodeBlock', 'BulletList', 'DescriptionList', 'Disclosure'] as const;
 
 /** Full-screen app examples, rendered edge to edge without the demo page header. */
 export const examples = ['Mail', 'Workspace'] as const;
@@ -30,6 +30,10 @@ const coreOnlyGroup: Record<(typeof coreOnly)[number], string> = {
   FileField: 'Text input',
   Stat: 'Data display',
   Timeline: 'Data display',
+  CodeBlock: 'Layout',
+  BulletList: 'Layout',
+  DescriptionList: 'Layout',
+  Disclosure: 'Data display',
 };
 const extraByGroup: Record<string, readonly string[]> = { Layout: layoutPrimitives };
 for (const [name, group] of Object.entries(coreOnlyGroup)) extraByGroup[group] = [...(extraByGroup[group] ?? []), name];

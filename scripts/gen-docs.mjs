@@ -108,6 +108,8 @@ for (const [name, iface, file] of [
   ['Grid', 'GridProps', layoutFile], ['Container', 'ContainerProps', layoutFile], ['AppShell', 'AppShellProps', shellFile],
   ['Stat', 'StatProps', compositesFile], ['Timeline', 'TimelineProps', compositesFile],
   ['ColorSchemeToggle', 'ColorSchemeToggleProps', compositesFile], ['FileField', 'FileFieldProps', compositesFile],
+  ['CodeBlock', 'CodeBlockProps', compositesFile], ['BulletList', 'BulletListProps', compositesFile],
+  ['DescriptionList', 'DescriptionListProps', compositesFile], ['Disclosure', 'DisclosureProps', compositesFile],
 ]) {
   const decl = interfaceInFile(file, iface);
   props[name] = {

@@ -56,6 +56,16 @@
   --ss-tone-warning: var(--md-ext-color-warning);
 
   --ss-tone-critical: var(--md-sys-color-error);
+
+  /* Public tokens for app UI (muted text, a card background, code). */
+
+  --ss-text-muted: var(--ss-tone-neutral);
+
+  --ss-surface-raised: var(--md-sys-color-surface-container-low);
+
+  --ss-code-bg: var(--md-sys-color-surface-container);
+
+  --ss-font-mono: var(--md-ref-typeface-mono);
   --ss-stat-weight: 400; /* display/headline roles are Regular */
   --ss-border-width: 1px;
 

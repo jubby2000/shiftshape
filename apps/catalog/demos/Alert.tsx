@@ -24,6 +24,10 @@ export default function AlertDemo() {
           </div>
         ))}
       </Section>
+      <Section title="Without a title" note="A one-line alert with only children" layout="column">
+        <Alert tone="accent">Your progress syncs when you sign in.</Alert>
+        <Alert tone="warning">2 of 12 tests are still failing.</Alert>
+      </Section>
       <Section title="Title only" layout="block">
         <div className="max-w-xl">
           <Alert title="You’re offline. Showing cached data." />

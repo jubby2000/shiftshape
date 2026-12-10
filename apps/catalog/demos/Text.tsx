@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { Text, Column, Row, Box } from '@shiftshape/core';
 import { Section } from './Section';
 
@@ -19,6 +20,12 @@ export default function TextDemo() {
             </Row>
           ))}
         </Column>
+      </Section>
+      <Section title="Tabular numbers and line breaks" note="numeric='tabular' stops a ticking clock from jittering; whiteSpace='pre-wrap' keeps line breaks" layout="block">
+        <Clock />
+        <div className="mt-4 max-w-md">
+          <Text as="p" whiteSpace="pre-wrap">{'Line one of a pasted answer.\nLine two, indented:\n    four spaces kept.'}</Text>
+        </div>
       </Section>
       <Section title="Weights" layout="row">
         <Text weight="regular">Regular</Text>
@@ -52,5 +59,21 @@ export default function TextDemo() {
         </Box>
       </Section>
     </>
+  );
+}
+
+function Clock() {
+  const [t, setT] = useState(2699);
+  useEffect(() => {
+    const id = setInterval(() => setT((x) => (x > 0 ? x - 1 : 2699)), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const mm = String(Math.floor(t / 60)).padStart(2, '0');
+  const ss = String(t % 60).padStart(2, '0');
+  return (
+    <Row>
+      <Text size="lg" weight="medium">{`${mm}:${ss}`}</Text>
+      <Text size="lg" weight="medium" numeric="tabular">{`${mm}:${ss}`}</Text>
+    </Row>
   );
 }

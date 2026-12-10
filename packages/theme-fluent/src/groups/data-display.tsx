@@ -187,7 +187,7 @@ const List: ThemeComponents['List'] = ({
       disabledKeys={items.filter((i) => i.isDisabled).map((i) => i.id)}
     >
       {items.map((it) => (
-        <GridListItem key={it.id} id={it.id} textValue={it.title} className="fluent-list__item" data-two-line={it.subtitle ? '' : undefined}>
+        <GridListItem key={it.id} id={it.id} textValue={it.title} href={it.href} className="fluent-list__item" data-two-line={it.subtitle ? '' : undefined}>
           {selectionMode === 'multiple' && (
             <span className="fluent-list__check">
               <SelectionCheckbox />
@@ -198,7 +198,7 @@ const List: ThemeComponents['List'] = ({
             <span className="fluent-list__title">{it.title}</span>
             {it.subtitle && <span className="fluent-list__subtitle">{it.subtitle}</span>}
           </span>
-          {it.trailing && <span className="fluent-list__trailing">{it.trailing}</span>}
+          {it.trailing && <span className="fluent-list__trailing" data-ss-list-trailing="">{it.trailing}</span>}
           {it.hasChevron && (
             <span className="fluent-list__chevron fluent-icon" aria-hidden>
               <ChevronEnd size={16} />

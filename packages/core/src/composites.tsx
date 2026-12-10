@@ -18,6 +18,7 @@ import { DropZone, FileTrigger, type DropItem } from 'react-aria-components';
 import type { Key, Tone } from './contract';
 import { Button, IconButton, SegmentedControl, Surface, Text } from './components';
 import { Icon } from './theme';
+import { useLayout } from './layout-context';
 
 /* ------------------------------------------------------------------ Stat */
 
@@ -35,7 +36,10 @@ export interface StatProps {
   description?: string;
   /** Icon shown next to the label. */
   icon?: ReactNode;
-  /** The tile's surface. 'base' drops the card, for stats inside another card. Default 'raised'. */
+  /**
+   * The tile's surface. 'base' drops the tile. Default 'raised' on a page and 'base' inside a
+   * Card, Dialog or other surface, so a Stat in a Card does not draw a second card.
+   */
   variant?: 'raised' | 'sunken' | 'base';
   /** 'sm' for dense dashboards and sidebars: a smaller value and tighter padding. Default 'md'. */
   size?: 'sm' | 'md';
@@ -44,7 +48,9 @@ export interface StatProps {
 const deltaTone = { up: 'positive', down: 'critical', flat: 'muted' } as const;
 
 /** A metric tile: label, large value and an optional change. */
-export function Stat({ label, value, delta, description, icon, variant = 'raised', size = 'md' }: StatProps) {
+export function Stat({ label, value, delta, description, icon, variant: variantProp, size = 'md' }: StatProps) {
+  const inSurface = useLayout().region === 'surface';
+  const variant = variantProp ?? (inSurface ? 'base' : 'raised');
   const dir = delta?.direction ?? 'flat';
   const tone = delta?.tone ? (delta.tone === 'neutral' ? 'muted' : delta.tone) : deltaTone[dir];
   const body = (
@@ -369,6 +375,153 @@ export function FileField({
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------ CodeBlock */
+
+export interface CodeBlockProps {
+  /** The code, as plain text. Line breaks and indentation are kept. */
+  code: string;
+  /** Language name shown in the corner, for example 'tsx'. Display only: no syntax colors. */
+  language?: string;
+  /** Shows a copy button. Default true. */
+  showCopy?: boolean;
+  /** Wraps long lines instead of scrolling sideways. Default false. */
+  wrap?: boolean;
+  /** Accessible name, for example 'Solution'. */
+  'aria-label'?: string;
+}
+
+/** Preformatted code in the theme's mono font and code background, with a copy button. */
+export function CodeBlock({ code, language, showCopy = true, wrap = false, 'aria-label': ariaLabel }: CodeBlockProps) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 1600);
+    return () => clearTimeout(t);
+  }, [copied]);
+  return (
+    <figure className="ss-code" data-wrap={wrap || undefined} aria-label={ariaLabel}>
+      {(language || showCopy) && (
+        <div className="ss-code__bar">
+          {language ? <span className="ss-code__lang">{language}</span> : <span />}
+          {showCopy && (
+            <IconButton
+              size="sm"
+              icon={<Icon name={copied ? 'check' : 'copy'} />}
+              aria-label={copied ? 'Copied' : 'Copy code'}
+              onPress={() => {
+                void navigator.clipboard?.writeText(code).then(() => setCopied(true));
+              }}
+            />
+          )}
+        </div>
+      )}
+      <pre className="ss-code__pre" tabIndex={0}>
+        <code>{code}</code>
+      </pre>
+    </figure>
+  );
+}
+
+/* ------------------------------------------------------------ BulletList */
+
+export interface BulletListProps {
+  /** The items. Text or inline content; nest another BulletList for sub-points. */
+  items: ReactNode[];
+  /** Numbers instead of bullets. */
+  ordered?: boolean;
+  /** Space between items. Default 'xs'. */
+  gap?: 'none' | '2xs' | 'xs' | 'sm';
+}
+
+/** A bulleted or numbered list of text, in the theme's body type. */
+export function BulletList({ items, ordered, gap = 'xs' }: BulletListProps) {
+  const Tag = ordered ? 'ol' : 'ul';
+  return (
+    <Tag className="ss-bullets" data-gap={gap}>
+      {items.map((it, i) => (
+        <li key={i} className="ss-bullets__item">
+          <Text as="div">{it}</Text>
+        </li>
+      ))}
+    </Tag>
+  );
+}
+
+/* ------------------------------------------------------- DescriptionList */
+
+export interface DescriptionListProps {
+  /** Term and description pairs. */
+  items: { term: ReactNode; description: ReactNode }[];
+  /** 'columns': term beside its description (settings, specs). 'stacked': term above. Default 'columns'. */
+  layout?: 'columns' | 'stacked';
+}
+
+/** Terms with their descriptions (a <dl>), for specs, metadata and key facts. */
+export function DescriptionList({ items, layout = 'columns' }: DescriptionListProps) {
+  return (
+    <dl className="ss-dl" data-layout={layout}>
+      {items.map((it, i) => (
+        <div key={i} className="ss-dl__row">
+          <dt>
+            <Text tone="muted" as="div">{it.term}</Text>
+          </dt>
+          <dd>
+            <Text as="div">{it.description}</Text>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/* ------------------------------------------------------------ Disclosure */
+
+export interface DisclosureProps {
+  /** Label of the toggle while the content is hidden, for example 'Show answer'. */
+  label: string;
+  /** Label while the content is shown, for example 'Hide answer'. Default: `label`. */
+  openLabel?: string;
+  /** The content that shows and hides. */
+  children: ReactNode;
+  /** Controlled open state. */
+  isOpen?: boolean;
+  /** Initial state when uncontrolled. */
+  defaultOpen?: boolean;
+  /** Called when it opens or closes. */
+  onOpenChange?: (isOpen: boolean) => void;
+}
+
+/** One show/hide section: the theme's button toggles content below it. Lighter than a one-item Accordion. */
+export function Disclosure({ label, openLabel, children, isOpen, defaultOpen = false, onOpenChange }: DisclosureProps) {
+  const [inner, setInner] = useState(defaultOpen);
+  const open = isOpen ?? inner;
+  const id = useId();
+  return (
+    <div className="ss-disclosure" data-open={open || undefined}>
+      <Button
+        variant="ghost"
+        size="sm"
+        iconStart={
+          <span className="ss-disclosure__chevron" aria-hidden>
+            <Icon name="chevronDown" size={16} />
+          </span>
+        }
+        aria-expanded={open}
+        aria-controls={id}
+        onPress={() => {
+          if (isOpen === undefined) setInner(!open);
+          onOpenChange?.(!open);
+        }}
+      >
+        {open ? (openLabel ?? label) : label}
+      </Button>
+      <div id={id} className="ss-disclosure__panel" role="region" aria-label={label} hidden={!open}>
+        <div className="ss-disclosure__content">{children}</div>
+      </div>
     </div>
   );
 }

@@ -14,6 +14,11 @@ export default function BadgeDemo() {
           </Badge>
         ))}
       </Section>
+      <Section title="Subtle" note="variant='subtle' is one step quieter than the theme's badge">
+        {(['neutral', 'accent', 'positive', 'warning', 'critical'] as const).map((t) => (
+          <Badge key={t} tone={t} variant="subtle">{t === 'positive' ? 'Easy' : t === 'warning' ? 'Medium' : t === 'critical' ? 'Hard' : t}</Badge>
+        ))}
+      </Section>
       <Section title="Numbers">
         {tones.map((t, i) => (
           <Badge key={t} tone={t}>

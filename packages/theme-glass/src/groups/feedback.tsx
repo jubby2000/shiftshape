@@ -85,7 +85,7 @@ const Alert: ThemeComponents['Alert'] = ({ tone = 'neutral', title, children, ac
         <ToneSymbol tone={tone} />
       </span>
       <div className="glass-alert__text">
-        <div className="glass-alert__title">{title}</div>
+        {title && <div className="glass-alert__title">{title}</div>}
         {children && <div className="glass-alert__body">{children}</div>}
       </div>
       {action &&

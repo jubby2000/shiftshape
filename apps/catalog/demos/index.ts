@@ -4,6 +4,10 @@ import type { ComponentName } from '@shiftshape/core';
 import type { coreOnly, docPages, examples, layoutPrimitives } from '../shell/registry';
 import AppShell from './AppShell';
 import ColorSchemeToggle from './ColorSchemeToggle';
+import CodeBlock from './CodeBlock';
+import BulletList from './BulletList';
+import DescriptionList from './DescriptionList';
+import Disclosure from './Disclosure';
 import FileField from './FileField';
 import HeadingGroup from './HeadingGroup';
 import Stat from './Stat';
@@ -90,6 +94,10 @@ export const demos: Record<
 > = {
   AppShell,
   ColorSchemeToggle,
+  CodeBlock,
+  BulletList,
+  DescriptionList,
+  Disclosure,
   FileField,
   HeadingGroup,
   Stat,

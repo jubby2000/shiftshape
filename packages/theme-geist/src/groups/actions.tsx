@@ -45,7 +45,13 @@ function Button({
   target,
   rel,
   'aria-label': ariaLabel,
+  'aria-expanded': ariaExpanded,
+  'aria-controls': ariaControls,
+  'aria-describedby': ariaDescribedby,
+  ref,
 }: ButtonProps) {
+  // Passed to the real element: disclosure state, description and the ref (React 19 ref prop).
+  const pass = { 'aria-expanded': ariaExpanded, 'aria-controls': ariaControls, 'aria-describedby': ariaDescribedby, ref } as object;
   const cls = cx(
     'geist-button',
     `geist-button--${variant}`,
@@ -62,13 +68,13 @@ function Button({
   );
   if (href) {
     return (
-      <RLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+      <RLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} {...pass} data-ss-link-button="">
         {content}
       </RLink>
     );
   }
   return (
-    <RButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+    <RButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel} {...pass}>
       {content}
       {isPending && (
         <span className="geist-button__spinner">

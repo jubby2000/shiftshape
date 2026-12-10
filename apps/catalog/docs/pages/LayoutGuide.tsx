@@ -299,7 +299,7 @@ export default function LayoutGuideDoc() {
           [
             '9',
             'Row of only buttons (an "action row")',
-            'gap = xs and wraps. In a surface and last in its Column: end-aligned. Narrower than 360px: the buttons fill the row, stacked with the primary on top.',
+            'gap = xs and wraps. In a surface and last in its Column: end-aligned. Narrower than 300px (a phone-width dialog): the buttons fill the row, stacked with the primary on top. A 320-360px side column keeps them in a row.',
           ],
           ['10', 'Row or Column in a toolbar', 'gap = 2xs'],
           [

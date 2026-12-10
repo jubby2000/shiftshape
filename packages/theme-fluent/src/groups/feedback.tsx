@@ -103,7 +103,7 @@ const Alert: ThemeComponents['Alert'] = ({ tone = 'neutral', title, children, ac
       {tone === 'neutral' ? <Info /> : toneIcon[tone]}
     </span>
     <div className="fluent-messagebar__body">
-      <span className="fluent-messagebar__title">{title}</span>
+      {title && <span className="fluent-messagebar__title">{title}</span>}
       {children && <span className="fluent-messagebar__text">{children}</span>}
     </div>
     {(action || onDismiss) && (

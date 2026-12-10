@@ -346,6 +346,11 @@
   --ss-tone-positive: var(--cds-text-success);
   --ss-tone-warning: var(--cds-text-warning);
   --ss-tone-critical: var(--cds-text-error);
+  /* Public tokens for app UI (muted text, a card background, code). */
+  --ss-text-muted: var(--ss-tone-neutral);
+  --ss-surface-raised: var(--cds-layer-01);
+  --ss-code-bg: var(--cds-layer-01);
+  --ss-font-mono: var(--cds-font-mono);
   --ss-stat-weight: 400; /* productive heading-05/06 */
   --ss-file-border: var(--cds-border-strong-01); /* FileUploader drop container */
   --ss-border-width: 1px;

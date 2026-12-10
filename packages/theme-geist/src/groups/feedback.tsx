@@ -96,7 +96,7 @@ function Alert({ tone = 'neutral', title, children, action, onDismiss }: AlertPr
         <Icon name={toneIcon[tone]} size={16} />
       </span>
       <div className="geist-note__body">
-        <div className="geist-note__title">{title}</div>
+        {title && <div className="geist-note__title">{title}</div>}
         {children && <div className="geist-note__text">{children}</div>}
       </div>
       {action && (

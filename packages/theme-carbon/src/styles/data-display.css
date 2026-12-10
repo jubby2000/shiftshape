@@ -801,3 +801,9 @@
 [data-ss-theme='carbon'] .carbon-sep--inset[aria-orientation='vertical'] {
   margin-block: 0.5rem;
 }
+
+/* Badge variant="subtle": Carbon's outline tag (transparent, 1px border in the text color). */
+[data-ss-theme='carbon'] [data-ss-badge='subtle'] > .carbon-tag:not(.carbon-tag--dot) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}

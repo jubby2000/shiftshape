@@ -96,7 +96,7 @@ function Alert({ tone = 'neutral', title, children, action, onDismiss }: AlertPr
       </span>
       <div className="carbon-notif__details">
         <div className="carbon-notif__text">
-          <span className="carbon-notif__title">{title}</span>
+          {title && <span className="carbon-notif__title">{title}</span>}
           {children && <span className="carbon-notif__subtitle">{children}</span>}
         </div>
         {action && (

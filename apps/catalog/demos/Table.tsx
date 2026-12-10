@@ -68,6 +68,16 @@ export default function TableDemo() {
           <Table aria-label="Pick an invoice" selectionMode="single" columns={basicCols} rows={invoices.slice(0, 4)} onRowAction={(k) => toast({ title: `Open ${k}` })} />
         </div>
       </Section>
+      <Section title="Totals row" note="footerRow stays last when sorting and cannot be selected" layout="block">
+        <div className="max-w-xl">
+          <Table
+            aria-label="Invoices with total"
+            columns={basicCols.map((c) => ({ ...c, allowsSorting: true }))}
+            rows={invoices.slice(0, 4)}
+            footerRow={{ [basicCols[0].id]: 'Total', [basicCols[basicCols.length - 1].id]: '$13,450.50' }}
+          />
+        </div>
+      </Section>
       <Section title="Resizable columns" layout="block">
         <div className="max-w-3xl">
           <Table aria-label="Resizable" allowsResizing columns={cols.slice(0, 5)} rows={invoices.slice(0, 4)} />

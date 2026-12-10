@@ -127,7 +127,7 @@ export default function LayoutRulesDemo() {
         </Box>
       </Section>
 
-      <Section title="5 · Narrow card" note="Under 360px the action row stacks full width, primary on top." layout="block">
+      <Section title="5 · Narrow card" note="Under 300px the action row stacks full width, primary on top." layout="block">
         <Box className="w-80">
           <Surface variant="raised">
             <Column>

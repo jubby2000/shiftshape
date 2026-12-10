@@ -27,7 +27,13 @@ function Button({
   target,
   rel,
   'aria-label': ariaLabel,
+  'aria-expanded': ariaExpanded,
+  'aria-controls': ariaControls,
+  'aria-describedby': ariaDescribedby,
+  ref,
 }: ButtonProps) {
+  // Passed to the real element: disclosure state, description and the ref (React 19 ref prop).
+  const pass = { 'aria-expanded': ariaExpanded, 'aria-controls': ariaControls, 'aria-describedby': ariaDescribedby, ref } as object;
   const look = {
     className: cx('fluent-button', isFullWidth && 'fluent-button--full'),
     'data-appearance': appearance[variant],
@@ -45,13 +51,13 @@ function Button({
   );
   if (href) {
     return (
-      <RLink {...look} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+      <RLink {...look} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} {...pass} data-ss-link-button="">
         {content}
       </RLink>
     );
   }
   return (
-    <RButton {...look} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+    <RButton {...look} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel} {...pass}>
       {content}
       {isPending && (
         <span className="fluent-button__spinner">

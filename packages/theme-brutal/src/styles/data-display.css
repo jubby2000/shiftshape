@@ -519,3 +519,14 @@
 
 [data-ss-theme='brutal'] .brutal-tree__row .brutal-check__box { box-shadow: none; width: 20px; height: 20px; }
 [data-ss-theme='brutal'] .brutal-tree__row .brutal-check--bare { grid-template-columns: 20px; }
+
+/* Badge variant="subtle": outlined, on the paper, ink text (no fill, no offset shadow). */
+[data-ss-theme='brutal'] [data-ss-badge='subtle'] > .brutal-badge:not(.brutal-badge--dot) {
+  background: var(--b-surface);
+  color: var(--b-ink);
+  box-shadow: none;
+}
+[data-ss-theme='brutal'] [data-ss-badge='subtle'] > .brutal-badge--accent { background: color-mix(in srgb, var(--b-accent) 35%, var(--b-surface)); }
+[data-ss-theme='brutal'] [data-ss-badge='subtle'] > .brutal-badge--positive { background: color-mix(in srgb, var(--b-positive) 30%, var(--b-surface)); }
+[data-ss-theme='brutal'] [data-ss-badge='subtle'] > .brutal-badge--warning { background: color-mix(in srgb, var(--b-warning) 35%, var(--b-surface)); }
+[data-ss-theme='brutal'] [data-ss-badge='subtle'] > .brutal-badge--critical { background: color-mix(in srgb, var(--b-critical) 25%, var(--b-surface)); }

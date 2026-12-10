@@ -53,6 +53,16 @@
   --ss-tone-warning: var(--ln-yellow);
 
   --ss-tone-critical: var(--ln-red-fg);
+
+  /* Public tokens for app UI (muted text, a card background, code). */
+
+  --ss-text-muted: var(--ss-tone-neutral);
+
+  --ss-surface-raised: var(--ln-panel);
+
+  --ss-code-bg: var(--ln-sunken);
+
+  --ss-font-mono: var(--ln-font-mono);
   --ss-border-width: 1px;
 }
 

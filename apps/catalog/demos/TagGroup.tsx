@@ -34,6 +34,19 @@ export default function TagGroupDemo() {
       <Section title="Static" layout="block">
         <TagGroup label="Skills" items={[{ id: 1, label: 'Figma' }, { id: 2, label: 'Prototyping' }, { id: 3, label: 'User research' }]} />
       </Section>
+      <Section title="Keep one selected" note="disallowEmptySelection: pressing the only selected tag does nothing">
+        <TagGroup
+          label="Difficulty"
+          selectionMode="single"
+          disallowEmptySelection
+          defaultSelectedKeys={['medium']}
+          items={[
+            { id: 'easy', label: 'Easy' },
+            { id: 'medium', label: 'Medium' },
+            { id: 'hard', label: 'Hard' },
+          ]}
+        />
+      </Section>
       <Section title="With icons" layout="block">
         <TagGroup
           label="Attachments"

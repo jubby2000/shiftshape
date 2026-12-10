@@ -45,6 +45,19 @@ export default function SelectDemo() {
         <Select label="Country" items={countries} defaultSelectedKey="ca" description="Used for tax calculation" />
         <Select aria-label="Sort by" items={[{ id: 'new', label: 'Newest' }, { id: 'old', label: 'Oldest' }, { id: 'az', label: 'Name A–Z' }]} defaultSelectedKey="new" />
       </Section>
+      <Section title="Clearable" note="isClearable adds a first option that sets the value back to none" layout="grid">
+        <Select
+          label="Language"
+          placeholder="Any language"
+          isClearable
+          defaultSelectedKey="ts"
+          items={[
+            { id: 'ts', label: 'TypeScript' },
+            { id: 'py', label: 'Python' },
+            { id: 'go', label: 'Go' },
+          ]}
+        />
+      </Section>
       <Section title="Icons, descriptions, disabled item" layout="grid">
         <Select label="Role" items={roles} selectedKey={role} onSelectionChange={setRole} />
       </Section>

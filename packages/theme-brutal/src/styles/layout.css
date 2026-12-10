@@ -48,6 +48,16 @@
   --ss-tone-warning: var(--b-warning-ink);
 
   --ss-tone-critical: var(--b-critical-ink);
+
+  /* Public tokens for app UI (muted text, a card background, code). */
+
+  --ss-text-muted: var(--ss-tone-neutral);
+
+  --ss-surface-raised: var(--b-surface);
+
+  --ss-code-bg: color-mix(in srgb, var(--b-ink) 6%, var(--b-surface));
+
+  --ss-font-mono: var(--b-font-mono);
   --ss-file-border: var(--b-ink);
   --ss-timeline-line: var(--b-ink);
   --ss-border-width: var(--b-bw);

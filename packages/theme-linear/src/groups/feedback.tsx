@@ -87,7 +87,7 @@ function Alert({ tone = 'neutral', title, children, action, onDismiss }: AlertPr
         <Icon name={toneIcon[tone]} size={16} />
       </span>
       <div className="ln-alert__body">
-        <div className="ln-alert__title">{title}</div>
+        {title && <div className="ln-alert__title">{title}</div>}
         {children && <div className="ln-alert__text">{children}</div>}
       </div>
       {action && (

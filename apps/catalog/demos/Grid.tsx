@@ -1,5 +1,5 @@
 'use client';
-import { Grid, Column, Text, Card, Button } from '@shiftshape/core';
+import { Box, Grid, Column, Text, Card, Button } from '@shiftshape/core';
 import { Section } from './Section';
 import { Tile } from './layout-parts';
 
@@ -21,6 +21,20 @@ export default function GridDemo() {
             <Tile key={i}>Cell {i + 1}</Tile>
           ))}
         </Grid>
+      </Section>
+      <Section title="Templates" note="columns takes fr ratios, CSS sizes or a template string; collapseBelow stacks it on small screens" layout="block">
+        <div className="flex flex-col gap-6">
+          <Grid columns={[2, 3]} collapseBelow="sm">
+            <Card title="2fr">Narrower column</Card>
+            <Card title="3fr">Wider column</Card>
+          </Grid>
+          <Grid columns="minmax(0, 1fr) 300px" collapseBelow="md">
+            <Card title="Main">The editor or main content takes the rest of the width.</Card>
+            <Box sticky="md">
+              <Card title="Side, 300px, sticky">Stays in view while the page scrolls (Box sticky).</Card>
+            </Box>
+          </Grid>
+        </div>
       </Section>
       <Section title="Fit by width" note="minColumnWidth: as many columns as fit. Resize the window." layout="block">
         <Column gap="md">
