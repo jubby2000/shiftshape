@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { CommandPalette, Button, Icon, toast, type Item } from '@shapeshift/core';
+import { CommandPalette, Button, Icon, toast, type Item } from '@shiftshape/core';
 import { Section } from './Section';
 
 const commands: Item[] = [

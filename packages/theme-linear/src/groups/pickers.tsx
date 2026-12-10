@@ -29,7 +29,7 @@ import {
   parseColor,
 } from 'react-aria-components';
 import { getLocalTimeZone, today } from '@internationalized/date';
-import { Icon } from '@shapeshift/core';
+import { Icon } from '@shiftshape/core';
 import type {
   CalendarProps,
   ColorPickerProps,
@@ -39,7 +39,7 @@ import type {
   SelectProps,
   ThemeComponents,
   TimeFieldProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { FieldFoot, FieldHead } from '../lib/parts';
 import { CalendarBody, LABEL_COLORS, PickList } from '../lib/pickers-parts';
 

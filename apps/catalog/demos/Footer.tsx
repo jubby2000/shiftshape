@@ -1,5 +1,5 @@
 'use client';
-import { Avatar, Footer, Text } from '@shapeshift/core';
+import { Avatar, Footer, Text } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function FooterDemo() {

@@ -1,13 +1,13 @@
-# @shapeshift/theme-brutal
+# @shiftshape/theme-brutal
 
-Brutal theme for [Shapeshift](../../README.md). Neo-brutalism: thick ink borders, hard offset shadows, flat fills, stepped motion.
+Brutal theme for [Shiftshape](../../README.md). Neo-brutalism: thick ink borders, hard offset shadows, flat fills, stepped motion.
 
-A theme supplies the implementation of every `@shapeshift/core` component. Your app code does not change when you switch themes.
+A theme supplies the implementation of every `@shiftshape/core` component. Your app code does not change when you switch themes.
 
 ## Install
 
 ```sh
-npm install @shapeshift/core @shapeshift/theme-brutal
+npm install @shiftshape/core @shiftshape/theme-brutal
 ```
 
 Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES modules with type declarations (`dist/`) and its CSS as plain files, so any bundler that handles CSS imports works (Next.js, Vite). No `transpilePackages` needed.
@@ -16,9 +16,9 @@ Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES mod
 
 ```tsx
 // Import the stylesheet once. It also loads the theme's font and core's layout rules.
-import '@shapeshift/theme-brutal/styles.css';
-import { ThemeProvider, Column, Heading, Button } from '@shapeshift/core';
-import { brutal } from '@shapeshift/theme-brutal';
+import '@shiftshape/theme-brutal/styles.css';
+import { ThemeProvider, Column, Heading, Button } from '@shiftshape/core';
+import { brutal } from '@shiftshape/theme-brutal';
 
 export function App() {
   return (

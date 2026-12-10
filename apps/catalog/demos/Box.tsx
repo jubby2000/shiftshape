@@ -1,5 +1,5 @@
 'use client';
-import { Box, Row, Text } from '@shapeshift/core';
+import { Box, Row, Text } from '@shiftshape/core';
 import { Section } from './Section';
 import { steps } from './layout-parts';
 

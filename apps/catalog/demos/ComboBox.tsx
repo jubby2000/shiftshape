@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ComboBox, Card, Button, type Key, type Item } from '@shapeshift/core';
+import { ComboBox, Card, Button, type Key, type Item } from '@shiftshape/core';
 import { Section } from './Section';
 
 const cities: Item[] = [

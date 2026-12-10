@@ -1,4 +1,4 @@
-import { defineTheme } from '@shapeshift/core';
+import { defineTheme } from '@shiftshape/core';
 import { icons } from './icons';
 import { Root } from './lib/root';
 import { actions } from './groups/actions';

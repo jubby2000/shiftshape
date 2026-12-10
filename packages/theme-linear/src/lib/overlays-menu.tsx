@@ -5,7 +5,7 @@
  */
 import { Fragment, type ReactNode } from 'react';
 import { Keyboard, Menu, MenuItem, Popover, Separator, SubmenuTrigger, Text } from 'react-aria-components';
-import { Icon, type Item, type Key } from '@shapeshift/core';
+import { Icon, type Item, type Key } from '@shiftshape/core';
 import { cx } from './parts';
 
 /** Shortcut hint. "⌘⇧K" renders as one key cap per character, the way Linear draws them. */

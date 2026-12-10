@@ -14,7 +14,7 @@ import {
   Switch as RSwitch,
   Text,
 } from 'react-aria-components';
-import type { CheckboxGroupProps, CheckboxProps, RadioGroupProps, SliderProps, SwitchProps, ThemeComponents } from '@shapeshift/core';
+import type { CheckboxGroupProps, CheckboxProps, RadioGroupProps, SliderProps, SwitchProps, ThemeComponents } from '@shiftshape/core';
 
 // Fluent 2: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider. Styles in ../styles/selection.css.
 const cx = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(' ');

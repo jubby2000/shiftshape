@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Switch, List } from '@shapeshift/core';
+import { Switch, List } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function SwitchDemo() {

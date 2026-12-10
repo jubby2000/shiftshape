@@ -4,7 +4,7 @@ import { CalendarDate, Time, type DateValue } from '@internationalized/date';
 import {
   AvatarGroup, Box, Button, Calendar, Card, Column, DatePicker, Dialog, EmptyState, Heading, Icon, IconButton, List, Popover, Row, Select,
   Spacer, Text, TextField, TimeField, toast,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { createEvent, deleteEvent, listEvents } from '../api';
 import { fmtDate, fmtTime, seedMembers, type EventItem } from '../data';
 import { useMutation, useQuery } from '../hooks';

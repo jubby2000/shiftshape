@@ -14,7 +14,7 @@ import {
   TextArea,
   TextField as RACTextField,
 } from 'react-aria-components';
-import type { Item, ThemeComponents } from '@shapeshift/core';
+import type { Item, ThemeComponents } from '@shiftshape/core';
 import { Ripple } from '../lib/ripple';
 import { AddIcon, CloseIcon, SearchIcon } from '../icons';
 import { RemoveIcon } from '../lib/text-input-icons';

@@ -12,7 +12,7 @@ import {
   SliderTrack,
   Switch as RSwitch,
 } from 'react-aria-components';
-import type { CheckboxGroupProps, CheckboxProps, RadioGroupProps, SliderProps, SwitchProps, ThemeComponents } from '@shapeshift/core';
+import type { CheckboxGroupProps, CheckboxProps, RadioGroupProps, SliderProps, SwitchProps, ThemeComponents } from '@shiftshape/core';
 import { FieldFoot, FieldHead } from '../lib/parts';
 
 // Polaris: Switch, Checkbox, CheckboxGroup (ChoiceList allowMultiple), RadioGroup (ChoiceList),

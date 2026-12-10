@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Sidebar, Icon, Avatar, Button, Switch, List, NavBar, SearchField, type Key } from '@shapeshift/core';
+import { Sidebar, Icon, Avatar, Button, Switch, List, NavBar, SearchField, type Key } from '@shiftshape/core';
 import { Section } from './Section';
 
 const mailSections = [

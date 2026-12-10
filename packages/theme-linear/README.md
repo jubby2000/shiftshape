@@ -1,13 +1,13 @@
-# @shapeshift/theme-linear
+# @shiftshape/theme-linear
 
-Linear theme for [Shapeshift](../../README.md). The Linear app: dark-first, dense, low-contrast 1 px borders and very fast motion.
+Linear theme for [Shiftshape](../../README.md). The Linear app: dark-first, dense, low-contrast 1 px borders and very fast motion.
 
-A theme supplies the implementation of every `@shapeshift/core` component. Your app code does not change when you switch themes.
+A theme supplies the implementation of every `@shiftshape/core` component. Your app code does not change when you switch themes.
 
 ## Install
 
 ```sh
-npm install @shapeshift/core @shapeshift/theme-linear
+npm install @shiftshape/core @shiftshape/theme-linear
 ```
 
 Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES modules with type declarations (`dist/`) and its CSS as plain files, so any bundler that handles CSS imports works (Next.js, Vite). No `transpilePackages` needed.
@@ -16,9 +16,9 @@ Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES mod
 
 ```tsx
 // Import the stylesheet once. It also loads the theme's font and core's layout rules.
-import '@shapeshift/theme-linear/styles.css';
-import { ThemeProvider, Column, Heading, Button } from '@shapeshift/core';
-import { linear } from '@shapeshift/theme-linear';
+import '@shiftshape/theme-linear/styles.css';
+import { ThemeProvider, Column, Heading, Button } from '@shiftshape/core';
+import { linear } from '@shiftshape/theme-linear';
 
 export function App() {
   return (

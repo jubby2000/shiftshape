@@ -1,6 +1,6 @@
 'use client';
 import type { ComponentType } from 'react';
-import type { ComponentName } from '@shapeshift/core';
+import type { ComponentName } from '@shiftshape/core';
 import type { coreOnly, docPages, examples, layoutPrimitives } from '../shell/registry';
 import AppShell from './AppShell';
 import Masthead from './Masthead';

@@ -5,7 +5,7 @@ import {
   ToggleButton as RACToggleButton,
   ToggleButtonGroup,
 } from 'react-aria-components';
-import { useThemeOptions, type ThemeComponents } from '@shapeshift/core';
+import { useThemeOptions, type ThemeComponents } from '@shiftshape/core';
 import { useGlass } from '../lib/glass';
 
 // Apple: Button, IconButton, ToggleButton, Fab, SegmentedControl.

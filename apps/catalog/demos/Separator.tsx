@@ -1,5 +1,5 @@
 'use client';
-import { Separator, Card, Avatar, Button, Link } from '@shapeshift/core';
+import { Separator, Card, Avatar, Button, Link } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function SeparatorDemo() {

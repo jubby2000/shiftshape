@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { TextField, Icon, Button, Card } from '@shapeshift/core';
+import { TextField, Icon, Button, Card } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function TextFieldDemo() {

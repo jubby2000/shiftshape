@@ -1,13 +1,13 @@
-# @shapeshift/core
+# @shiftshape/core
 
-The component contract and runtime of [Shapeshift](../../README.md), a themeable React component library.
+The component contract and runtime of [Shiftshape](../../README.md), a themeable React component library.
 
-Core defines the props of about 60 components (Button, TextField, Table, Dialog, ...), the layout primitives (Box, Row, Column, Grid, Container, Spacer), `ThemeProvider`, `Icon`, `toast()`, and the layout-context rules. It contains no visual implementation. A theme package such as `@shapeshift/theme-material` supplies that, so switching the theme changes the structure, shape, motion and type of the whole app while your code stays the same.
+Core defines the props of about 60 components (Button, TextField, Table, Dialog, ...), the layout primitives (Box, Row, Column, Grid, Container, Spacer), `ThemeProvider`, `Icon`, `toast()`, and the layout-context rules. It contains no visual implementation. A theme package such as `@shiftshape/theme-material` supplies that, so switching the theme changes the structure, shape, motion and type of the whole app while your code stays the same.
 
 ## Install
 
 ```sh
-npm install @shapeshift/core @shapeshift/theme-material   # core plus one theme
+npm install @shiftshape/core @shiftshape/theme-material   # core plus one theme
 ```
 
 Peer dependencies: `react` and `react-dom` 19 or later. Components are built on `react-aria-components`. Core has no look of its own; install the theme you want. Each theme is a separate package, so apps download only the one they use.
@@ -15,9 +15,9 @@ Peer dependencies: `react` and `react-dom` 19 or later. Components are built on 
 ## Use
 
 ```tsx
-import '@shapeshift/theme-material/styles.css';   // each theme ships its own stylesheet
-import { ThemeProvider, Column, Heading, TextField, Button, toast } from '@shapeshift/core';
-import { material } from '@shapeshift/theme-material';
+import '@shiftshape/theme-material/styles.css';   // each theme ships its own stylesheet
+import { ThemeProvider, Column, Heading, TextField, Button, toast } from '@shiftshape/core';
+import { material } from '@shiftshape/theme-material';
 
 export function App() {
   return (

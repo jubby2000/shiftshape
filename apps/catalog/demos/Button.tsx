@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Button, Icon, TextField } from '@shapeshift/core';
+import { Button, Icon, TextField } from '@shiftshape/core';
 import { Section } from './Section';
 
 const variants = ['primary', 'secondary', 'outline', 'ghost', 'elevated'] as const;

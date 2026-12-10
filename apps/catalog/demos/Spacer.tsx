@@ -1,5 +1,5 @@
 'use client';
-import { Row, Column, Spacer, Text, Button, Heading, IconButton, Icon } from '@shapeshift/core';
+import { Row, Column, Spacer, Text, Button, Heading, IconButton, Icon } from '@shiftshape/core';
 import { Section } from './Section';
 import { Tile } from './layout-parts';
 

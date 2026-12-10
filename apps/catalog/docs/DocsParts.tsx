@@ -106,7 +106,7 @@ export function PropsTable({ name }: { name: string }) {
     <section className="mt-16" id="api">
       <h2 className="mb-1 font-mono text-[11px] uppercase tracking-[0.12em] opacity-60">API</h2>
       <div className="mt-4 flex flex-col gap-4">
-        <CodeBlock code={`import { ${name} } from '@shapeshift/core';`} label="import" />
+        <CodeBlock code={`import { ${name} } from '@shiftshape/core';`} label="import" />
         <div className={`${panel} overflow-x-auto`}>
           <div className="border-b border-neutral-100 px-4 py-3 text-[13px]">
             <code className="font-mono text-[12px] font-semibold">{doc.interface}</code>

@@ -1,6 +1,6 @@
 'use client';
 import { createElement, type CSSProperties } from 'react';
-import { radius, space, useLayout, type ThemeComponents } from '@shapeshift/core';
+import { radius, space, useLayout, type ThemeComponents } from '@shiftshape/core';
 import { concentricStyle } from '../lib/layout-concentric';
 
 // Material 3 Expressive: Surface, Text, Heading. Styles in ../styles/layout.css.

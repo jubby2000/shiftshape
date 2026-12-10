@@ -21,7 +21,7 @@ import {
   Separator,
   Text,
 } from 'react-aria-components';
-import { Icon, type Item } from '@shapeshift/core';
+import { Icon, type Item } from '@shiftshape/core';
 
 const Check = () => (
   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden className="fluent-opt__check">

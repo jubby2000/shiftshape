@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { NumberField, Card, Button } from '@shapeshift/core';
+import { NumberField, Card, Button } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function NumberFieldDemo() {

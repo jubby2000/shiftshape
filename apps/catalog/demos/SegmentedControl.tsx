@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { SegmentedControl, Icon, Card, type Key } from '@shapeshift/core';
+import { SegmentedControl, Icon, Card, type Key } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function SegmentedControlDemo() {

@@ -12,7 +12,7 @@
  *   --ds-*       Geist's own names and values (gray, gray-alpha, blue... red, backgrounds, shadows,
  *                focus). Other groups should use these directly: var(--ds-gray-1000) etc.
  *   --geist-*    theme internals (fonts, sizes, motion, accent source).
- *   --ss-*       the Shapeshift contract (page, layout scales) mapped onto Geist values.
+ *   --ss-*       the Shiftshape contract (page, layout scales) mapped onto Geist values.
  *
  * Step roles (from /geist/colors): 100 default bg, 200 hover bg, 300 active bg, 400 border,
  * 500 hover border, 600 active border, 700 high-contrast bg, 800 hover high-contrast bg,
@@ -197,7 +197,7 @@
   --geist-ease-out: cubic-bezier(0, 0, 0.2, 1);
   --geist-ease-in: cubic-bezier(0.4, 0, 1, 1);
 
-  /* ---- Shapeshift page + layout scales. Space: Geist's 4px grid (--geist-space-*). */
+  /* ---- Shiftshape page + layout scales. Space: Geist's 4px grid (--geist-space-*). */
   --ss-page-bg: var(--ds-background-200);
   --ss-page-fg: var(--ds-gray-1000);
   --ss-space-3xs: 2px;

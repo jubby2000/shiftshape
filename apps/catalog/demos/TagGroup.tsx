@@ -1,6 +1,6 @@
 'use client';
 import { useState, type Key as ReactKey } from 'react';
-import { TagGroup, Icon, Card, type Selection } from '@shapeshift/core';
+import { TagGroup, Icon, Card, type Selection } from '@shiftshape/core';
 import { Section } from './Section';
 
 const cuisines = [

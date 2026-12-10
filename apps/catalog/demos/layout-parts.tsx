@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import { Surface, Text, type Space } from '@shapeshift/core';
+import { Surface, Text, type Space } from '@shiftshape/core';
 
 /** A labeled block for layout demos, drawn with the theme's own Surface and Text. */
 export function Tile({ children, padding = 'sm', grow }: { children: ReactNode; padding?: Space; grow?: boolean }) {

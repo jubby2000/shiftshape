@@ -24,7 +24,7 @@ import {
   Text,
 } from 'react-aria-components';
 import type { DateValue } from '@internationalized/date';
-import type { Item } from '@shapeshift/core';
+import type { Item } from '@shiftshape/core';
 import { cx, GlyphCheck, GlyphChevronLeft, GlyphChevronRight, GlyphDown, GlyphUp } from './text-input-parts';
 
 /* ------------------------------------------------------------ list items */

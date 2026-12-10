@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { OtpField, Card, Button, Link, toast } from '@shapeshift/core';
+import { OtpField, Card, Button, Link, toast } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function OtpFieldDemo() {

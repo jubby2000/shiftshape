@@ -1,4 +1,4 @@
-import type { IconName, Tone } from '@shapeshift/core';
+import type { IconName, Tone } from '@shiftshape/core';
 
 /** Icon drawn in the Alert's icon block for each tone. */
 export const toneIcon: Record<Tone, IconName> = {

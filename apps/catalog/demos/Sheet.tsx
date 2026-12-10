@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Sheet, Button, List, Icon, CheckboxGroup, Slider, Separator } from '@shapeshift/core';
+import { Sheet, Button, List, Icon, CheckboxGroup, Slider, Separator } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function SheetDemo() {

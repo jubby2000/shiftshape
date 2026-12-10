@@ -4,15 +4,15 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { catalogGroups, catalogNames, coreOnly, docPages, examples, layoutPrimitives, pageTitles } from './registry';
 import { DemoNameContext, PropsTable } from '../docs/DocsParts';
-import { ThemeProvider, ToastRegion, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shapeshift/core';
-import { material } from '@shapeshift/theme-material';
-import { glass } from '@shapeshift/theme-glass';
-import { brutal } from '@shapeshift/theme-brutal';
-import { geist } from '@shapeshift/theme-geist';
-import { fluent } from '@shapeshift/theme-fluent';
-import { carbon } from '@shapeshift/theme-carbon';
-import { polaris } from '@shapeshift/theme-polaris';
-import { linear } from '@shapeshift/theme-linear';
+import { ThemeProvider, ToastRegion, type ComponentName, type Theme, type ThemeOptions, type ToastRegionProps } from '@shiftshape/core';
+import { material } from '@shiftshape/theme-material';
+import { glass } from '@shiftshape/theme-glass';
+import { brutal } from '@shiftshape/theme-brutal';
+import { geist } from '@shiftshape/theme-geist';
+import { fluent } from '@shiftshape/theme-fluent';
+import { carbon } from '@shiftshape/theme-carbon';
+import { polaris } from '@shiftshape/theme-polaris';
+import { linear } from '@shiftshape/theme-linear';
 import { demos } from '../demos';
 import { wallpapers, type WallpaperId } from './wallpapers';
 
@@ -65,7 +65,7 @@ function ShellInner() {
   return (
     <div className="flex min-h-screen font-sans text-[13px] text-neutral-900">
       <aside className="sticky top-0 h-screen w-56 shrink-0 overflow-y-auto overscroll-contain border-r border-neutral-200 bg-white px-3 py-4">
-        <div className="mb-4 px-2 font-mono text-xs font-semibold tracking-tight">shapeshift</div>
+        <div className="mb-4 px-2 font-mono text-xs font-semibold tracking-tight">shiftshape</div>
         {Object.entries(catalogGroups).map(([group, names]) => (
           <div key={group} className="mb-4">
             <div className="px-2 pb-1 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">{group}</div>

@@ -1,6 +1,6 @@
 'use client';
 import { createElement, type CSSProperties } from 'react';
-import { radius, space, useLayout, type ThemeComponents } from '@shapeshift/core';
+import { radius, space, useLayout, type ThemeComponents } from '@shiftshape/core';
 import { concentricStyle } from '../lib/layout-concentric';
 
 // Fluent 2: Surface, Text, Heading. Styles in ../styles/layout.css.

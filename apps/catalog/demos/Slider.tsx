@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Slider, Icon, Card } from '@shapeshift/core';
+import { Slider, Icon, Card } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function SliderDemo() {

@@ -14,7 +14,7 @@ const compactSized = new Set<ComponentName>(['Button', 'IconButton']);
 const surfaceHeadingSize: Record<number, NonNullable<HeadingProps['size']>> = { 1: 'lg', 2: 'md', 3: 'sm', 4: 'xs', 5: 'xs', 6: 'xs' };
 
 /** Marker read by Row/Column to detect children without importing this module. */
-export const SS_NAME = Symbol.for('shapeshift.name');
+export const SS_NAME = Symbol.for('shiftshape.name');
 export function componentName(type: unknown): ComponentName | undefined {
   return typeof type === 'function' ? ((type as unknown as Record<symbol, ComponentName>)[SS_NAME] ?? undefined) : undefined;
 }
@@ -115,7 +115,7 @@ function create<K extends ComponentName>(name: K): ComponentType<ComponentPropsM
     if (compactRegions.has(name)) return <CompactRegion region={name === 'Toolbar' ? 'toolbar' : undefined}>{el}</CompactRegion>;
     return el;
   }
-  Themed.displayName = `Shapeshift(${name})`;
+  Themed.displayName = `Shiftshape(${name})`;
   (Themed as unknown as Record<symbol, ComponentName>)[SS_NAME] = name;
   return Themed;
 }

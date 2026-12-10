@@ -19,7 +19,7 @@ import type {
   SliderProps,
   SwitchProps,
   ThemeComponents,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { FieldFoot, FieldHead, cx } from '../lib/parts';
 
 // Geist: Switch (= Geist Toggle), Checkbox, CheckboxGroup, RadioGroup, Slider.

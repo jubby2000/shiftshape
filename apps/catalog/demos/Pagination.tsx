@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Pagination, List } from '@shapeshift/core';
+import { Pagination, List } from '@shiftshape/core';
 import { Section } from './Section';
 
 const customers = Array.from({ length: 47 }, (_, i) => {

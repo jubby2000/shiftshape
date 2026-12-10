@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Avatar, Button, Icon, IconButton, Masthead, Menu, Row, SearchField } from '@shapeshift/core';
+import { Avatar, Button, Icon, IconButton, Masthead, Menu, Row, SearchField } from '@shiftshape/core';
 import { Section } from './Section';
 
 const nav = [

@@ -1,6 +1,6 @@
 'use client';
 import { Button as RButton, Link as RLink } from 'react-aria-components';
-import { Icon, useAppShell, type ThemeComponents } from '@shapeshift/core';
+import { Icon, useAppShell, type ThemeComponents } from '@shiftshape/core';
 import { navigation } from './navigation';
 
 // Geist: Masthead (Vercel dashboard header), Footer. Styles in ../styles/app-shell.css.

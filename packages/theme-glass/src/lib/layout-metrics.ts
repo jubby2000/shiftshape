@@ -3,7 +3,7 @@
  * radiusPx mirrors the --ss-radius-* values in layout.css (macOS, iOS) because
  * useGlass needs a number (the quoted visual radius; CSS multiplies by --gl-k for squircles) for its refraction map. Keep the two in sync.
  */
-import type { Radius } from '@shapeshift/core';
+import type { Radius } from '@shiftshape/core';
 
 export const radiusPx: Record<Exclude<Radius, 'none' | 'full'>, { macos: number; ios: number }> = {
   sm: { macos: 6, ios: 6 },

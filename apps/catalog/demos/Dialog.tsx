@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Dialog, Button, Icon, TextField, Select, Switch, toast } from '@shapeshift/core';
+import { Dialog, Button, Icon, TextField, Select, Switch, toast } from '@shiftshape/core';
 import { Section } from './Section';
 
 const sizes = ['sm', 'md', 'lg', 'fullscreen'] as const;

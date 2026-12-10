@@ -1,6 +1,6 @@
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
-@import '@shapeshift/core/layout.css';
+@import '@shiftshape/core/layout.css';
 @import './styles/tokens.css';
 @import './styles/actions.css';
 @import './styles/selection.css';

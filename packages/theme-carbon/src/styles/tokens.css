@@ -305,7 +305,7 @@
   --cds-expressive-paragraph-01: 300 1.5rem/1.334 var(--cds-font-sans);
   --cds-expressive-paragraph-01-ls: 0;
 
-  /* ---- Shapeshift layout tokens (docs/THEME-AUTHORING.md "Layout and context") */
+  /* ---- Shiftshape layout tokens (docs/THEME-AUTHORING.md "Layout and context") */
   --ss-space-3xs: var(--cds-spacing-01); /* 2 */
   --ss-space-2xs: var(--cds-spacing-02); /* 4 */
   --ss-space-xs: var(--cds-spacing-03); /* 8 */

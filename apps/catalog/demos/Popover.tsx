@@ -1,5 +1,5 @@
 'use client';
-import { Popover, Button, IconButton, Icon, Avatar, Switch, Link, Separator } from '@shapeshift/core';
+import { Popover, Button, IconButton, Icon, Avatar, Switch, Link, Separator } from '@shiftshape/core';
 import { Section } from './Section';
 
 const placements = ['top', 'bottom', 'start', 'end'] as const;

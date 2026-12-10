@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { TextTone } from '@shapeshift/core';
+import type { TextTone } from '@shiftshape/core';
 
 /** Tone to a Polaris colour. accent uses Polaris' link blue; the brand accent is for fills only. */
 export const toneColor: Record<TextTone, string> = {

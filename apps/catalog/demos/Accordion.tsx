@@ -1,5 +1,5 @@
 'use client';
-import { Accordion, Card, Switch, TextField, Link } from '@shapeshift/core';
+import { Accordion, Card, Switch, TextField, Link } from '@shiftshape/core';
 import { Section } from './Section';
 
 const faq = [

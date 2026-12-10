@@ -20,7 +20,7 @@ import {
   Text,
   Tooltip,
   useAppShell,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { Section } from './Section';
 
 const nav = [

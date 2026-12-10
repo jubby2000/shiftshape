@@ -13,7 +13,7 @@ import type {
   SegmentedControlProps,
   ThemeComponents,
   ToggleButtonProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { Loading, cx } from '../lib/parts';
 
 // Carbon: Button, IconButton, ToggleButton, Fab, SegmentedControl. Styles in ../styles/actions.css.

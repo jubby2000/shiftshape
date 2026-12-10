@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { CalendarDate, type DateValue } from '@internationalized/date';
-import { DateRangePicker, Card, Button, NumberField } from '@shapeshift/core';
+import { DateRangePicker, Card, Button, NumberField } from '@shiftshape/core';
 import { Section } from './Section';
 
 type Range = { start: DateValue; end: DateValue } | null;

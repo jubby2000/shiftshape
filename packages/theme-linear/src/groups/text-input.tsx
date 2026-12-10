@@ -13,8 +13,8 @@ import {
   TextArea,
   TextField as RTextField,
 } from 'react-aria-components';
-import { Icon } from '@shapeshift/core';
-import type { NumberFieldProps, OtpFieldProps, SearchFieldProps, TagFieldProps, TextFieldProps, ThemeComponents } from '@shapeshift/core';
+import { Icon } from '@shiftshape/core';
+import type { NumberFieldProps, OtpFieldProps, SearchFieldProps, TagFieldProps, TextFieldProps, ThemeComponents } from '@shiftshape/core';
 import { FieldFoot, FieldHead, cx } from '../lib/parts';
 import { Dot, PickList, labelColor } from '../lib/pickers-parts';
 

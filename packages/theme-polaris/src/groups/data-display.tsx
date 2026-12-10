@@ -28,7 +28,7 @@ import {
   TreeItemContent,
   type Selection,
 } from 'react-aria-components';
-import { Icon, radius as radiusVar, space, useLayout } from '@shapeshift/core';
+import { Icon, radius as radiusVar, space, useLayout } from '@shiftshape/core';
 import type {
   AccordionProps,
   AvatarGroupProps,
@@ -44,7 +44,7 @@ import type {
   ThemeComponents,
   TreeNode,
   TreeProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { cx } from '../lib/parts';
 import { concentric } from '../lib/layout-parts';
 import { colorSlot, initials } from '../lib/data-display-person';

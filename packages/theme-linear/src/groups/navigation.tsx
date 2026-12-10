@@ -17,7 +17,7 @@ import {
   Tabs as RTabs,
   Toolbar as RToolbar,
 } from 'react-aria-components';
-import { Icon } from '@shapeshift/core';
+import { Icon } from '@shiftshape/core';
 import type {
   BreadcrumbsProps,
   Key,
@@ -30,7 +30,7 @@ import type {
   TabsProps,
   ThemeComponents,
   ToolbarProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { cx } from '../lib/parts';
 import { pageRange } from '../lib/navigation-pages';
 

@@ -24,7 +24,7 @@ import {
   Keyboard,
   Text,
 } from 'react-aria-components';
-import type { Item, Key } from '@shapeshift/core';
+import type { Item, Key } from '@shiftshape/core';
 import { useGlass } from './glass';
 import { usePlatform } from './platform';
 import { CheckGlyph, Chevron, cx } from './overlays-common';

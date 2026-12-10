@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Link, Card, Checkbox, toast } from '@shapeshift/core';
+import { Link, Card, Checkbox, toast } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function LinkDemo() {

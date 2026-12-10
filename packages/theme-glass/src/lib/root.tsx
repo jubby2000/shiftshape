@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { ThemeOptions } from '@shapeshift/core';
+import type { ThemeOptions } from '@shiftshape/core';
 import { displacementMap, type DisplacementSpec } from './displacement';
 import { GlassContext, specId } from './glass';
 

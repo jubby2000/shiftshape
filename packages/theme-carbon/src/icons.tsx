@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { IconName, Theme } from '@shapeshift/core';
+import type { IconName, Theme } from '@shiftshape/core';
 
 /*
  * Carbon icon set, drawn from scratch in the style of @carbon/icons (carbondesignsystem.com/elements/icons):

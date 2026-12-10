@@ -1,5 +1,5 @@
 'use client';
-import { Heading, Text, Column } from '@shapeshift/core';
+import { Heading, Text, Column } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function HeadingDemo() {

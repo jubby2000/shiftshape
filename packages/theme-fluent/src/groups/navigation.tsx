@@ -15,7 +15,7 @@ import {
   Tabs as RACTabs,
   Toolbar as RACToolbar,
 } from 'react-aria-components';
-import type { Key, ThemeComponents } from '@shapeshift/core';
+import type { Key, ThemeComponents } from '@shiftshape/core';
 import { icons } from '../icons';
 import { BadgeMark } from '../lib/data-display-parts';
 import { pageRange, useTabIndicator } from '../lib/navigation-hooks';

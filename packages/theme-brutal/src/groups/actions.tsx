@@ -13,7 +13,7 @@ import type {
   SegmentedControlProps,
   ThemeComponents,
   ToggleButtonProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { BlockSpinner, cx } from '../lib/parts';
 
 // Brutal: Button, IconButton, ToggleButton, Fab, SegmentedControl.

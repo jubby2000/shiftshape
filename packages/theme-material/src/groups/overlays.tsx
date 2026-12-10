@@ -27,7 +27,7 @@ import {
   type Key,
 } from 'react-aria-components';
 import { useLongPress } from 'react-aria';
-import type { Item, ThemeComponents } from '@shapeshift/core';
+import type { Item, ThemeComponents } from '@shiftshape/core';
 import { Ripple } from '../lib/ripple';
 import { CloseButton, MenuRows, TextButton } from '../lib/overlays-parts';
 import { CloseIcon, SearchIcon } from '../icons';

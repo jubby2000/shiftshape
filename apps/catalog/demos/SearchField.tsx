@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { SearchField, List } from '@shapeshift/core';
+import { SearchField, List } from '@shiftshape/core';
 import { Section } from './Section';
 
 const contacts = [

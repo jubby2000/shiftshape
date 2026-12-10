@@ -12,7 +12,7 @@
  * "Layout"); UISwitch 51 x 31 with a 27 thumb (UIKit); macOS NSSwitch 38 x 22.
  */
 import { useSyncExternalStore } from 'react';
-import { useThemeOptions } from '@shapeshift/core';
+import { useThemeOptions } from '@shiftshape/core';
 
 export type Platform = 'ios' | 'macos';
 

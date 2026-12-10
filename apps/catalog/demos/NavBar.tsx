@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { NavBar, IconButton, Icon, Button, SearchField, List, Avatar } from '@shapeshift/core';
+import { NavBar, IconButton, Icon, Button, SearchField, List, Avatar } from '@shiftshape/core';
 import { Section } from './Section';
 
 const sizes = ['small', 'medium', 'large'] as const;

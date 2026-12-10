@@ -5,7 +5,7 @@ import {
   Avatar, Badge, Box, Button, CheckboxGroup, Column, ContextMenu, DateRangePicker, Dialog, EmptyState, Fab, Heading, Icon, IconButton, List,
   Menu, Pagination, ProgressBar, Row, SearchField, Select, Sheet, Slider, Spacer, TagGroup, Table, Text, TextField, toast,
   type Item, type Selection, type SortDescriptor, type TableColumn,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { createProject, deleteProjects, duplicateProject, listProjects, restoreProjects, updateProjects } from '../api';
 import { fmtDate, projectStatuses, seedMembers, usd, ME, type Project, type ProjectStatus } from '../data';
 import { useMutation, useQuery } from '../hooks';

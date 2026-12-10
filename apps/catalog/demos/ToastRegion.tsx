@@ -1,5 +1,5 @@
 'use client';
-import { Button, Icon, toast, type Tone } from '@shapeshift/core';
+import { Button, Icon, toast, type Tone } from '@shiftshape/core';
 import { Section } from './Section';
 
 const tones: { tone: Tone; title: string; description: string }[] = [

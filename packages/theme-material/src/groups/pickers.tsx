@@ -27,7 +27,7 @@ import {
   parseColor,
   type Color,
 } from 'react-aria-components';
-import type { ThemeComponents } from '@shapeshift/core';
+import type { ThemeComponents } from '@shiftshape/core';
 import { CalendarIcon, CheckIcon, ChevronDownIcon, ClockIcon } from '../icons';
 import { FieldButtonInner, FieldContainer, FieldSupport, fieldButtonClass, fieldClass } from '../lib/text-input-shell';
 import { FieldMenu } from '../lib/text-input-menu';

@@ -1,6 +1,6 @@
 'use client';
 import { Button as RButton, ToggleButton as RToggleButton, ToggleButtonGroup, type Selection } from 'react-aria-components';
-import type { ButtonProps, FabProps, IconButtonProps, Key, SegmentedControlProps, ThemeComponents, ToggleButtonProps } from '@shapeshift/core';
+import type { ButtonProps, FabProps, IconButtonProps, Key, SegmentedControlProps, ThemeComponents, ToggleButtonProps } from '@shiftshape/core';
 import { FluentSpinner } from '../lib/spinner';
 
 // Fluent 2: Button, IconButton, ToggleButton, Fab, SegmentedControl. Styles in ../styles/actions.css.

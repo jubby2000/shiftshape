@@ -53,8 +53,12 @@ export function FieldLabel({ children, required }: { children: ReactNode; requir
   );
 }
 
-/** Description and error text under the control. */
-export function FieldFoot({ description, errorMessage, count }: { description?: string; errorMessage?: string; count?: ReactNode }) {
+/**
+ * Description and error text under the control. `withError={false}` for fields with no
+ * validation (SearchField): an always-empty FieldError makes React Aria's aria-describedby
+ * differ between server and client (hydration mismatch).
+ */
+export function FieldFoot({ description, errorMessage, count, withError = true }: { description?: string; errorMessage?: string; count?: ReactNode; withError?: boolean }) {
   return (
     <>
       {description && (
@@ -62,7 +66,7 @@ export function FieldFoot({ description, errorMessage, count }: { description?: 
           {description}
         </Text>
       )}
-      <FieldError className="glass-field__error">{errorMessage}</FieldError>
+      {withError && <FieldError className="glass-field__error">{errorMessage}</FieldError>}
       {count && <span className="glass-field__count">{count}</span>}
     </>
   );

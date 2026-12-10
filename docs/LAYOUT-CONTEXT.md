@@ -49,7 +49,7 @@ Rules name a level, never a number. Each level is a theme step:
 | 13 | Heading inside a surface, no size | one size step smaller than on the page |
 | 14 | Button, IconButton, ToggleButton in a compact region, no size | `sm` |
 
-Rules 1-11, 13 and 14 live in `@shapeshift/core`. Rule 12 needs the theme's
+Rules 1-11, 13 and 14 live in `@shiftshape/core`. Rule 12 needs the theme's
 own radius, so each theme implements it in CSS with the variables
 `--ss-surface-radius` and `--ss-surface-padding` that every Surface sets.
 

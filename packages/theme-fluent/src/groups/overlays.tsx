@@ -26,7 +26,7 @@ import {
   type Key,
 } from 'react-aria-components';
 import { useLongPress } from 'react-aria';
-import type { ThemeComponents } from '@shapeshift/core';
+import type { ThemeComponents } from '@shiftshape/core';
 import { icons } from '../icons';
 import { DismissButton, FButton, GroupHeader, MenuRows } from '../lib/overlays-parts';
 

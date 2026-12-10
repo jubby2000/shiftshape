@@ -1,4 +1,4 @@
-import type { TextTone } from '@shapeshift/core';
+import type { TextTone } from '@shiftshape/core';
 
 /** Tone to colour, as a CSS value from the Brutal palette. */
 export const toneColor: Record<TextTone, string> = {

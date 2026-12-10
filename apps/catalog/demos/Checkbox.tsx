@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Checkbox, Button, Card } from '@shapeshift/core';
+import { Checkbox, Button, Card } from '@shiftshape/core';
 import { Section } from './Section';
 
 const tasks = ['Book flights to Lisbon', 'Renew passport', 'Send W-9 to Acme Corp', 'Cancel gym membership'];

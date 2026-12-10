@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { Tone } from '@shapeshift/core';
+import type { Tone } from '@shiftshape/core';
 
 /**
  * Shared bits for the data-display and navigation groups.

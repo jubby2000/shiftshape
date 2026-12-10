@@ -6,7 +6,7 @@
  *                critical red-900: the 900 step is Geist's text-on-background step for every scale.
  *  - clampProps  truncate prop -> data attribute plus the --geist-lines variable used by layout.css.
  */
-import type { TextTone } from '@shapeshift/core';
+import type { TextTone } from '@shiftshape/core';
 
 export const toneColor: Record<TextTone, string> = {
   default: 'var(--ds-gray-1000)',

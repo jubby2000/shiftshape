@@ -4,8 +4,8 @@ Read this whole file before writing code. It is the bar every theme is judged ag
 
 ## The goal
 
-Shapeshift is a React component library. Apps import components from `@shapeshift/core`.
-A theme package (`@shapeshift/theme-*`) supplies the real implementation of every component.
+Shiftshape is a React component library. Apps import components from `@shiftshape/core`.
+A theme package (`@shiftshape/theme-*`) supplies the real implementation of every component.
 Switching the theme must make the app feel like a different product, with different
 structure, shape, density, type and motion, while app code stays the same.
 
@@ -95,12 +95,12 @@ Every value comes from a source, not a guess.
   drawn in the system's style: Material Symbols Rounded geometry for Material (24 px grid,
   2 px strokes optically, filled variants), SF Symbols-like strokes for Apple (draw your own;
   do not copy SF Symbols paths), chunky 2.5 px square-capped strokes for Brutal.
-- Toasts: `toastQueue` from `@shapeshift/core` holds them; `ToastRegion` renders it with
+- Toasts: `toastQueue` from `@shiftshape/core` holds them; `ToastRegion` renders it with
   RAC `UNSTABLE_ToastRegion`.
 
 ## File ownership
 
-Work in `/Users/jacob/.kiro/crew/workspace/shapeshift`. Several agents work in this tree at
+Work in `/Users/jacob/.kiro/crew/workspace/shiftshape`. Several agents work in this tree at
 the same time, so touch **only the files your task names**. Never run `npm install`,
 `git` commands, `npm run build`, or restart the dev server. You may add new files under
 your theme's `src/lib/` if your task says you own it, or under `src/lib/<group>-*.ts`

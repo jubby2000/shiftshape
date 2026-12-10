@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Steps, Button, TextField, Card, RadioGroup, type Key } from '@shapeshift/core';
+import { Steps, Button, TextField, Card, RadioGroup, type Key } from '@shiftshape/core';
 import { Section } from './Section';
 
 const checkout = [

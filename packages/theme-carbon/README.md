@@ -1,13 +1,13 @@
-# @shapeshift/theme-carbon
+# @shiftshape/theme-carbon
 
-Carbon theme for [Shapeshift](../../README.md). IBM Carbon v11: square corners, field bottom borders, White (light) and Gray 100 (dark) themes.
+Carbon theme for [Shiftshape](../../README.md). IBM Carbon v11: square corners, field bottom borders, White (light) and Gray 100 (dark) themes.
 
-A theme supplies the implementation of every `@shapeshift/core` component. Your app code does not change when you switch themes.
+A theme supplies the implementation of every `@shiftshape/core` component. Your app code does not change when you switch themes.
 
 ## Install
 
 ```sh
-npm install @shapeshift/core @shapeshift/theme-carbon
+npm install @shiftshape/core @shiftshape/theme-carbon
 ```
 
 Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES modules with type declarations (`dist/`) and its CSS as plain files, so any bundler that handles CSS imports works (Next.js, Vite). No `transpilePackages` needed.
@@ -16,9 +16,9 @@ Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES mod
 
 ```tsx
 // Import the stylesheet once. It also loads the theme's font and core's layout rules.
-import '@shapeshift/theme-carbon/styles.css';
-import { ThemeProvider, Column, Heading, Button } from '@shapeshift/core';
-import { carbon } from '@shapeshift/theme-carbon';
+import '@shiftshape/theme-carbon/styles.css';
+import { ThemeProvider, Column, Heading, Button } from '@shiftshape/core';
+import { carbon } from '@shiftshape/theme-carbon';
 
 export function App() {
   return (

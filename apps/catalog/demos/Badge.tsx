@@ -1,5 +1,5 @@
 'use client';
-import { Badge, Icon, IconButton, Sidebar, type Tone } from '@shapeshift/core';
+import { Badge, Icon, IconButton, Sidebar, type Tone } from '@shiftshape/core';
 import { Section } from './Section';
 
 const tones: Tone[] = ['neutral', 'accent', 'positive', 'warning', 'critical'];

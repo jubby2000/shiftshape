@@ -15,7 +15,7 @@ import {
   Tabs as RACTabs,
   Toolbar as RACToolbar,
 } from 'react-aria-components';
-import type { Key, ThemeComponents } from '@shapeshift/core';
+import type { Key, ThemeComponents } from '@shiftshape/core';
 import { Ripple } from '../lib/ripple';
 import { ChevronEndIcon, ChevronStartIcon, CheckIcon } from '../icons';
 import { Badged, ArrowOutwardIcon } from '../lib/data-display-parts';

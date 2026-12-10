@@ -3,7 +3,7 @@
  * Also defines the shared field chrome (.geist-box, .geist-cell, .geist-input) that pickers.css reuses.
  *
  * Sources: vercel.com/geist/input (fetched 2026-12-08): sizes small / default / large = 32 / 40 / 48
- * (the field uses 32 and 40; Shapeshift has no size prop, compact regions get 32), prefix / suffix
+ * (the field uses 32 and 40; Shiftshape has no size prop, compact regions get 32), prefix / suffix
  * containers, search with clear, error ring + message, "Label" layout, copy rules (sentence-case helper,
  * example placeholders). Ring, hover, focus and disabled use the --ds-* tokens from tokens.css:
  *   rest     1px ring gray-alpha-400          hover  ring gray-alpha-500

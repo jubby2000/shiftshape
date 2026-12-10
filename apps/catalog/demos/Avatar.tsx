@@ -1,5 +1,5 @@
 'use client';
-import { Avatar, Card, Button, Badge } from '@shapeshift/core';
+import { Avatar, Card, Button, Badge } from '@shiftshape/core';
 import { Section } from './Section';
 
 const sizes = ['sm', 'md', 'lg', 'xl'] as const;

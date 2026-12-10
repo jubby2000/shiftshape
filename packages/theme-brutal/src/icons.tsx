@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { IconName, Theme } from '@shapeshift/core';
+import type { IconName, Theme } from '@shiftshape/core';
 
 /*
  * Brutal icon set. 24 grid, 2.5px stroke, square caps, mitered joins, no fills except

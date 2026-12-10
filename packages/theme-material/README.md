@@ -1,13 +1,13 @@
-# @shapeshift/theme-material
+# @shiftshape/theme-material
 
-Material 3 Expressive theme for [Shapeshift](../../README.md). Google Material 3 with the Expressive additions: spring motion, shape morphing and a color scheme generated from the accent.
+Material 3 Expressive theme for [Shiftshape](../../README.md). Google Material 3 with the Expressive additions: spring motion, shape morphing and a color scheme generated from the accent.
 
-A theme supplies the implementation of every `@shapeshift/core` component. Your app code does not change when you switch themes.
+A theme supplies the implementation of every `@shiftshape/core` component. Your app code does not change when you switch themes.
 
 ## Install
 
 ```sh
-npm install @shapeshift/core @shapeshift/theme-material
+npm install @shiftshape/core @shiftshape/theme-material
 ```
 
 Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES modules with type declarations (`dist/`) and its CSS as plain files, so any bundler that handles CSS imports works (Next.js, Vite). No `transpilePackages` needed.
@@ -16,9 +16,9 @@ Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES mod
 
 ```tsx
 // Import the stylesheet once. It also loads the theme's font and core's layout rules.
-import '@shapeshift/theme-material/styles.css';
-import { ThemeProvider, Column, Heading, Button } from '@shapeshift/core';
-import { material } from '@shapeshift/theme-material';
+import '@shiftshape/theme-material/styles.css';
+import { ThemeProvider, Column, Heading, Button } from '@shiftshape/core';
+import { material } from '@shiftshape/theme-material';
 
 export function App() {
   return (

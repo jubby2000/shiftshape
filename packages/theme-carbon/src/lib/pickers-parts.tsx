@@ -26,7 +26,7 @@ import {
   Separator,
   Text,
 } from 'react-aria-components';
-import { Icon, type Item } from '@shapeshift/core';
+import { Icon, type Item } from '@shiftshape/core';
 import { cx } from './parts';
 
 export function renderItems(items: Item[], checked?: string[]): ReactNode[] {

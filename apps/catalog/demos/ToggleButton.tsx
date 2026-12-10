@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ToggleButton, Icon, Toolbar, Separator } from '@shapeshift/core';
+import { ToggleButton, Icon, Toolbar, Separator } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function ToggleButtonDemo() {

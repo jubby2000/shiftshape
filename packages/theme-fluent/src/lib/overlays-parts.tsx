@@ -1,7 +1,7 @@
 'use client';
 import { Fragment, type ReactNode } from 'react';
 import { Button as RButton, Header, Keyboard, Menu, MenuItem, Popover, Separator, SubmenuTrigger, Text, type Key } from 'react-aria-components';
-import type { Item } from '@shapeshift/core';
+import type { Item } from '@shiftshape/core';
 import { icons } from '../icons';
 
 /**

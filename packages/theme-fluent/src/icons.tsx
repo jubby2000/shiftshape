@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { Theme } from '@shapeshift/core';
+import type { Theme } from '@shiftshape/core';
 
 /*
  * Fluent 2 icon set, drawn in the style of Fluent System Icons (Regular): 20px grid with a 2px safe

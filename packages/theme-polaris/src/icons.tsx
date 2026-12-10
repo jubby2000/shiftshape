@@ -1,6 +1,6 @@
 'use client';
 import type { ComponentType, ReactNode } from 'react';
-import type { IconName, Theme } from '@shapeshift/core';
+import type { IconName, Theme } from '@shiftshape/core';
 
 /*
  * Polaris icon set, drawn here. Polaris Icons (polaris.shopify.com/icons) are 20x20 glyphs that

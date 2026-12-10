@@ -1,13 +1,13 @@
-# @shapeshift/theme-glass
+# @shiftshape/theme-glass
 
-Apple (id `glass`) theme for [Shapeshift](../../README.md). Apple system controls for iOS and macOS with frosted and Liquid Glass materials.
+Apple (id `glass`) theme for [Shiftshape](../../README.md). Apple system controls for iOS and macOS with frosted and Liquid Glass materials.
 
-A theme supplies the implementation of every `@shapeshift/core` component. Your app code does not change when you switch themes.
+A theme supplies the implementation of every `@shiftshape/core` component. Your app code does not change when you switch themes.
 
 ## Install
 
 ```sh
-npm install @shapeshift/core @shapeshift/theme-glass
+npm install @shiftshape/core @shiftshape/theme-glass
 ```
 
 Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES modules with type declarations (`dist/`) and its CSS as plain files, so any bundler that handles CSS imports works (Next.js, Vite). No `transpilePackages` needed.
@@ -16,9 +16,9 @@ Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES mod
 
 ```tsx
 // Import the stylesheet once. It also loads the theme's font and core's layout rules.
-import '@shapeshift/theme-glass/styles.css';
-import { ThemeProvider, Column, Heading, Button } from '@shapeshift/core';
-import { glass } from '@shapeshift/theme-glass';
+import '@shiftshape/theme-glass/styles.css';
+import { ThemeProvider, Column, Heading, Button } from '@shiftshape/core';
+import { glass } from '@shiftshape/theme-glass';
 
 export function App() {
   return (

@@ -1,5 +1,5 @@
 'use client';
-import { Meter, Card, Button } from '@shapeshift/core';
+import { Meter, Card, Button } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function MeterDemo() {

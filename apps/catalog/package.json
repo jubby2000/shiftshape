@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "next": "^15.3.0", "react": "^19.0.0", "react-dom": "^19.0.0",
-    "@shapeshift/core": "*", "@shapeshift/theme-material": "*",
-    "@shapeshift/theme-glass": "*", "@shapeshift/theme-brutal": "*",
-    "@shapeshift/theme-geist": "*", "@shapeshift/theme-fluent": "*", "@shapeshift/theme-carbon": "*",
-    "@shapeshift/theme-polaris": "*", "@shapeshift/theme-linear": "*"
+    "@shiftshape/core": "*", "@shiftshape/theme-material": "*",
+    "@shiftshape/theme-glass": "*", "@shiftshape/theme-brutal": "*",
+    "@shiftshape/theme-geist": "*", "@shiftshape/theme-fluent": "*", "@shiftshape/theme-carbon": "*",
+    "@shiftshape/theme-polaris": "*", "@shiftshape/theme-linear": "*"
   },
   "devDependencies": {
     "typescript": "^5.6.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "@types/node": "^22.0.0",

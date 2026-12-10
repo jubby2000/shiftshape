@@ -28,7 +28,7 @@ import {
   TreeItemContent,
   useTableOptions,
 } from 'react-aria-components';
-import { useLayout, type Key, type SortDescriptor, type TableColumn, type ThemeComponents, type TreeNode } from '@shapeshift/core';
+import { useLayout, type Key, type SortDescriptor, type TableColumn, type ThemeComponents, type TreeNode } from '@shiftshape/core';
 import { icons } from '../icons';
 import { concentricStyle } from '../lib/layout-concentric';
 import { BadgeMark, PresenceBadge, SelectionCheckbox, SortArrow, avatarColor, initials } from '../lib/data-display-parts';

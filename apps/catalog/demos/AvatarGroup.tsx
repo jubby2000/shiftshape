@@ -1,5 +1,5 @@
 'use client';
-import { AvatarGroup, Card, Button, ProgressBar } from '@shapeshift/core';
+import { AvatarGroup, Card, Button, ProgressBar } from '@shiftshape/core';
 import { Section } from './Section';
 
 const team = [

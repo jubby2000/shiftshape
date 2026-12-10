@@ -4,7 +4,7 @@ import {
   ToggleButton as RACToggleButton,
   ToggleButtonGroup,
 } from 'react-aria-components';
-import type { ThemeComponents } from '@shapeshift/core';
+import type { ThemeComponents } from '@shiftshape/core';
 import { Ripple } from '../lib/ripple';
 import { LoadingIndicator } from '../lib/loading-indicator';
 import { CheckIcon } from '../icons';

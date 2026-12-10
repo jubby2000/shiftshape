@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { TabBar, Icon, NavBar, List, type Key } from '@shapeshift/core';
+import { TabBar, Icon, NavBar, List, type Key } from '@shiftshape/core';
 import { Section } from './Section';
 
 const items = [

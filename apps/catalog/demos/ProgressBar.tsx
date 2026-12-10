@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { ProgressBar, Card, Button, List, Icon } from '@shapeshift/core';
+import { ProgressBar, Card, Button, List, Icon } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function ProgressBarDemo() {

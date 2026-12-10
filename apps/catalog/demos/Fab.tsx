@@ -1,5 +1,5 @@
 'use client';
-import { Fab, Icon, List, toast } from '@shapeshift/core';
+import { Fab, Icon, List, toast } from '@shiftshape/core';
 import { Section } from './Section';
 
 const sizes = ['sm', 'md', 'lg'] as const;
@@ -30,7 +30,7 @@ export default function FabDemo() {
               { id: 1, title: 'Hannah Okafor', subtitle: 'Re: Venue contract for March offsite' },
               { id: 2, title: 'Stripe', subtitle: 'Your payout of $4,812.20 is on the way' },
               { id: 3, title: 'Diego Alvarez', subtitle: 'Design review notes, v3' },
-              { id: 4, title: 'GitHub', subtitle: '[shapeshift] PR #214 approved' },
+              { id: 4, title: 'GitHub', subtitle: '[shiftshape] PR #214 approved' },
             ]}
           />
           <div className="absolute bottom-2 right-2">

@@ -32,7 +32,7 @@ import {
   parseColor,
 } from 'react-aria-components';
 import { Time } from '@internationalized/date';
-import { Icon } from '@shapeshift/core';
+import { Icon } from '@shiftshape/core';
 import type {
   CalendarProps,
   ColorPickerProps,
@@ -42,7 +42,7 @@ import type {
   SelectProps,
   ThemeComponents,
   TimeFieldProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { Desc, Err, Lab } from '../lib/text-input-parts';
 import { CalendarBody, PickList } from '../lib/pickers-parts';
 

@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Skeleton, Card, Avatar, Button, Switch } from '@shapeshift/core';
+import { Skeleton, Card, Avatar, Button, Switch } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function SkeletonDemo() {

@@ -1,7 +1,7 @@
 'use client';
 import type { ReactNode, RefObject } from 'react';
 import { Header, ListBox, ListBoxItem, ListBoxSection, Popover, Separator, Text } from 'react-aria-components';
-import type { Item } from '@shapeshift/core';
+import type { Item } from '@shiftshape/core';
 import { Ripple } from './ripple';
 
 /**

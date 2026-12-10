@@ -50,7 +50,7 @@ python3 scripts/scaffold-theme.py paper "Paper" "#2F5D50" @fontsource-variable/s
 npm install        # links the new workspace package`;
 
 const tree = `packages/theme-paper/
-  package.json              name @shapeshift/theme-paper, exports "." and "./styles.css"
+  package.json              name @shiftshape/theme-paper, exports "." and "./styles.css"
   src/
     index.ts                defineTheme({ id, name, defaultAccent, icons, components })
     icons.tsx               one component per icon name
@@ -60,7 +60,7 @@ const tree = `packages/theme-paper/
     styles.css              imports fonts, core layout.css, tokens.css and the group styles
     lib/                    shared helpers (you add files here)`;
 
-const indexTs = `import { defineTheme } from '@shapeshift/core';
+const indexTs = `import { defineTheme } from '@shiftshape/core';
 import { icons } from './icons';
 import { actions } from './groups/actions';
 import { selection } from './groups/selection';
@@ -77,7 +77,7 @@ export const paper = defineTheme({
 
 const button = `'use client';
 import { Button as RACButton } from 'react-aria-components';
-import type { ThemeComponents } from '@shapeshift/core';
+import type { ThemeComponents } from '@shiftshape/core';
 
 export const actions: Partial<ThemeComponents> = {
   Button({ children, variant = 'primary', tone = 'accent', size = 'md', iconStart, iconEnd,
@@ -152,7 +152,7 @@ const layoutCss = `/* styles/layout.css */
 
 const surfaceTs = `// groups/layout.tsx
 import type { CSSProperties } from 'react';
-import { radius, space, type ThemeComponents } from '@shapeshift/core';
+import { radius, space, type ThemeComponents } from '@shiftshape/core';
 
 export const layout: Partial<ThemeComponents> = {
   Surface({ children, variant = 'base', padding, radius: r, as: Tag = 'div', width, 'aria-label': ariaLabel }) {
@@ -189,7 +189,7 @@ const surfaceCss = `/* styles/layout.css (continued): a raised Surface, with con
 }`;
 
 const rootCode = `import { createElement, type ReactNode } from 'react';
-import { defineTheme, type ThemeOptions } from '@shapeshift/core';
+import { defineTheme, type ThemeOptions } from '@shiftshape/core';
 
 // Root renders inside the themed div, around the app and the portal host.
 // Use it for CSS variables computed from options (a generated palette) or shared SVG defs.
@@ -201,7 +201,7 @@ function Root({ children, options }: { children: ReactNode; options: Required<Th
 export const paper = defineTheme({ id: 'paper', name: 'Paper', defaultAccent: '#2F5D50', icons, components, Root });`;
 
 const iconsCode = `// icons.tsx
-import type { Theme } from '@shapeshift/core';
+import type { Theme } from '@shiftshape/core';
 
 const Add = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
@@ -211,7 +211,7 @@ const Add = ({ size = 20 }: { size?: number }) => (
 
 export const icons: Theme['icons'] = { add: Add /* , close, check, ... one per name in iconNames */ };`;
 
-const toastCode = `import { toastQueue, type ThemeComponents } from '@shapeshift/core';
+const toastCode = `import { toastQueue, type ThemeComponents } from '@shiftshape/core';
 import { UNSTABLE_ToastRegion as RACToastRegion, UNSTABLE_Toast as RACToast, UNSTABLE_ToastContent as RACToastContent } from 'react-aria-components';
 
 // feedback.tsx: render the shared queue. Apps call toast(); you never create a second queue.
@@ -227,9 +227,9 @@ ToastRegion({ placement = 'bottom end' }) {
   );
 }`;
 
-const register = `// apps/catalog/package.json   add   "@shapeshift/theme-paper": "*"
+const register = `// apps/catalog/package.json   add   "@shiftshape/theme-paper": "*"
 // apps/catalog/next.config.mjs add   'paper' to the themes array (the catalog compiles theme source)
-// apps/catalog/app/layout.tsx  add   import '@shapeshift/theme-paper/styles.css';
+// apps/catalog/app/layout.tsx  add   import '@shiftshape/theme-paper/styles.css';
 // apps/catalog/shell/Shell.tsx add   import { paper } ...; and put paper in the themes array`;
 
 export default function ThemeAuthoringDoc() {

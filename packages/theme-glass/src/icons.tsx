@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { IconName, Theme } from '@shapeshift/core';
+import type { IconName, Theme } from '@shiftshape/core';
 
 /**
  * SF Symbols-like set, drawn from scratch (not SF Symbols paths): 24 grid,

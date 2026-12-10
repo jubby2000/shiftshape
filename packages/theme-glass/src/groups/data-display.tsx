@@ -26,7 +26,7 @@ import {
   TreeItem,
   TreeItemContent,
 } from 'react-aria-components';
-import { Icon, useLayout, useThemeOptions, type SortDescriptor, type TableColumn, type TableProps, type TreeNode, type ThemeComponents, type Key } from '@shapeshift/core';
+import { Icon, useLayout, useThemeOptions, type SortDescriptor, type TableColumn, type TableProps, type TreeNode, type ThemeComponents, type Key } from '@shiftshape/core';
 import { useGlass } from '../lib/glass';
 import { concentric } from '../lib/layout-concentric';
 import { usePlatform } from '../lib/platform';

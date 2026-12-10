@@ -1,5 +1,5 @@
 {
-  "name": "shapeshift",
+  "name": "shiftshape",
   "private": true,
   "workspaces": [
     "packages/*",

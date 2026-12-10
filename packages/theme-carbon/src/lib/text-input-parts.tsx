@@ -12,7 +12,7 @@
  *  - fieldProps       the RAC field props every contract field shares.
  */
 import { FieldError, Label, Text } from 'react-aria-components';
-import { Icon, useLayout } from '@shapeshift/core';
+import { Icon, useLayout } from '@shiftshape/core';
 import { layerOf } from './layers';
 
 export function useFieldSize(): 'sm' | 'md' {

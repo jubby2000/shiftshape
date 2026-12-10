@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { CheckboxGroup, Button, Card } from '@shapeshift/core';
+import { CheckboxGroup, Button, Card } from '@shiftshape/core';
 import { Section } from './Section';
 
 const toppings = [

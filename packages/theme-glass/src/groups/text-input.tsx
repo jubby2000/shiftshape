@@ -15,7 +15,7 @@ import {
   TextArea,
   TextField as RACTextField,
 } from 'react-aria-components';
-import type { ThemeComponents } from '@shapeshift/core';
+import type { ThemeComponents } from '@shiftshape/core';
 import {
   cx,
   FieldFoot,
@@ -168,7 +168,7 @@ const SearchField: ThemeComponents['SearchField'] = ({
           <GlyphClear />
         </Button>
       </div>
-      <FieldFoot description={description} />
+      <FieldFoot description={description} withError={false} />
     </RACSearchField>
   );
 };

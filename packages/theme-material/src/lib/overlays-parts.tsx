@@ -11,7 +11,7 @@ import {
   Text,
   type Key,
 } from 'react-aria-components';
-import type { Item } from '@shapeshift/core';
+import type { Item } from '@shiftshape/core';
 import { Ripple } from './ripple';
 import { CheckIcon, ChevronEndIcon, CloseIcon } from '../icons';
 

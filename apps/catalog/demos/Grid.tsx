@@ -1,5 +1,5 @@
 'use client';
-import { Grid, Column, Text, Card, Button } from '@shapeshift/core';
+import { Grid, Column, Text, Card, Button } from '@shiftshape/core';
 import { Section } from './Section';
 import { Tile } from './layout-parts';
 

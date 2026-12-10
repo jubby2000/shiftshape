@@ -14,7 +14,7 @@ import {
   Text,
   FieldError,
 } from 'react-aria-components';
-import type { ThemeComponents } from '@shapeshift/core';
+import type { ThemeComponents } from '@shiftshape/core';
 
 // Apple: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider.
 // Styles for this group live in ../styles/selection.css. iOS and macOS share one DOM;

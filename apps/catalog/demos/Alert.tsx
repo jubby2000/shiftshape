@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Alert, Card, TextField, Button, toast, type Tone } from '@shapeshift/core';
+import { Alert, Card, TextField, Button, toast, type Tone } from '@shiftshape/core';
 import { Section } from './Section';
 
 const tones: { tone: Tone; title: string; body: string }[] = [

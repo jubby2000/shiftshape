@@ -1,5 +1,5 @@
 'use client';
-import { Tooltip, Button, IconButton, Icon, Toolbar, toast } from '@shapeshift/core';
+import { Tooltip, Button, IconButton, Icon, Toolbar, toast } from '@shiftshape/core';
 import { Section } from './Section';
 
 const placements = ['top', 'bottom', 'start', 'end'] as const;

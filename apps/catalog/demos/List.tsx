@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { List, Avatar, Icon, Badge, Switch, toast, type Selection } from '@shapeshift/core';
+import { List, Avatar, Icon, Badge, Switch, toast, type Selection } from '@shiftshape/core';
 import { Section } from './Section';
 
 const people = [

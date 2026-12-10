@@ -1,6 +1,6 @@
 'use client';
 import type { CSSProperties } from 'react';
-import { radius, space, useLayout, type ThemeComponents } from '@shapeshift/core';
+import { radius, space, useLayout, type ThemeComponents } from '@shiftshape/core';
 import { cx } from '../lib/parts';
 import { clampProps, toneColor } from '../lib/layout-parts';
 import { concentric } from '../lib/layout-concentric';

@@ -1,6 +1,6 @@
 'use client';
 /**
- * A full mail app screen built only from @shapeshift/core: no theme-specific
+ * A full mail app screen built only from @shiftshape/core: no theme-specific
  * code and no styling of components. Layout uses Row/Column/Box; Tailwind only
  * sets the screen height and pane widths.
  */
@@ -30,7 +30,7 @@ import {
   EmptyState,
   toast,
   type Selection,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 
 interface Message {
   id: string;
@@ -65,7 +65,7 @@ const messages: Message[] = [
     time: '8:15 AM', unread: true, label: { text: 'Finance', tone: 'positive' }, folder: 'inbox',
   },
   {
-    id: 'm3', from: 'GitHub', email: 'noreply@github.com', subject: '[shapeshift] CI passed on main',
+    id: 'm3', from: 'GitHub', email: 'noreply@github.com', subject: '[shiftshape] CI passed on main',
     preview: 'All checks have passed for commit 2ee52ff: Apple popover single shape.',
     body: ['All checks have passed.', 'Commit 2ee52ff — Apple popover: single-shape surface with merged arrow.', 'Build: 2m 14s · Lint: 31s · Typecheck: 48s'],
     time: 'Yesterday', folder: 'inbox',

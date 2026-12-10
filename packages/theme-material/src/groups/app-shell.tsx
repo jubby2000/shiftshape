@@ -1,6 +1,6 @@
 'use client';
 import { Button as RACButton, Link as RACLink } from 'react-aria-components';
-import { useAppShell, type ThemeComponents } from '@shapeshift/core';
+import { useAppShell, type ThemeComponents } from '@shiftshape/core';
 import { navigation } from './navigation';
 import { MenuIcon } from '../icons';
 import { Ripple } from '../lib/ripple';

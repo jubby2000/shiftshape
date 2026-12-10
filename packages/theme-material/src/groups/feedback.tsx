@@ -10,7 +10,7 @@ import {
   UNSTABLE_ToastContent as ToastContent,
   UNSTABLE_ToastRegion as RACToastRegion,
 } from 'react-aria-components';
-import { toastQueue, useThemeContext, type ThemeComponents, type Tone } from '@shapeshift/core';
+import { toastQueue, useThemeContext, type ThemeComponents, type Tone } from '@shiftshape/core';
 import { Ripple } from '../lib/ripple';
 import { spring } from '../lib/spring';
 import { arcPath } from '../lib/feedback-wave';

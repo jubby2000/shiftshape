@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Select, Icon, Card, Button, TextField, type Key, type Item } from '@shapeshift/core';
+import { Select, Icon, Card, Button, TextField, type Key, type Item } from '@shiftshape/core';
 import { Section } from './Section';
 
 const countries: Item[] = [

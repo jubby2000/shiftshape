@@ -7,7 +7,7 @@
  * Color comes from the CSS tone variable (currentColor).
  */
 import { useId } from 'react';
-import type { Tone } from '@shapeshift/core';
+import type { Tone } from '@shiftshape/core';
 
 const GLYPH: Record<Tone, { shape: string; glyph: React.ReactNode }> = {
   neutral: {

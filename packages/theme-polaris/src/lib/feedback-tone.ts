@@ -1,4 +1,4 @@
-import type { IconName, Tone } from '@shapeshift/core';
+import type { IconName, Tone } from '@shiftshape/core';
 
 /** Contract tone -> icon name. Polaris Banner uses info / success / warning / critical glyphs. */
 export const toneIcon: Record<Tone, IconName> = {

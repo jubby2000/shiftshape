@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import {
   Alert, Badge, Button, Checkbox, ColorPicker, Column, Dialog, Heading, Icon, IconButton, Link, NumberField, OtpField, RadioGroup, Row,
   SegmentedControl, Separator, Skeleton, Slider, Surface, Switch, Text, TextField, Tooltip, toast,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { getSettings, saveSettings, setSim, useSim, verifyOtp, type SimMode } from '../api';
 import type { Settings } from '../data';
 import { useMutation, useQuery } from '../hooks';

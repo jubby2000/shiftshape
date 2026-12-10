@@ -1,5 +1,5 @@
 'use client';
-import { Container, Column, Text } from '@shapeshift/core';
+import { Container, Column, Text } from '@shiftshape/core';
 import { Section } from './Section';
 import { Tile } from './layout-parts';
 

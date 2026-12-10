@@ -3,7 +3,7 @@
 //   node scripts/build-packages.mjs core glass only those (folder names)
 // JS: one ESM bundle per package (dist/index.js) plus type declarations (dist/index.d.ts).
 // Every dependency and peer stays external, so apps share one React, one React Aria
-// and one @shapeshift/core. All components are client components, so the bundle starts
+// and one @shiftshape/core. All components are client components, so the bundle starts
 // with 'use client' (esbuild drops the per-file directives when it bundles).
 // CSS ships as source (src/**/*.css) and is resolved by the app's bundler.
 import { build } from 'tsup';
@@ -42,7 +42,7 @@ for (const dir of dirs) {
     clean: false,
     splitting: false,
     treeshake: true,
-    external: [...external, /^react($|\/)/, /^react-dom($|\/)/, /^@shapeshift\//],
+    external: [...external, /^react($|\/)/, /^react-dom($|\/)/, /^@shiftshape\//],
     banner: { js: "'use client';" },
     outExtension: () => ({ js: '.js', dts: '.d.ts' }),
     esbuildOptions(o) {

@@ -20,15 +20,15 @@ function Block({ code: c, label }: { code: string; label?: string }) {
 }
 
 const install = `# Core plus the one theme you use. Other themes are separate packages.
-npm install @shapeshift/core @shapeshift/theme-material`;
+npm install @shiftshape/core @shiftshape/theme-material`;
 
 const importStyles = `// Once, at the top of your app. Each theme ships one stylesheet:
-import '@shapeshift/theme-material/styles.css';`;
+import '@shiftshape/theme-material/styles.css';`;
 
 const providers = `'use client';
 import type { ReactNode } from 'react';
-import { ThemeProvider, ToastRegion } from '@shapeshift/core';
-import { material } from '@shapeshift/theme-material';
+import { ThemeProvider, ToastRegion } from '@shiftshape/core';
+import { material } from '@shiftshape/theme-material';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -45,7 +45,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
 const firstScreen = `'use client';
 import { useState } from 'react';
-import { Button, Column, Container, Heading, Row, Text, TextField, toast } from '@shapeshift/core';
+import { Button, Column, Container, Heading, Row, Text, TextField, toast } from '@shiftshape/core';
 
 export function SignIn() {
   const [email, setEmail] = useState('');
@@ -71,13 +71,13 @@ export function SignIn() {
 
 const switcher = `'use client';
 import { useState, type ReactNode } from 'react';
-import { SegmentedControl, ThemeProvider } from '@shapeshift/core';
-import { material } from '@shapeshift/theme-material';
-import { glass } from '@shapeshift/theme-glass';
-import { brutal } from '@shapeshift/theme-brutal';
-import '@shapeshift/theme-material/styles.css';
-import '@shapeshift/theme-glass/styles.css';
-import '@shapeshift/theme-brutal/styles.css';
+import { SegmentedControl, ThemeProvider } from '@shiftshape/core';
+import { material } from '@shiftshape/theme-material';
+import { glass } from '@shiftshape/theme-glass';
+import { brutal } from '@shiftshape/theme-brutal';
+import '@shiftshape/theme-material/styles.css';
+import '@shiftshape/theme-glass/styles.css';
+import '@shiftshape/theme-brutal/styles.css';
 
 const themes = { material, glass, brutal };
 type ThemeId = keyof typeof themes;
@@ -98,7 +98,7 @@ export function ThemedApp({ children }: { children: ReactNode }) {
 }`;
 
 const nextLayout = `// app/layout.tsx  (a server component: no ThemeProvider here)
-import '@shapeshift/theme-material/styles.css';
+import '@shiftshape/theme-material/styles.css';
 import { Providers } from './providers';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -116,8 +116,8 @@ export default function GettingStartedDoc() {
     <DocPage>
       <h1 className={h1}>Getting started</h1>
       <p className={p}>
-        Shapeshift is a React component library with one API and many themes. You write the screen once with components from{' '}
-        <Code>@shapeshift/core</Code>. A theme package supplies the implementation of every component. Switching the theme changes
+        Shiftshape is a React component library with one API and many themes. You write the screen once with components from{' '}
+        <Code>@shiftshape/core</Code>. A theme package supplies the implementation of every component. Switching the theme changes
         the structure, shape, density, type and motion of the whole app, not only its colors. Material 3 Expressive, Apple glass
         and neo-brutalism differ in how a switch is built and how a dialog opens, and none of that shows up in your code.
       </p>
@@ -151,7 +151,7 @@ export default function GettingStartedDoc() {
       <p className={p}>
         <Code>ThemeProvider</Code> renders a <Code>div</Code> that carries the theme&apos;s data attributes and CSS variables. It also
         creates the portal host that popovers, menus and dialogs render into, so overlays stay inside the themed subtree. Every
-        Shapeshift component must be inside one.
+        Shiftshape component must be inside one.
       </p>
       <p className={p}>
         The provider paints the theme's page background and text color (<Code>--ss-page-bg</Code>,{' '}
@@ -196,7 +196,7 @@ export default function GettingStartedDoc() {
           <strong>Import styles.css in the root layout</strong> (a server component can import CSS) or in the client file.
         </li>
         <li className={li}>
-          Any file that uses a Shapeshift component with state or event handlers needs <Code>&apos;use client&apos;</Code>. The
+          Any file that uses a Shiftshape component with state or event handlers needs <Code>&apos;use client&apos;</Code>. The
           packages themselves are marked <Code>&apos;use client&apos;</Code>.
         </li>
         <li className={li}>

@@ -1,5 +1,5 @@
 'use client';
-import { EmptyState, Icon, Button, Table, Card } from '@shapeshift/core';
+import { EmptyState, Icon, Button, Table, Card } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function EmptyStateDemo() {

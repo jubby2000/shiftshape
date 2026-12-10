@@ -40,7 +40,7 @@
  * backdrop-filter.
  */
 import { createContext, useContext, useEffect, useState, type CSSProperties } from 'react';
-import { useThemeOptions } from '@shapeshift/core';
+import { useThemeOptions } from '@shiftshape/core';
 import type { DisplacementSpec } from './displacement';
 
 export type GlassMaterial = 'ultraThin' | 'thin' | 'regular' | 'thick' | 'chrome';

@@ -21,7 +21,7 @@ import {
   type SkeletonProps,
   type ThemeComponents,
   type ToastRegionProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { cx } from '../lib/parts';
 import { NotifIcon, notifKind } from '../lib/feedback-notification';
 

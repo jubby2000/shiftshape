@@ -2,7 +2,7 @@
  * The component contract.
  *
  * Every theme implements every component below with these exact props.
- * Apps import the public components from @shapeshift/core and never see a
+ * Apps import the public components from @shiftshape/core and never see a
  * theme's internals, so switching themes never needs app code changes.
  *
  * Rules for theme authors:

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { CalendarDate, isWeekend, type DateValue } from '@internationalized/date';
-import { Calendar, Card, List, Badge, type DateRange } from '@shapeshift/core';
+import { Calendar, Card, List, Badge, type DateRange } from '@shiftshape/core';
 import { Section } from './Section';
 
 const slots: Record<string, string[]> = {

@@ -9,7 +9,7 @@ import type {
   Size,
   ThemeComponents,
   ToggleButtonProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { Spinner, cx } from '../lib/parts';
 
 // Linear: Button, IconButton, ToggleButton, Fab, SegmentedControl. Styles in ../styles/actions.css.

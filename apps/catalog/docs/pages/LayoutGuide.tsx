@@ -44,7 +44,7 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   );
 }
 
-const primitives = `import { Box, Column, Container, Grid, Row, Spacer } from '@shapeshift/core';
+const primitives = `import { Box, Column, Container, Grid, Row, Spacer } from '@shiftshape/core';
 
 <Container size="md">                       {/* centered, max width, side padding */}
   <Column gap="lg">
@@ -127,7 +127,7 @@ function SaveButton() { return <Button type="submit">Save</Button>; }
   <Text>No grouping here.</Text>
 </Column>`;
 
-const useLayoutCode = `import { useLayout } from '@shapeshift/core';
+const useLayoutCode = `import { useLayout } from '@shiftshape/core';
 
 function Note({ children }: { children: React.ReactNode }) {
   const { region, depth, density } = useLayout();
@@ -135,7 +135,7 @@ function Note({ children }: { children: React.ReactNode }) {
   return <Text size={density === 'compact' ? 'sm' : 'md'}>{children}</Text>;
 }`;
 
-const regionCode = `import { LayoutRegion } from '@shapeshift/core';
+const regionCode = `import { LayoutRegion } from '@shiftshape/core';
 
 // A full-screen overlay you render yourself should lay out like a page again.
 <MyFullScreenOverlay>
@@ -313,7 +313,7 @@ export default function LayoutGuideDoc() {
         ]}
       />
       <p className={p}>
-        Rules 1 to 11, 13 and 14 live in <Code>@shapeshift/core</Code>. Rule 12 needs the theme&apos;s own radii, so each theme does it in
+        Rules 1 to 11, 13 and 14 live in <Code>@shiftshape/core</Code>. Rule 12 needs the theme&apos;s own radii, so each theme does it in
         CSS using two variables that every Surface and Card sets: <Code>--ss-surface-radius</Code> and <Code>--ss-surface-padding</Code>.
       </p>
 

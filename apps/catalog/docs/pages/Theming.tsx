@@ -44,8 +44,8 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   );
 }
 
-const provider = `import { ThemeProvider } from '@shapeshift/core';
-import { glass } from '@shapeshift/theme-glass';
+const provider = `import { ThemeProvider } from '@shiftshape/core';
+import { glass } from '@shiftshape/theme-glass';
 
 <ThemeProvider
   theme={glass}
@@ -59,15 +59,15 @@ import { glass } from '@shapeshift/theme-glass';
   {children}
 </ThemeProvider>`;
 
-const material = `import { ThemeProvider } from '@shapeshift/core';
-import { material } from '@shapeshift/theme-material';
+const material = `import { ThemeProvider } from '@shiftshape/core';
+import { material } from '@shiftshape/theme-material';
 
 // Material only: 'expressive' (default) or 'baseline'.
 <ThemeProvider theme={material} accent="#6750A4" expressiveness="baseline">
   {children}
 </ThemeProvider>`;
 
-const hooks = `import { useTheme, useThemeOptions } from '@shapeshift/core';
+const hooks = `import { useTheme, useThemeOptions } from '@shiftshape/core';
 
 function Debug() {
   const theme = useTheme();           // the Theme object: id, name, icons, components...
@@ -75,7 +75,7 @@ function Debug() {
   return <code>{theme.id} / {options.colorScheme} / {options.accent}</code>;
 }`;
 
-const icons = `import { Button, Icon, IconButton, iconNames } from '@shapeshift/core';
+const icons = `import { Button, Icon, IconButton, iconNames } from '@shiftshape/core';
 
 <Button iconStart={<Icon name="add" />}>New project</Button>
 <IconButton aria-label="Settings" icon={<Icon name="settings" size={20} />} />
@@ -83,7 +83,7 @@ const icons = `import { Button, Icon, IconButton, iconNames } from '@shapeshift/
 // Every name in the set:
 iconNames.map((name) => <Icon key={name} name={name} />);`;
 
-const toasts = `import { Button, ToastRegion, ThemeProvider, toast } from '@shapeshift/core';
+const toasts = `import { Button, ToastRegion, ThemeProvider, toast } from '@shiftshape/core';
 
 // 1. Render one region inside the provider (the placement is optional).
 <ThemeProvider theme={theme}>
@@ -123,7 +123,7 @@ export default function ThemingDoc() {
       <Table
         head={['Option', 'Values', 'Default', 'What it does']}
         rows={[
-          [<Code key="t">theme</Code>, 'Theme', 'required', 'The theme object, for example material from @shapeshift/theme-material.'],
+          [<Code key="t">theme</Code>, 'Theme', 'required', 'The theme object, for example material from @shiftshape/theme-material.'],
           [<Code key="s">colorScheme</Code>, "'light' | 'dark' | 'system'", "'system'", "Sets the root's CSS color-scheme. With 'system' it follows prefers-color-scheme. Themes write colors with light-dark(), so both schemes are always defined."],
           [<Code key="a">accent</Code>, 'any CSS color', "theme's defaultAccent", 'The brand color. Every theme derives its palette from it. How far it reaches differs, see below.'],
           [<Code key="g">glass</Code>, "'frosted' | 'liquid'", "'frosted'", 'Apple theme only. The translucent material style.'],
@@ -207,14 +207,14 @@ export default function ThemingDoc() {
       <Table
         head={['id', 'Name', 'Import', 'Styles']}
         rows={[
-          [<Code key="1">material</Code>, 'Material 3 Expressive', <Code key="a">{"import { material } from '@shapeshift/theme-material'"}</Code>, <Code key="b">@shapeshift/theme-material/styles.css</Code>],
-          [<Code key="2">glass</Code>, 'Apple', <Code key="a">{"import { glass } from '@shapeshift/theme-glass'"}</Code>, <Code key="b">@shapeshift/theme-glass/styles.css</Code>],
-          [<Code key="3">brutal</Code>, 'Brutal', <Code key="a">{"import { brutal } from '@shapeshift/theme-brutal'"}</Code>, <Code key="b">@shapeshift/theme-brutal/styles.css</Code>],
-          [<Code key="4">geist</Code>, 'Geist', <Code key="a">{"import { geist } from '@shapeshift/theme-geist'"}</Code>, <Code key="b">@shapeshift/theme-geist/styles.css</Code>],
-          [<Code key="5">fluent</Code>, 'Fluent 2', <Code key="a">{"import { fluent } from '@shapeshift/theme-fluent'"}</Code>, <Code key="b">@shapeshift/theme-fluent/styles.css</Code>],
-          [<Code key="6">carbon</Code>, 'Carbon', <Code key="a">{"import { carbon } from '@shapeshift/theme-carbon'"}</Code>, <Code key="b">@shapeshift/theme-carbon/styles.css</Code>],
-          [<Code key="7">polaris</Code>, 'Polaris', <Code key="a">{"import { polaris } from '@shapeshift/theme-polaris'"}</Code>, <Code key="b">@shapeshift/theme-polaris/styles.css</Code>],
-          [<Code key="8">linear</Code>, 'Linear', <Code key="a">{"import { linear } from '@shapeshift/theme-linear'"}</Code>, <Code key="b">@shapeshift/theme-linear/styles.css</Code>],
+          [<Code key="1">material</Code>, 'Material 3 Expressive', <Code key="a">{"import { material } from '@shiftshape/theme-material'"}</Code>, <Code key="b">@shiftshape/theme-material/styles.css</Code>],
+          [<Code key="2">glass</Code>, 'Apple', <Code key="a">{"import { glass } from '@shiftshape/theme-glass'"}</Code>, <Code key="b">@shiftshape/theme-glass/styles.css</Code>],
+          [<Code key="3">brutal</Code>, 'Brutal', <Code key="a">{"import { brutal } from '@shiftshape/theme-brutal'"}</Code>, <Code key="b">@shiftshape/theme-brutal/styles.css</Code>],
+          [<Code key="4">geist</Code>, 'Geist', <Code key="a">{"import { geist } from '@shiftshape/theme-geist'"}</Code>, <Code key="b">@shiftshape/theme-geist/styles.css</Code>],
+          [<Code key="5">fluent</Code>, 'Fluent 2', <Code key="a">{"import { fluent } from '@shiftshape/theme-fluent'"}</Code>, <Code key="b">@shiftshape/theme-fluent/styles.css</Code>],
+          [<Code key="6">carbon</Code>, 'Carbon', <Code key="a">{"import { carbon } from '@shiftshape/theme-carbon'"}</Code>, <Code key="b">@shiftshape/theme-carbon/styles.css</Code>],
+          [<Code key="7">polaris</Code>, 'Polaris', <Code key="a">{"import { polaris } from '@shiftshape/theme-polaris'"}</Code>, <Code key="b">@shiftshape/theme-polaris/styles.css</Code>],
+          [<Code key="8">linear</Code>, 'Linear', <Code key="a">{"import { linear } from '@shiftshape/theme-linear'"}</Code>, <Code key="b">@shiftshape/theme-linear/styles.css</Code>],
         ]}
       />
       <p className={p}>

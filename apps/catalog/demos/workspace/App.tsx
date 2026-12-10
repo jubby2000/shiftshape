@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   Alert, Avatar, Badge, Box, Breadcrumbs, Button, Column, CommandPalette, Dialog, EmptyState, Icon, IconButton, List, NavBar, Popover,
   ProgressCircle, Row, SearchField, Separator, Sidebar, TabBar, Text, Tooltip, toast, type Item,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { listNotifications, searchEverything, setSim, useSim, type SimMode } from './api';
 import { seedProjects } from './data';
 import { useQuery } from './hooks';

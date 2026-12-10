@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Card, Button, IconButton, Icon, Badge, toast } from '@shapeshift/core';
+import { Card, Button, IconButton, Icon, Badge, toast } from '@shiftshape/core';
 import { Section } from './Section';
 
 const variants = ['elevated', 'filled', 'outlined'] as const;

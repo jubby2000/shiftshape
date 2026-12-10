@@ -1,6 +1,6 @@
 'use client';
 import type { CSSProperties } from 'react';
-import { radius as radiusVar, space, useLayout, type HeadingProps, type SurfaceProps, type TextProps, type ThemeComponents } from '@shapeshift/core';
+import { radius as radiusVar, space, useLayout, type HeadingProps, type SurfaceProps, type TextProps, type ThemeComponents } from '@shiftshape/core';
 import { useGlass } from '../lib/glass';
 import { concentric } from '../lib/layout-concentric';
 import { headingSizeForLevel, radiusPx, surfaceRadius } from '../lib/layout-metrics';

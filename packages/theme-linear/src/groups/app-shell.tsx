@@ -1,6 +1,6 @@
 'use client';
 import { Button as RButton, Link as RLink } from 'react-aria-components';
-import { useAppShell, type FooterProps, type Key, type MastheadProps, type ThemeComponents } from '@shapeshift/core';
+import { useAppShell, type FooterProps, type Key, type MastheadProps, type ThemeComponents } from '@shiftshape/core';
 import { icons } from '../icons';
 
 // Linear: Masthead = the app's top header row (44px, panel colour, hairline) with the view-tab

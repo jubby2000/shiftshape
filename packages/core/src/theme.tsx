@@ -159,7 +159,7 @@ function useThemeRootAttributes({ theme, options }: ThemeContextValue) {
 
 export function useThemeContext(): ThemeContextValue {
   const v = useContext(ThemeContext);
-  if (!v) throw new Error('Shapeshift components must be inside <ThemeProvider theme={...}>.');
+  if (!v) throw new Error('Shiftshape components must be inside <ThemeProvider theme={...}>.');
   return v;
 }
 

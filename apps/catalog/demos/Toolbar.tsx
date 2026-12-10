@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Toolbar, IconButton, ToggleButton, Button, Separator, Icon, Menu, Tooltip } from '@shapeshift/core';
+import { Toolbar, IconButton, ToggleButton, Button, Separator, Icon, Menu, Tooltip } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function ToolbarDemo() {

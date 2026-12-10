@@ -10,7 +10,7 @@ import {
   UNSTABLE_ToastContent as ToastContent,
   UNSTABLE_ToastRegion as RToastRegion,
 } from 'react-aria-components';
-import { toastQueue, type ThemeComponents, type Tone } from '@shapeshift/core';
+import { toastQueue, type ThemeComponents, type Tone } from '@shiftshape/core';
 import { icons } from '../icons';
 import { FluentSpinner } from '../lib/spinner';
 import { DismissButton, FButton } from '../lib/overlays-parts';

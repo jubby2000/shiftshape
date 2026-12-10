@@ -25,7 +25,7 @@ import {
   TimeField as RACTimeField,
   type Color,
 } from 'react-aria-components';
-import type { Item, ThemeComponents } from '@shapeshift/core';
+import type { Item, ThemeComponents } from '@shiftshape/core';
 import { cx, FieldFoot, FieldLabel, GlyphCalendar, GlyphDown, GlyphUpDown } from '../lib/text-input-parts';
 import { CalendarView, renderItem, Segments, SegmentStepper } from '../lib/pickers-parts';
 

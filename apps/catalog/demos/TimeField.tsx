@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Time } from '@internationalized/date';
-import { TimeField, Card, Switch, Button } from '@shapeshift/core';
+import { TimeField, Card, Switch, Button } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function TimeFieldDemo() {

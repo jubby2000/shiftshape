@@ -5,7 +5,7 @@ import {
   Accordion, Alert, Avatar, AvatarGroup, Badge, Button, Card, Checkbox, Column, DatePicker, Dialog, EmptyState, Fab, Grid, Heading, Icon,
   IconButton, List, Menu, Meter, ProgressBar, ProgressCircle, RadioGroup, Row, Select, Skeleton, Spacer, Steps, TagField, Tabs, Text, TextField,
   ToggleButton, Tree, toast, type Item, type TreeNode,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { createTask, getProject, inviteMembers, listFiles, listMembers, listTasks, removeMember, updateMemberRole, updateTask, uploadFile } from '../api';
 import { fmtDate, roles, seedMembers, usd, type FileNode, type Member, type Priority, type Role, type Task } from '../data';
 import { useMutation, useQuery } from '../hooks';

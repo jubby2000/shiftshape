@@ -1,13 +1,13 @@
-# @shapeshift/theme-polaris
+# @shiftshape/theme-polaris
 
-Polaris theme for [Shapeshift](../../README.md). Shopify Polaris admin look: bevelled buttons, card shadows and compact density.
+Polaris theme for [Shiftshape](../../README.md). Shopify Polaris admin look: bevelled buttons, card shadows and compact density.
 
-A theme supplies the implementation of every `@shapeshift/core` component. Your app code does not change when you switch themes.
+A theme supplies the implementation of every `@shiftshape/core` component. Your app code does not change when you switch themes.
 
 ## Install
 
 ```sh
-npm install @shapeshift/core @shapeshift/theme-polaris
+npm install @shiftshape/core @shiftshape/theme-polaris
 ```
 
 Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES modules with type declarations (`dist/`) and its CSS as plain files, so any bundler that handles CSS imports works (Next.js, Vite). No `transpilePackages` needed.
@@ -16,9 +16,9 @@ Peer dependencies: `react` and `react-dom` 19 or later. The package ships ES mod
 
 ```tsx
 // Import the stylesheet once. It also loads the theme's font and core's layout rules.
-import '@shapeshift/theme-polaris/styles.css';
-import { ThemeProvider, Column, Heading, Button } from '@shapeshift/core';
-import { polaris } from '@shapeshift/theme-polaris';
+import '@shiftshape/theme-polaris/styles.css';
+import { ThemeProvider, Column, Heading, Button } from '@shiftshape/core';
+import { polaris } from '@shiftshape/theme-polaris';
 
 export function App() {
   return (

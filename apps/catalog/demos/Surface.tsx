@@ -1,5 +1,5 @@
 'use client';
-import { Surface, Column, Row, Grid, Text, Heading, Button, Switch, Spacer, Icon, IconButton } from '@shapeshift/core';
+import { Surface, Column, Row, Grid, Text, Heading, Button, Switch, Spacer, Icon, IconButton } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function SurfaceDemo() {

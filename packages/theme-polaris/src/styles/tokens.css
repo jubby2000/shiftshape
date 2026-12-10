@@ -469,7 +469,7 @@
   --p-shadow-button-primary-critical-hover: 0 1px 0 0 rgb(255 255 255 / 0.48) inset, 1px 0 0 0 rgb(255 255 255 / 0.2) inset, -1px 0 0 0 rgb(255 255 255 / 0.2) inset, 0 -1.5px 0 0 rgb(0 0 0 / 0.25) inset;
   --p-shadow-button-primary-critical-inset: -1px 0 1px 0 rgb(0 0 0 / 0.2) inset, 1px 0 1px 0 rgb(0 0 0 / 0.2) inset, 0 2px 0 0 rgb(0 0 0 / 0.6) inset;
 
-  /* ================================================================ shapeshift contract (docs/THEME-AUTHORING.md)
+  /* ================================================================ shiftshape contract (docs/THEME-AUTHORING.md)
      space: Polaris scale, 3xs..3xl = 2 4 8 12 16 20 24 32 48 (space-050 .. 1200). Surface padding
        lg 20 (Card padding on sm+ is space-500), nested md 16 (space-card-padding), then sm 12.
      radius: border-radius-100 / 200 / 300 / 400. Card = 300 (Card.tsx), Button = 200 (Button.css);

@@ -1,7 +1,7 @@
 'use client';
 import {
   Avatar, AvatarGroup, Badge, Button, Card, Column, Grid, Heading, Icon, Link, List, Meter, ProgressBar, ProgressCircle, Row, Separator, Skeleton, Spacer, Text,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { getMetrics, listActivity, listProjects } from '../api';
 import { seedMembers } from '../data';
 import { useQuery } from '../hooks';

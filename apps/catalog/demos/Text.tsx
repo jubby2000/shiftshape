@@ -1,5 +1,5 @@
 'use client';
-import { Text, Column, Row, Box } from '@shapeshift/core';
+import { Text, Column, Row, Box } from '@shiftshape/core';
 import { Section } from './Section';
 
 const tones = ['default', 'muted', 'subtle', 'accent', 'positive', 'warning', 'critical'] as const;
@@ -46,7 +46,7 @@ export default function TextDemo() {
       <Section title="Paragraph" layout="block">
         <Box className="max-w-prose">
           <Text as="p">
-            Shapeshift components take the theme&apos;s type scale, so this paragraph uses Material&apos;s body-large,
+            Shiftshape components take the theme&apos;s type scale, so this paragraph uses Material&apos;s body-large,
             Apple&apos;s 17-point body with its tracking, or Brutal&apos;s Space Grotesk, with no app CSS.
           </Text>
         </Box>

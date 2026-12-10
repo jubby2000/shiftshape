@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Tree, Icon, Card, type Selection, type TreeNode } from '@shapeshift/core';
+import { Tree, Icon, Card, type Selection, type TreeNode } from '@shiftshape/core';
 import { Section } from './Section';
 
 const f = (id: string, label: string, children?: TreeNode[]): TreeNode => ({ id, label, icon: <Icon name={children ? 'folder' : 'file'} />, children });

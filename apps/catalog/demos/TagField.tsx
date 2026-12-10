@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { TagField, TextField, Button, Card } from '@shapeshift/core';
+import { TagField, TextField, Button, Card } from '@shiftshape/core';
 import { Section } from './Section';
 
 const people = [

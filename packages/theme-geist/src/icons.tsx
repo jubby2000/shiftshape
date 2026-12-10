@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { IconName, Theme } from '@shapeshift/core';
+import type { IconName, Theme } from '@shiftshape/core';
 
 /**
  * Geist icon set, drawn on Geist's 16px grid (vercel.com/geist/icons: viewBox 0 0 16 16,

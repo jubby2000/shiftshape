@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Tabs, Icon, TextField, Switch, Button, List, Card, type Key } from '@shapeshift/core';
+import { Tabs, Icon, TextField, Switch, Button, List, Card, type Key } from '@shiftshape/core';
 import { Section } from './Section';
 
 const simple = [

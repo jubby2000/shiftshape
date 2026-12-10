@@ -4,7 +4,7 @@
  * Tone -> Carbon kind: neutral and accent -> info, positive -> success, warning -> warning, critical -> error.
  * CSS: styles/feedback.css (.carbon-notif*).
  */
-import { Icon, type Tone } from '@shapeshift/core';
+import { Icon, type Tone } from '@shiftshape/core';
 
 export type NotifKind = 'info' | 'success' | 'warning' | 'error';
 

@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import { Alert, Box, Column, Container, Skeleton, type Tone } from '@shapeshift/core';
+import { Alert, Box, Column, Container, Skeleton, type Tone } from '@shiftshape/core';
 import { seedMembers, type Member, type ProjectStatus } from './data';
 
 export type Screen = 'dashboard' | 'projects' | 'calendar' | 'settings';

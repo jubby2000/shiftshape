@@ -15,7 +15,7 @@ import {
   Tabs as RACTabs,
   Toolbar as RACToolbar,
 } from 'react-aria-components';
-import { Icon, useThemeOptions, type Key, type ThemeComponents } from '@shapeshift/core';
+import { Icon, useThemeOptions, type Key, type ThemeComponents } from '@shiftshape/core';
 import { useGlass } from '../lib/glass';
 import { usePlatform } from '../lib/platform';
 import { Pod } from '../lib/navigation-pod';

@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { RadioGroup, Button, Card } from '@shapeshift/core';
+import { RadioGroup, Button, Card } from '@shiftshape/core';
 import { Section } from './Section';
 
 const plans = [

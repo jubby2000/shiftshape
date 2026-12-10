@@ -14,7 +14,7 @@ import {
   Switch as RSwitch,
 } from 'react-aria-components';
 import { useLocale } from 'react-aria';
-import { useLayout } from '@shapeshift/core';
+import { useLayout } from '@shiftshape/core';
 import type {
   CheckboxGroupProps,
   CheckboxProps,
@@ -22,7 +22,7 @@ import type {
   SliderProps,
   SwitchProps,
   ThemeComponents,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { FieldFoot, FieldHead, cx } from '../lib/parts';
 
 // Carbon: Switch (Toggle), Checkbox, CheckboxGroup, RadioGroup, Slider. Styles in ../styles/selection.css.

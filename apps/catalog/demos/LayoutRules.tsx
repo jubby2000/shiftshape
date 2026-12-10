@@ -26,7 +26,7 @@ import {
   TextField,
   Toolbar,
   ToggleButton,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { Section } from './Section';
 
 const plans = [

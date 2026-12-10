@@ -1,6 +1,6 @@
 'use client';
 import { createElement, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { colorToHex, defineTheme, type ThemeOptions } from '@shapeshift/core';
+import { colorToHex, defineTheme, type ThemeOptions } from '@shiftshape/core';
 import { icons } from './icons';
 import { colorVars } from './lib/tokens';
 import { actions } from './groups/actions';

@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ContextMenu, Icon, Card, toast, type Item } from '@shapeshift/core';
+import { ContextMenu, Icon, Card, toast, type Item } from '@shiftshape/core';
 import { Section } from './Section';
 
 const items: Item[] = [

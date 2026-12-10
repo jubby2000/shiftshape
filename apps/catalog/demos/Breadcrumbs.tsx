@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Breadcrumbs, NavBar, List, Icon, type Key } from '@shapeshift/core';
+import { Breadcrumbs, NavBar, List, Icon, type Key } from '@shiftshape/core';
 import { Section } from './Section';
 
 const tree: Record<string, { label: string; children: string[] }> = {

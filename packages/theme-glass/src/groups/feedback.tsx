@@ -11,7 +11,7 @@ import {
   UNSTABLE_ToastContent as ToastContent,
   UNSTABLE_ToastRegion as RACToastRegion,
 } from 'react-aria-components';
-import { toastQueue, type ThemeComponents, type ToastOptions } from '@shapeshift/core';
+import { toastQueue, type ThemeComponents, type ToastOptions } from '@shiftshape/core';
 import { useGlass } from '../lib/glass';
 import { usePlatform } from '../lib/platform';
 import { Spinner, ToneSymbol } from '../lib/feedback-symbols';

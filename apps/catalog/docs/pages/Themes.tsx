@@ -25,7 +25,7 @@ interface ThemeDoc {
 const themes: ThemeDoc[] = [
   {
     id: 'material',
-    pkg: '@shapeshift/theme-material',
+    pkg: '@shiftshape/theme-material',
     title: 'Material 3 Expressive',
     summary: (
       <>
@@ -70,7 +70,7 @@ const themes: ThemeDoc[] = [
   },
   {
     id: 'glass',
-    pkg: '@shapeshift/theme-glass',
+    pkg: '@shiftshape/theme-glass',
     title: 'Apple (id: glass)',
     summary: (
       <>
@@ -108,7 +108,7 @@ const themes: ThemeDoc[] = [
   },
   {
     id: 'brutal',
-    pkg: '@shapeshift/theme-brutal',
+    pkg: '@shiftshape/theme-brutal',
     title: 'Brutal',
     summary: (
       <>
@@ -137,7 +137,7 @@ const themes: ThemeDoc[] = [
   },
   {
     id: 'geist',
-    pkg: '@shapeshift/theme-geist',
+    pkg: '@shiftshape/theme-geist',
     title: 'Geist',
     summary: (
       <>
@@ -164,7 +164,7 @@ const themes: ThemeDoc[] = [
   },
   {
     id: 'fluent',
-    pkg: '@shapeshift/theme-fluent',
+    pkg: '@shiftshape/theme-fluent',
     title: 'Fluent 2',
     summary: (
       <>
@@ -198,7 +198,7 @@ const themes: ThemeDoc[] = [
   },
   {
     id: 'carbon',
-    pkg: '@shapeshift/theme-carbon',
+    pkg: '@shiftshape/theme-carbon',
     title: 'Carbon',
     summary: (
       <>
@@ -229,7 +229,7 @@ const themes: ThemeDoc[] = [
   },
   {
     id: 'polaris',
-    pkg: '@shapeshift/theme-polaris',
+    pkg: '@shiftshape/theme-polaris',
     title: 'Polaris',
     summary: (
       <>
@@ -260,7 +260,7 @@ const themes: ThemeDoc[] = [
   },
   {
     id: 'linear',
-    pkg: '@shapeshift/theme-linear',
+    pkg: '@shiftshape/theme-linear',
     title: 'Linear',
     summary: (
       <>

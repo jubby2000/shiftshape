@@ -22,8 +22,8 @@ import {
   Keyboard,
   useFilter,
 } from 'react-aria-components';
-import type { Item, ThemeComponents } from '@shapeshift/core';
-import { Icon, useThemeOptions } from '@shapeshift/core';
+import type { Item, ThemeComponents } from '@shiftshape/core';
+import { Icon, useThemeOptions } from '@shiftshape/core';
 import { useGlass } from '../lib/glass';
 import { usePlatform } from '../lib/platform';
 import { PopoverShape } from '../lib/overlays-shape';

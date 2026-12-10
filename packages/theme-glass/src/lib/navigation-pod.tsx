@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import { useThemeOptions } from '@shapeshift/core';
+import { useThemeOptions } from '@shiftshape/core';
 import { useGlass, type GlassMaterial } from './glass';
 
 /**

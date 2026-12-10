@@ -22,7 +22,7 @@ import {
   type SkeletonProps,
   type ThemeComponents,
   type ToastRegionProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { Spinner, cx } from '../lib/parts';
 import { bannerTone, toneIcon } from '../lib/feedback-tone';
 

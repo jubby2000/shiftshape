@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ProgressCircle, Button, Card } from '@shapeshift/core';
+import { ProgressCircle, Button, Card } from '@shiftshape/core';
 import { Section } from './Section';
 
 const sizes = ['sm', 'md', 'lg'] as const;

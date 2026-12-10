@@ -1,4 +1,4 @@
-import { componentGroups } from '@shapeshift/core';
+import { componentGroups } from '@shiftshape/core';
 
 /** Long-form documentation pages (apps/catalog/docs/pages). */
 export const docPages = ['GettingStarted', 'Theming', 'LayoutGuide', 'ThemeAuthoring', 'Themes', 'Types'] as const;

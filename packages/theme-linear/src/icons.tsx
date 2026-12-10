@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { Theme } from '@shapeshift/core';
+import type { Theme } from '@shiftshape/core';
 
 /*
  * Linear icon set, drawn from scratch (no Linear assets copied). Linear's UI icons are 16px,

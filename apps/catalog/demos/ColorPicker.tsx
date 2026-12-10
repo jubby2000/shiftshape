@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ColorPicker, Card, Button, TextField } from '@shapeshift/core';
+import { ColorPicker, Card, Button, TextField } from '@shiftshape/core';
 import { Section } from './Section';
 
 const brand = ['#0F62FE', '#24A148', '#F1C21B', '#DA1E28', '#8A3FFC', '#FF7EB6', '#161616'];

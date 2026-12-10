@@ -1,6 +1,6 @@
 'use client';
 import type { ComponentType } from 'react';
-import type { Theme } from '@shapeshift/core';
+import type { Theme } from '@shiftshape/core';
 
 /**
  * Material Symbols Rounded (weight 400, grade 0, optical size 24, FILL 0), 960-unit grid.

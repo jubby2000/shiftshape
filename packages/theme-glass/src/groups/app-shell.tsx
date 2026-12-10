@@ -1,6 +1,6 @@
 'use client';
 import { Button as RACButton, Link as RACLink } from 'react-aria-components';
-import { Icon, useAppShell, type ThemeComponents } from '@shapeshift/core';
+import { Icon, useAppShell, type ThemeComponents } from '@shiftshape/core';
 import { navigation } from './navigation';
 import { Pod } from '../lib/navigation-pod';
 

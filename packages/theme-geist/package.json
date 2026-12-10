@@ -1,14 +1,14 @@
 {
-  "name": "@shapeshift/theme-geist",
+  "name": "@shiftshape/theme-geist",
   "version": "0.1.0",
-  "description": "Vercel Geist theme for Shapeshift, a themeable React component library.",
+  "description": "Vercel Geist theme for Shiftshape, a themeable React component library.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "shapeshift-source": "./src/index.ts",
+      "shiftshape-source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
@@ -35,7 +35,7 @@
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
-    "@shapeshift/core": "^0.1.0",
+    "@shiftshape/core": "^0.1.0",
     "react-aria": "^3.54.0",
     "react-aria-components": "^1.23.0"
   },
@@ -44,6 +44,6 @@
     "components",
     "design-system",
     "theme",
-    "shapeshift"
+    "shiftshape"
   ]
 }

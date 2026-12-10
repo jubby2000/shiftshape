@@ -1,6 +1,6 @@
-# Shapeshift
+# Shiftshape
 
-A themeable React component library. You build a screen once with the components from `@shapeshift/core`. A theme package supplies the real implementation of every component, so switching themes changes structure, shape, density, type and motion, not only colors.
+A themeable React component library. You build a screen once with the components from `@shiftshape/core`. A theme package supplies the real implementation of every component, so switching themes changes structure, shape, density, type and motion, not only colors.
 
 Behavior and accessibility come from `react-aria-components`. Themes are plain CSS plus small React wrappers.
 
@@ -8,7 +8,7 @@ Behavior and accessibility come from `react-aria-components`. Themes are plain C
 
 ```
 packages/
-  core/              @shapeshift/core: component contract (props), layout primitives, ThemeProvider, toast, layout context
+  core/              @shiftshape/core: component contract (props), layout primitives, ThemeProvider, toast, layout context
   theme-material/    Material 3 Expressive
   theme-glass/       Apple (frosted glass and Liquid Glass)
   theme-brutal/      Neo-brutalism
@@ -47,14 +47,14 @@ Use it in your own app: see [Getting started](apps/catalog/docs/pages/GettingSta
 
 ## Packages
 
-`@shapeshift/core` plus one package per theme (`@shapeshift/theme-material`, `-glass`, `-brutal`, `-geist`, `-fluent`, `-carbon`, `-polaris`, `-linear`). An app installs core and the themes it uses.
+`@shiftshape/core` plus one package per theme (`@shiftshape/theme-material`, `-glass`, `-brutal`, `-geist`, `-fluent`, `-carbon`, `-polaris`, `-linear`). An app installs core and the themes it uses.
 
 ```sh
 npm run build:packages   # dist/ for every package (ESM + .d.ts, 'use client')
 npm run pack:packages    # .tgz files in ./packed, to try in another app with npm install ./packed/<file>.tgz
 ```
 
-Each package's `exports` also has a `shapeshift-source` condition that points at `src/`. The catalog resolves it (see `apps/catalog/next.config.mjs` and its tsconfig), so it runs from source and never needs a build. Published apps get `dist/`.
+Each package's `exports` also has a `shiftshape-source` condition that points at `src/`. The catalog resolves it (see `apps/catalog/next.config.mjs` and its tsconfig), so it runs from source and never needs a build. Published apps get `dist/`.
 
 Publishing: `npm publish --workspaces --access public` after `npm login`. Every package runs its build in `prepack`.
 

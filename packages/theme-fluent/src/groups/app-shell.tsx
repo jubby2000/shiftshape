@@ -1,6 +1,6 @@
 'use client';
 import { Button as RACButton, Link as RACLink } from 'react-aria-components';
-import { useAppShell, type Key, type ThemeComponents } from '@shapeshift/core';
+import { useAppShell, type Key, type ThemeComponents } from '@shiftshape/core';
 import { icons } from '../icons';
 
 // Fluent 2 / Microsoft 365 app header (brand bar, 48px) and a Fluent footer. Styles in ../styles/app-shell.css.

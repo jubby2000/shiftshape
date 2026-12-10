@@ -36,7 +36,7 @@ import {
   type SheetProps,
   type ThemeComponents,
   type TooltipProps,
-} from '@shapeshift/core';
+} from '@shiftshape/core';
 import { cx } from '../lib/parts';
 import { Kbd, renderMenuItems } from '../lib/overlays-menu';
 

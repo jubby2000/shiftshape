@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { Table, Badge, Button, Icon, SearchField, Menu, IconButton, toast, type Selection, type SortDescriptor, type TableColumn, type Tone } from '@shapeshift/core';
+import { Table, Badge, Button, Icon, SearchField, Menu, IconButton, toast, type Selection, type SortDescriptor, type TableColumn, type Tone } from '@shiftshape/core';
 import { Section } from './Section';
 
 type Invoice = { id: string; client: string; email: string; issued: string; amount: number; status: 'Paid' | 'Pending' | 'Overdue' | 'Draft' };
