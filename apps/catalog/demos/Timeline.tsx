@@ -33,6 +33,30 @@ export default function TimelineDemo() {
           />
         </div>
       </Section>
+      <Section title="Horizontal" note="orientation='horizontal' for a few milestones; it scrolls sideways when they do not fit" layout="block">
+        <div className="flex max-w-3xl flex-col gap-8">
+          <Timeline
+            orientation="horizontal"
+            aria-label="Shipment"
+            items={[
+              { id: 1, title: 'Ordered', time: 'Dec 5', tone: 'positive' },
+              { id: 2, title: 'Shipped', time: 'Dec 6', tone: 'positive' },
+              { id: 3, title: 'Out for delivery', time: 'Today, 7:02', tone: 'accent' },
+              { id: 4, title: 'Delivered', time: 'Expected by 6 pm' },
+            ]}
+          />
+          <Timeline
+            orientation="horizontal"
+            aria-label="Hiring stages"
+            items={[
+              { id: 1, icon: <Icon name="add" />, title: 'Applied', time: 'Nov 14' },
+              { id: 2, icon: <Icon name="mail" />, title: 'Recruiter call', time: 'Nov 20' },
+              { id: 3, icon: <Icon name="calendar" />, title: 'Onsite', time: 'Dec 4', tone: 'accent' },
+              { id: 4, icon: <Icon name="star" />, title: 'Offer', time: 'Dec 9', tone: 'positive' },
+            ]}
+          />
+        </div>
+      </Section>
       <Section title="In context" note="Inside a Card" layout="block">
         <div className="max-w-md">
           <Card title="Activity">

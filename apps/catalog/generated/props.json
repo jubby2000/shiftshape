@@ -4249,6 +4249,13 @@
         "required": false,
         "description": "The tile's surface. 'base' drops the card, for stats inside another card. Default 'raised'.",
         "default": "'raised'"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md'",
+        "required": false,
+        "description": "'sm' for dense dashboards and sidebars: a smaller value and tighter padding. Default 'md'.",
+        "default": "'md'"
       }
     ]
   },
@@ -4267,6 +4274,13 @@
         "type": "string",
         "required": false,
         "description": "Accessible name for the list."
+      },
+      {
+        "name": "orientation",
+        "type": "'vertical' | 'horizontal'",
+        "required": false,
+        "description": "'horizontal' lays the events out left to right with the line along the top, for a few\nmilestones (shipping, onboarding). It scrolls sideways when the events do not fit.\nFor steps the user moves through, use Steps instead. Default 'vertical'.",
+        "default": "'vertical'"
       }
     ]
   },

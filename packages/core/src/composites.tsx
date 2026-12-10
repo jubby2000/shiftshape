@@ -1,6 +1,6 @@
 'use client';
 /**
- * Composite components: built in core from themed parts (Surface, Text, Badge,
+ * Composite components: built in core from themed parts (Surface, Text,
  * Button, IconButton, SegmentedControl, Icon) plus the shared --ss-* tokens, so
  * they match every theme without each theme building them again. None of the
  * eight source design systems ships these as one component.
@@ -16,7 +16,7 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { DropZone, FileTrigger, type DropItem } from 'react-aria-components';
 import type { Key, Tone } from './contract';
-import { Badge, Button, IconButton, SegmentedControl, Surface, Text } from './components';
+import { Button, IconButton, SegmentedControl, Surface, Text } from './components';
 import { Icon } from './theme';
 
 /* ------------------------------------------------------------------ Stat */
@@ -37,16 +37,18 @@ export interface StatProps {
   icon?: ReactNode;
   /** The tile's surface. 'base' drops the card, for stats inside another card. Default 'raised'. */
   variant?: 'raised' | 'sunken' | 'base';
+  /** 'sm' for dense dashboards and sidebars: a smaller value and tighter padding. Default 'md'. */
+  size?: 'sm' | 'md';
 }
 
 const deltaTone = { up: 'positive', down: 'critical', flat: 'muted' } as const;
 
 /** A metric tile: label, large value and an optional change. */
-export function Stat({ label, value, delta, description, icon, variant = 'raised' }: StatProps) {
+export function Stat({ label, value, delta, description, icon, variant = 'raised', size = 'md' }: StatProps) {
   const dir = delta?.direction ?? 'flat';
   const tone = delta?.tone ? (delta.tone === 'neutral' ? 'muted' : delta.tone) : deltaTone[dir];
   const body = (
-    <div className="ss-stat" role="group" aria-label={label}>
+    <div className="ss-stat" data-size={size} role="group" aria-label={label}>
       <div className="ss-stat__label">
         {icon && <span className="ss-stat__icon" aria-hidden>{icon}</span>}
         <Text variant="label" tone="muted" truncate>{label}</Text>
@@ -57,7 +59,7 @@ export function Stat({ label, value, delta, description, icon, variant = 'raised
           {delta && (
             <Text size="sm" weight="medium" tone={tone}>
               <span className="ss-stat__delta">
-                {dir !== 'flat' && <Icon name={dir === 'up' ? 'arrowUp' : 'arrowDown'} size={14} />}
+                {dir !== 'flat' && <Icon name={dir === 'up' ? 'arrowUp' : 'arrowDown'} size={size === 'sm' ? 12 : 14} />}
                 {delta.value}
               </span>
             </Text>
@@ -67,7 +69,8 @@ export function Stat({ label, value, delta, description, icon, variant = 'raised
       )}
     </div>
   );
-  return variant === 'base' ? body : <Surface variant={variant}>{body}</Surface>;
+  if (variant === 'base') return body;
+  return size === 'sm' ? <Surface variant={variant} padding="sm">{body}</Surface> : <Surface variant={variant}>{body}</Surface>;
 }
 
 /* -------------------------------------------------------------- Timeline */
@@ -93,16 +96,22 @@ export interface TimelineProps {
   items: TimelineItem[];
   /** Accessible name for the list. */
   'aria-label'?: string;
+  /**
+   * 'horizontal' lays the events out left to right with the line along the top, for a few
+   * milestones (shipping, onboarding). It scrolls sideways when the events do not fit.
+   * For steps the user moves through, use Steps instead. Default 'vertical'.
+   */
+  orientation?: 'vertical' | 'horizontal';
 }
 
-/** A vertical list of events with markers joined by a line. */
-export function Timeline({ items, 'aria-label': ariaLabel }: TimelineProps) {
+/** A list of events with markers joined by a line. */
+export function Timeline({ items, 'aria-label': ariaLabel, orientation = 'vertical' }: TimelineProps) {
   return (
-    <ol className="ss-timeline" aria-label={ariaLabel}>
+    <ol className="ss-timeline" data-orientation={orientation} aria-label={ariaLabel}>
       {items.map((it) => (
-        <li key={it.id} className="ss-timeline__item" data-tone={it.tone ?? 'neutral'}>
+        <li key={it.id} className="ss-timeline__item" data-ss-tone={it.tone ?? 'neutral'}>
           <span className="ss-timeline__marker" aria-hidden>
-            {it.icon ? <span className="ss-timeline__icon">{it.icon}</span> : <Badge tone={it.tone ?? 'neutral'} />}
+            {it.icon ? <span className="ss-timeline__icon">{it.icon}</span> : <span className="ss-timeline__dot" />}
           </span>
           <div className="ss-timeline__body">
             <div className="ss-timeline__head">

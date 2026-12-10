@@ -48,6 +48,8 @@
   --ss-tone-warning: var(--b-warning-ink);
 
   --ss-tone-critical: var(--b-critical-ink);
+  --ss-file-border: var(--b-ink);
+  --ss-timeline-line: var(--b-ink);
   --ss-border-width: var(--b-bw);
 
   /* Tone inks: readable on paper in both schemes (fills are too light for text in light). */

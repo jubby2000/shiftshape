@@ -77,6 +77,8 @@
 .ss-stat__foot { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--ss-space-xs, 8px); row-gap: 2px; }
 .ss-stat__delta { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
 .ss-stat__delta > svg { flex: none; }
+.ss-stat[data-size='sm'] { gap: 2px; }
+.ss-stat[data-size='sm'] .ss-stat__value { font-size: var(--ss-stat-size-sm, 1.25rem); line-height: 1.2; }
 
 /* Timeline */
 .ss-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
@@ -97,7 +99,7 @@
   top: 22px;
   bottom: 2px;
   width: var(--ss-border-width, 1px);
-  background: var(--ss-border-color, color-mix(in srgb, currentColor 18%, transparent));
+  background: var(--ss-timeline-line, color-mix(in srgb, var(--ss-page-fg, currentColor) 16%, transparent));
 }
 .ss-timeline__marker { display: flex; justify-content: center; align-items: flex-start; padding-top: 6px; height: 20px; }
 .ss-timeline__item:has(.ss-timeline__icon) .ss-timeline__marker { padding-top: 0; }
@@ -107,17 +109,48 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--ss-page-bg, Canvas);
-  box-shadow: inset 0 0 0 var(--ss-border-width, 1px) var(--ss-border-color, color-mix(in srgb, currentColor 18%, transparent));
+  background: color-mix(in srgb, var(--_tone) 10%, transparent);
   color: var(--ss-tone-neutral, currentColor);
 }
-.ss-timeline__item[data-tone='accent'] .ss-timeline__icon { color: var(--ss-tone-accent); }
-.ss-timeline__item[data-tone='positive'] .ss-timeline__icon { color: var(--ss-tone-positive); }
-.ss-timeline__item[data-tone='warning'] .ss-timeline__icon { color: var(--ss-tone-warning); }
-.ss-timeline__item[data-tone='critical'] .ss-timeline__icon { color: var(--ss-tone-critical); }
+/* The line starts under the 24px icon instead of under the dot. */
+.ss-timeline__item:has(.ss-timeline__icon):not(:last-child)::before { top: 28px; }
+.ss-timeline__item[data-ss-tone='accent'] { --_tone: var(--ss-tone-accent); }
+.ss-timeline__item[data-ss-tone='positive'] { --_tone: var(--ss-tone-positive); }
+.ss-timeline__item[data-ss-tone='warning'] { --_tone: var(--ss-tone-warning); }
+.ss-timeline__item[data-ss-tone='critical'] { --_tone: var(--ss-tone-critical); }
 .ss-timeline__icon svg { width: 14px; height: 14px; }
+.ss-timeline__item { --_tone: var(--ss-tone-neutral, currentColor); }
+.ss-timeline__item[data-ss-tone] .ss-timeline__icon { color: var(--_tone); }
+/* Dot: 8px in the tone color; neutral is the muted text color so it stays visible on any surface. */
+.ss-timeline__dot { width: 8px; height: 8px; margin-top: 1px; border-radius: 50%; background: var(--_tone); }
+.ss-timeline__item[data-ss-tone='neutral'] .ss-timeline__dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_tone); }
 .ss-timeline__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ss-timeline__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--ss-space-sm, 12px); }
+
+/* Horizontal: markers in a row on one line, text under each marker. */
+.ss-timeline[data-orientation='horizontal'] { flex-direction: row; overflow-x: auto; scrollbar-width: thin; }
+.ss-timeline[data-orientation='horizontal'] .ss-timeline__item {
+  flex: 1 0 140px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 24px auto;
+  row-gap: var(--ss-space-xs, 8px);
+  padding-bottom: 0;
+  padding-inline-end: var(--ss-space-md, 16px);
+}
+.ss-timeline[data-orientation='horizontal'] .ss-timeline__item:last-child { padding-inline-end: 0; }
+.ss-timeline[data-orientation='horizontal'] .ss-timeline__marker { justify-content: flex-start; align-items: center; padding-top: 0; height: 24px; }
+.ss-timeline[data-orientation='horizontal'] .ss-timeline__item:not(:last-child)::before,
+.ss-timeline[data-orientation='horizontal'] .ss-timeline__item:has(.ss-timeline__icon):not(:last-child)::before {
+  top: calc(12px - var(--ss-border-width, 1px) / 2);
+  bottom: auto;
+  inset-inline-start: 16px;
+  inset-inline-end: 4px;
+  width: auto;
+  height: var(--ss-border-width, 1px);
+}
+.ss-timeline[data-orientation='horizontal'] .ss-timeline__item:has(.ss-timeline__icon):not(:last-child)::before { inset-inline-start: 30px; }
+.ss-timeline[data-orientation='horizontal'] .ss-timeline__dot { margin-top: 0; }
+.ss-timeline[data-orientation='horizontal'] .ss-timeline__head { flex-direction: column; align-items: flex-start; }
 
 /* FileField */
 .ss-file { display: flex; flex-direction: column; gap: var(--ss-space-xs, 8px); min-width: 0; }
@@ -130,7 +163,8 @@
   gap: var(--ss-space-xs, 8px);
   min-height: 128px;
   padding: var(--ss-space-lg, 24px) var(--ss-space-md, 16px);
-  border: max(1px, var(--ss-border-width, 1px)) dashed var(--ss-file-border, var(--ss-border-color, color-mix(in srgb, currentColor 30%, transparent)));
+  /* Dashed hairlines read lighter than solid ones, so the default is a step stronger than --ss-border-color. */
+  border: max(1px, var(--ss-border-width, 1px)) dashed var(--ss-file-border, color-mix(in srgb, var(--ss-page-fg, currentColor) 24%, transparent));
   border-radius: var(--ss-file-radius, var(--ss-radius-md, 8px));
   background: var(--ss-file-bg, transparent);
   color: var(--ss-page-fg, inherit);

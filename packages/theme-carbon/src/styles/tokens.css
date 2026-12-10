@@ -346,6 +346,8 @@
   --ss-tone-positive: var(--cds-text-success);
   --ss-tone-warning: var(--cds-text-warning);
   --ss-tone-critical: var(--cds-text-error);
+  --ss-stat-weight: 400; /* productive heading-05/06 */
+  --ss-file-border: var(--cds-border-strong-01); /* FileUploader drop container */
   --ss-border-width: 1px;
 
   /* ---- page */

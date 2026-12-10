@@ -56,6 +56,7 @@
   --ss-tone-warning: var(--md-ext-color-warning);
 
   --ss-tone-critical: var(--md-sys-color-error);
+  --ss-stat-weight: 400; /* display/headline roles are Regular */
   --ss-border-width: 1px;
 
   /* Expressive emphasized weights absent from tokens.css (Compose type tokens: Medium / Bold). */

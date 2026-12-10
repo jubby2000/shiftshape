@@ -20,6 +20,14 @@ export default function StatDemo() {
           <Stat icon={<Icon name="star" size={16} />} label="Offers" value="2" delta={{ value: '1 new', direction: 'up', tone: 'accent' }} />
         </Grid>
       </Section>
+      <Section title="Small" note="size='sm' for dense dashboards and sidebars" layout="block">
+        <Grid minColumnWidth="xs">
+          <Stat size="sm" label="Sent" value="64" delta={{ value: '9', direction: 'up' }} />
+          <Stat size="sm" label="Replies" value="18" />
+          <Stat size="sm" label="Interviews" value="7" delta={{ value: '1', direction: 'down' }} />
+          <Stat size="sm" label="Offers" value="2" />
+        </Grid>
+      </Section>
       <Section title="Inside a card" note="variant='base' drops the tile, for stats inside another surface" layout="block">
         <div className="max-w-xl">
           <Card title="This quarter">
