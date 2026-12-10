@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type Ref } from 'react';
 import {
   Button,
   ComboBox,
@@ -57,6 +57,7 @@ function TextField({
   maxLength,
   showCount,
   autoFocus,
+  inputRef,
   ...rest
 }: TextFieldProps) {
   const [len, setLen] = useState((value ?? defaultValue ?? '').length);
@@ -85,9 +86,9 @@ function TextField({
         {iconStart && <span className="brutal-cell brutal-cell--icon">{iconStart}</span>}
         {prefix && <span className="brutal-cell brutal-cell--text">{prefix}</span>}
         {isMultiline ? (
-          <TextArea className="brutal-input brutal-input--multi" rows={rows} placeholder={placeholder} />
+          <TextArea ref={inputRef as Ref<HTMLTextAreaElement>} className="brutal-input brutal-input--multi" rows={rows} placeholder={placeholder} />
         ) : (
-          <Input className="brutal-input" placeholder={placeholder} />
+          <Input ref={inputRef as Ref<HTMLInputElement>} className="brutal-input" placeholder={placeholder} />
         )}
         {suffix && <span className="brutal-cell brutal-cell--text">{suffix}</span>}
       </div>
@@ -106,7 +107,7 @@ function TextField({
   );
 }
 
-function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, ...rest }: SearchFieldProps) {
+function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, inputRef, ...rest }: SearchFieldProps) {
   return (
     <RSearchField
       className="brutal-field brutal-tf brutal-search"
@@ -125,7 +126,7 @@ function SearchField({ label, description, value, defaultValue, onChange, onSubm
         <span className="brutal-cell brutal-cell--icon">
           <Icon name="search" size={20} />
         </span>
-        <Input className="brutal-input" placeholder={placeholder ?? 'Search'} />
+        <Input ref={inputRef} className="brutal-input" placeholder={placeholder ?? 'Search'} />
         <Button className="brutal-cell brutal-cell--btn brutal-search__clear" aria-label="Clear search">
           <Icon name="close" size={16} />
         </Button>

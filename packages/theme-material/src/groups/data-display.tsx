@@ -97,10 +97,10 @@ function TableHead({ columns, resizable }: { columns: Col[]; resizable: boolean 
   );
 }
 
-function TableRow({ row, columns }: { row: AnyRow; columns: Col[] }) {
+function TableRow({ row, columns, href, tone }: { row: AnyRow; columns: Col[]; href?: string; tone?: string }) {
   const { selectionBehavior } = useTableOptions();
   return (
-    <Row id={row.id} className="material-table__row">
+    <Row id={row.id} className="material-table__row" href={href} data-ss-row-tone={tone}>
       {selectionBehavior === 'toggle' && (
         <Cell className="material-table__cell material-table__cell--select">
           <SelectionCheckbox />
@@ -128,6 +128,8 @@ const Table: ThemeComponents['Table'] = ({
   emptyState,
   density = 'regular',
   allowsResizing,
+  rowHref,
+  rowTone,
 }) => {
   const [innerSort, setInnerSort] = useState<SortDescriptor | undefined>();
   const resizable = allowsResizing ?? columns.some((c) => c.width != null);
@@ -163,7 +165,7 @@ const Table: ThemeComponents['Table'] = ({
         items={data}
         renderEmptyState={emptyState !== undefined ? () => <div className="material-table__empty">{emptyState}</div> : undefined}
       >
-        {(row) => <TableRow row={row as AnyRow} columns={columns} />}
+        {(row) => <TableRow row={row as AnyRow} columns={columns} href={rowHref?.(row)} tone={rowTone?.(row)} />}
       </TableBody>
     </RACTable>
   );
@@ -282,7 +284,7 @@ const Tree: ThemeComponents['Tree'] = ({
 
 /* ------------------------------------------------------------------ Card */
 
-const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, variant = 'elevated', onPress }) => (
+const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }) => (
   <div className={`material-card material-card--${variant}${onPress ? ' material-card--pressable' : ''}`} style={concentricStyle(useLayout().depth, undefined, '16px')}>
     {onPress && (
       <RACButton className="material-card__press md-stateful md-focus-ring" onPress={onPress} aria-label={title ?? 'Open'}>
@@ -291,9 +293,10 @@ const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actio
     )}
     {media && <div className="material-card__media">{media}</div>}
     {(title || subtitle) && (
-      <div className="material-card__header">
+      <div className="material-card__header" data-ss-card-head="">
         {title && <div className="material-card__title">{title}</div>}
         {subtitle && <div className="material-card__subtitle">{subtitle}</div>}
+        {headerAction && <div data-ss-card-action="">{headerAction}</div>}
       </div>
     )}
     {children && <div className="material-card__content">{children}</div>}

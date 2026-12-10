@@ -73,6 +73,17 @@ export default function TableDemo() {
           <Table aria-label="Resizable" allowsResizing columns={cols.slice(0, 5)} rows={invoices.slice(0, 4)} />
         </div>
       </Section>
+      <Section title="Row links and tones" note="rowHref makes a row a link; rowTone tints it by status (neutral dims it)" layout="block">
+        <div className="max-w-xl">
+          <Table
+            aria-label="Invoices by status"
+            columns={basicCols}
+            rows={invoices.slice(0, 5)}
+            rowHref={(r) => `#invoice-${r.id}`}
+            rowTone={(r) => (r.status === 'Overdue' ? 'critical' : r.status === 'Draft' ? 'neutral' : r.status === 'Pending' ? 'warning' : undefined)}
+          />
+        </div>
+      </Section>
       <Section title="Empty" layout="block">
         <div className="max-w-xl">
           <Table aria-label="No invoices" columns={basicCols} rows={[]} emptyState="No invoices match your filters." />

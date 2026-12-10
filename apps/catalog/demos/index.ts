@@ -3,6 +3,11 @@ import type { ComponentType } from 'react';
 import type { ComponentName } from '@shiftshape/core';
 import type { coreOnly, docPages, examples, layoutPrimitives } from '../shell/registry';
 import AppShell from './AppShell';
+import ColorSchemeToggle from './ColorSchemeToggle';
+import FileField from './FileField';
+import HeadingGroup from './HeadingGroup';
+import Stat from './Stat';
+import Timeline from './Timeline';
 import Masthead from './Masthead';
 import Footer from './Footer';
 import Mail from './Mail';
@@ -84,6 +89,11 @@ export const demos: Record<
   ComponentType
 > = {
   AppShell,
+  ColorSchemeToggle,
+  FileField,
+  HeadingGroup,
+  Stat,
+  Timeline,
   Masthead,
   Footer,
   GettingStarted,

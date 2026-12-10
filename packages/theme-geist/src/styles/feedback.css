@@ -241,3 +241,10 @@
 [data-ss-theme='geist'] .geist-empty__title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px; color: var(--ds-gray-1000); }
 [data-ss-theme='geist'] .geist-empty__desc { margin: 0; max-width: 360px; font-size: 14px; line-height: 20px; color: var(--ds-gray-900); }
 [data-ss-theme='geist'] .geist-empty__action { margin-top: 16px; display: flex; gap: 8px; justify-content: center; }
+/* Small: inside a card, panel or table (the empty state in Vercel dashboard cards). */
+[data-ss-theme='geist'] .geist-empty--sm { padding: 24px 16px; }
+[data-ss-theme='geist'] .geist-empty--sm .geist-empty__icon { width: 32px; height: 32px; margin-bottom: 8px; border-radius: 6px; }
+[data-ss-theme='geist'] .geist-empty--sm .geist-empty__icon > svg { width: 16px; height: 16px; }
+[data-ss-theme='geist'] .geist-empty--sm .geist-empty__title { font-size: 14px; line-height: 20px; letter-spacing: -0.28px; }
+[data-ss-theme='geist'] .geist-empty--sm .geist-empty__desc { font-size: 13px; line-height: 18px; }
+[data-ss-theme='geist'] .geist-empty--sm .geist-empty__action { margin-top: 12px; }

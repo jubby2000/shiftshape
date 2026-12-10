@@ -1,5 +1,5 @@
 'use client';
-import { Button as RButton, ToggleButton as RToggleButton, ToggleButtonGroup, type Selection } from 'react-aria-components';
+import { Button as RButton, Link as RLink, ToggleButton as RToggleButton, ToggleButtonGroup, type Selection } from 'react-aria-components';
 import type { ButtonProps, FabProps, IconButtonProps, Key, SegmentedControlProps, ThemeComponents, ToggleButtonProps } from '@shiftshape/core';
 import { FluentSpinner } from '../lib/spinner';
 
@@ -23,27 +23,36 @@ function Button({
   isFullWidth,
   type = 'button',
   onPress,
+  href,
+  target,
+  rel,
   'aria-label': ariaLabel,
 }: ButtonProps) {
+  const look = {
+    className: cx('fluent-button', isFullWidth && 'fluent-button--full'),
+    'data-appearance': appearance[variant],
+    'data-elevated': variant === 'elevated' || undefined,
+    'data-tone': tone,
+    'data-size': size,
+    'data-icon': iconStart || iconEnd ? '' : undefined,
+  };
+  const content = (
+    <span className="fluent-button__content">
+      {iconStart && <span className="fluent-button__icon fluent-icon">{iconStart}</span>}
+      <span className="fluent-button__label">{children}</span>
+      {iconEnd && <span className="fluent-button__icon fluent-icon">{iconEnd}</span>}
+    </span>
+  );
+  if (href) {
+    return (
+      <RLink {...look} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+        {content}
+      </RLink>
+    );
+  }
   return (
-    <RButton
-      className={cx('fluent-button', isFullWidth && 'fluent-button--full')}
-      data-appearance={appearance[variant]}
-      data-elevated={variant === 'elevated' || undefined}
-      data-tone={tone}
-      data-size={size}
-      data-icon={iconStart || iconEnd ? '' : undefined}
-      isDisabled={isDisabled}
-      isPending={isPending}
-      type={type}
-      onPress={onPress}
-      aria-label={ariaLabel}
-    >
-      <span className="fluent-button__content">
-        {iconStart && <span className="fluent-button__icon fluent-icon">{iconStart}</span>}
-        <span className="fluent-button__label">{children}</span>
-        {iconEnd && <span className="fluent-button__icon fluent-icon">{iconEnd}</span>}
-      </span>
+    <RButton {...look} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+      {content}
       {isPending && (
         <span className="fluent-button__spinner">
           <FluentSpinner size={spinnerSize[size]} inverted={variant === 'primary'} />

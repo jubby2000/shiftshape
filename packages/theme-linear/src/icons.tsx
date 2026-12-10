@@ -145,5 +145,15 @@ export const icons: Theme['icons'] = {
     </>,
   ),
   download: make(<path d="M8 2.75v7.5M5.1 7.5L8 10.4l2.9-2.9M3 12.5v.25a.75.75 0 00.75.75h8.5a.75.75 0 00.75-.75V12.5" />),
+  upload: make(<path d="M8 10.25V2.25M4.75 5.5L8 2.25l3.25 3.25M2.75 13.25h10.5" />),
+  sun: make(
+    <>
+      <circle cx={8} cy={8} r={2.75} />
+      <path d="M8 1.5v1.25M8 13.25v1.25M1.5 8h1.25M13.25 8h1.25M3.4 3.4l.88.88M11.72 11.72l.88.88M3.4 12.6l.88-.88M11.72 4.28l.88-.88" />
+    </>,
+  ),
+  moon: make(<path d="M13.5 9.6A5.75 5.75 0 1 1 6.4 2.5a4.6 4.6 0 0 0 7.1 7.1z" />),
+  arrowUp: make(<path d="M8 13.25V2.75M3.75 7L8 2.75 12.25 7" />),
+  arrowDown: make(<path d="M8 2.75v10.5M3.75 9L8 13.25 12.25 9" />),
   filter: make(<path d="M2.5 4h11M4.5 8h7M6.5 12h3" />),
 };

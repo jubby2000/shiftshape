@@ -79,6 +79,8 @@ function Table<T extends { id: Key }>({
   emptyState,
   density = 'regular',
   allowsResizing,
+  rowHref,
+  rowTone,
 }: TableProps<T>) {
   const resizable = allowsResizing ?? columns.some((c) => c.width !== undefined);
   const header = (c: TableColumn<T>) => (
@@ -128,7 +130,12 @@ function Table<T extends { id: Key }>({
       </TableHeader>
       <TableBody items={rows} renderEmptyState={() => <div className="geist-table__empty">{emptyState ?? 'No results.'}</div>}>
         {(row) => (
-          <Row id={row.id} className={cx('geist-table__row', onRowAction && 'geist-table__row--action')}>
+          <Row
+            id={row.id}
+            className={cx('geist-table__row', (onRowAction || rowHref?.(row)) && 'geist-table__row--action')}
+            href={rowHref?.(row)}
+            data-ss-row-tone={rowTone?.(row)}
+          >
             {selectionMode !== 'none' && (
               <Cell className="geist-table__td geist-table__sel">
                 <CheckSlot />
@@ -249,7 +256,7 @@ function Tree({ 'aria-label': ariaLabel, items, selectionMode = 'none', selected
 // The footer (actions) is a gray-100 strip with a top rule, as in the Vercel dashboard's cards.
 const cardPad = ['24px', '16px', '12px'];
 
-function Card({ children, title, subtitle, media, actions, variant = 'elevated', onPress }: CardProps) {
+function Card({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }: CardProps) {
   const parent = useLayout();
   const pad = cardPad[Math.min(parent.depth, 2)] ?? '12px';
   const style = concentric({
@@ -258,7 +265,7 @@ function Card({ children, title, subtitle, media, actions, variant = 'elevated',
     padding: pad,
   });
   const heading = title && (
-    <div className="geist-card__head">
+    <div className="geist-card__head" data-ss-card-head="">
       <h3 className="geist-card__title">
         {onPress ? (
           <RButton className="geist-card__press" onPress={onPress}>
@@ -269,6 +276,7 @@ function Card({ children, title, subtitle, media, actions, variant = 'elevated',
         )}
       </h3>
       {subtitle && <p className="geist-card__subtitle">{subtitle}</p>}
+      {headerAction && <div data-ss-card-action="">{headerAction}</div>}
     </div>
   );
   return (

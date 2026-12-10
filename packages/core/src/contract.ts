@@ -13,7 +13,7 @@
  * - `className` / `style` are deliberately absent: apps lay components out with
  *   wrappers, themes own the inside.
  */
-import type { ReactNode, Key as ReactKey } from 'react';
+import type { ReactNode, Key as ReactKey, Ref } from 'react';
 import type { CalendarDate, DateValue, Time } from '@internationalized/date';
 import type { Selection, SortDescriptor } from 'react-aria-components';
 import type { Space, Radius } from './layout';
@@ -100,6 +100,15 @@ export interface ButtonProps {
   type?: 'button' | 'submit' | 'reset';
   /** Called when the button is pressed with mouse, touch, keyboard or screen reader. */
   onPress?: () => void;
+  /**
+   * Renders a link that looks like this button. For client-side routing, wrap the app
+   * in React Aria's `RouterProvider` (see Getting started). `isPending` and `type` are ignored.
+   */
+  href?: string;
+  /** Link target, for example '_blank'. Only with `href`. */
+  target?: string;
+  /** Link rel, for example 'noopener'. Only with `href`. */
+  rel?: string;
   /** Accessible name. Needed only when the button has no visible text. */
   'aria-label'?: string;
 }
@@ -272,6 +281,11 @@ export interface TextFieldProps extends FieldBase {
   showCount?: boolean;
   /** Focuses the field when it first renders. */
   autoFocus?: boolean;
+  /**
+   * Ref to the real <input> (or <textarea> when `isMultiline`), for the cursor,
+   * selection or focus. Read it in effects and handlers, not during render.
+   */
+  inputRef?: Ref<HTMLInputElement | HTMLTextAreaElement>;
 }
 
 export interface SearchFieldProps extends Omit<FieldBase, 'isInvalid' | 'errorMessage'> {
@@ -285,6 +299,8 @@ export interface SearchFieldProps extends Omit<FieldBase, 'isInvalid' | 'errorMe
   onSubmit?: (value: string) => void;
   /** Hint shown while the field is empty. */
   placeholder?: string;
+  /** Ref to the real <input>, for the cursor, selection or focus. */
+  inputRef?: Ref<HTMLInputElement>;
 }
 
 export interface NumberFieldProps extends FieldBase {
@@ -789,6 +805,16 @@ export interface TableProps<T extends { id: Key } = { id: Key } & Record<string,
   density?: 'compact' | 'regular' | 'spacious';
   /** Allow column resizing by drag. */
   allowsResizing?: boolean;
+  /**
+   * Makes a row a link: return its URL, or undefined for rows that are not links.
+   * Pressing the row navigates (use React Aria's `RouterProvider` for client-side routing).
+   */
+  rowHref?: (row: T) => string | undefined;
+  /**
+   * Tints a row by status: return a tone, or undefined for a plain row. 'neutral'
+   * dims the row (closed or archived items); the others add a light wash of the tone color.
+   */
+  rowTone?: (row: T) => Tone | undefined;
 }
 
 /** Interactive list (iOS grouped list / Material list). */
@@ -861,6 +887,8 @@ export interface CardProps {
   media?: ReactNode;
   /** Footer actions. */
   actions?: ReactNode;
+  /** One control at the end of the title row, usually an IconButton or a Menu. Needs `title`. */
+  headerAction?: ReactNode;
   /** Material: elevated / filled / outlined. Apple: glass / plain. Default 'elevated'. */
   variant?: 'elevated' | 'filled' | 'outlined';
   /** Whole card is pressable. */
@@ -993,6 +1021,8 @@ export interface EmptyStateProps {
   description?: string;
   /** Call to action, usually a <Button>. */
   action?: ReactNode;
+  /** 'sm' for inside a card, panel or table: smaller icon, title and padding. Default 'md'. */
+  size?: 'sm' | 'md';
 }
 
 /* ------------------------------------------------------------------ layout */

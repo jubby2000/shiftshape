@@ -261,6 +261,15 @@
     letter-spacing: var(--md-sys-typescale-body-medium-tracking);
   }
   .material-empty__action { margin-block-start: 16px; }
+  /* Small: inside a card, panel or table. Icon container 56, title-medium. */
+  .material-empty--sm { gap: 4px; padding: 16px; }
+  .material-empty--sm .material-empty__icon { width: 56px; height: 56px; margin-block-end: 4px; border-radius: var(--md-sys-shape-corner-large); }
+  .material-empty--sm .material-empty__icon svg { width: 28px; height: 28px; }
+  .material-empty--sm .material-empty__title {
+    font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size) / var(--md-sys-typescale-title-medium-line-height) var(--md-ref-typeface-brand);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  }
+  .material-empty--sm .material-empty__action { margin-block-start: 8px; }
 }
 
 @keyframes md-toast-in { from { opacity: 0; transform: translateY(32px) scale(0.94); } }

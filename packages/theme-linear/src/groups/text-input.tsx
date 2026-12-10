@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type Ref } from 'react';
 import {
   Button,
   ComboBox,
@@ -39,6 +39,7 @@ function TextField({
   maxLength,
   showCount,
   autoFocus,
+  inputRef,
   ...rest
 }: TextFieldProps) {
   const [len, setLen] = useState((value ?? defaultValue ?? '').length);
@@ -66,7 +67,11 @@ function TextField({
       <div className={cx('ln-box', isMultiline && 'ln-box--multi')}>
         {iconStart && <span className="ln-box__icon">{iconStart}</span>}
         {prefix && <span className="ln-box__text">{prefix}</span>}
-        {isMultiline ? <TextArea className="ln-input ln-input--multi" rows={rows} placeholder={placeholder} /> : <Input className="ln-input" placeholder={placeholder} />}
+        {isMultiline ? (
+          <TextArea ref={inputRef as Ref<HTMLTextAreaElement>} className="ln-input ln-input--multi" rows={rows} placeholder={placeholder} />
+        ) : (
+          <Input ref={inputRef as Ref<HTMLInputElement>} className="ln-input" placeholder={placeholder} />
+        )}
         {suffix && <span className="ln-box__text">{suffix}</span>}
       </div>
       {(description || (showCount && maxLength)) && (
@@ -84,7 +89,7 @@ function TextField({
   );
 }
 
-function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, ...rest }: SearchFieldProps) {
+function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, inputRef, ...rest }: SearchFieldProps) {
   return (
     <RSearchField
       className="ln-field ln-tf ln-search"
@@ -103,7 +108,7 @@ function SearchField({ label, description, value, defaultValue, onChange, onSubm
         <span className="ln-box__icon">
           <Icon name="search" size={14} />
         </span>
-        <Input className="ln-input" placeholder={placeholder ?? 'Search…'} />
+        <Input ref={inputRef} className="ln-input" placeholder={placeholder ?? 'Search…'} />
         <Button className="ln-focusable ln-box__clear" aria-label="Clear search">
           <Icon name="close" size={12} />
         </Button>

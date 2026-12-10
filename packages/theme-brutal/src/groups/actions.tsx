@@ -1,6 +1,7 @@
 'use client';
 import {
   Button as RButton,
+  Link as RLink,
   ToggleButton as RToggleButton,
   ToggleButtonGroup,
   type Selection,
@@ -31,28 +32,35 @@ function Button({
   isFullWidth,
   type = 'button',
   onPress,
+  href,
+  target,
+  rel,
   'aria-label': ariaLabel,
 }: ButtonProps) {
+  const cls = cx(
+    'brutal-button',
+    `brutal-button--${variant}`,
+    `brutal-button--${tone}`,
+    `brutal-button--${size}`,
+    isFullWidth && 'brutal-button--full',
+  );
+  const content = (
+    <span className="brutal-button__content">
+      {iconStart && <span className="brutal-button__icon">{iconStart}</span>}
+      <span className="brutal-button__label">{children}</span>
+      {iconEnd && <span className="brutal-button__icon">{iconEnd}</span>}
+    </span>
+  );
+  if (href) {
+    return (
+      <RLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+        {content}
+      </RLink>
+    );
+  }
   return (
-    <RButton
-      className={cx(
-        'brutal-button',
-        `brutal-button--${variant}`,
-        `brutal-button--${tone}`,
-        `brutal-button--${size}`,
-        isFullWidth && 'brutal-button--full',
-      )}
-      isDisabled={isDisabled}
-      isPending={isPending}
-      type={type}
-      onPress={onPress}
-      aria-label={ariaLabel}
-    >
-      <span className="brutal-button__content">
-        {iconStart && <span className="brutal-button__icon">{iconStart}</span>}
-        <span className="brutal-button__label">{children}</span>
-        {iconEnd && <span className="brutal-button__icon">{iconEnd}</span>}
-      </span>
+    <RButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+      {content}
       {isPending && <BlockSpinner />}
     </RButton>
   );

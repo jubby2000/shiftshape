@@ -55,6 +55,18 @@
   --ss-actions-justify: flex-end;
 
   --ss-border-color: var(--gl-sep);
+
+  /* Status colors for core composites (Stat, Timeline, FileField, Table rowTone): same as Text tones. */
+
+  --ss-tone-neutral: var(--gl-text-2);
+
+  --ss-tone-accent: var(--gl-accent);
+
+  --ss-tone-positive: var(--gl-green);
+
+  --ss-tone-warning: var(--gl-orange);
+
+  --ss-tone-critical: var(--gl-red);
   --ss-border-width: 1px;
 }
 @media (min-resolution: 2dppx) {

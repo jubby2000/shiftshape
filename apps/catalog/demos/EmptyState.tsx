@@ -23,6 +23,14 @@ export default function EmptyStateDemo() {
         <EmptyState title="No results" />
         <EmptyState icon={<Icon name="search" size={40} />} title="No matches for “quarterly”" description="Try a different keyword or clear filters." />
       </Section>
+      <Section title="Small" note="size='sm' for inside a card, panel or table" layout="grid">
+        <Card title="Recent activity">
+          <EmptyState size="sm" icon={<Icon name="clock" />} title="Nothing yet" description="Changes to this project will show up here." />
+        </Card>
+        <Card title="Attachments">
+          <EmptyState size="sm" icon={<Icon name="file" />} title="No files" action={<Button size="sm" variant="outline">Upload</Button>} />
+        </Card>
+      </Section>
       <Section title="In context" note="Inside a Table emptyState and a Card" layout="grid">
         <div className="col-span-full max-w-3xl">
           <Table

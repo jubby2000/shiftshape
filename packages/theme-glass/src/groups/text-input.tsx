@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useRef, useState, type Ref } from 'react';
 import {
   Button,
   ComboBox as RACComboBox,
@@ -89,6 +89,7 @@ const TextField: ThemeComponents['TextField'] = ({
   maxLength,
   showCount,
   autoFocus,
+  inputRef,
 }) => {
   const [inner, setInner] = useState(defaultValue ?? '');
   const v = value ?? inner;
@@ -116,9 +117,9 @@ const TextField: ThemeComponents['TextField'] = ({
         {iconStart && <span className="glass-field__icon" aria-hidden>{iconStart}</span>}
         {prefix && <span className="glass-field__affix" aria-hidden>{prefix}</span>}
         {isMultiline ? (
-          <TextArea className="glass-field__input" rows={rows} placeholder={placeholder} style={{ '--rows': rows } as React.CSSProperties} />
+          <TextArea ref={inputRef as Ref<HTMLTextAreaElement>} className="glass-field__input" rows={rows} placeholder={placeholder} style={{ '--rows': rows } as React.CSSProperties} />
         ) : (
-          <Input className="glass-field__input" placeholder={placeholder} />
+          <Input ref={inputRef as Ref<HTMLInputElement>} className="glass-field__input" placeholder={placeholder} />
         )}
         {suffix && <span className="glass-field__affix" aria-hidden>{suffix}</span>}
       </div>
@@ -145,6 +146,7 @@ const SearchField: ThemeComponents['SearchField'] = ({
   onChange,
   onSubmit,
   placeholder = 'Search',
+  inputRef,
 }) => {
   const f = useBoxFocus();
   return (
@@ -163,7 +165,7 @@ const SearchField: ThemeComponents['SearchField'] = ({
       {label && <FieldLabel required={isRequired}>{label}</FieldLabel>}
       <div className="glass-field__box" ref={f.box} onMouseDown={f.onMouseDown}>
         <span className="glass-sf__glass" aria-hidden><GlyphSearch /></span>
-        <Input className="glass-field__input" placeholder={placeholder} />
+        <Input ref={inputRef} className="glass-field__input" placeholder={placeholder} />
         <Button className="glass-sf__clear" aria-label="Clear search">
           <GlyphClear />
         </Button>

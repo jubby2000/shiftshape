@@ -192,6 +192,12 @@
 [data-ss-theme='fluent'] .fluent-empty__title { margin: 0; font: var(--fontWeightSemibold) var(--fontSizeBase500) / var(--lineHeightBase500) var(--fontFamilyBase); color: var(--colorNeutralForeground1); }
 [data-ss-theme='fluent'] .fluent-empty__description { margin: var(--spacingS) 0 0; font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); color: var(--colorNeutralForeground2); }
 [data-ss-theme='fluent'] .fluent-empty__action { margin-block-start: var(--spacingXL); }
+/* Small: inside a card, panel or table. Subtitle 2 title, Body 1 description. */
+[data-ss-theme='fluent'] .fluent-empty[data-size='sm'] { padding: var(--spacingL); }
+[data-ss-theme='fluent'] .fluent-empty[data-size='sm'] .fluent-empty__icon { width: 32px; height: 32px; margin-block-end: var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-empty[data-size='sm'] .fluent-empty__title { font-size: var(--fontSizeBase400); line-height: var(--lineHeightBase400); }
+[data-ss-theme='fluent'] .fluent-empty[data-size='sm'] .fluent-empty__description { font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); }
+[data-ss-theme='fluent'] .fluent-empty[data-size='sm'] .fluent-empty__action { margin-block-start: var(--spacingM); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-ss-theme='fluent'] .fluent-skeleton { animation: none; background-image: none; }

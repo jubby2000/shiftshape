@@ -358,8 +358,15 @@ export default function ThemeAuthoringDoc() {
           [<Code key="7">--ss-form-gap</Code>, 'The gap between form fields (rule 6).'],
           [<Code key="8">--ss-actions-justify</Code>, 'Only if actions should not be flex-end in a surface.'],
           [<Code key="9">--ss-surface-radius, --ss-surface-padding</Code>, 'Set by every Surface and Card on its root. Used for concentric corners.'],
+          [<Code key="10">--ss-tone-neutral, accent, positive, warning, critical</Code>, 'Status colors, the same as your Text tones. Core composites (Stat, Timeline, FileField) and Table rowTone use them.'],
         ]}
       />
+      <p className={p}>
+        Mark these in your markup so core can lay them out the same way in every theme: the Card header element gets{' '}
+        <Code>data-ss-card-head</Code> and wraps <Code>headerAction</Code> in <Code>data-ss-card-action</Code>; a Button with{' '}
+        <Code>href</Code> renders React Aria&apos;s <Code>Link</Code> with your button classes and <Code>data-ss-link-button</Code>; a
+        Table row sets <Code>href</Code> and <Code>data-ss-row-tone</Code> from <Code>rowHref</Code> and <Code>rowTone</Code>.
+      </p>
       <Block code={tokens} label="styles/tokens.css" />
       <Block code={layoutCss} label="styles/layout.css" />
 

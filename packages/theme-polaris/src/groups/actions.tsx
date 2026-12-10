@@ -1,6 +1,7 @@
 'use client';
 import {
   Button as RButton,
+  Link as RLink,
   ToggleButton as RToggleButton,
   ToggleButtonGroup,
   type Selection,
@@ -37,28 +38,35 @@ function Button({
   isFullWidth,
   type = 'button',
   onPress,
+  href,
+  target,
+  rel,
   'aria-label': ariaLabel,
 }: ButtonProps) {
+  const cls = cx(
+    'polaris-button',
+    `polaris-button--${variant}`,
+    tone === 'critical' && 'polaris-button--critical',
+    `polaris-button--${size}`,
+    isFullWidth && 'polaris-button--full',
+  );
+  const content = (
+    <span className="polaris-button__content">
+      {iconStart && <span className="polaris-button__icon">{iconStart}</span>}
+      <span className="polaris-button__label">{children}</span>
+      {iconEnd && <span className="polaris-button__icon">{iconEnd}</span>}
+    </span>
+  );
+  if (href) {
+    return (
+      <RLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+        {content}
+      </RLink>
+    );
+  }
   return (
-    <RButton
-      className={cx(
-        'polaris-button',
-        `polaris-button--${variant}`,
-        tone === 'critical' && 'polaris-button--critical',
-        `polaris-button--${size}`,
-        isFullWidth && 'polaris-button--full',
-      )}
-      isDisabled={isDisabled}
-      isPending={isPending}
-      type={type}
-      onPress={onPress}
-      aria-label={ariaLabel}
-    >
-      <span className="polaris-button__content">
-        {iconStart && <span className="polaris-button__icon">{iconStart}</span>}
-        <span className="polaris-button__label">{children}</span>
-        {iconEnd && <span className="polaris-button__icon">{iconEnd}</span>}
-      </span>
+    <RButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+      {content}
       {isPending && <Spinner />}
     </RButton>
   );

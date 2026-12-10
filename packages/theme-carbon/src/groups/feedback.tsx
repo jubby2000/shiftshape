@@ -249,9 +249,9 @@ function Skeleton({ shape = 'text', lines = 3, width, height }: SkeletonProps) {
 
 /* -------------------------------------------------------------- EmptyState */
 
-function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+function EmptyState({ icon, title, description, action, size = 'md' }: EmptyStateProps) {
   return (
-    <div className="carbon-empty">
+    <div className={cx('carbon-empty', size === 'sm' && 'carbon-empty--sm')}>
       {icon && <span className="carbon-empty__icon">{icon}</span>}
       <h3 className="carbon-empty__title">{title}</h3>
       {description && <p className="carbon-empty__desc">{description}</p>}

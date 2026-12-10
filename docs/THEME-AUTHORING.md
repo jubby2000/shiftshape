@@ -161,6 +161,25 @@ you could not match. Then any contract gaps. Keep it short.
 - Test screens: `/LayoutRules`, `/Mail`, `/Workspace` must look like a real product built
   with your system.
 
+## Shared hooks (added later; every theme must do this)
+
+- Status colors: set `--ss-tone-neutral`, `--ss-tone-accent`, `--ss-tone-positive`,
+  `--ss-tone-warning` and `--ss-tone-critical` on the root, the same colors as
+  your Text tones. Core's composites (Stat, Timeline, FileField) and Table
+  `rowTone` read them.
+- Card: the header element gets `data-ss-card-head`; `headerAction` goes in a
+  child with `data-ss-card-action`. Core CSS lays the pair out.
+- Button `href`: render React Aria's `Link` with the same classes plus
+  `data-ss-link-button` (core removes the underline). `isPending` does not apply.
+- Table: each `Row` gets `href={rowHref?.(row)}` and
+  `data-ss-row-tone={rowTone?.(row)}`. Core tints the row and leaves hover and
+  selection to you.
+- EmptyState `size="sm"`: a smaller icon, title and padding for use inside a
+  card, panel or table.
+- TextField and SearchField `inputRef`: pass it to the real `Input` or
+  `TextArea` (use `mergeRefs` from `react-aria` if you keep your own ref).
+- Icons: also draw `upload`, `sun`, `moon`, `arrowUp` and `arrowDown`.
+
 ## Fidelity sources per theme
 
 - **geist** (Vercel Geist): https://vercel.com/geist (introduction, colors, typography,

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type Ref } from 'react';
 import {
   Button,
   ComboBox,
@@ -47,6 +47,7 @@ function TextField({
   maxLength,
   showCount,
   autoFocus,
+  inputRef,
   ...rest
 }: TextFieldProps) {
   const size = useFieldSize();
@@ -72,9 +73,9 @@ function TextField({
         {iconStart && <span className="geist-cell geist-cell--icon">{iconStart}</span>}
         {prefix && <span className="geist-cell geist-cell--text geist-cell--start">{prefix}</span>}
         {isMultiline ? (
-          <TextArea className="geist-input geist-input--multi" rows={rows} placeholder={placeholder} />
+          <TextArea ref={inputRef as Ref<HTMLTextAreaElement>} className="geist-input geist-input--multi" rows={rows} placeholder={placeholder} />
         ) : (
-          <Input className="geist-input" placeholder={placeholder} />
+          <Input ref={inputRef as Ref<HTMLInputElement>} className="geist-input" placeholder={placeholder} />
         )}
         {suffix && <span className="geist-cell geist-cell--text geist-cell--end">{suffix}</span>}
       </Group>
@@ -88,7 +89,7 @@ function TextField({
   );
 }
 
-function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, ...rest }: SearchFieldProps) {
+function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, inputRef, ...rest }: SearchFieldProps) {
   const size = useFieldSize();
   return (
     <RSearchField
@@ -109,7 +110,7 @@ function SearchField({ label, description, value, defaultValue, onChange, onSubm
         <span className="geist-cell geist-cell--icon" aria-hidden>
           <Icon name="search" size={16} />
         </span>
-        <Input className="geist-input" placeholder={placeholder ?? 'Search'} />
+        <Input ref={inputRef} className="geist-input" placeholder={placeholder ?? 'Search'} />
         <Button className="geist-clear" aria-label="Clear search">
           <Icon name="close" size={14} />
         </Button>

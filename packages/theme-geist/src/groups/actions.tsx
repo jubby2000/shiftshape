@@ -1,6 +1,7 @@
 'use client';
 import {
   Button as RButton,
+  Link as RLink,
   ToggleButton as RToggleButton,
   ToggleButtonGroup,
   type Selection,
@@ -40,28 +41,35 @@ function Button({
   isFullWidth,
   type = 'button',
   onPress,
+  href,
+  target,
+  rel,
   'aria-label': ariaLabel,
 }: ButtonProps) {
+  const cls = cx(
+    'geist-button',
+    `geist-button--${variant}`,
+    tone === 'critical' && 'geist-button--critical',
+    `geist-button--${size}`,
+    isFullWidth && 'geist-button--full',
+  );
+  const content = (
+    <span className="geist-button__content">
+      {iconStart && <span className="geist-button__icon">{iconStart}</span>}
+      <span className="geist-button__label">{children}</span>
+      {iconEnd && <span className="geist-button__icon">{iconEnd}</span>}
+    </span>
+  );
+  if (href) {
+    return (
+      <RLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+        {content}
+      </RLink>
+    );
+  }
   return (
-    <RButton
-      className={cx(
-        'geist-button',
-        `geist-button--${variant}`,
-        tone === 'critical' && 'geist-button--critical',
-        `geist-button--${size}`,
-        isFullWidth && 'geist-button--full',
-      )}
-      isDisabled={isDisabled}
-      isPending={isPending}
-      type={type}
-      onPress={onPress}
-      aria-label={ariaLabel}
-    >
-      <span className="geist-button__content">
-        {iconStart && <span className="geist-button__icon">{iconStart}</span>}
-        <span className="geist-button__label">{children}</span>
-        {iconEnd && <span className="geist-button__icon">{iconEnd}</span>}
-      </span>
+    <RButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+      {content}
       {isPending && (
         <span className="geist-button__spinner">
           <Spinner />

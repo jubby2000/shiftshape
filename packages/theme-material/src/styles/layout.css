@@ -44,6 +44,18 @@
   --ss-column-xl: 412px;
 
   --ss-border-color: var(--md-sys-color-outline-variant);
+
+  /* Status colors for core composites (Stat, Timeline, FileField, Table rowTone): same as Text tones. */
+
+  --ss-tone-neutral: var(--md-sys-color-on-surface-variant);
+
+  --ss-tone-accent: var(--md-sys-color-primary);
+
+  --ss-tone-positive: var(--md-ext-color-success);
+
+  --ss-tone-warning: var(--md-ext-color-warning);
+
+  --ss-tone-critical: var(--md-sys-color-error);
   --ss-border-width: 1px;
 
   /* Expressive emphasized weights absent from tokens.css (Compose type tokens: Medium / Bold). */

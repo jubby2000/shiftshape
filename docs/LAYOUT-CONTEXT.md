@@ -59,3 +59,11 @@ own radius, so each theme implements it in CSS with the variables
 - `useLayout()` returns the current context for custom components.
 - `<LayoutRegion>` resets the context (for example inside a
   full-screen overlay that should lay out like a page).
+
+## Server components
+
+Rules 6, 8 and 9 look at the component type of each child. Children that a
+React Server Component passes to a client Column or Row arrive as client
+references, so their type cannot be read and the rules do not fire. Say it
+directly in server pages: `<HeadingGroup>` for a heading with its text,
+`<Column role="form">` for fields and `<Row role="actions">` for buttons.

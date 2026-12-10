@@ -209,9 +209,9 @@ function Skeleton({ shape = 'text', lines = 3, width, height }: SkeletonProps) {
 
 /* -------------------------------------------------------------- EmptyState */
 
-function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+function EmptyState({ icon, title, description, action, size = 'md' }: EmptyStateProps) {
   return (
-    <div className="ln-empty">
+    <div className={cx('ln-empty', size === 'sm' && 'ln-empty--sm')}>
       {icon && (
         <span className="ln-empty__icon" aria-hidden>
           {icon}

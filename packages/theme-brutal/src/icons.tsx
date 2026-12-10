@@ -118,4 +118,14 @@ export const icons: Theme['icons'] = {
   ),
   download: make(<path d="M12 3.5v12M7 11l5 5 5-5M4 20.5h16" />),
   filter: make(<path d="M3.5 4.5h17L14 12.5V20l-4-2v-5.5z" />),
+  upload: make(<path d="M12 15.5V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14" />),
+  sun: make(
+    <>
+      <circle cx={12} cy={12} r={4} />
+      <path d="M12 2.75v2M12 19.25v2M2.75 12h2M19.25 12h2M5.46 5.46l1.41 1.41M17.13 17.13l1.41 1.41M5.46 18.54l1.41-1.41M17.13 6.87l1.41-1.41" />
+    </>,
+  ),
+  moon: make(<path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z" />),
+  arrowUp: make(<path d="M12 19.5v-15M6 10.5l6-6 6 6" />),
+  arrowDown: make(<path d="M12 4.5v15M6 13.5l6 6 6-6" />),
 } satisfies Record<IconName, ReturnType<typeof make>>;

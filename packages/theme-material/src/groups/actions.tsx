@@ -1,6 +1,7 @@
 'use client';
 import {
   Button as RACButton,
+  Link as RACLink,
   ToggleButton as RACToggleButton,
   ToggleButtonGroup,
 } from 'react-aria-components';
@@ -30,6 +31,9 @@ const Button: ThemeComponents['Button'] = ({
   isFullWidth,
   type = 'button',
   onPress,
+  href,
+  target,
+  rel,
   'aria-label': ariaLabel,
 }) => {
   const s = BUTTON_SIZE[size];
@@ -44,12 +48,24 @@ const Button: ThemeComponents['Button'] = ({
   ]
     .filter(Boolean)
     .join(' ');
-  return (
-    <RACButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+  const inner = (
+    <>
       <Ripple />
       {iconStart && <span className="material-button__icon" aria-hidden>{iconStart}</span>}
       <span className="material-button__label">{children}</span>
       {iconEnd && <span className="material-button__icon" aria-hidden>{iconEnd}</span>}
+    </>
+  );
+  if (href) {
+    return (
+      <RACLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+        {inner}
+      </RACLink>
+    );
+  }
+  return (
+    <RACButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+      {inner}
       {isPending && (
         <span className="material-button__spinner">
           <LoadingIndicator size={ICON_PX[s] + 4} />

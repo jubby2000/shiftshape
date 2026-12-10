@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import {
   Button as RACButton,
+  Link as RACLink,
   ToggleButton as RACToggleButton,
   ToggleButtonGroup,
 } from 'react-aria-components';
@@ -59,32 +60,43 @@ const Button: ThemeComponents['Button'] = ({
   isFullWidth,
   type = 'button',
   onPress,
+  href,
+  target,
+  rel,
   'aria-label': ariaLabel,
-}) => (
-  <RACButton
-    className={cx(
-      'glass-button gl-squircle',
-      `glass-button--${variant}`,
-      `glass-button--${size}`,
-      tone === 'critical' && 'glass-button--critical',
-      isFullWidth && 'glass-button--full',
-    )}
-    isDisabled={isDisabled}
-    isPending={isPending}
-    type={type}
-    onPress={onPress}
-    aria-label={ariaLabel}
-  >
-    {iconStart && <span className="glass-button__icon" aria-hidden>{iconStart}</span>}
-    <span className="glass-button__label">{children}</span>
-    {iconEnd && <span className="glass-button__icon" aria-hidden>{iconEnd}</span>}
-    {isPending && (
-      <span className="glass-button__spinner" aria-hidden>
-        <PendingSpinner />
-      </span>
-    )}
-  </RACButton>
-);
+}) => {
+  const cls = cx(
+    'glass-button gl-squircle',
+    `glass-button--${variant}`,
+    `glass-button--${size}`,
+    tone === 'critical' && 'glass-button--critical',
+    isFullWidth && 'glass-button--full',
+  );
+  const inner = (
+    <>
+      {iconStart && <span className="glass-button__icon" aria-hidden>{iconStart}</span>}
+      <span className="glass-button__label">{children}</span>
+      {iconEnd && <span className="glass-button__icon" aria-hidden>{iconEnd}</span>}
+    </>
+  );
+  if (href) {
+    return (
+      <RACLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+        {inner}
+      </RACLink>
+    );
+  }
+  return (
+    <RACButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
+      {inner}
+      {isPending && (
+        <span className="glass-button__spinner" aria-hidden>
+          <PendingSpinner />
+        </span>
+      )}
+    </RACButton>
+  );
+};
 
 const IconButton: ThemeComponents['IconButton'] = ({
   icon,

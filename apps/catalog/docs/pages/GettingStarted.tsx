@@ -97,6 +97,73 @@ export function ThemedApp({ children }: { children: ReactNode }) {
   );
 }`;
 
+const routerSnippet = `'use client';
+// providers.tsx: links (Button href, Table rowHref, Link) navigate with Next's router.
+import { useRouter } from 'next/navigation';
+import { RouterProvider } from 'react-aria-components';
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  return (
+    <RouterProvider navigate={router.push}>
+      <ThemeProvider theme={material}>{children}</ThemeProvider>
+    </RouterProvider>
+  );
+}`;
+
+const serverPage = `// app/applications/page.tsx  (a server component)
+import { Column, Heading, HeadingGroup, Row, Text, Button } from '@shiftshape/core';
+
+export default function Page() {
+  return (
+    <Column>
+      <HeadingGroup>
+        <Heading level={1}>Applications</Heading>
+        <Text tone="muted">64 sent, 7 interviews</Text>
+      </HeadingGroup>
+      <Row role="actions">
+        <Button href="/applications/new">New application</Button>
+      </Row>
+    </Column>
+  );
+}`;
+
+const browserslist = `// package.json
+"browserslist": ["chrome >= 123", "edge >= 123", "firefox >= 120", "safari >= 17.5"]`;
+
+const richText = `'use client';
+// A themed rich-text field: Tiptap does the editing, Shiftshape tokens do the look.
+import { EditorContent, useEditor } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import { IconButton, Icon, Text, Toolbar } from '@shiftshape/core';
+
+export function RichTextField({ label, value, onChange }: { label: string; value: string; onChange: (html: string) => void }) {
+  const editor = useEditor({
+    extensions: [StarterKit],
+    content: value,
+    immediatelyRender: false, // Next.js: render on the client only
+    onUpdate: ({ editor }) => onChange(editor.getHTML()),
+  });
+  return (
+    <div style={{ display: 'grid', gap: 'var(--ss-space-xs)' }}>
+      <Text variant="label">{label}</Text>
+      <Toolbar aria-label="Formatting">
+        <IconButton aria-label="Bold" icon={<Icon name="bold" />} isSelected={editor?.isActive('bold')} onChange={() => editor?.chain().focus().toggleBold().run()} />
+        <IconButton aria-label="Italic" icon={<Icon name="italic" />} isSelected={editor?.isActive('italic')} onChange={() => editor?.chain().focus().toggleItalic().run()} />
+      </Toolbar>
+      <EditorContent
+        editor={editor}
+        style={{
+          minHeight: 160,
+          padding: 'var(--ss-space-sm)',
+          border: 'var(--ss-border-width) solid var(--ss-border-color)',
+          borderRadius: 'var(--ss-radius-md)',
+        }}
+      />
+    </div>
+  );
+}`;
+
 const nextLayout = `// app/layout.tsx  (a server component: no ThemeProvider here)
 import '@shiftshape/theme-material/styles.css';
 import { Providers } from './providers';
@@ -203,13 +270,46 @@ export default function GettingStartedDoc() {
           Tailwind and other global CSS can run next to it. Theme CSS is scoped under <Code>[data-ss-theme]</Code> and never
           touches the rest of the page.
         </li>
+        <li className={li}>
+          <strong>Use HeadingGroup and the role props in server pages.</strong> Column spots a Heading with its Text, a group of
+          fields or a row of buttons by looking at its children&apos;s component types. Children that come from a server component
+          reach it as references, so it cannot see what they are. Say it directly: <Code>&lt;HeadingGroup&gt;</Code>,{' '}
+          <Code>&lt;Column role=&quot;form&quot;&gt;</Code> and <Code>&lt;Row role=&quot;actions&quot;&gt;</Code>.
+        </li>
+        <li className={li}>
+          <strong>Route links with RouterProvider.</strong> <Code>Button href</Code>, <Code>Table rowHref</Code> and{' '}
+          <Code>Link</Code> render real links. Wrap the app in React Aria&apos;s <Code>RouterProvider</Code> so they use Next&apos;s
+          client-side router instead of a full page load.
+        </li>
       </ul>
+      <Block code={serverPage} label="app/applications/page.tsx" />
+      <Block code={routerSnippet} label="providers.tsx" />
       <Block code={nextLayout} label="app/layout.tsx" />
       <p className={p}>
         With <Code>colorScheme=&quot;system&quot;</Code> (the default) the server cannot know the visitor&apos;s scheme. Themes use CSS{' '}
         <Code>light-dark()</Code>, so the browser picks the right colors without a flash, but the Material and Fluent themes compute
         their palette in a client <Code>Root</Code>, so keep their provider in a client component as shown.
       </p>
+
+      <h3 className="mb-2 mt-6 font-semibold">light-dark() and browserslist</h3>
+      <p className={p}>
+        Every theme writes its colors with CSS <Code>light-dark()</Code> and switches them with the <Code>color-scheme</Code> that
+        ThemeProvider sets. Tailwind v4 and other Lightning CSS pipelines rewrite <Code>light-dark()</Code> into a fallback when
+        your browserslist includes browsers without it (before Chrome 123, Firefox 120 and Safari 17.5). The fallback only follows
+        the operating system, so <Code>colorScheme=&quot;dark&quot;</Code> and a light/dark switch stop working. Either import the
+        theme stylesheet from JavaScript (as above, so it skips the CSS pipeline), or set browserslist to versions that support{' '}
+        <Code>light-dark()</Code>:
+      </p>
+      <Block code={browserslist} label="package.json" />
+
+      <h2 className={h2}>Rich text</h2>
+      <p className={p}>
+        Shiftshape has no rich-text editor on purpose; editors are hard to get right and good ones exist. Wrap one, such as
+        Tiptap, and dress it with the theme&apos;s tokens and controls. The theme&apos;s Toolbar and IconButtons give it the
+        native look, and <Code>--ss-border-color</Code>, <Code>--ss-radius-md</Code> and the spacing steps match the frame to
+        the other fields.
+      </p>
+      <Block code={richText} label="rich-text-field.tsx" />
 
       <h2 className={h2}>Where to go next</h2>
       <ul className="my-3 list-disc pl-6">

@@ -1,6 +1,7 @@
 'use client';
 import {
   Button as RButton,
+  Link as RLink,
   ToggleButton as RToggleButton,
   ToggleButtonGroup,
   type Selection,
@@ -55,27 +56,32 @@ function Button({
   isFullWidth,
   type = 'button',
   onPress,
+  href,
+  target,
+  rel,
   'aria-label': ariaLabel,
 }: ButtonProps) {
   // Carbon puts the icon at the trailing edge, whatever the app calls it.
   const icon = iconEnd ?? iconStart;
   const kind = buttonKind(variant, tone);
+  const cls = cx(
+    'carbon-btn',
+    `carbon-btn--${kind}`,
+    `carbon-btn--${size}`,
+    isFullWidth && 'carbon-btn--full',
+    // Ghost buttons have no reserved icon slot: the spinner overlays the label to keep the width.
+    isPending && !icon && kind.endsWith('ghost') && 'carbon-btn--pending-overlay',
+  );
+  if (href) {
+    return (
+      <RLink className={cls} href={href} target={target} rel={rel} isDisabled={isDisabled} onPress={onPress} aria-label={ariaLabel} data-ss-link-button="">
+        <span className="carbon-btn__label">{children}</span>
+        {icon && <span className="carbon-btn__icon">{icon}</span>}
+      </RLink>
+    );
+  }
   return (
-    <RButton
-      className={cx(
-        'carbon-btn',
-        `carbon-btn--${kind}`,
-        `carbon-btn--${size}`,
-        isFullWidth && 'carbon-btn--full',
-        // Ghost buttons have no reserved icon slot: the spinner overlays the label to keep the width.
-        isPending && !icon && kind.endsWith('ghost') && 'carbon-btn--pending-overlay',
-      )}
-      isDisabled={isDisabled}
-      isPending={isPending}
-      type={type}
-      onPress={onPress}
-      aria-label={ariaLabel}
-    >
+    <RButton className={cls} isDisabled={isDisabled} isPending={isPending} type={type} onPress={onPress} aria-label={ariaLabel}>
       <span className="carbon-btn__label">{children}</span>
       {isPending ? (
         <span className="carbon-btn__icon carbon-btn__icon--loading">

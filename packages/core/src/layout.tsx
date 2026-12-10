@@ -259,6 +259,21 @@ function groupHeadings(list: ReactNode[]): ReactNode[] {
   return out;
 }
 
+/**
+ * A heading with its eyebrow and supporting text, spaced tightly as one unit.
+ * Column does this by itself when it can see a Heading followed by Text. It cannot
+ * see them when they come from a server component (Next.js server pages pass
+ * children across the client boundary, so their component type is hidden), so use
+ * HeadingGroup there.
+ */
+export function HeadingGroup({ children }: { children: ReactNode }) {
+  return createElement(
+    'div',
+    { 'data-ss-role': 'heading-group', style: { display: 'flex', flexDirection: 'column', gap: space('2xs'), minWidth: 0 } },
+    children,
+  );
+}
+
 export interface RowProps extends StackProps {
   /**
    * 'actions': a button row (rule 9). Detected automatically when every child

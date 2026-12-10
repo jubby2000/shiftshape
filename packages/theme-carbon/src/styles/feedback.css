@@ -574,6 +574,13 @@
 [data-ss-theme='carbon'] .carbon-empty__action {
   margin-block-start: var(--cds-spacing-06);
 }
+/* Small: Carbon's empty state inside a tile or data table (32px pictogram slot, heading-02). */
+[data-ss-theme='carbon'] .carbon-empty--sm { padding: var(--cds-spacing-05); }
+[data-ss-theme='carbon'] .carbon-empty--sm .carbon-empty__icon { margin-block-end: var(--cds-spacing-03); }
+[data-ss-theme='carbon'] .carbon-empty--sm .carbon-empty__icon > svg { inline-size: 2rem; block-size: 2rem; }
+[data-ss-theme='carbon'] .carbon-empty--sm .carbon-empty__title { font: var(--cds-heading-compact-02); letter-spacing: var(--cds-heading-compact-02-ls); }
+[data-ss-theme='carbon'] .carbon-empty--sm .carbon-empty__desc { margin-top: var(--cds-spacing-02); font: var(--cds-body-compact-01); letter-spacing: var(--cds-body-compact-01-ls); }
+[data-ss-theme='carbon'] .carbon-empty--sm .carbon-empty__action { margin-block-start: var(--cds-spacing-05); }
 
 /* Inline alert: the action stays on the text row (the text wraps instead), with 16px side padding
    rather than the button's 64px trailing icon gutter. */

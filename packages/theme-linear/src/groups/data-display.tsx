@@ -80,6 +80,8 @@ function Table<T extends { id: Key }>({
   emptyState,
   density = 'regular',
   allowsResizing,
+  rowHref,
+  rowTone,
 }: TableProps<T>) {
   const resizable = allowsResizing ?? columns.some((c) => c.width !== undefined);
   const header = (c: TableColumn<T>) => (
@@ -128,7 +130,7 @@ function Table<T extends { id: Key }>({
       </TableHeader>
       <TableBody items={rows} renderEmptyState={() => <div className="ln-table__empty">{emptyState ?? 'No results'}</div>}>
         {(row) => (
-          <Row id={row.id} className="ln-focusable ln-table__row">
+          <Row id={row.id} className="ln-focusable ln-table__row" href={rowHref?.(row)} data-ss-row-tone={rowTone?.(row)}>
             {selectionMode !== 'none' && (
               <Cell className="ln-table__td ln-table__sel">
                 <CheckSlot />
@@ -231,12 +233,12 @@ function Tree({ 'aria-label': ariaLabel, items, selectionMode = 'none', selected
 
 /* -------------------------------------------------------------------- Card */
 /** Linear project card: a 1px-ringed panel at 8px radius, 14px / 590 name, tertiary description. */
-function Card({ children, title, subtitle, media, actions, variant = 'elevated', onPress }: CardProps) {
+function Card({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }: CardProps) {
   const { depth } = useLayout();
   const pad = depth <= 1 ? 'lg' : depth === 2 ? 'md' : 'sm';
   const style = concentricStyle(depth, undefined, space(pad));
   const heading = title && (
-    <div className="ln-card__head">
+    <div className="ln-card__head" data-ss-card-head="">
       <h3 className="ln-card__title">
         {onPress ? (
           <RButton className="ln-focusable ln-card__press" onPress={onPress}>
@@ -247,6 +249,7 @@ function Card({ children, title, subtitle, media, actions, variant = 'elevated',
         )}
       </h3>
       {subtitle && <p className="ln-card__subtitle">{subtitle}</p>}
+      {headerAction && <div data-ss-card-action="">{headerAction}</div>}
     </div>
   );
   return (

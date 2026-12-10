@@ -218,9 +218,9 @@ function Skeleton({ shape = 'text', lines = 3, width, height }: SkeletonProps) {
 
 /* -------------------------------------------------------------- EmptyState */
 
-function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+function EmptyState({ icon, title, description, action, size = 'md' }: EmptyStateProps) {
   return (
-    <div className="polaris-empty">
+    <div className={cx('polaris-empty', size === 'sm' && 'polaris-empty--sm')}>
       {icon && <span className="polaris-empty__icon">{icon}</span>}
       <h3 className="polaris-empty__title">{title}</h3>
       {description && <p className="polaris-empty__desc">{description}</p>}

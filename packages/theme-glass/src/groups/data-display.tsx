@@ -70,6 +70,8 @@ function Table<T extends { id: Key }>({
   emptyState,
   density = 'regular',
   allowsResizing,
+  rowHref,
+  rowTone,
 }: TableProps<T>) {
   const resizable = allowsResizing ?? columns.some((c) => c.width !== undefined);
   const [innerSort, setInnerSort] = useState<SortDescriptor | undefined>();
@@ -119,7 +121,7 @@ function Table<T extends { id: Key }>({
       </TableHeader>
       <TableBody items={data} renderEmptyState={() => <div className="glass-table__empty">{emptyState ?? 'No items'}</div>}>
         {(row) => (
-          <Row id={row.id} className="glass-table__row">
+          <Row id={row.id} className="glass-table__row" href={rowHref?.(row)} data-ss-row-tone={rowTone?.(row)}>
             {columns.map((c) => (
               <Cell key={c.id} className="glass-table__td" data-align={c.align ?? 'start'}>
                 {c.accessor(row)}
@@ -242,7 +244,7 @@ const Tree: ThemeComponents['Tree'] = ({ 'aria-label': ariaLabel, items, selecti
 /* -------------------------------------------------------------------- Card */
 // A widget-like rounded card. elevated = glass in liquid mode, a lifted grouped surface in frosted;
 // filled = secondarySystemGroupedBackground; outlined = hairline only.
-const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, variant = 'elevated', onPress }) => {
+const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }) => {
   const { glass } = useThemeOptions();
   const depth = useLayout().depth;
   const g = useGlass({ material: 'regular', radius: usePlatform() === 'ios' ? 22 : 12 });
@@ -260,9 +262,10 @@ const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actio
       {onPress && <RACButton className="glass-card__press" onPress={onPress} aria-label={title ?? subtitle ?? 'Open'} />}
       {media && <div className="glass-card__media">{media}</div>}
       {(title || subtitle) && (
-        <div className="glass-card__head">
+        <div className="glass-card__head" data-ss-card-head="">
           {title && <h3 className="glass-card__title">{title}</h3>}
           {subtitle && <p className="glass-card__subtitle">{subtitle}</p>}
+          {headerAction && <div data-ss-card-action="">{headerAction}</div>}
         </div>
       )}
       {children && <div className="glass-card__body">{children}</div>}

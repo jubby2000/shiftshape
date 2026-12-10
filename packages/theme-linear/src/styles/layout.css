@@ -41,6 +41,19 @@
   --ss-actions-justify: flex-end;
 
   --ss-border-color: var(--ln-border-1, light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.08)));
+
+  /* Status colors for core composites (Stat, Timeline, FileField, Table rowTone): same as Text tones. */
+
+  --ss-tone-neutral: var(--ln-fg-3);
+
+  --ss-tone-accent: var(--ln-accent-fg);
+
+  --ss-tone-positive: var(--ln-green);
+
+  --ss-tone-warning: var(--ln-yellow);
+
+  --ss-tone-critical: var(--ln-red-fg);
+  --ss-file-border: var(--ln-fg-4); /* the 1px border-1 hairline disappears when dashed */
   --ss-border-width: 1px;
 }
 

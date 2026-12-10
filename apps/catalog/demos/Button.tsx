@@ -58,6 +58,12 @@ export default function ButtonDemo() {
           {saving ? 'Saving…' : 'Press to save'}
         </Button>
       </Section>
+      <Section title="As a link" note="href renders an <a> that looks like the button. Wrap the app in RouterProvider for client-side routing.">
+        <Button href="#pricing">See pricing</Button>
+        <Button variant="outline" href="https://react-spectrum.adobe.com/react-aria/" target="_blank" rel="noopener" iconEnd={<Icon name="share" />}>
+          React Aria docs
+        </Button>
+      </Section>
       <Section title="Full width" layout="block">
         <div className="flex max-w-sm flex-col gap-3">
           <Button isFullWidth>Sign in</Button>

@@ -267,6 +267,12 @@
   .glass-empty__title { margin: 0; font: 700 var(--gl-fs-title2) / var(--gl-lh-title2) var(--ss-font-display); letter-spacing: var(--gl-tr-title2); color: var(--gl-text); }
   .glass-empty__desc { margin: 6px 0 0; font: 400 var(--gl-fs-callout) / var(--gl-lh-callout) var(--ss-font); letter-spacing: var(--gl-tr-callout); color: var(--gl-text-2); text-wrap: balance; }
   .glass-empty__action { margin-top: 18px; display: flex; gap: 10px; justify-content: center; }
+  /* Small (inside a list, card or table): ContentUnavailableView in a compact container, headline title. */
+  .glass-empty--sm { padding: 16px; }
+  .glass-empty--sm .glass-empty__icon { font-size: 34px; margin-bottom: 8px; }
+  .glass-empty--sm .glass-empty__title { font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font); letter-spacing: var(--gl-tr-headline); }
+  .glass-empty--sm .glass-empty__desc { margin-top: 2px; font: 400 var(--gl-fs-subhead) / var(--gl-lh-subhead) var(--ss-font); letter-spacing: var(--gl-tr-subhead); }
+  .glass-empty--sm .glass-empty__action { margin-top: 12px; }
 
   @media (prefers-reduced-motion: reduce) {
     .glass-toast { animation: glass-fade-in 120ms linear; }

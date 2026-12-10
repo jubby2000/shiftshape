@@ -19,7 +19,8 @@ const outDir = path.join(root, 'apps/catalog/generated');
 /* ------------------------------------------------------------------ props */
 
 const shellFile = path.join(root, 'packages/core/src/app-shell.tsx');
-const program = ts.createProgram([contractFile, layoutFile, shellFile], {
+const compositesFile = path.join(root, 'packages/core/src/composites.tsx');
+const program = ts.createProgram([contractFile, layoutFile, shellFile, compositesFile], {
   jsx: ts.JsxEmit.Preserve,
   strict: true,
   skipLibCheck: true,
@@ -105,6 +106,8 @@ for (const m of map.members) {
 for (const [name, iface, file] of [
   ['Box', 'BoxProps', layoutFile], ['Row', 'RowProps', layoutFile], ['Column', 'ColumnProps', layoutFile],
   ['Grid', 'GridProps', layoutFile], ['Container', 'ContainerProps', layoutFile], ['AppShell', 'AppShellProps', shellFile],
+  ['Stat', 'StatProps', compositesFile], ['Timeline', 'TimelineProps', compositesFile],
+  ['ColorSchemeToggle', 'ColorSchemeToggleProps', compositesFile], ['FileField', 'FileFieldProps', compositesFile],
 ]) {
   const decl = interfaceInFile(file, iface);
   props[name] = {

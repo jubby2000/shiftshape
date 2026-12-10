@@ -83,10 +83,10 @@ function TableHead({ columns, resizable }: { columns: Col[]; resizable: boolean 
   );
 }
 
-function TableRow({ row, columns }: { row: AnyRow; columns: Col[] }) {
+function TableRow({ row, columns, href, tone }: { row: AnyRow; columns: Col[]; href?: string; tone?: string }) {
   const { selectionBehavior } = useTableOptions();
   return (
-    <Row id={row.id} className="fluent-table__row">
+    <Row id={row.id} className="fluent-table__row" href={href} data-ss-row-tone={tone}>
       {selectionBehavior === 'toggle' && (
         <Cell className="fluent-table__cell fluent-table__cell--select">
           <SelectionCheckbox />
@@ -116,6 +116,8 @@ const Table: ThemeComponents['Table'] = ({
   emptyState,
   density = 'regular',
   allowsResizing,
+  rowHref,
+  rowTone,
 }) => {
   const [innerSort, setInnerSort] = useState<SortDescriptor | undefined>();
   const resizable = allowsResizing ?? columns.some((c) => c.width != null);
@@ -148,7 +150,7 @@ const Table: ThemeComponents['Table'] = ({
     >
       <TableHead columns={columns} resizable={resizable} />
       <TableBody items={data} renderEmptyState={emptyState !== undefined ? () => <div className="fluent-table__empty">{emptyState}</div> : undefined}>
-        {(row) => <TableRow row={row as AnyRow} columns={columns} />}
+        {(row) => <TableRow row={row as AnyRow} columns={columns} href={rowHref?.(row)} tone={rowTone?.(row)} />}
       </TableBody>
     </RACTable>
   );
@@ -260,16 +262,17 @@ const Tree: ThemeComponents['Tree'] = ({ 'aria-label': ariaLabel, items, selecti
 // (Background2, shadow4), outlined -> outline (transparent, Stroke1).
 const cardAppearance = { elevated: 'filled', filled: 'filled-alternative', outlined: 'outline' } as const;
 
-const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, variant = 'elevated', onPress }) => {
+const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }) => {
   const { depth } = useLayout();
   return (
     <div className="fluent-card" data-appearance={cardAppearance[variant]} data-pressable={onPress ? '' : undefined} style={concentricStyle(depth, undefined, '16px')}>
       {onPress && <RACButton className="fluent-card__press" onPress={onPress} aria-label={title ?? 'Open'} />}
       {media && <div className="fluent-card__media">{media}</div>}
       {(title || subtitle) && (
-        <div className="fluent-card__header">
+        <div className="fluent-card__header" data-ss-card-head="">
           {title && <div className="fluent-card__title">{title}</div>}
           {subtitle && <div className="fluent-card__subtitle">{subtitle}</div>}
+          {headerAction && <div data-ss-card-action="">{headerAction}</div>}
         </div>
       )}
       {children && <div className="fluent-card__content">{children}</div>}

@@ -1,5 +1,5 @@
 'use client';
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type Ref } from 'react';
 import {
   Button,
   ComboBox,
@@ -43,6 +43,7 @@ function TextField({
   maxLength,
   showCount,
   autoFocus,
+  inputRef,
   ...rest
 }: TextFieldProps) {
   const [len, setLen] = useState((value ?? defaultValue ?? '').length);
@@ -72,9 +73,9 @@ function TextField({
         {iconStart && <span className="fluent-ctl__content fluent-icon">{iconStart}</span>}
         {prefix && <span className="fluent-ctl__content fluent-ctl__affix">{prefix}</span>}
         {isMultiline ? (
-          <TextArea className="fluent-ctl__input" rows={rows} placeholder={placeholder} style={{ '--fl-rows': rows } as CSSProperties} />
+          <TextArea ref={inputRef as Ref<HTMLTextAreaElement>} className="fluent-ctl__input" rows={rows} placeholder={placeholder} style={{ '--fl-rows': rows } as CSSProperties} />
         ) : (
-          <Input className="fluent-ctl__input" placeholder={placeholder} />
+          <Input ref={inputRef as Ref<HTMLInputElement>} className="fluent-ctl__input" placeholder={placeholder} />
         )}
         {suffix && <span className="fluent-ctl__content fluent-ctl__affix">{suffix}</span>}
       </div>
@@ -93,7 +94,7 @@ function TextField({
   );
 }
 
-function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, ...rest }: SearchFieldProps) {
+function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, inputRef, ...rest }: SearchFieldProps) {
   return (
     <RSearchField
       className="fluent-field fluent-tf fluent-search"
@@ -112,7 +113,7 @@ function SearchField({ label, description, value, defaultValue, onChange, onSubm
         <span className="fluent-ctl__content fluent-icon">
           <Icon name="search" size={20} />
         </span>
-        <Input className="fluent-ctl__input" placeholder={placeholder ?? 'Search'} />
+        <Input ref={inputRef} className="fluent-ctl__input" placeholder={placeholder ?? 'Search'} />
         <Button className="fluent-ctl__content fluent-ctl__dismiss fluent-icon" aria-label="Clear search">
           <Icon name="close" size={20} />
         </Button>

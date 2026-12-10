@@ -78,6 +78,8 @@ function Table<T extends { id: Key }>({
   emptyState,
   density = 'regular',
   allowsResizing,
+  rowHref,
+  rowTone,
 }: TableProps<T>) {
   const resizable = allowsResizing ?? columns.some((c) => c.width !== undefined);
   const header = (c: TableColumn<T>) => (
@@ -129,7 +131,7 @@ function Table<T extends { id: Key }>({
         renderEmptyState={() => <div className="brutal-table__empty">{emptyState ?? 'Nothing here.'}</div>}
       >
         {(row) => (
-          <Row id={row.id} className="brutal-table__row">
+          <Row id={row.id} className="brutal-table__row" href={rowHref?.(row)} data-ss-row-tone={rowTone?.(row)}>
             {selectionMode !== 'none' && (
               <Cell className="brutal-table__td brutal-table__sel">
                 <CheckSlot />
@@ -253,9 +255,9 @@ function Tree({
 }
 
 /* -------------------------------------------------------------------- Card */
-function Card({ children, title, subtitle, media, actions, variant = 'elevated', onPress }: CardProps) {
+function Card({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }: CardProps) {
   const heading = title && (
-    <div className="brutal-card__head">
+    <div className="brutal-card__head" data-ss-card-head="">
       <h3 className="brutal-card__title">
         {onPress ? (
           <RButton className="brutal-card__press" onPress={onPress}>
@@ -266,6 +268,7 @@ function Card({ children, title, subtitle, media, actions, variant = 'elevated',
         )}
       </h3>
       {subtitle && <p className="brutal-card__subtitle">{subtitle}</p>}
+      {headerAction && <div data-ss-card-action="">{headerAction}</div>}
     </div>
   );
   return (

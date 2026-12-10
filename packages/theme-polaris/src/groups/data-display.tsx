@@ -85,6 +85,8 @@ function Table<T extends { id: Key }>({
   emptyState,
   density = 'regular',
   allowsResizing,
+  rowHref,
+  rowTone,
 }: TableProps<T>) {
   const resizable = allowsResizing ?? columns.some((c) => c.width !== undefined);
   const [own, setOwn] = useState<Selection>(new Set());
@@ -142,7 +144,7 @@ function Table<T extends { id: Key }>({
       </TableHeader>
       <TableBody items={rows} renderEmptyState={() => <div className="polaris-table__empty">{emptyState ?? 'Nothing here.'}</div>}>
         {(row) => (
-          <Row id={row.id} className="polaris-table__row">
+          <Row id={row.id} className="polaris-table__row" href={rowHref?.(row)} data-ss-row-tone={rowTone?.(row)}>
             {selectionMode !== 'none' && (
               <Cell className="polaris-table__td polaris-table__sel">
                 <CheckSlot />
@@ -269,7 +271,7 @@ function Tree({ 'aria-label': ariaLabel, items, selectionMode = 'none', selected
 // Polaris Card: bg-surface, radius 300, shadow-100 + bevel (same as Surface raised). Each section carries
 // the padding so media can run edge to edge. variant: elevated = card, outlined = flat 1px border,
 // filled = the sunken surface-secondary well.
-function Card({ children, title, subtitle, media, actions, variant = 'elevated', onPress }: CardProps) {
+function Card({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }: CardProps) {
   const depth = useLayout().depth;
   const pad = space(depth <= 1 ? 'lg' : depth === 2 ? 'md' : 'sm');
   const style: CSSProperties = concentric({
@@ -280,7 +282,7 @@ function Card({ children, title, subtitle, media, actions, variant = 'elevated',
     exports: true,
   });
   const heading = title && (
-    <div className="polaris-card__head">
+    <div className="polaris-card__head" data-ss-card-head="">
       <h3 className="polaris-card__title">
         {onPress ? (
           <RButton className="polaris-card__press" onPress={onPress}>
@@ -291,6 +293,7 @@ function Card({ children, title, subtitle, media, actions, variant = 'elevated',
         )}
       </h3>
       {subtitle && <p className="polaris-card__subtitle">{subtitle}</p>}
+      {headerAction && <div data-ss-card-action="">{headerAction}</div>}
     </div>
   );
   return (

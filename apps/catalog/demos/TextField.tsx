@@ -1,12 +1,27 @@
 'use client';
-import { useState } from 'react';
-import { TextField, Icon, Button, Card } from '@shiftshape/core';
+import { useRef, useState } from 'react';
+import { TextField, Icon, Button, Card, Row } from '@shiftshape/core';
 import { Section } from './Section';
 
 export default function TextFieldDemo() {
   const [email, setEmail] = useState('maya@');
   const [bio, setBio] = useState('Product designer in Portland. Previously at Figma and Linear.');
   const emailInvalid = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  const [subject, setSubject] = useState('Hi , your interview is confirmed');
+  const subjectRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
+  // Insert a token at the cursor, then put the cursor after it.
+  const insert = (token: string) => {
+    const el = subjectRef.current;
+    if (!el) return;
+    const start = el.selectionStart ?? subject.length;
+    const end = el.selectionEnd ?? start;
+    const next = subject.slice(0, start) + token + subject.slice(end);
+    setSubject(next);
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(start + token.length, start + token.length);
+    });
+  };
   return (
     <>
       <Section title="Basic" layout="grid">
@@ -35,6 +50,18 @@ export default function TextFieldDemo() {
         <TextField label="Disabled" isDisabled defaultValue="Locked by admin" />
         <TextField label="Read-only" isReadOnly defaultValue="ACCT-00412-US" />
         <TextField label="Required" isRequired placeholder="Required field" />
+      </Section>
+      <Section title="Cursor and selection" note="inputRef reaches the real <input>: insert a token where the cursor is" layout="block">
+        <div className="max-w-lg">
+          <TextField label="Subject" value={subject} onChange={setSubject} inputRef={subjectRef} />
+          <div className="mt-3">
+            <Row>
+              <Button size="sm" variant="outline" onPress={() => insert('{first_name}')}>Insert first name</Button>
+              <Button size="sm" variant="outline" onPress={() => insert('{company}')}>Insert company</Button>
+              <Button size="sm" variant="ghost" onPress={() => subjectRef.current?.select()}>Select all</Button>
+            </Row>
+          </div>
+        </div>
       </Section>
       <Section title="In context" note="Shipping address form" layout="block">
         <div className="max-w-lg">

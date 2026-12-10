@@ -89,6 +89,8 @@ function Table<T extends { id: Key }>({
   emptyState,
   density = 'regular',
   allowsResizing,
+  rowHref,
+  rowTone,
 }: TableProps<T>) {
   const resizable = allowsResizing ?? columns.some((c) => c.width !== undefined);
   const [inner, setInner] = useState<Selection>(new Set());
@@ -149,7 +151,7 @@ function Table<T extends { id: Key }>({
         renderEmptyState={() => <div className="carbon-table__empty">{emptyState ?? 'No data'}</div>}
       >
         {(row) => (
-          <Row id={row.id} className="carbon-table__row">
+          <Row id={row.id} className="carbon-table__row" href={rowHref?.(row)} data-ss-row-tone={rowTone?.(row)}>
             {selectionMode !== 'none' && (
               <Cell className="carbon-table__td carbon-table__sel">
                 <CheckSlot />
@@ -296,10 +298,10 @@ function Tree({
 }
 
 /* -------------------------------------------------------------------- Card */
-function Card({ children, title, subtitle, media, actions, variant = 'elevated', onPress }: CardProps) {
+function Card({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }: CardProps) {
   const { n, ctx } = layerOf(useLayout().depth);
   const heading = title && (
-    <div className="carbon-card__head">
+    <div className="carbon-card__head" data-ss-card-head="">
       <h3 className="carbon-card__title">
         {onPress ? (
           <RButton className="carbon-card__press" onPress={onPress}>
@@ -310,6 +312,7 @@ function Card({ children, title, subtitle, media, actions, variant = 'elevated',
         )}
       </h3>
       {subtitle && <p className="carbon-card__subtitle">{subtitle}</p>}
+      {headerAction && <div data-ss-card-action="">{headerAction}</div>}
     </div>
   );
   return (

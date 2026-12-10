@@ -4,10 +4,10 @@ import { componentGroups } from '@shiftshape/core';
 export const docPages = ['GettingStarted', 'Theming', 'LayoutGuide', 'ThemeAuthoring', 'Themes', 'Types'] as const;
 
 /** Theme-neutral layout primitives from core/layout.tsx, plus the layout rules page. */
-export const layoutPrimitives = ['LayoutRules', 'Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container'] as const;
+export const layoutPrimitives = ['LayoutRules', 'Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container', 'HeadingGroup'] as const;
 
 /** Other theme-neutral core components with a catalog page. */
-export const coreOnly = ['AppShell'] as const;
+export const coreOnly = ['AppShell', 'ColorSchemeToggle', 'FileField', 'Stat', 'Timeline'] as const;
 
 /** Full-screen app examples, rendered edge to edge without the demo page header. */
 export const examples = ['Mail', 'Workspace'] as const;
@@ -23,7 +23,16 @@ export const pageTitles: Record<string, string> = {
   LayoutRules: 'Layout rules',
 };
 
-const extraByGroup: Record<string, readonly string[]> = { Layout: layoutPrimitives, 'App shell': coreOnly };
+/** Where each core-only page sits in the sidebar. */
+const coreOnlyGroup: Record<(typeof coreOnly)[number], string> = {
+  AppShell: 'App shell',
+  ColorSchemeToggle: 'Actions',
+  FileField: 'Text input',
+  Stat: 'Data display',
+  Timeline: 'Data display',
+};
+const extraByGroup: Record<string, readonly string[]> = { Layout: layoutPrimitives };
+for (const [name, group] of Object.entries(coreOnlyGroup)) extraByGroup[group] = [...(extraByGroup[group] ?? []), name];
 
 /** Catalog sidebar: Docs, Examples, then the contract groups (core-only pages added first). */
 export const catalogGroups: Record<string, string[]> = {

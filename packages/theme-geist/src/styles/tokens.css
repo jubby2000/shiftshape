@@ -226,6 +226,12 @@
   --ss-column-lg: 352px;
   --ss-column-xl: 416px;
   --ss-border-color: var(--ds-gray-alpha-400);
+  /* Status colors for core composites (Stat, Timeline, FileField, Table rowTone): same as Text tones. */
+  --ss-tone-neutral: var(--ds-gray-900);
+  --ss-tone-accent: var(--ds-blue-900);
+  --ss-tone-positive: var(--ds-green-900);
+  --ss-tone-warning: var(--ds-amber-900);
+  --ss-tone-critical: var(--ds-red-900);
   --ss-border-width: 1px;
   --ss-form-gap: 24px; /* --geist-gap */
 

@@ -37,6 +37,18 @@ export default function CardDemo() {
         <Card title="Title only" />
         <Card>Body only: no title, no actions.</Card>
       </Section>
+      <Section title="Header action" note="headerAction puts one control at the end of the title row" layout="grid">
+        <Card
+          title="Monthly report"
+          subtitle="Generated Dec 1"
+          headerAction={<IconButton icon={<Icon name="more" />} aria-label="More actions" onPress={() => toast({ title: 'More' })} />}
+        >
+          Revenue, churn and new accounts for November.
+        </Card>
+        <Card title="Team" headerAction={<Button size="sm" variant="ghost">Invite</Button>}>
+          Six members, two pending invites.
+        </Card>
+      </Section>
       <Section title="Pressable" note="onPress makes the whole card a button" layout="grid">
         {variants.map((v) => (
           <Card key={v} variant={v} title="Open “Design System”" subtitle="Updated 2 days ago" onPress={() => toast({ title: `Opened (${v})` })} />

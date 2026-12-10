@@ -218,8 +218,8 @@ const Skeleton: ThemeComponents['Skeleton'] = ({ shape = 'rect', lines = 1, widt
 
 /* ------------------------------------------------------------- EmptyState */
 
-const EmptyState: ThemeComponents['EmptyState'] = ({ icon, title, description, action }) => (
-  <div className="fluent-empty">
+const EmptyState: ThemeComponents['EmptyState'] = ({ icon, title, description, action, size = 'md' }) => (
+  <div className="fluent-empty" data-size={size}>
     {icon && (
       <span className="fluent-empty__icon fluent-icon" aria-hidden>
         {icon}

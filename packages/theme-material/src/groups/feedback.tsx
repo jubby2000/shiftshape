@@ -274,8 +274,8 @@ const Skeleton: ThemeComponents['Skeleton'] = ({ shape = 'rect', lines = 1, widt
 
 /* ------------------------------------------------------------- EmptyState */
 
-const EmptyState: ThemeComponents['EmptyState'] = ({ icon, title, description, action }) => (
-  <div className="material-empty">
+const EmptyState: ThemeComponents['EmptyState'] = ({ icon, title, description, action, size = 'md' }) => (
+  <div className={`material-empty material-empty--${size}`}>
     {icon && <span className="material-empty__icon" aria-hidden>{icon}</span>}
     <h3 className="material-empty__title">{title}</h3>
     {description && <p className="material-empty__description">{description}</p>}

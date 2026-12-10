@@ -138,5 +138,15 @@ export const icons: Theme['icons'] = {
   underline: line(<path d="M9 5v10a7 7 0 0014 0V5M6 28h20" />),
   copy: line(<path d="M11 11h16v17H11zM21 11V4H5v17h6" />),
   download: line(<path d="M16 4v18M8 15l8 8 8-8M5 28h22" />),
+  upload: line(<path d="M16 22V5M8 13l8-8 8 8M5 28h22" />),
+  sun: line(
+    <>
+      <circle cx={16} cy={16} r={6} />
+      <path d="M16 2v4M16 26v4M2 16h4M26 16h4M6.1 6.1l2.83 2.83M23.07 23.07l2.83 2.83M6.1 25.9l2.83-2.83M23.07 8.93l2.83-2.83" />
+    </>,
+  ),
+  moon: line(<path d="M27 19.2A11.5 11.5 0 1 1 12.8 5a9.2 9.2 0 0 0 14.2 14.2z" />),
+  arrowUp: line(<path d="M16 28V5M7 14l9-9 9 9" />),
+  arrowDown: line(<path d="M16 4v23M7 18l9 9 9-9" />),
   filter: line(<path d="M4 6h24L19 17v9l-6 3V17z" />),
 };

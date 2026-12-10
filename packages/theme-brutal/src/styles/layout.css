@@ -36,6 +36,18 @@
   --ss-actions-justify: flex-end;
 
   --ss-border-color: var(--b-ink);
+
+  /* Status colors for core composites (Stat, Timeline, FileField, Table rowTone): same as Text tones. */
+
+  --ss-tone-neutral: var(--b-muted);
+
+  --ss-tone-accent: var(--b-accent-ink);
+
+  --ss-tone-positive: var(--b-positive-ink);
+
+  --ss-tone-warning: var(--b-warning-ink);
+
+  --ss-tone-critical: var(--b-critical-ink);
   --ss-border-width: var(--b-bw);
 
   /* Tone inks: readable on paper in both schemes (fills are too light for text in light). */

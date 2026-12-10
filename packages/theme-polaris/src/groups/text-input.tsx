@@ -1,5 +1,5 @@
 'use client';
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type Ref } from 'react';
 import {
   Button,
   ComboBox,
@@ -56,6 +56,7 @@ function TextField({
   maxLength,
   showCount,
   autoFocus,
+  inputRef,
   ...rest
 }: TextFieldProps) {
   const [len, setLen] = useState((value ?? defaultValue ?? '').length);
@@ -84,9 +85,9 @@ function TextField({
         {iconStart && <span className="polaris-tf__icon">{iconStart}</span>}
         {prefix && <Affix side="prefix">{prefix}</Affix>}
         {isMultiline ? (
-          <TextArea className="polaris-tf__input" rows={rows} placeholder={placeholder} style={{ '--pl-rows': rows } as CSSProperties} />
+          <TextArea ref={inputRef as Ref<HTMLTextAreaElement>} className="polaris-tf__input" rows={rows} placeholder={placeholder} style={{ '--pl-rows': rows } as CSSProperties} />
         ) : (
-          <Input className="polaris-tf__input" placeholder={placeholder} />
+          <Input ref={inputRef as Ref<HTMLInputElement>} className="polaris-tf__input" placeholder={placeholder} />
         )}
         {suffix && <Affix side="suffix">{suffix}</Affix>}
         {counter}
@@ -106,7 +107,7 @@ const ClearIcon = () => (
   </svg>
 );
 
-function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, ...rest }: SearchFieldProps) {
+function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, inputRef, ...rest }: SearchFieldProps) {
   return (
     <RSearchField
       className="polaris-field polaris-tf polaris-search"
@@ -125,7 +126,7 @@ function SearchField({ label, description, value, defaultValue, onChange, onSubm
         <span className="polaris-tf__icon">
           <Icon name="search" size={20} />
         </span>
-        <Input className="polaris-tf__input" placeholder={placeholder ?? 'Search'} />
+        <Input ref={inputRef} className="polaris-tf__input" placeholder={placeholder ?? 'Search'} />
         <Button className="polaris-tf__clear" aria-label="Clear">
           <ClearIcon />
         </Button>

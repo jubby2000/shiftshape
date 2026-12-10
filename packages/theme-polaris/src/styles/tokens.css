@@ -500,6 +500,12 @@
   --ss-column-lg: 320px;
   --ss-column-xl: 400px;
   --ss-border-color: var(--p-color-border); /* Polaris Box borderColor default; border-secondary vanished on the page bg */
+  /* Status colors for core composites (Stat, Timeline, FileField, Table rowTone): same as Text tones. */
+  --ss-tone-neutral: var(--p-color-text-secondary);
+  --ss-tone-accent: var(--p-color-text-link);
+  --ss-tone-positive: light-dark(#014b40, #92fcac);
+  --ss-tone-warning: light-dark(#5e4200, #ffc879);
+  --ss-tone-critical: var(--p-color-text-critical);
   --ss-border-width: var(--p-border-width-025);
   --ss-form-gap: var(--p-space-400);
   --ss-actions-justify: flex-end;

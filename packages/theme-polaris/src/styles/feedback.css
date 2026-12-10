@@ -227,6 +227,12 @@
 [data-ss-theme='polaris'] .polaris-empty__title { margin: 0; font: var(--p-text-heading-lg); letter-spacing: var(--p-text-heading-lg-ls); }
 [data-ss-theme='polaris'] .polaris-empty__desc { margin: 0; font: var(--p-text-body-md); color: var(--p-color-text-secondary); }
 [data-ss-theme='polaris'] .polaris-empty__action { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--p-space-200); margin-top: var(--p-space-400); }
+/* Small: Polaris' EmptyState inside a card or IndexTable (headingSm title, bodySm description). */
+[data-ss-theme='polaris'] .polaris-empty--sm { gap: var(--p-space-100); padding: var(--p-space-600) var(--p-space-400); }
+[data-ss-theme='polaris'] .polaris-empty--sm .polaris-empty__icon { width: 36px; height: 36px; margin-bottom: var(--p-space-100); border-radius: var(--p-border-radius-200); }
+[data-ss-theme='polaris'] .polaris-empty--sm .polaris-empty__title { font: var(--p-text-heading-sm); letter-spacing: normal; }
+[data-ss-theme='polaris'] .polaris-empty--sm .polaris-empty__desc { font: var(--p-text-body-sm); }
+[data-ss-theme='polaris'] .polaris-empty--sm .polaris-empty__action { margin-top: var(--p-space-300); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-ss-theme='polaris'] .polaris-skel { animation: none; }

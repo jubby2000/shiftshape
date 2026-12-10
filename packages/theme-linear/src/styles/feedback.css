@@ -171,3 +171,10 @@
 [data-ss-theme='linear'] .ln-empty__title { margin: 0; font-size: var(--ln-fs-lg); font-weight: var(--ln-w-semibold); line-height: 1.4; letter-spacing: -0.011em; color: var(--ln-fg); }
 [data-ss-theme='linear'] .ln-empty__desc { margin: 0; font-size: var(--ln-fs-sm); line-height: 1.5; color: var(--ln-fg-3); text-wrap: balance; }
 [data-ss-theme='linear'] .ln-empty__action { margin-top: 14px; display: flex; gap: 8px; justify-content: center; }
+/* Small: the empty state inside a panel or list section [estimate, from Linear's side panels]. */
+[data-ss-theme='linear'] .ln-empty--sm { gap: 4px; padding: 20px 16px; }
+[data-ss-theme='linear'] .ln-empty--sm .ln-empty__icon { width: 28px; height: 28px; margin-bottom: 6px; border-radius: 7px; }
+[data-ss-theme='linear'] .ln-empty--sm .ln-empty__icon svg { width: 16px; height: 16px; }
+[data-ss-theme='linear'] .ln-empty--sm .ln-empty__title { font-size: var(--ln-fs-md); }
+[data-ss-theme='linear'] .ln-empty--sm .ln-empty__desc { font-size: var(--ln-fs-xs); }
+[data-ss-theme='linear'] .ln-empty--sm .ln-empty__action { margin-top: 10px; }

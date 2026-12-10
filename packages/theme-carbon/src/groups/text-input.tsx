@@ -1,5 +1,5 @@
 'use client';
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type Ref } from 'react';
 import {
   Button,
   ComboBox as RComboBox,
@@ -48,6 +48,7 @@ function TextField({
   maxLength,
   showCount,
   autoFocus,
+  inputRef,
   ...rest
 }: TextFieldProps) {
   const size = useFieldSize();
@@ -73,9 +74,9 @@ function TextField({
         {iconStart && <span className="carbon-box__icon">{iconStart}</span>}
         {prefix && <span className="carbon-box__affix">{prefix}</span>}
         {isMultiline ? (
-          <TextArea className="carbon-input carbon-input--multi" rows={rows} placeholder={placeholder} style={{ '--c-rows': rows } as CSSProperties} />
+          <TextArea ref={inputRef as Ref<HTMLTextAreaElement>} className="carbon-input carbon-input--multi" rows={rows} placeholder={placeholder} style={{ '--c-rows': rows } as CSSProperties} />
         ) : (
-          <Input className="carbon-input" placeholder={placeholder} />
+          <Input ref={inputRef as Ref<HTMLInputElement>} className="carbon-input" placeholder={placeholder} />
         )}
         {suffix && <span className="carbon-box__affix">{suffix}</span>}
         <Invalid />
@@ -90,7 +91,7 @@ function TextField({
  * end, shown only when there is text. In compact regions (Toolbar, Table) it is the expandable search:
  * a square magnifier that opens to the full width on focus and closes again when empty and blurred.
  */
-function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, ...rest }: SearchFieldProps) {
+function SearchField({ label, description, value, defaultValue, onChange, onSubmit, placeholder, inputRef, ...rest }: SearchFieldProps) {
   const size = useFieldSize();
   return (
     <RSearchField
@@ -111,7 +112,7 @@ function SearchField({ label, description, value, defaultValue, onChange, onSubm
         <span className="carbon-search__icon" aria-hidden>
           <Icon name="search" size={16} />
         </span>
-        <Input className="carbon-input carbon-search__input" placeholder={placeholder ?? 'Search'} />
+        <Input ref={inputRef} className="carbon-input carbon-search__input" placeholder={placeholder ?? 'Search'} />
         <Button className="carbon-search__clear" aria-label="Clear search">
           <Icon name="close" size={16} />
         </Button>

@@ -20,6 +20,7 @@ export const iconNames = [
   'search', 'calendar', 'clock', 'menu', 'more', 'settings', 'home', 'person', 'heart',
   'star', 'share', 'trash', 'edit', 'info', 'warning', 'error', 'success', 'mail',
   'folder', 'file', 'bell', 'bold', 'italic', 'underline', 'copy', 'download', 'filter',
+  'upload', 'sun', 'moon', 'arrowUp', 'arrowDown',
 ] as const;
 export type IconName = (typeof iconNames)[number];
 

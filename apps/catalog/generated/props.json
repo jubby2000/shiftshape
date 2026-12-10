@@ -74,6 +74,24 @@
         "description": "Called when the button is pressed with mouse, touch, keyboard or screen reader."
       },
       {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "description": "Renders a link that looks like this button. For client-side routing, wrap the app\nin React Aria's `RouterProvider` (see Getting started). `isPending` and `type` are ignored."
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "required": false,
+        "description": "Link target, for example '_blank'. Only with `href`."
+      },
+      {
+        "name": "rel",
+        "type": "string",
+        "required": false,
+        "description": "Link rel, for example 'noopener'. Only with `href`."
+      },
+      {
         "name": "aria-label",
         "type": "string",
         "required": false,
@@ -678,6 +696,12 @@
         "description": "Focuses the field when it first renders."
       },
       {
+        "name": "inputRef",
+        "type": "Ref<HTMLInputElement | HTMLTextAreaElement>",
+        "required": false,
+        "description": "Ref to the real <input> (or <textarea> when `isMultiline`), for the cursor,\nselection or focus. Read it in effects and handlers, not during render."
+      },
+      {
         "name": "label",
         "type": "string",
         "required": false,
@@ -766,6 +790,12 @@
         "type": "string",
         "required": false,
         "description": "Hint shown while the field is empty."
+      },
+      {
+        "name": "inputRef",
+        "type": "Ref<HTMLInputElement>",
+        "required": false,
+        "description": "Ref to the real <input>, for the cursor, selection or focus."
       },
       {
         "name": "label",
@@ -2467,6 +2497,18 @@
         "type": "boolean",
         "required": false,
         "description": "Allow column resizing by drag."
+      },
+      {
+        "name": "rowHref",
+        "type": "(row: T) => string | undefined",
+        "required": false,
+        "description": "Makes a row a link: return its URL, or undefined for rows that are not links.\nPressing the row navigates (use React Aria's `RouterProvider` for client-side routing)."
+      },
+      {
+        "name": "rowTone",
+        "type": "(row: T) => Tone | undefined",
+        "required": false,
+        "description": "Tints a row by status: return a tone, or undefined for a plain row. 'neutral'\ndims the row (closed or archived items); the others add a light wash of the tone color."
       }
     ]
   },
@@ -2613,6 +2655,12 @@
         "type": "ReactNode",
         "required": false,
         "description": "Footer actions."
+      },
+      {
+        "name": "headerAction",
+        "type": "ReactNode",
+        "required": false,
+        "description": "One control at the end of the title row, usually an IconButton or a Menu. Needs `title`."
       },
       {
         "name": "variant",
@@ -2977,6 +3025,13 @@
         "type": "ReactNode",
         "required": false,
         "description": "Call to action, usually a <Button>."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md'",
+        "required": false,
+        "description": "'sm' for inside a card, panel or table: smaller icon, title and padding. Default 'md'.",
+        "default": "'md'"
       }
     ]
   },
@@ -4151,6 +4206,196 @@
         "required": false,
         "description": "Text of the skip link that jumps to the main content. Default 'Skip to content'.",
         "default": "'Skip to content'"
+      }
+    ]
+  },
+  "Stat": {
+    "interface": "StatProps",
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "What is measured, for example \"Revenue\"."
+      },
+      {
+        "name": "value",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The figure, already formatted, for example \"$12,400\" or \"38\"."
+      },
+      {
+        "name": "delta",
+        "type": "{ value: string; direction?: 'up' | 'down' | 'flat'; tone?: Tone }",
+        "required": false,
+        "description": "Change against a previous period. `direction` picks the arrow. `tone` defaults to\npositive for 'up', critical for 'down' and muted for 'flat'; pass it when down is good."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "One short line under the value, for example \"vs. last month\"."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Icon shown next to the label."
+      },
+      {
+        "name": "variant",
+        "type": "'raised' | 'sunken' | 'base'",
+        "required": false,
+        "description": "The tile's surface. 'base' drops the card, for stats inside another card. Default 'raised'.",
+        "default": "'raised'"
+      }
+    ]
+  },
+  "Timeline": {
+    "interface": "TimelineProps",
+    "description": "",
+    "props": [
+      {
+        "name": "items",
+        "type": "TimelineItem[]",
+        "required": true,
+        "description": "The events, in the order to show them (usually newest first)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name for the list."
+      }
+    ]
+  },
+  "ColorSchemeToggle": {
+    "interface": "ColorSchemeToggleProps",
+    "description": "",
+    "props": [
+      {
+        "name": "value",
+        "type": "'light' | 'dark' | 'system'",
+        "required": true,
+        "description": "The current choice. Pass the same value to ThemeProvider's colorScheme."
+      },
+      {
+        "name": "onChange",
+        "type": "(value: Scheme) => void",
+        "required": true,
+        "description": "Called with the new choice."
+      },
+      {
+        "name": "variant",
+        "type": "'button' | 'segmented'",
+        "required": false,
+        "description": "'button': one icon button that flips between light and dark ('system' resolves to\nwhat the OS shows now). 'segmented': Light, Dark and Auto. Default 'button'.",
+        "default": "'button'"
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name of the segmented control. Default 'Color scheme'.",
+        "default": "'Color scheme'"
+      }
+    ]
+  },
+  "FileField": {
+    "interface": "FileFieldProps",
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Visible label above the field."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help text under the drop zone, for example \"PDF or DOCX, up to 5 MB\"."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Shown and announced when isInvalid is true."
+      },
+      {
+        "name": "isInvalid",
+        "type": "boolean",
+        "required": false,
+        "description": "Marks the value as invalid and shows `errorMessage`."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Disables picking and dropping."
+      },
+      {
+        "name": "isRequired",
+        "type": "boolean",
+        "required": false,
+        "description": "Marks the field as required."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Name of the field in a native HTML form. The chosen files are submitted under it."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "Accessible name when there is no visible `label`."
+      },
+      {
+        "name": "accept",
+        "type": "string[]",
+        "required": false,
+        "description": "Accepted types: MIME types ('image/*', 'application/pdf') or extensions ('.docx')."
+      },
+      {
+        "name": "allowsMultiple",
+        "type": "boolean",
+        "required": false,
+        "description": "Lets the user pick or drop more than one file."
+      },
+      {
+        "name": "maxSize",
+        "type": "number",
+        "required": false,
+        "description": "Largest allowed file in bytes. Bigger files are refused with a message."
+      },
+      {
+        "name": "value",
+        "type": "File[]",
+        "required": false,
+        "description": "Controlled list of files."
+      },
+      {
+        "name": "defaultValue",
+        "type": "File[]",
+        "required": false,
+        "description": "Initial files when uncontrolled."
+      },
+      {
+        "name": "onChange",
+        "type": "(files: File[]) => void",
+        "required": false,
+        "description": "Called with the new list after a pick, a drop or a removal."
+      },
+      {
+        "name": "buttonLabel",
+        "type": "string",
+        "required": false,
+        "description": "Label of the pick button. Default 'Choose file' or 'Choose files'.",
+        "default": "'Choose file'"
       }
     ]
   },

@@ -340,6 +340,12 @@
   --ss-form-gap: var(--cds-spacing-06);
   --ss-actions-justify: flex-end;
   --ss-border-color: var(--cds-border-subtle);
+  /* Status colors for core composites (Stat, Timeline, FileField, Table rowTone): same as Text tones. */
+  --ss-tone-neutral: var(--cds-text-secondary);
+  --ss-tone-accent: var(--cds-link-primary);
+  --ss-tone-positive: var(--cds-text-success);
+  --ss-tone-warning: var(--cds-text-warning);
+  --ss-tone-critical: var(--cds-text-error);
   --ss-border-width: 1px;
 
   /* ---- page */

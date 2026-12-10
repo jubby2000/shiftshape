@@ -310,6 +310,19 @@
 [data-ss-theme='brutal'] .brutal-empty__title { margin: 0; font: 800 var(--b-fs-2xl) / 1.05 var(--b-font-body); letter-spacing: -0.03em; text-wrap: balance; max-width: 18ch; }
 [data-ss-theme='brutal'] .brutal-empty__desc { margin: 0; max-width: 42ch; font: 500 var(--b-fs-md) / 1.45 var(--b-font-body); color: var(--b-muted); text-wrap: pretty; }
 [data-ss-theme='brutal'] .brutal-empty__action { margin-top: var(--b-3); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--b-3); }
+/* Small: inside a card, panel or table. Same block icon, half the size; lg title. */
+[data-ss-theme='brutal'] .brutal-empty--sm { gap: var(--b-2); padding: var(--b-4); }
+[data-ss-theme='brutal'] .brutal-empty--sm .brutal-empty__icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--b-1);
+  border-width: var(--b-bw-lg);
+  box-shadow: var(--b-off-3) var(--b-off-3) 0 0 var(--b-ink);
+}
+[data-ss-theme='brutal'] .brutal-empty--sm .brutal-empty__icon svg { width: 28px; height: 28px; }
+[data-ss-theme='brutal'] .brutal-empty--sm .brutal-empty__title { font-size: var(--b-fs-lg); }
+[data-ss-theme='brutal'] .brutal-empty--sm .brutal-empty__desc { font-size: var(--b-fs-sm); }
+[data-ss-theme='brutal'] .brutal-empty--sm .brutal-empty__action { margin-top: var(--b-1); }
 
 /* ---------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {

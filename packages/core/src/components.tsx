@@ -64,6 +64,7 @@ export const contractDefaults: { [K in ComponentName]?: Partial<ComponentPropsMa
   List: { selectionMode: 'none' },
   Tree: { selectionMode: 'none' },
   Card: { variant: 'elevated' },
+  EmptyState: { size: 'md' },
   Avatar: { shape: 'circle' },
   AvatarGroup: { size: 'md', shape: 'circle' },
   TagGroup: { selectionMode: 'none' },

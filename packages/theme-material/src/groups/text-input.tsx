@@ -1,5 +1,5 @@
 'use client';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type Ref } from 'react';
 import {
   Button as RACButton,
   ComboBox as RACComboBox,
@@ -14,6 +14,7 @@ import {
   TextArea,
   TextField as RACTextField,
 } from 'react-aria-components';
+import { mergeRefs } from 'react-aria';
 import type { Item, ThemeComponents } from '@shiftshape/core';
 import { Ripple } from '../lib/ripple';
 import { AddIcon, CloseIcon, SearchIcon } from '../icons';
@@ -49,6 +50,7 @@ const TextField: ThemeComponents['TextField'] = ({
   maxLength,
   showCount,
   autoFocus,
+  inputRef,
 }) => {
   const [inner, setInner] = useState(defaultValue ?? '');
   const text = value ?? inner;
@@ -82,9 +84,9 @@ const TextField: ThemeComponents['TextField'] = ({
     >
       <FieldContainer variant="filled" label={label} leading={iconStart} prefix={prefix} suffix={suffix} multiline={isMultiline}>
         {isMultiline ? (
-          <TextArea ref={area} className="material-tf__input material-tf__input--area" rows={rows} placeholder={ph} />
+          <TextArea ref={mergeRefs(area, inputRef as Ref<HTMLTextAreaElement>)} className="material-tf__input material-tf__input--area" rows={rows} placeholder={ph} />
         ) : (
-          <Input className="material-tf__input" placeholder={ph} />
+          <Input ref={inputRef as Ref<HTMLInputElement>} className="material-tf__input" placeholder={ph} />
         )}
       </FieldContainer>
       <FieldSupport description={description} errorMessage={errorMessage} counter={showCount && maxLength ? `${text.length} / ${maxLength}` : undefined} />
@@ -107,6 +109,7 @@ const SearchField: ThemeComponents['SearchField'] = ({
   onChange,
   onSubmit,
   placeholder,
+  inputRef,
 }) => (
   <RACSearchField
     className="material-search"
@@ -123,7 +126,7 @@ const SearchField: ThemeComponents['SearchField'] = ({
     {label && <Label className="material-search__label">{label}</Label>}
     <div className="material-search__bar">
       <span className="material-search__icon" aria-hidden><SearchIcon size={24} /></span>
-      <Input className="material-search__input" placeholder={placeholder ?? 'Search'} />
+      <Input ref={inputRef} className="material-search__input" placeholder={placeholder ?? 'Search'} />
       <RACButton className="material-search__clear md-stateful" aria-label="Clear search">
         <Ripple centered />
         <CloseIcon size={24} />

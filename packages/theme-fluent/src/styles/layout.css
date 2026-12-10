@@ -45,6 +45,18 @@
   --ss-column-xl: 480px;
 
   --ss-border-color: var(--colorNeutralStroke2);
+
+  /* Status colors for core composites (Stat, Timeline, FileField, Table rowTone): same as Text tones. */
+
+  --ss-tone-neutral: var(--colorNeutralForeground2);
+
+  --ss-tone-accent: var(--colorBrandForeground1);
+
+  --ss-tone-positive: var(--colorStatusSuccessForeground1);
+
+  --ss-tone-warning: var(--colorStatusWarningForeground1);
+
+  --ss-tone-critical: var(--colorStatusDangerForeground1);
   --ss-border-width: var(--strokeWidthThin);
   --ss-form-gap: var(--ss-space-md);
   --ss-actions-justify: flex-end;

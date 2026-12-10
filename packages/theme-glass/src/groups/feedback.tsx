@@ -236,8 +236,8 @@ const Skeleton: ThemeComponents['Skeleton'] = ({ shape = 'text', lines = 3, widt
 
 /* -------------------------------------------------------------- EmptyState */
 // ContentUnavailableView: large symbol in secondaryLabel, title2 bold, callout description, then actions.
-const EmptyState: ThemeComponents['EmptyState'] = ({ icon, title, description, action }) => (
-  <div className="glass-empty">
+const EmptyState: ThemeComponents['EmptyState'] = ({ icon, title, description, action, size = 'md' }) => (
+  <div className={cx('glass-empty', size === 'sm' && 'glass-empty--sm')}>
     {icon && (
       <div className="glass-empty__icon" aria-hidden>
         {icon}

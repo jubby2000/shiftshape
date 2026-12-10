@@ -7,7 +7,7 @@
 // with 'use client' (esbuild drops the per-file directives when it bundles).
 // CSS ships as source (src/**/*.css) and is resolved by the app's bundler.
 import { build } from 'tsup';
-import { existsSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = join(import.meta.dirname, '..', 'packages');
@@ -54,5 +54,11 @@ for (const dir of dirs) {
   // tsup names ESM declarations .d.mts when the build runs outside a "type": "module" cwd.
   const mts = join(cwd, 'dist/index.d.mts');
   if (existsSync(mts)) renameSync(mts, join(cwd, 'dist/index.d.ts'));
+  // treeshake runs Rollup, which drops the banner's 'use client'. Without it, a
+  // Next.js server component that imports a package crashes (createContext is
+  // not a function). Put the directive back as the first line.
+  const js = join(cwd, 'dist/index.js');
+  const code = readFileSync(js, 'utf8');
+  if (!/^\s*['"]use client['"]/.test(code)) writeFileSync(js, `'use client';\n${code}`);
   console.log(`built ${pkg.name}`);
 }
