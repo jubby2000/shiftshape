@@ -1895,8 +1895,15 @@
         "name": "isModal",
         "type": "boolean",
         "required": false,
-        "description": "false: a side panel that sits over the page without a scrim or focus trap, so the page\nstays usable (a study panel beside an editor). Escape still closes it while it has focus.\nBottom placement always stays modal. For a panel that should push the page over instead\nof covering it, use AppShell's `aside` (with `asideOpen`). Default true.",
+        "description": "false: a side panel that sits over the page without a scrim or focus trap, so the page\nstays usable (a study panel beside an editor). Escape still closes it while it has focus.\nBottom placement always stays modal. For a panel that should push the page over instead\nof covering it inside a page layout, use AppShell's `aside` (with `asideOpen`). Default true.",
         "default": "true"
+      },
+      {
+        "name": "pushContent",
+        "type": "boolean",
+        "required": false,
+        "description": "With `isModal={false}`: push the page over by the panel's width instead of covering it, so\nnothing is hidden behind the panel. On viewports under 900px it covers, as there is no room. Default false.",
+        "default": "false"
       }
     ]
   },

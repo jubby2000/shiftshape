@@ -55,7 +55,7 @@ export const contractDefaults: { [K in ComponentName]?: Partial<ComponentPropsMa
   TextField: { type: 'text', rows: 3 },
   OtpField: { length: 6 },
   Dialog: { size: 'md' },
-  Sheet: { isModal: true },
+  Sheet: { isModal: true, pushContent: false },
   Popover: { placement: 'bottom' },
   Tooltip: { placement: 'top' },
   Menu: { placement: 'bottom start' },

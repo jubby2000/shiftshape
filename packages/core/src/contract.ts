@@ -553,9 +553,14 @@ export interface SheetProps {
    * false: a side panel that sits over the page without a scrim or focus trap, so the page
    * stays usable (a study panel beside an editor). Escape still closes it while it has focus.
    * Bottom placement always stays modal. For a panel that should push the page over instead
-   * of covering it, use AppShell's `aside` (with `asideOpen`). Default true.
+   * of covering it inside a page layout, use AppShell's `aside` (with `asideOpen`). Default true.
    */
   isModal?: boolean;
+  /**
+   * With `isModal={false}`: push the page over by the panel's width instead of covering it, so
+   * nothing is hidden behind the panel. On viewports under 900px it covers, as there is no room. Default false.
+   */
+  pushContent?: boolean;
 }
 
 export interface PopoverProps {

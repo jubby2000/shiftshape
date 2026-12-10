@@ -13,7 +13,7 @@ import type { SheetProps } from './contract';
 import { Heading, IconButton, Surface } from './components';
 import { Icon } from './theme';
 
-export function SheetPanel({ trigger, title, children, placement = 'end', isOpen, onOpenChange }: SheetProps) {
+export function SheetPanel({ trigger, title, children, placement = 'end', isOpen, onOpenChange, pushContent }: SheetProps) {
   const [inner, setInner] = useState(false);
   const open = isOpen ?? inner;
   const setOpen = useCallback(
@@ -47,6 +47,16 @@ export function SheetPanel({ trigger, title, children, placement = 'end', isOpen
     (first ?? el)?.focus({ preventScroll: true });
   }, [open, shown]);
 
+  // pushContent: mark the theme root so layout.css pads the page by the panel width.
+  const side = placement === 'start' ? 'start' : 'end';
+  useEffect(() => {
+    if (!pushContent || !open) return;
+    const root = panel.current?.closest<HTMLElement>('[data-ss-theme]') ?? null;
+    if (!root) return;
+    root.setAttribute('data-ss-pushed', side);
+    return () => root.removeAttribute('data-ss-pushed');
+  }, [pushContent, open, shown, side]);
+
   const close = () => {
     setOpen(false);
     const back = returnTo.current;
@@ -73,7 +83,8 @@ export function SheetPanel({ trigger, title, children, placement = 'end', isOpen
           aria-label={title ?? 'Panel'}
           tabIndex={-1}
           className="ss-sheet-panel"
-          data-placement={placement === 'start' ? 'start' : 'end'}
+          data-placement={side}
+          data-push={pushContent || undefined}
           data-state={open ? 'open' : 'closing'}
           onKeyDown={(e) => {
             if (e.key === 'Escape') {

@@ -18,7 +18,7 @@ export default function SheetDemo() {
           <List aria-label="Pages" items={[{ id: 1, title: 'Home' }, { id: 2, title: 'Projects' }, { id: 3, title: 'Settings' }]} />
         </Sheet>
       </Section>
-      <Section title="Non-modal" note="isModal={false}: no scrim or focus trap, so the page stays usable beside it. Escape closes it while it has focus.">
+      <Section title="Non-modal" note="isModal={false}: no scrim or focus trap, so the page stays usable beside it. pushContent moves the page over instead of covering it. Escape closes it while it has focus.">
         <Sheet isModal={false} title="Study notes" trigger={<Button variant="outline">Open notes</Button>}>
           <List
             aria-label="Notes"
@@ -26,6 +26,15 @@ export default function SheetDemo() {
               { id: 1, title: 'Hash maps', subtitle: 'O(1) average lookup' },
               { id: 2, title: 'Two pointers', subtitle: 'Sorted input, O(n)' },
               { id: 3, title: 'Sliding window', subtitle: 'Subarray sums' },
+            ]}
+          />
+        </Sheet>
+        <Sheet isModal={false} pushContent title="Study notes" trigger={<Button variant="outline">Open notes (push)</Button>}>
+          <List
+            aria-label="Notes"
+            items={[
+              { id: 1, title: 'Hash maps', subtitle: 'O(1) average lookup' },
+              { id: 2, title: 'Two pointers', subtitle: 'Sorted input, O(n)' },
             ]}
           />
         </Sheet>

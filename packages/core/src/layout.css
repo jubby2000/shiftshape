@@ -337,3 +337,11 @@
 [data-ss-theme] ol.ss-bullets { list-style-type: decimal; }
 [data-ss-theme] .ss-bullets .ss-bullets { list-style-type: circle; }
 [data-ss-theme] .ss-bullets__item { display: list-item; }
+
+/* Sheet pushContent: the theme root makes room for the panel instead of sitting under it. */
+[data-ss-theme] { transition: padding-inline var(--ss-shell-duration, 240ms) var(--ss-shell-easing, cubic-bezier(0.2, 0.8, 0.2, 1)); }
+@media (min-width: 900px) {
+  [data-ss-theme][data-ss-pushed='end'] { padding-inline-end: calc(min(var(--ss-sheet-panel-width, 380px), 100vw - 16px) + 2 * var(--ss-space-xs, 8px)); }
+  [data-ss-theme][data-ss-pushed='start'] { padding-inline-start: calc(min(var(--ss-sheet-panel-width, 380px), 100vw - 16px) + 2 * var(--ss-space-xs, 8px)); }
+}
+@media (prefers-reduced-motion: reduce) { [data-ss-theme] { transition: none; } }
