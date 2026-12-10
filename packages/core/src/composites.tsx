@@ -57,12 +57,13 @@ export function Stat({ label, value, delta, description, icon, variant = 'raised
       {(delta || description) && (
         <div className="ss-stat__foot">
           {delta && (
-            <Text size="sm" weight="medium" tone={tone}>
-              <span className="ss-stat__delta">
-                {dir !== 'flat' && <Icon name={dir === 'up' ? 'arrowUp' : 'arrowDown'} size={size === 'sm' ? 12 : 14} />}
+            // The arrow sits beside the Text, not inside it, so both lines of the foot share one text box and align.
+            <span className="ss-stat__delta" style={{ color: `var(--ss-tone-${tone === 'muted' ? 'neutral' : tone})` }}>
+              {dir !== 'flat' && <Icon name={dir === 'up' ? 'arrowUp' : 'arrowDown'} size={size === 'sm' ? 12 : 14} />}
+              <Text size="sm" weight="medium" tone={tone}>
                 {delta.value}
-              </span>
-            </Text>
+              </Text>
+            </span>
           )}
           {description && <Text size="sm" tone="muted">{description}</Text>}
         </div>

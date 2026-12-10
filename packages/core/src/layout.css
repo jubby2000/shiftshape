@@ -74,7 +74,7 @@
   color: var(--ss-page-fg, inherit);
   overflow-wrap: anywhere;
 }
-.ss-stat__foot { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--ss-space-xs, 8px); row-gap: 2px; }
+.ss-stat__foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--ss-space-xs, 8px); row-gap: 2px; }
 .ss-stat__delta { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
 .ss-stat__delta > svg { flex: none; }
 .ss-stat[data-size='sm'] { gap: 2px; }
