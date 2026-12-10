@@ -4,3 +4,6 @@ node_modules
 dist/
 *.tgz
 packed/
+packages/mcp/dist/
+packages/mcp/.tmp-docs/
+packages/mcp/data/

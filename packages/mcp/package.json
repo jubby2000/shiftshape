@@ -1,0 +1,36 @@
+{
+  "name": "@shiftshape/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Shiftshape: component docs, theme info, a usage checker and rendered previews for AI coding agents.",
+  "type": "module",
+  "bin": {
+    "shiftshape-mcp": "./dist/server.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-data.mjs && node scripts/build.mjs",
+    "prepack": "node scripts/build-data.mjs && node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.1.6",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@shiftshape/core": "^0.1.0",
+    "@shiftshape/theme-brutal": "^0.1.0",
+    "@shiftshape/theme-carbon": "^0.1.0",
+    "@shiftshape/theme-fluent": "^0.1.0",
+    "@shiftshape/theme-geist": "^0.1.0",
+    "@shiftshape/theme-glass": "^0.1.0",
+    "@shiftshape/theme-linear": "^0.1.0",
+    "@shiftshape/theme-material": "^0.1.0",
+    "@shiftshape/theme-polaris": "^0.1.0",
+    "esbuild": "^0.27.7",
+    "playwright-core": "^1.66.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.6.7"
+  }
+}

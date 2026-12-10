@@ -12,7 +12,8 @@ import { join } from 'node:path';
 
 const root = join(import.meta.dirname, '..', 'packages');
 const wanted = process.argv.slice(2);
-const dirs = readdirSync(root).filter((d) => !wanted.length || wanted.includes(d));
+// packages/mcp has its own build (scripts/build.mjs).
+const dirs = readdirSync(root).filter((d) => d !== 'mcp' && (!wanted.length || wanted.includes(d)));
 // Core first: the themes' type declarations import it.
 dirs.sort((a, b) => (a === 'core' ? -1 : b === 'core' ? 1 : a.localeCompare(b)));
 

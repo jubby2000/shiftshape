@@ -1,0 +1,38 @@
+# Shiftshape
+
+> A React component library with one API (@shiftshape/core) and swappable themes (@shiftshape/theme-*).
+> The same screen code renders as Material 3, Apple, Brutal, Geist, Fluent 2, Carbon, Polaris or Linear.
+
+## Rules for writing Shiftshape UI
+
+- Import every component from @shiftshape/core. Import one theme object and its stylesheet once:
+  `import '@shiftshape/theme-linear/styles.css'` and `import { linear } from '@shiftshape/theme-linear'`.
+- Wrap the app in <ThemeProvider theme={...}> inside a 'use client' file (Next.js App Router).
+- Components take no className or style. Lay out with Row, Column, Grid, Box, Container and Surface,
+  using named steps (gap="md", padding="lg"). Spacing between fields, headings and button rows is
+  automatic inside a Column; in server components use <HeadingGroup>, <Column role="form"> and <Row role="actions">.
+- Prefer the parts over raw HTML: Heading/Text (not h1/p), Button/Link (not button/a), BulletList,
+  DescriptionList, CodeBlock, Table, Disclosure.
+- Fields call onChange with the value, not an event. Buttons use onPress. Booleans start with "is".
+- Custom UI can read the theme's tokens: --ss-page-bg, --ss-page-fg, --ss-text-muted, --ss-surface-raised,
+  --ss-border-color, --ss-code-bg, --ss-font-mono, --ss-tone-<tone>, --ss-space-<step>, --ss-radius-<step>.
+  They live on the ThemeProvider element, not :root.
+- Links (Button href, Table rowHref, List item href) route on the client inside React Aria's RouterProvider.
+
+## Components
+
+- Actions: Button, IconButton, ToggleButton, Fab, SegmentedControl, ColorSchemeToggle
+- Selection: Switch, Checkbox, CheckboxGroup, RadioGroup, Slider
+- Text input: TextField, SearchField, NumberField, OtpField, TagField, FileField
+- Pickers: Select, ComboBox, DatePicker, DateRangePicker, Calendar, TimeField, ColorPicker
+- Overlays: Dialog, Sheet, Popover, Tooltip, Menu, ContextMenu, CommandPalette
+- Feedback: ToastRegion, Alert, ProgressBar, ProgressCircle, Meter, Skeleton, EmptyState
+- Navigation: Tabs, TabBar, Sidebar, NavBar, Breadcrumbs, Pagination, Toolbar, Steps, Link
+- Layout: Surface, Text, Heading, CodeBlock, BulletList, DescriptionList, Box, Row, Column, Grid, Spacer, Container, HeadingGroup
+- App shell: Masthead, Footer, AppShell
+- Data display: Table, List, Tree, Card, Accordion, Avatar, AvatarGroup, Badge, TagGroup, Separator, Stat, Timeline, Disclosure
+
+## More
+
+- MCP server with props, examples, docs search, a usage checker and rendered previews: @shiftshape/mcp
+- Docs in this repository: apps/catalog/docs/pages, docs/LAYOUT-CONTEXT.md, docs/THEME-AUTHORING.md
