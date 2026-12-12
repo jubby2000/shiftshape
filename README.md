@@ -56,7 +56,7 @@ npm run pack:packages    # .tgz files in ./packed, to try in another app with np
 
 Each package's `exports` also has a `shiftshape-source` condition that points at `src/`. The catalog resolves it (see `apps/catalog/next.config.mjs` and its tsconfig), so it runs from source and never needs a build. Published apps get `dist/`.
 
-Publishing: `npm publish --workspaces --access public` after `npm login`. Every package runs its build in `prepack`.
+Publishing: `npm run publish:packages` after `npm login` (only `packages/*`; the catalog app is private). Every package runs its build in `prepack`.
 
 ## Docs
 

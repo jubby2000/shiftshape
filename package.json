@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit -p apps/catalog",
     "build:packages": "node scripts/build-packages.mjs",
     "pack:packages": "mkdir -p packed && npm pack --workspace packages --pack-destination packed",
-    "build:mcp": "npm run build -w @shiftshape/mcp"
+    "build:mcp": "npm run build -w @shiftshape/mcp",
+    "publish:packages": "npm publish -w packages --access public"
   },
   "devDependencies": {
     "tsup": "^8.5.1"
