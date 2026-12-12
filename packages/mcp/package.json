@@ -4,7 +4,7 @@
   "description": "MCP server for Shiftshape: component docs, theme info, a usage checker and rendered previews for AI coding agents.",
   "type": "module",
   "bin": {
-    "shiftshape-mcp": "./dist/server.js"
+    "shiftshape-mcp": "dist/server.js"
   },
   "files": [
     "dist",
