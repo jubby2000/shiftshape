@@ -90,3 +90,9 @@ The script runs automatically before `npm run dev` and `npm run build` (the `pre
 4. Run `npm run typecheck` and open every component page with `?theme=<id>`.
 
 The full guide, with code and the fidelity bar, is [Theme authoring](apps/catalog/docs/pages/ThemeAuthoring.tsx). The original brief is [docs/THEME-AUTHORING.md](docs/THEME-AUTHORING.md), and the layout rules are in [docs/LAYOUT-CONTEXT.md](docs/LAYOUT-CONTEXT.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE). Bundled fonts keep their own licenses (SIL Open Font License); see the Themes docs page.
+
+The themes recreate the look of public design systems. Shiftshape is not affiliated with, endorsed by or sponsored by Google, Apple, Vercel, Microsoft, IBM, Shopify or Linear. Their names are trademarks of their owners.

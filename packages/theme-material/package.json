@@ -2,6 +2,17 @@
   "name": "@shiftshape/theme-material",
   "version": "0.1.0",
   "description": "Material 3 Expressive theme for Shiftshape, a themeable React component library.",
+  "license": "MIT",
+  "author": "Jacob Barlow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jubby2000/shiftshape.git",
+    "directory": "packages/theme-material"
+  },
+  "homepage": "https://github.com/jubby2000/shiftshape/tree/main/packages/theme-material#readme",
+  "bugs": {
+    "url": "https://github.com/jubby2000/shiftshape/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -19,7 +30,8 @@
   "files": [
     "dist",
     "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "*.css"

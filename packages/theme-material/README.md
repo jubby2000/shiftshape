@@ -40,3 +40,7 @@ export function App() {
 - Sources, fonts and known deviations from the real system: [Themes](../../apps/catalog/docs/pages/Themes.tsx).
 
 In the running catalog (`npm run dev` in the repo root, then http://127.0.0.1:4317) open any page with `?theme=material` to see this theme.
+
+## Trademarks
+
+This theme is an independent recreation of a public design system's look. Shiftshape is not affiliated with, endorsed by or sponsored by its owner. Material Design is a trademark of Google LLC.
