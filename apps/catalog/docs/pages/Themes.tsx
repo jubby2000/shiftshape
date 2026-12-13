@@ -364,7 +364,7 @@ export default function ThemesDoc() {
 
       <p className={`${p} mt-10`}>
         Things every theme shares: a bottom <Code>Sheet</Code> never snaps to detents by dragging, <Code>OtpField</Code> edits at the end of the value only,
-        and <Code>Slider</Code> skips tick marks beyond 101 steps. For writing your own, see <a className="underline" href="/ThemeAuthoring">Theme authoring</a>.
+        and <Code>Slider</Code> skips tick marks beyond 101 steps. For writing your own, see <a className="underline" href="./ThemeAuthoring">Theme authoring</a>.
       </p>
     </DocPage>
   );

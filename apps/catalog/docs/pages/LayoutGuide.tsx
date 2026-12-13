@@ -380,8 +380,8 @@ export default function LayoutGuideDoc() {
       </p>
       <Block code={regionCode} label="tsx" />
       <p className={p}>
-        To see every rule side by side, open the <a className="underline" href="/LayoutRules">LayoutRules</a> demo in different themes. The{' '}
-        <a className="underline" href="/Mail">Mail</a> and <a className="underline" href="/Workspace">Workspace</a> screens are built almost
+        To see every rule side by side, open the <a className="underline" href="./LayoutRules">LayoutRules</a> demo in different themes. The{' '}
+        <a className="underline" href="./Mail">Mail</a> and <a className="underline" href="./Workspace">Workspace</a> screens are built almost
         entirely from these defaults.
       </p>
     </DocPage>

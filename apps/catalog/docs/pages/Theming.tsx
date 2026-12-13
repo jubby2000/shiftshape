@@ -219,7 +219,7 @@ export default function ThemingDoc() {
       />
       <p className={p}>
         Note that the Apple theme has the id and export name <Code>glass</Code>. Its <Code>name</Code> is &quot;Apple&quot;. The{' '}
-        <a className="underline" href="/Themes">Themes page</a> describes each one.
+        <a className="underline" href="./Themes">Themes page</a> describes each one.
       </p>
 
       <h2 className={h2}>Icons</h2>
