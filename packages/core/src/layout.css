@@ -373,8 +373,10 @@
 
   /* Pagination with 9+ cells (prev, 7 pages and gaps, next) is wider than a phone at 44px a cell.
    * Keep first, current and last: "< 1 … 6 … 20 >". Every theme renders
-   * nav[aria-label=Pagination] > prev, pages ("Page n", aria-current), gaps, next. */
-  [data-ss-theme] nav[aria-label='Pagination']:has(> :nth-child(8)) > [aria-label^='Page ']:not([aria-current], [aria-label='Page 1'], :nth-last-child(2)) {
+   * nav[aria-label=Pagination] > prev, pages ("Page n", aria-current), gaps, next,
+   * so page 1 is the 2nd child and the last page the 2nd from the end. */
+  /* No spaces inside attribute values here: Next's CSS minifier fails on the escaped space. */
+  [data-ss-theme] nav[aria-label='Pagination']:has(> :nth-child(8)) > [aria-label^='Page']:not([aria-current], :nth-child(2), :nth-last-child(2)) {
     display: none;
   }
   /* Still too wide (big cells, a narrow column): wrap rather than overflow the page. */
