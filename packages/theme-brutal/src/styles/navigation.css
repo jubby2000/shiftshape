@@ -178,26 +178,30 @@
 }
 
 /* ----------------------------------------------------------------- Sidebar */
+/* A full-height pane: it fills its column and ends in one thick rule. Inside an AppShell the
+   shell draws that rule, so the pane has none. (It used to be a floating card with a fixed 264px
+   width and an offset shadow, which overflowed its column and doubled the divider.) */
 [data-ss-theme='brutal'] .brutal-sidebar {
   --_w: 264px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: var(--_w);
+  width: 100%;
   height: 100%;
   min-height: 0;
-  border: var(--b-bw-lg) solid var(--b-ink);
+  border-inline-end: var(--b-bw-lg) solid var(--b-ink);
   background: var(--b-surface);
-  box-shadow: var(--b-off-4) var(--b-off-4) 0 0 var(--b-ink);
   font-family: var(--b-font-body);
   color: var(--b-ink);
 }
+[data-ss-theme='brutal'] [data-ss-shell] .brutal-sidebar { border-inline-end: 0; }
 [data-ss-theme='brutal'] .brutal-sidebar--collapsed {
   --_w: 72px;
+  width: var(--_w);
 }
 [data-ss-theme='brutal'] .brutal-sidebar__header {
-  padding: var(--b-3);
-  border-bottom: var(--b-bw-lg) solid var(--b-ink);
+  /* No rule under the header: next to a page header of another height it would leave a step. */
+  padding: var(--b-3) var(--b-3) 0;
   font-weight: 700;
   overflow: hidden;
 }

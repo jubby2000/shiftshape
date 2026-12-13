@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Alert, Avatar, Badge, Box, Breadcrumbs, Button, Column, CommandPalette, Dialog, EmptyState, Icon, IconButton, List, NavBar, Popover,
+  Alert, AppShell, Avatar, Badge, Box, Breadcrumbs, Button, Column, CommandPalette, Dialog, EmptyState, Icon, IconButton, List, NavBar, Popover,
   ProgressCircle, Row, SearchField, Separator, Sidebar, TabBar, Text, Tooltip, toast, type Item,
 } from '@shiftshape/core';
 import { listNotifications, searchEverything, setSim, useSim, type SimMode } from './api';
@@ -158,9 +158,11 @@ export default function App() {
 
   return (
     <Box ref={setNode} height="full" className="h-[calc(100vh-88px)] min-h-[560px]">
-      <Row gap="none" align="stretch" height="full">
-        {!narrow && (
-          <Box className="w-64 shrink-0" height="full">
+      <AppShell
+        fill="parent"
+        sidebarLabel="Workspace"
+        sidebar={
+          narrow ? undefined : (
             <Sidebar
               aria-label="Workspace"
               header={
@@ -188,9 +190,10 @@ export default function App() {
               selectedKey={screen}
               onSelectionChange={(k) => go(k as Screen)}
             />
-          </Box>
-        )}
-        <Column gap="none" grow height="full" className="min-w-0">
+          )
+        }
+      >
+        <Column gap="none" height="full" className="min-w-0">
           {header}
           <Box grow overflow="hidden" className="min-h-0">
             {body}
@@ -204,7 +207,7 @@ export default function App() {
             />
           )}
         </Column>
-      </Row>
+      </AppShell>
       <CommandPalette isOpen={paletteOpen} onOpenChange={setPaletteOpen} items={paletteItems} placeholder="Jump to a screen, open a project, or run an action" onAction={onAction} />
       <SearchDialog open={searchOpen} setOpen={setSearchOpen} openProject={openProject} />
     </Box>
