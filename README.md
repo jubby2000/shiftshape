@@ -58,13 +58,27 @@ Each package's `exports` also has a `shiftshape-source` condition that points at
 
 Publishing: `npm run publish:packages` after `npm login` (only `packages/*`; the catalog app is private). Every package runs its build in `prepack`.
 
+## AI tools
+
+`@shiftshape/mcp` gives AI coding agents every component's props and examples, a usage checker and rendered previews. Add it to Kiro, Cursor or Claude Desktop:
+
+```json
+{ "mcpServers": { "shiftshape": { "command": "npx", "args": ["-y", "@shiftshape/mcp"] } } }
+```
+
+Claude Code: `claude mcp add shiftshape -- npx -y @shiftshape/mcp`. Details: [packages/mcp](packages/mcp/README.md).
+
 ## Docs
+
+Live site: [jubby2000.github.io/shiftshape](https://jubby2000.github.io/shiftshape/)
+
 
 The documentation lives in the catalog under the Docs group in the sidebar:
 
 - [Getting started](apps/catalog/docs/pages/GettingStarted.tsx)
 - [Theming](apps/catalog/docs/pages/Theming.tsx)
 - [Layout guide](apps/catalog/docs/pages/LayoutGuide.tsx)
+- [AI tools](apps/catalog/docs/pages/AiTools.tsx): the MCP server for AI coding agents
 - [Theme authoring](apps/catalog/docs/pages/ThemeAuthoring.tsx)
 - [Themes](apps/catalog/docs/pages/Themes.tsx)
 

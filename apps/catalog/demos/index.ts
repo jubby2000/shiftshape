@@ -16,6 +16,7 @@ import Masthead from './Masthead';
 import Footer from './Footer';
 import Mail from './Mail';
 import GettingStarted from '../docs/pages/GettingStarted';
+import AiTools from '../docs/pages/AiTools';
 import Theming from '../docs/pages/Theming';
 import LayoutGuide from '../docs/pages/LayoutGuide';
 import ThemeAuthoring from '../docs/pages/ThemeAuthoring';
@@ -105,6 +106,7 @@ export const demos: Record<
   Masthead,
   Footer,
   GettingStarted,
+  AiTools,
   Theming,
   LayoutGuide,
   ThemeAuthoring,

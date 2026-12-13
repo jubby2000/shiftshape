@@ -325,6 +325,9 @@ export default function GettingStartedDoc() {
           system.
         </li>
         <li className={li}>
+          <a className="underline" href="./AiTools">AI tools</a>: the MCP server that gives AI coding agents props, examples, a checker and previews.
+        </li>
+        <li className={li}>
           <a className="underline" href="./ThemeAuthoring">Theme authoring</a>: write your own theme package.
         </li>
         <li className={li}>

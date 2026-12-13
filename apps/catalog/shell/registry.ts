@@ -1,7 +1,7 @@
 import { componentGroups } from '@shiftshape/core';
 
 /** Long-form documentation pages (apps/catalog/docs/pages). */
-export const docPages = ['GettingStarted', 'Theming', 'LayoutGuide', 'ThemeAuthoring', 'Themes', 'Types'] as const;
+export const docPages = ['GettingStarted', 'Theming', 'LayoutGuide', 'AiTools', 'ThemeAuthoring', 'Themes', 'Types'] as const;
 
 /** Theme-neutral layout primitives from core/layout.tsx, plus the layout rules page. */
 export const layoutPrimitives = ['LayoutRules', 'Box', 'Row', 'Column', 'Grid', 'Spacer', 'Container', 'HeadingGroup'] as const;
@@ -15,6 +15,7 @@ export const examples = ['Mail', 'Workspace'] as const;
 /** Display titles where the URL name is not the title. */
 export const pageTitles: Record<string, string> = {
   GettingStarted: 'Getting started',
+  AiTools: 'AI tools',
   Theming: 'Theming',
   LayoutGuide: 'Layout',
   ThemeAuthoring: 'Writing a theme',
