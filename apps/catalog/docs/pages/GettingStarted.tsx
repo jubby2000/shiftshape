@@ -314,25 +314,25 @@ export default function GettingStartedDoc() {
       <h2 className={h2}>Where to go next</h2>
       <ul className="my-3 list-disc pl-6">
         <li className={li}>
-          <a className="underline" href="/Theming">Theming</a>: every ThemeProvider option, the list of themes, icons and toasts.
+          <a className="underline" href="./Theming">Theming</a>: every ThemeProvider option, the list of themes, icons and toasts.
         </li>
         <li className={li}>
-          <a className="underline" href="/LayoutGuide">Layout guide</a>: Row, Column, Grid, Surface, spacing steps and the
+          <a className="underline" href="./LayoutGuide">Layout guide</a>: Row, Column, Grid, Surface, spacing steps and the
           context-aware rules.
         </li>
         <li className={li}>
-          <a className="underline" href="/Themes">Themes</a>: what each theme is based on and where it differs from the real
+          <a className="underline" href="./Themes">Themes</a>: what each theme is based on and where it differs from the real
           system.
         </li>
         <li className={li}>
-          <a className="underline" href="/ThemeAuthoring">Theme authoring</a>: write your own theme package.
+          <a className="underline" href="./ThemeAuthoring">Theme authoring</a>: write your own theme package.
         </li>
         <li className={li}>
-          <a className="underline" href="/Mail">Mail</a> and <a className="underline" href="/Workspace">Workspace</a>: full
+          <a className="underline" href="./Mail">Mail</a> and <a className="underline" href="./Workspace">Workspace</a>: full
           screens built only from core components. Open them with each theme to see the same code change character.
         </li>
         <li className={li}>
-          <a className="underline" href="/Types">Types</a>: the shared types used in props tables.
+          <a className="underline" href="./Types">Types</a>: the shared types used in props tables.
         </li>
       </ul>
     </DocPage>

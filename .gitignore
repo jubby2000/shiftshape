@@ -7,3 +7,4 @@ packed/
 packages/mcp/dist/
 packages/mcp/.tmp-docs/
 packages/mcp/data/
+apps/catalog/out/
