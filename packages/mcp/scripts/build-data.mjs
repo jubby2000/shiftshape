@@ -80,7 +80,7 @@ function toText(h) {
   s = decode(s.replace(/<[^>]+>/g, ''));
   return s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
-const titles = { GettingStarted: 'Getting started', Theming: 'Theming', LayoutGuide: 'Layout guide', ThemeAuthoring: 'Writing a theme', Themes: 'Themes', Types: 'Shared types' };
+const titles = { GettingStarted: 'Getting started', AiTools: 'AI tools', Theming: 'Theming', LayoutGuide: 'Layout guide', ThemeAuthoring: 'Writing a theme', Themes: 'Themes', Types: 'Shared types' };
 const docs = pages.map((p) => ({ id: p, title: titles[p] ?? p, text: toText(html[p]) }));
 for (const f of readdirSync(join(repo, 'docs')).filter((f) => f.endsWith('.md'))) {
   docs.push({ id: f.replace('.md', ''), title: f.replace('.md', ''), text: readFileSync(join(repo, 'docs', f), 'utf8') });

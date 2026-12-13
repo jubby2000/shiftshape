@@ -17,22 +17,14 @@ The docs are also served as resources (`shiftshape://docs/<page>`).
 
 ## Set up
 
-Build it once from the repository:
-
-```sh
-npm run build -w @shiftshape/mcp
-```
-
-Then point your AI tool at `packages/mcp/dist/server.js`. Once the package is published, use `npx -y @shiftshape/mcp` instead.
-
-Kiro (`~/.kiro/settings/mcp.json` or `.kiro/settings/mcp.json`), Cursor (`.cursor/mcp.json`) and Claude Desktop use the same shape:
+Kiro (`~/.kiro/settings/mcp.json`), Cursor (`.cursor/mcp.json`) and Claude Desktop (`claude_desktop_config.json`) use the same shape:
 
 ```json
 {
   "mcpServers": {
     "shiftshape": {
-      "command": "node",
-      "args": ["/absolute/path/to/shiftshape/packages/mcp/dist/server.js"]
+      "command": "npx",
+      "args": ["-y", "@shiftshape/mcp"]
     }
   }
 }
@@ -41,8 +33,13 @@ Kiro (`~/.kiro/settings/mcp.json` or `.kiro/settings/mcp.json`), Cursor (`.curso
 Claude Code:
 
 ```sh
-claude mcp add shiftshape -- node /absolute/path/to/shiftshape/packages/mcp/dist/server.js
+claude mcp add shiftshape -- npx -y @shiftshape/mcp
 ```
+
+To try unreleased changes, build it from the repository (`npm run build:mcp`) and use
+`node /absolute/path/to/shiftshape/packages/mcp/dist/server.js` as the command instead.
+
+More: the [AI tools](https://jubby2000.github.io/shiftshape/AiTools) page of the docs.
 
 ## Develop
 
