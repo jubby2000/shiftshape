@@ -73,8 +73,8 @@
   --b-8: 64px;
 
   /* ---- control heights */
-  --b-h-sm: 32px;
-  --b-h-md: 40px;
+  --b-h-sm: calc(32px + 12px * var(--ss-touch));
+  --b-h-md: calc(40px + 4px * var(--ss-touch));
   --b-h-lg: 48px;
 
   /* ---- type scale (size / line) */

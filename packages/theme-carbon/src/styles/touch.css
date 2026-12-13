@@ -1,0 +1,102 @@
+/*
+ * Carbon: touch and phone pass. Loaded last.
+ *
+ * --ss-touch (core layout.css) is 1 for density 'touch' or 'auto' on a coarse pointer, else 0. Every calc here
+ * reduces to the existing value at 0, so desktop is unchanged. Control heights come from --cds-size-sm/md
+ * (tokens.css) and --c-h (text-input.css); this file covers the rest.
+ * Targets at touch: 44px taps (48px where Carbon already is 48), 44px rows, no hover-only UI.
+ */
+
+/* ---- checkbox, radio, toggle: the whole row (control + label) is 44px tall. */
+[data-ss-theme='carbon'] .carbon-check {
+  min-block-size: calc(1.25rem + 1.5rem * var(--ss-touch));
+  padding-block-start: calc(1px + 0.6875rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-radio {
+  min-block-size: calc(2.75rem * var(--ss-touch));
+  padding-block-start: calc(0.6875rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-toggle {
+  min-block-size: calc(1.5rem + 1.25rem * var(--ss-touch));
+}
+
+/* ---- slider track (the drag target) */
+[data-ss-theme='carbon'] .carbon-slider__track {
+  block-size: calc(2.5rem + 0.25rem * var(--ss-touch));
+}
+
+/* ---- rows: pickers, side nav, tree, accordion, steps, breadcrumbs */
+[data-ss-theme='carbon'] .carbon-pk-item {
+  min-block-size: calc(2.5rem + 0.25rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-sidenav__item {
+  block-size: calc(2rem + 0.75rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-tree__row {
+  block-size: calc(2rem + 0.75rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-acc__trigger {
+  min-block-size: calc(2.5rem + 0.25rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-steps__btn {
+  min-block-size: calc(2.75rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-crumbs__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: calc(2.75rem * var(--ss-touch));
+}
+
+/* ---- table rows (default 48 stays) */
+[data-ss-theme='carbon'] .carbon-table[data-size='xs'] { --_h: calc(1.5rem + 1.25rem * var(--ss-touch)); }
+[data-ss-theme='carbon'] .carbon-table[data-size='sm'] { --_h: calc(2rem + 0.75rem * var(--ss-touch)); }
+[data-ss-theme='carbon'] .carbon-table[data-size='md'] { --_h: calc(2.5rem + 0.25rem * var(--ss-touch)); }
+[data-ss-theme='carbon'] .carbon-table__resizer {
+  inline-size: calc(4px + 8px * var(--ss-touch));
+}
+
+/* ---- date picker: calendar button, month nav, day cells (width stays 18rem; height grows) */
+[data-ss-theme='carbon'] .carbon-cal-btn {
+  inline-size: calc(2rem + 0.75rem * var(--ss-touch));
+  block-size: calc(2rem + 0.75rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-cal { block-size: calc(21rem + 1.75rem * var(--ss-touch)); }
+[data-ss-theme='carbon'] .carbon-cal__head { block-size: calc(2.5rem + 0.25rem * var(--ss-touch)); }
+[data-ss-theme='carbon'] .carbon-cal__nav {
+  inline-size: calc(2.5rem + 0.25rem * var(--ss-touch));
+  block-size: calc(2.5rem + 0.25rem * var(--ss-touch));
+}
+[data-ss-theme='carbon'] .carbon-cal__cell { block-size: calc(2.5rem + 0.25rem * var(--ss-touch)); }
+
+/* ---- small icon buttons keep their look; a transparent ::before grows the tap area to 44px. */
+[data-ss-theme='carbon'] :is(.carbon-tag__close, .carbon-tag__remove, .carbon-chev-btn, .carbon-clear, .carbon-color__sw) {
+  position: relative;
+}
+[data-ss-theme='carbon'] :is(.carbon-tag__close, .carbon-tag__remove, .carbon-chev-btn, .carbon-clear, .carbon-color__sw)::before {
+  content: '';
+  position: absolute;
+  inset: calc(-0.625rem * var(--ss-touch));
+}
+
+/* ---- hover-only UI: the sort arrow on unsorted columns shows without a pointer. */
+@media (hover: none) {
+  [data-ss-theme='carbon'] .carbon-table__sort { opacity: 1; }
+}
+
+/* ---- phones */
+@media (max-width: 599.98px) {
+  [data-ss-theme='carbon'] .carbon-table-wrap {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Modal and AlertDialog are already full-screen below 42rem (overlays.css); sheets cap at the viewport. */
+  [data-ss-theme='carbon'] :is(.carbon-sheet--end, .carbon-sheet--start) { max-inline-size: 100%; }
+  [data-ss-theme='carbon'] .carbon-notif--toast { max-inline-size: 100%; }
+  /* Core caps popovers at 100vw - 16px with higher specificity; keep the menu's own 20rem cap under it. */
+  [data-ss-theme='carbon'] .carbon-menu-popover { max-inline-size: min(20rem, calc(100vw - 1rem)); }
+}
+
+/* TagGroup: selectable tags are 24px tall; a transparent band makes the tap target 44px. */
+[data-ss-theme='carbon'] .carbon-tags .carbon-tag { position: relative; }
+[data-ss-theme='carbon'] .carbon-tags .carbon-tag::after { content: ''; position: absolute; inset-inline: 0; inset-block: calc(-10px * var(--ss-touch)); }

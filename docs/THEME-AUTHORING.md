@@ -188,6 +188,29 @@ you could not match. Then any contract gaps. Keep it short.
 - Button: pass `aria-expanded`, `aria-controls`, `aria-describedby` and `ref` to
   the real element. Alert: render the title element only when there is a title.
 
+## Touch and phones (added later; every theme must do this)
+
+- Core sets `--ss-touch` on the root: `1` when controls should be touch-sized
+  (density `'touch'`, or `'auto'` on a `pointer: coarse` screen), else `0`.
+  Size controls from it, for example `min-height: calc(32px + 12px * var(--ss-touch))`.
+  At `0` every value must equal your desktop size. Do not use `@media (pointer: coarse)`
+  for sizes, or `density` stops working.
+- At `1`, every tap target is at least 44px tall, and 44px wide when it is
+  icon-only: buttons, fields, checkbox/radio/switch rows, menu and list options,
+  nav and sidebar rows, tabs, pagination cells, table rows, tag and close buttons.
+  Keep a small visual with a transparent `::before`/`::after` hit area.
+- Nothing may be visible only on hover. Under `@media (hover: none)` show sort
+  arrows, row checkboxes, steppers and row actions.
+- Under 600px: the table wrapper scrolls sideways, Dialog is at most
+  `100vw - 32px` wide and `100dvh - 32px` tall with a scrolling body, side Sheets
+  are at most `100vw - 16px`. Core caps popovers, menus and listboxes at
+  `100vw - 16px` and trims long Pagination to first, current and last page,
+  so render Pagination as `nav[aria-label=Pagination]` with `Page n` buttons.
+- Core also stops iOS from zooming into fields (16px text on touch) and removes
+  the grey tap flash.
+- Test at 390×844 with `?density=touch`: `/Mail`, `/Table`, `/Pagination`,
+  `/TagGroup` and `/Dialog` must not scroll sideways.
+
 ## Fidelity sources per theme
 
 - **geist** (Vercel Geist): https://vercel.com/geist (introduction, colors, typography,

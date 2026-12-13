@@ -138,6 +138,7 @@
 
 /* ---- search clear button: hidden while empty */
 [data-ss-theme='geist'] .geist-clear {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -154,6 +155,7 @@
   outline: 0;
   transition: background-color var(--geist-dur) var(--geist-ease);
 }
+[data-ss-theme='geist'] .geist-clear::after { content: ''; position: absolute; inset: calc(-12px * var(--ss-touch, 0)); }
 [data-ss-theme='geist'] .geist-clear[data-hovered] { background: var(--ds-gray-alpha-300); color: var(--ds-gray-1000); }
 [data-ss-theme='geist'] .geist-clear[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
 [data-ss-theme='geist'] .geist-search[data-empty] .geist-clear,
@@ -240,6 +242,7 @@
 }
 [data-ss-theme='geist'] .geist-chip[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
 [data-ss-theme='geist'] .geist-chip__x {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -253,5 +256,6 @@
   cursor: pointer;
   outline: 0;
 }
+[data-ss-theme='geist'] .geist-chip__x::after { content: ''; position: absolute; inset: calc(-14px * var(--ss-touch, 0)); }
 [data-ss-theme='geist'] .geist-chip__x[data-hovered] { background: var(--ds-gray-alpha-300); color: var(--ds-gray-1000); }
 [data-ss-theme='geist'] .geist-tf[data-disabled] .geist-chip { color: var(--ds-gray-700); }

@@ -153,6 +153,7 @@
 /* ---- shapes */
 [data-ss-theme='geist'] .geist-button--square {
   width: var(--height);
+  min-width: var(--height); /* a narrow table column must not squeeze the tap target */
   padding: 0;
 }
 [data-ss-theme='geist'] .geist-button--square .geist-button__content { padding: 0; }

@@ -297,3 +297,6 @@
     .material-skeleton { animation: none; }
   }
 }
+
+/* Touch hit areas (--ss-touch 1): snackbar action and close 40 -> 44. */
+[data-ss-theme='material'] :is(.material-snackbar__action, .material-snackbar__close)::after { content: ''; position: absolute; inset: calc(-2px * var(--ss-touch)); }

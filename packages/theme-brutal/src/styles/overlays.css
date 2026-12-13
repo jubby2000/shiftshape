@@ -74,7 +74,7 @@
   justify-content: space-between;
   gap: var(--b-3);
   flex: none;
-  min-height: 48px;
+  min-height: calc(48px + 4px * var(--ss-touch));
   box-sizing: border-box;
   padding: var(--b-2) var(--b-3) var(--b-2) var(--b-4);
   background: var(--_bar, var(--b-accent));
@@ -95,8 +95,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 32px;
-  height: 32px;
+  width: calc(32px + 12px * var(--ss-touch));
+  height: calc(32px + 12px * var(--ss-touch));
   padding: 0;
   border: var(--b-bw) solid var(--b-ink);
   background: var(--b-surface);
@@ -404,7 +404,7 @@
   display: flex;
   align-items: center;
   gap: var(--b-3);
-  min-height: 36px;
+  min-height: calc(36px + 8px * var(--ss-touch));
   box-sizing: border-box;
   padding: var(--b-1) var(--b-3);
   color: var(--b-ink);
@@ -588,5 +588,17 @@
   [data-ss-theme='brutal'] :is(.brutal-scrim, .brutal-dialog, .brutal-sheet, .brutal-popover, .brutal-tooltip, .brutal-palette)[data-entering],
   [data-ss-theme='brutal'] :is(.brutal-scrim, .brutal-dialog, .brutal-sheet, .brutal-popover, .brutal-tooltip, .brutal-palette)[data-exiting] {
     animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 599.98px) {
+  [data-ss-theme='brutal'] .brutal-dialog {
+    width: min(var(--_w, 480px), calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+  }
+  [data-ss-theme='brutal'] .brutal-sheet--start,
+  [data-ss-theme='brutal'] .brutal-sheet--end {
+    width: min(420px, calc(100vw - 16px));
   }
 }

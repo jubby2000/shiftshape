@@ -20,7 +20,7 @@
  */
 
 [data-ss-theme='carbon'] .carbon-tf {
-  --c-h: 2.5rem;
+  --c-h: calc(2.5rem + 0.25rem * var(--ss-touch)); /* 40, 44 on touch */
   --c-tag-bg: light-dark(#e0e0e0, #525252);
   --c-tag-fg: light-dark(#161616, #f4f4f4);
   --c-tag-hover: light-dark(#d1d1d1, #636363);
@@ -31,7 +31,7 @@
   min-inline-size: 0;
 }
 [data-ss-theme='carbon'] .carbon-tf[data-size='sm'] {
-  --c-h: 2rem;
+  --c-h: calc(2rem + 0.75rem * var(--ss-touch)); /* 32, 44 on touch */
 }
 
 /* ---- label row, counter, requirement */

@@ -598,3 +598,18 @@
     .material-menu__item { transition: none; }
   }
 }
+
+/* ============================================================ Touch hit areas (--ss-touch 1: 40dp -> 44) */
+[data-ss-theme='material'] :is(.material-text-button, .material-overlay-close, .material-search-bar__clear)::after {
+  content: '';
+  position: absolute;
+  inset: calc(-2px * var(--ss-touch));
+}
+
+/* Phones: dialogs keep a 16px margin and scroll their body (.material-dialog__body already has overflow: auto). */
+@media (max-width: 599.98px) {
+  [data-ss-theme='material'] .material-dialog:not(.material-dialog--fullscreen) {
+    width: min(var(--w), calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+  }
+}

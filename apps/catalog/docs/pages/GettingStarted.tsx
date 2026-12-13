@@ -185,8 +185,9 @@ export default function GettingStartedDoc() {
       <p className={p}>
         Shiftshape is a React component library with one API and many themes. You write the screen once with components from{' '}
         <Code>@shiftshape/core</Code>. A theme package supplies the implementation of every component. Switching the theme changes
-        the structure, shape, density, type and motion of the whole app, not only its colors. Material 3 Expressive, Apple glass
-        and neo-brutalism differ in how a switch is built and how a dialog opens, and none of that shows up in your code.
+        the structure, shape, density, type and motion of the whole app, not only its colors. There are eight themes: Material 3
+        Expressive, Apple (glass), Neo-brutalism, Vercel Geist, Microsoft Fluent 2, IBM Carbon, Shopify Polaris and Linear. They
+        differ in how a switch is built and how a dialog opens, and none of that shows up in your code.
       </p>
       <p className={p}>
         Behavior and accessibility come from <Code>react-aria-components</Code>. Themes only decide how things look and move.

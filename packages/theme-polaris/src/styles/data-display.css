@@ -21,9 +21,9 @@
   box-shadow: var(--p-shadow-100);
   overflow: hidden;
   --_row-y: var(--p-space-table-cell-padding);
-  --_head-h: var(--p-height-900);
+  --_head-h: calc(var(--p-height-900) + 8px * var(--ss-touch, 0));
 }
-[data-ss-theme='polaris'] .polaris-table-wrap[data-density='compact'] { --_row-y: var(--p-space-100); --_head-h: var(--p-height-800); }
+[data-ss-theme='polaris'] .polaris-table-wrap[data-density='compact'] { --_row-y: var(--p-space-100); --_head-h: calc(var(--p-height-800) + 12px * var(--ss-touch, 0)); }
 [data-ss-theme='polaris'] .polaris-table-wrap[data-density='spacious'] { --_row-y: var(--p-space-300); }
 [data-ss-theme='polaris'] .polaris-table-scroll { overflow: auto; max-width: 100%; }
 [data-ss-theme='polaris'] .polaris-table {
@@ -85,6 +85,7 @@
 }
 [data-ss-theme='polaris'] .polaris-table__td {
   box-sizing: border-box;
+  height: calc(44px * var(--ss-touch, 0));
   padding: var(--_row-y) var(--p-space-300);
   border-top: var(--p-border-width-025) solid var(--p-color-border-secondary);
   font: var(--p-text-body-md);
@@ -126,6 +127,7 @@
 [data-ss-theme='polaris'] .polaris-table__bulk-count { font: var(--p-font-weight-medium) var(--p-font-size-300) / var(--p-font-line-height-400) var(--p-font-family-sans); color: var(--p-color-text); }
 [data-ss-theme='polaris'] .polaris-table__bulk-clear {
   margin-inline-start: auto;
+  min-height: calc(28px + 16px * var(--ss-touch, 0));
   padding: var(--p-space-050) var(--p-space-200);
   border: 0;
   border-radius: var(--p-border-radius-200);
@@ -164,6 +166,7 @@
   display: flex;
   align-items: center;
   gap: var(--p-space-300);
+  min-height: calc(44px * var(--ss-touch, 0));
   padding: var(--p-space-300) var(--p-space-400);
   background: var(--p-color-bg-surface);
   cursor: default;
@@ -198,7 +201,7 @@
   align-items: center;
   gap: var(--p-space-100);
   box-sizing: border-box;
-  min-height: var(--p-height-700);
+  min-height: calc(var(--p-height-700) + 16px * var(--ss-touch, 0));
   padding: var(--p-space-050) var(--p-space-200);
   padding-inline-start: calc(var(--p-space-200) + var(--_lvl, 0) * var(--p-space-500));
   border-radius: var(--p-border-radius-200);
@@ -217,6 +220,7 @@
   justify-content: center;
   width: var(--p-width-500);
   height: var(--p-height-500);
+  position: relative;
   padding: 0;
   border: 0;
   border-radius: var(--p-border-radius-100);
@@ -433,6 +437,7 @@
   justify-content: center;
   width: var(--p-width-500);
   height: var(--p-height-500);
+  position: relative;
   margin-inline-end: calc(-1 * var(--p-space-100));
   padding: 0;
   border: 0;
@@ -462,3 +467,25 @@
   background: transparent;
   box-shadow: inset 0 0 0 var(--p-border-width-025, 1px) var(--p-color-border);
 }
+
+/* ---- touch (--ss-touch: 1): 44px hit areas for the tree chevron and TagGroup remove button */
+[data-ss-theme='polaris'] :is(.polaris-tree__chev, .polaris-tags .polaris-tag__remove)::before {
+  content: '';
+  position: absolute;
+  inset: calc(-12px * var(--ss-touch, 0));
+}
+/* no hover on touch screens: keep the sort arrows visible on every sortable column */
+@media (hover: none) {
+  [data-ss-theme='polaris'] .polaris-table__sort { opacity: 1; }
+}
+/* phones: the table scrolls sideways inside its card instead of widening the page */
+@media (max-width: 599.98px) {
+  [data-ss-theme='polaris'] .polaris-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* TagGroup: selectable tags are 24px tall; a transparent band makes the tap target 44px. */
+[data-ss-theme='polaris'] .polaris-tags .polaris-tag { position: relative; }
+[data-ss-theme='polaris'] .polaris-tags .polaris-tag::after { content: ''; position: absolute; inset-inline: 0; inset-block: calc(-10px * var(--ss-touch)); }

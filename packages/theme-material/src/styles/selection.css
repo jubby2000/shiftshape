@@ -50,7 +50,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  min-height: 40px;
+  min-height: calc(40px + 4px * var(--ss-touch));
   color: var(--md-sys-color-on-surface);
   font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) / var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
@@ -161,7 +161,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 40px;
+  min-height: calc(40px + 4px * var(--ss-touch));
   color: var(--md-sys-color-on-surface);
   font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) / var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
@@ -245,7 +245,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 40px;
+  min-height: calc(40px + 4px * var(--ss-touch));
   color: var(--md-sys-color-on-surface);
   font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size) / var(--md-sys-typescale-body-large-line-height) var(--md-ref-typeface-plain);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);

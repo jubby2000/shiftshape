@@ -1,0 +1,170 @@
+/*
+ * Touch targets and phone rules. Loaded last.
+ *
+ * Glass already switches to iOS metrics (tokens.css). This file closes the gaps that remain in
+ * iOS metrics and covers density='touch' on a macOS-metrics platform:
+ *  - sizes use max(<current>, 44px * --ss-touch), so --ss-touch: 0 resolves to exactly <current>;
+ *  - controls that must keep their visual size get a transparent ::before hit area, sized
+ *    (44px - size) / 2 * --ss-touch on each side (0px, so no change, on desktop).
+ * --ss-touch is defined in @shiftshape/core/layout.css.
+ */
+[data-ss-theme='glass'] {
+  --gl-t44: calc(44px * var(--ss-touch));
+
+  /* Switch for the few non-numeric changes: var(--gl-fine, <touch value>) var(--gl-touch, <current value>). */
+  --gl-fine: ;
+  --gl-touch: initial;
+
+  /* ------------------------------------------------------------ hit areas (visual size unchanged) */
+  :is(.glass-button, .glass-toggle)::before {
+    content: '';
+    position: absolute;
+    inset-block: calc(max(0px, (44px - var(--b-h)) / 2) * var(--ss-touch) * -1);
+    inset-inline: 0;
+  }
+  .glass-icon-button::before {
+    content: '';
+    position: absolute;
+    inset-block: calc(max(0px, (44px - var(--b-h)) / 2) * var(--ss-touch) * -1);
+    inset-inline: calc(max(0px, (44px - var(--b-h) - (1 - var(--gl-ios)) * 8px) / 2) * var(--ss-touch) * -1);
+  }
+  .glass-fab { height: max(var(--fab), var(--gl-t44)); min-width: max(var(--fab), var(--gl-t44)); }
+
+  .glass-seg__item::after {
+    content: '';
+    position: absolute;
+    /* the item is the track height minus its padding on both sides */
+    inset-block: calc(max(0px, (44px - var(--gl-seg-h) + 2 * var(--gl-seg-pad)) / 2) * var(--ss-touch) * -1);
+    inset-inline: 0;
+  }
+
+  /* square hit areas around small icon buttons: --hp is the padding on every side */
+  :is(.glass-toast__close, .glass-alert__close, .glass-cmd__clear) { --hp-y: calc(11px * var(--ss-touch)); --hp-x: var(--hp-y); }
+  .glass-close { --hp-y: calc(7px * var(--ss-touch)); --hp-x: var(--hp-y); }
+  .glass-sf__clear { --hp-y: calc(16px * var(--ss-touch)); --hp-x: var(--hp-y); }
+  .glass-cal__arrow { --hp-y: calc(max(0px, (44px - (20px + var(--gl-ios) * 12px)) / 2) * var(--ss-touch)); --hp-x: var(--hp-y); }
+  .glass-combo__btn {
+    --hp-y: calc(max(0px, (44px - (18px + var(--gl-ios) * 10px)) / 2) * var(--ss-touch));
+    --hp-x: calc(max(0px, (44px - (16px + var(--gl-ios) * 8px)) / 2) * var(--ss-touch));
+  }
+  .glass-tag__remove { --hp-y: calc(14px * var(--ss-touch)); --hp-x: calc(10px * var(--ss-touch)); }
+  .glass-tag { --hp-y: calc(max(0px, (44px - (19px + var(--gl-ios) * 13px)) / 2) * var(--ss-touch)); --hp-x: 0px; }
+  .glass-tree__chev { --hp-y: calc(14px * var(--ss-touch)); --hp-x: var(--hp-y); }
+  .glass-alert__action--text { --hp-y: calc(11px * var(--ss-touch)); --hp-x: calc(8px * var(--ss-touch)); }
+  .glass-color__sw {
+    --hp-y: calc(max(0px, (44px - (16px + var(--gl-ios) * 8px)) / 2) * var(--ss-touch));
+    --hp-x: calc(4px * var(--ss-touch));
+  }
+  :is(
+    .glass-toast__close, .glass-alert__close, .glass-cmd__clear, .glass-close, .glass-sf__clear, .glass-cal__arrow,
+    .glass-combo__btn, .glass-tag__remove, .glass-tag, .glass-tree__chev, .glass-alert__action--text, .glass-color__sw
+  ) {
+    position: relative;
+  }
+  :is(
+    .glass-toast__close, .glass-alert__close, .glass-cmd__clear, .glass-close, .glass-sf__clear, .glass-cal__arrow,
+    .glass-combo__btn, .glass-tag__remove, .glass-tag, .glass-tree__chev, .glass-alert__action--text, .glass-color__sw
+  )::before {
+    content: '';
+    position: absolute;
+    inset-block: calc(var(--hp-y, 0px) * -1);
+    inset-inline: calc(var(--hp-x, 0px) * -1);
+  }
+
+  /* ------------------------------------------------------------ fields */
+  .glass-field__box { min-height: max(var(--f-h), var(--gl-t44)); }
+  .glass-select__btn { height: max(var(--f-h), var(--gl-t44)); }
+  .glass-otp__cell { height: max(var(--o-h), var(--gl-t44)); }
+  .glass-color__hexinput { height: max(calc(22px + var(--gl-ios) * 10px), var(--gl-t44)); }
+  .glass-dp__trigger { min-width: var(--gl-t44); min-height: var(--gl-t44); }
+
+  /* NumberField: the iOS 15 x 22 stacked stepper becomes a 94 x 44 row (+ | -) on touch. */
+  .glass-nf__stepper {
+    flex-direction: var(--gl-fine, row) var(--gl-touch, var(--gl-on-mac, row) var(--gl-on-ios, column));
+    width: var(--gl-fine, 94px) var(--gl-touch, var(--gl-on-mac, 94px) var(--gl-on-ios, 15px));
+    height: var(--gl-fine, 44px) var(--gl-touch, var(--gl-on-mac, 32px) var(--gl-on-ios, 22px));
+  }
+  .glass-nf__stepper::after {
+    inset-inline-start: var(--gl-fine, 50%) var(--gl-touch, var(--gl-on-mac, 50%) var(--gl-on-ios, 3px));
+    top: var(--gl-fine, 6px) var(--gl-touch, var(--gl-on-mac, 6px) var(--gl-on-ios, 50%));
+    width: var(--gl-fine, 0.5px) var(--gl-touch, var(--gl-on-mac, 0.5px) var(--gl-on-ios, calc(100% - 6px)));
+    height: var(--gl-fine, calc(100% - 12px)) var(--gl-touch, var(--gl-on-mac, calc(100% - 12px)) var(--gl-on-ios, 0.5px));
+  }
+
+  /* ------------------------------------------------------------ selection rows */
+  :is(.glass-switch, .glass-check, .glass-radio, .glass-row) { min-height: var(--gl-t44); }
+  .glass-slider:not([data-orientation='vertical']) .glass-slider__track { height: max(var(--gl-sl-hit), var(--gl-t44)); }
+  .glass-slider[data-orientation='vertical'] .glass-slider__row,
+  .glass-slider[data-orientation='vertical'] .glass-slider__track { width: max(var(--gl-sl-hit), var(--gl-t44)); }
+
+  /* ------------------------------------------------------------ rows */
+  .glass-cal__cell { height: max(var(--cw), var(--gl-t44)); }
+  .glass-lb__item { min-height: max(var(--mi-h), var(--gl-t44)); }
+  .glass-menu-pop--mac .glass-menu__item { height: max(22px, var(--gl-t44)); }
+  .glass-menu-pop--mac .glass-menu__item:has(.glass-menu__desc) { height: auto; min-height: max(22px, var(--gl-t44)); }
+  .glass-cmd__item { min-height: max(40px, var(--gl-t44)); }
+  &[data-ss-platform='ios'] .glass-cmd__item { min-height: max(48px, var(--gl-t44)); }
+  .glass-list__item { min-height: max(var(--gl-on-mac, 44px) var(--gl-on-ios, 28px), var(--gl-t44)); }
+  .glass-tree__item { min-height: max(var(--tr-row), var(--gl-t44)); }
+  .glass-acc__trigger { min-height: max(var(--gl-on-mac, 44px) var(--gl-on-ios, 28px), var(--gl-t44)); }
+  .glass-sidebar__item { min-height: max(var(--sb-row), var(--gl-t44)); }
+  .glass-table__row { height: max(var(--tb-row), var(--gl-t44)); }
+  .glass-table__th { height: max(var(--tb-head), var(--gl-t44)); }
+  .glass-table__resizer { width: calc(10px + 14px * var(--ss-touch)); inset-inline-end: calc(-5px - 7px * var(--ss-touch)); }
+  .glass-table__resizer[data-resizing]::after,
+  .glass-table__resizer[data-hovered]::after { left: calc(4px + 7px * var(--ss-touch)); }
+
+  /* ------------------------------------------------------------ navigation */
+  .glass-crumb__link { min-height: max(var(--gl-on-mac, 32px) var(--gl-on-ios, 22px), var(--gl-t44)); }
+  .glass-masthead__link { height: max(var(--gl-on-mac, 36px) var(--gl-on-ios, 24px), var(--gl-t44)); }
+  .glass-pg__dots { min-height: max(26px, var(--gl-t44)); }
+  .glass-pg__dot { width: max(16px, var(--gl-t44)); height: max(26px, var(--gl-t44)); }
+  .glass-pg__btn { min-width: max(24px, var(--gl-t44)); height: max(22px, var(--gl-t44)); }
+  .glass-footer .glass-link { padding-block: calc(13px * var(--ss-touch)); }
+
+  /* ------------------------------------------------------------ hover-only UI */
+  /* The macOS toast only shows its close button on hover; touch screens have none. */
+  @media (hover: none) {
+    .glass-toast--mac .glass-toast__close { opacity: 1; }
+  }
+}
+
+/* The non-numeric switch, on for density='touch' and for 'auto' on a touch screen (same rule as --ss-touch). */
+[data-ss-theme='glass'][data-ss-density='touch'] { --gl-fine: initial; --gl-touch: ; }
+@media (pointer: coarse) {
+  [data-ss-theme='glass']:not([data-ss-density='compact']) { --gl-fine: initial; --gl-touch: ; }
+}
+
+/* density='touch' on a fine pointer uses iOS metrics: keep the normal palette in a selected table row
+   (data-display.css does this for pointer: coarse only). */
+[data-ss-theme='glass'][data-ss-platform='auto'][data-ss-density='touch']
+  .glass-table:focus-within .glass-table__row[data-selected] .glass-table__td {
+  --gl-text: inherit;
+  --gl-text-2: inherit;
+  --gl-text-3: inherit;
+  --gl-accent: inherit;
+  --gl-sep: inherit;
+}
+
+/* ------------------------------------------------------------ phones */
+@media (max-width: 599.98px) {
+  [data-ss-theme='glass'] {
+    /* the table scrolls sideways inside its wrapper */
+    .glass-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    /* dialogs fit the screen and scroll inside */
+    .glass-dialog--alert { width: min(270px, 100vw - 32px); }
+    .glass-dialog--alert.glass-dialog--md.glass-dialog--content { width: min(320px, 100vw - 32px); }
+    .glass-dialog--nsalert, .glass-dialog--msheet { width: min(300px, 100vw - 32px); }
+    .glass-dialog--nsalert.glass-dialog--md, .glass-dialog--msheet.glass-dialog--md { width: min(420px, 100vw - 32px); }
+    .glass-dialog--nsalert.glass-dialog--lg, .glass-dialog--msheet.glass-dialog--lg { width: min(560px, 100vw - 32px); }
+    .glass-dialog--alert, .glass-dialog--nsalert, .glass-dialog--msheet { max-height: calc(100dvh - 32px); }
+    .glass-dialog--nsalert.glass-dialog--fullscreen, .glass-dialog--msheet.glass-dialog--fullscreen { width: min(960px, 100vw - 32px); height: calc(100dvh - 32px); }
+
+    /* the calendar's seven columns shrink with the screen */
+    .glass-cal { --cw: min(calc(28px + var(--gl-ios) * 14px), calc((100vw - 64px) / 7)); }
+
+    /* side sheets use the full width minus an 8px margin on each side */
+    .glass-sheet--end, .glass-sheet--start { width: min(340px, 100vw - 16px); margin: 8px; height: calc(100dvh - 16px); }
+  }
+}

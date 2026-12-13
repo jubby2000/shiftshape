@@ -53,7 +53,7 @@
   align-items: center;
   flex: none;
   gap: var(--p-space-200);
-  block-size: 32px;
+  block-size: calc(32px + 12px * var(--ss-touch, 0));
   padding: 0 var(--p-space-200);
   margin: 0;
   border: 0;
@@ -82,7 +82,7 @@
 [data-ss-theme='polaris'] .polaris-masthead__item {
   display: inline-flex;
   align-items: center;
-  block-size: 32px;
+  block-size: calc(32px + 12px * var(--ss-touch, 0));
   padding: 0 var(--p-space-300);
   border-radius: var(--p-border-radius-200);
   color: #b5b5b5;
@@ -147,7 +147,10 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--p-border-radius-050);
+  position: relative;
 }
+/* touch: 44px hit area around the inline link */
+[data-ss-theme='polaris'] .polaris-footer__link::before { content: ''; position: absolute; inset: calc(-10px * var(--ss-touch, 0)) calc(-4px * var(--ss-touch, 0)); }
 [data-ss-theme='polaris'] .polaris-footer__link[data-hovered] { color: var(--p-color-text); text-decoration: underline; }
 [data-ss-theme='polaris'] .polaris-footer__link[data-focus-visible] { outline: var(--p-border-width-050, 2px) solid var(--p-color-border-focus); outline-offset: var(--p-space-025, 1px); }
 

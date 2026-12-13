@@ -99,7 +99,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: calc(36px + 8px * var(--ss-touch, 0));
   box-sizing: border-box;
   padding: 6px 8px; /* two-line (label + description) options get breathing room; one-line stays 36px */
   border-radius: 6px;
@@ -163,7 +163,7 @@
 [data-ss-theme='geist'] .geist-cal-dialog { padding: 12px; outline: 0; }
 [data-ss-theme='geist'] .geist-pk-pop--cal { min-width: 0; }
 [data-ss-theme='geist'] .geist-cal {
-  --cell: 36px;
+  --cell: calc(36px + 8px * var(--ss-touch, 0));
   display: block;
   width: fit-content;
   color: var(--ds-gray-1000);
@@ -183,8 +183,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: calc(28px + 16px * var(--ss-touch, 0));
+  height: calc(28px + 16px * var(--ss-touch, 0));
   padding: 0;
   border: 0;
   border-radius: 6px;
@@ -319,8 +319,9 @@
 [data-ss-theme='geist'] .geist-color__field .geist-input[data-focused] { box-shadow: 0 0 0 1px var(--ring-focus), 0 0 0 4px var(--halo); }
 [data-ss-theme='geist'] .geist-color__field[data-invalid] .geist-input { box-shadow: 0 0 0 1px var(--ds-red-700); }
 [data-ss-theme='geist'] .geist-color__swatches { display: flex; flex-wrap: wrap; gap: 8px; }
-[data-ss-theme='geist'] .geist-color__sw { border-radius: 6px; outline: 0; cursor: pointer; }
+[data-ss-theme='geist'] .geist-color__sw { position: relative; border-radius: 6px; outline: 0; cursor: pointer; }
 [data-ss-theme='geist'] .geist-color__sw-fill { width: 24px; height: 24px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--ds-gray-alpha-400); }
+[data-ss-theme='geist'] .geist-color__sw::after { content: ''; position: absolute; inset: calc(-10px * var(--ss-touch, 0)); }
 [data-ss-theme='geist'] .geist-color__sw[data-hovered] .geist-color__sw-fill { transform: scale(1.08); }
 [data-ss-theme='geist'] .geist-color__sw[data-focus-visible] { box-shadow: var(--ds-focus-ring); }
 [data-ss-theme='geist'] .geist-color__sw[data-selected] { box-shadow: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-gray-1000); }

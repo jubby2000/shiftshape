@@ -15,7 +15,7 @@
   display: inline-flex;
   align-items: flex-start;
   gap: var(--p-space-200);
-  padding-block: var(--p-space-100);
+  padding-block: calc(var(--p-space-100) + 8px * var(--ss-touch, 0));
   font: var(--p-text-body-md);
   color: var(--p-color-text);
   cursor: pointer;
@@ -175,7 +175,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--p-space-200);
-  padding-block: var(--p-space-100);
+  padding-block: calc(var(--p-space-100) + 8px * var(--ss-touch, 0));
   font: var(--p-text-body-md);
   color: var(--p-color-text);
   cursor: pointer;

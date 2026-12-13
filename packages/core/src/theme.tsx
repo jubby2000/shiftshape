@@ -61,9 +61,10 @@ export interface ThemeOptions {
    */
   transparency?: 'system' | 'full' | 'reduced';
   /**
-   * Material: control sizes. 'touch' = the full M3 sizes (56dp fields and list rows).
-   * 'compact' = the desktop sizes (fields, list and table rows 12px shorter; 32px sidebar rows).
+   * Control sizes, in every theme. 'touch' = tap targets of 44-48px (the systems' mobile sizes;
+   * Material's full 56dp fields; Apple's iOS metrics). 'compact' = the desktop sizes.
    * 'auto' (default) = touch on touch screens, compact with a mouse or trackpad.
+   * Themes read it as the --ss-touch CSS variable (0 or 1).
    */
   density?: 'auto' | 'compact' | 'touch';
 }

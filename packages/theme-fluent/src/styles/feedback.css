@@ -64,6 +64,7 @@
 [data-ss-theme='fluent'] .fluent-toast__body { padding-block-start: 6px; }
 [data-ss-theme='fluent'] .fluent-toast__action {
   align-self: flex-start;
+  min-height: calc(0px + 44px * var(--ss-touch));
   margin: var(--spacingL) 0 0;
   padding: 0;
   border: 0;
@@ -204,4 +205,9 @@
   [data-ss-theme='fluent'] .fluent-progress:not([aria-valuenow]) .fluent-progress__bar { animation: none; position: static; width: 100%; max-width: none; opacity: 0.5; }
   [data-ss-theme='fluent'] .fluent-progress__bar,
   [data-ss-theme='fluent'] .fluent-progress-circle__arc { transition: none; }
+}
+
+/* phones: toasts fit the viewport (the toaster has 16px padding each side) */
+@media (max-width: 599.98px) {
+  [data-ss-theme='fluent'] .fluent-toast { min-width: min(292px, calc(100vw - 32px)); max-width: min(520px, calc(100vw - 32px)); }
 }

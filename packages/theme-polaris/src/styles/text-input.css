@@ -12,19 +12,12 @@
  */
 
 [data-ss-theme='polaris'] {
-  --pl-control-height: var(--p-height-800);
-  --pl-control-font: var(--p-font-weight-regular) var(--p-font-size-325) / var(--p-font-line-height-500) var(--p-font-family-sans);
-}
-@media (pointer: coarse) {
-  [data-ss-theme='polaris'] {
-    --pl-control-height: var(--p-height-1000);
-    --pl-control-font: var(--p-font-weight-regular) var(--p-font-size-400) / var(--p-font-line-height-600) var(--p-font-family-sans);
-  }
-}
-
-[data-ss-theme='polaris'] .polaris-tf {
-  align-items: stretch;
-  width: 100%;
+  /* 32px / 13/20 on desktop; 44px with 16/24 type when touch (keeps iOS from zooming on focus) */
+  --pl-control-height: calc(var(--p-height-800) + 12px * var(--ss-touch, 0));
+  --pl-control-font: var(--p-font-weight-regular)
+    calc(var(--p-font-size-325) + (var(--p-font-size-400) - var(--p-font-size-325)) * var(--ss-touch, 0)) /
+    calc(var(--p-font-line-height-500) + (var(--p-font-line-height-600) - var(--p-font-line-height-500)) * var(--ss-touch, 0))
+    var(--p-font-family-sans);
 }
 
 /* ---- control row: .TextField */
@@ -399,7 +392,7 @@
   align-items: center;
   justify-content: center;
   width: var(--p-width-900);
-  height: var(--p-height-1000);
+  height: calc(var(--p-height-1000) + 4px * var(--ss-touch, 0));
   background-color: var(--p-color-input-bg-surface);
   border: var(--p-border-width-0165) solid var(--p-color-input-border);
   border-top-color: light-dark(#898f94, var(--p-color-input-border));
@@ -450,5 +443,40 @@
 @media (prefers-reduced-motion: reduce) {
   [data-ss-theme='polaris'] .polaris-tf__clear {
     transition: none;
+  }
+}
+
+/* ---- touch (--ss-touch: 1): 44px hit areas for the small in-field buttons, via ::before (none is used otherwise) */
+[data-ss-theme='polaris'] :is(.polaris-tf__suffix-btn, .polaris-tf__clear, .polaris-tag__remove) {
+  position: relative;
+}
+[data-ss-theme='polaris'] .polaris-tf__suffix-btn::before,
+[data-ss-theme='polaris'] .polaris-tf__clear::before {
+  content: '';
+  position: absolute;
+  inset: calc(-12px * var(--ss-touch, 0));
+}
+[data-ss-theme='polaris'] .polaris-tf__taglist .polaris-tag__remove::before {
+  content: '';
+  position: absolute;
+  inset: calc(-13px * var(--ss-touch, 0));
+}
+/* NumberField steppers: two 44x44 buttons side by side (the stacked 22px column cannot reach 44px tall).
+ * Style query: browsers without it keep the stacked column. */
+@container style(--ss-touch: 1) {
+  [data-ss-theme='polaris'] .polaris-tf__spinner {
+    flex-direction: row;
+    width: 88px;
+    margin: 0;
+    gap: 1px;
+  }
+  [data-ss-theme='polaris'] .polaris-num .polaris-tf__input {
+    padding-inline-end: calc(88px + var(--p-space-200));
+  }
+}
+/* no hover on touch screens: show the steppers always */
+@media (hover: none) {
+  [data-ss-theme='polaris'] .polaris-tf:not([data-disabled], [data-readonly]) .polaris-tf__spinner {
+    visibility: visible;
   }
 }

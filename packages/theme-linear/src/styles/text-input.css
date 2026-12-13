@@ -13,7 +13,7 @@
 [data-ss-theme='linear'] .ln-tf { width: 100%; }
 
 [data-ss-theme='linear'] .ln-box {
-  --_h: 32px;
+  --_h: calc(32px + 12px * var(--ss-touch));
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -33,7 +33,7 @@
   cursor: text;
   transition: border-color var(--ln-dur-quick) var(--ln-ease), background-color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur-quick) var(--ln-ease);
 }
-[data-ss-theme='linear'] .ln-box--search { --_h: 28px; }
+[data-ss-theme='linear'] .ln-box--search { --_h: calc(28px + 16px * var(--ss-touch)); }
 [data-ss-theme='linear'] .ln-box:is(:hover, [data-hovered]) { border-color: var(--ln-border-3); }
 [data-ss-theme='linear'] .ln-box:is(:focus-within, [data-focus-visible], [data-focused], [data-pressed][data-focus-visible]) {
   border-color: var(--ln-accent);
@@ -77,8 +77,9 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 20px;
-  height: 20px;
+  position: relative;
+  width: calc(20px + 12px * var(--ss-touch));
+  height: calc(20px + 12px * var(--ss-touch));
   margin-inline-end: -4px;
   padding: 0;
   border: 0;
@@ -108,8 +109,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 13px;
+  width: calc(18px + 26px * var(--ss-touch));
+  height: calc(13px + 9px * var(--ss-touch));
   padding: 0;
   border: 0;
   border-radius: 3px;
@@ -155,10 +156,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 22px;
+  height: calc(22px + 6px * var(--ss-touch));
   padding: 0 4px 0 8px;
   border: 1px solid var(--ln-border-2);
-  border-radius: 11px;
+  border-radius: calc(11px + 3px * var(--ss-touch));
   background: transparent;
   color: var(--ln-fg-2);
   font-size: var(--ln-fs-xs);
@@ -177,8 +178,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  height: 14px;
+  position: relative;
+  width: calc(14px + 6px * var(--ss-touch));
+  height: calc(14px + 6px * var(--ss-touch));
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -189,3 +191,11 @@
 [data-ss-theme='linear'] .ln-chip__x[data-hovered] { background: var(--ln-fill-3); color: var(--ln-fg); }
 /* The colour dot: 8px circle [estimate], used by chips and label suggestions. */
 [data-ss-theme='linear'] .ln-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; }
+
+/* ---- touch: invisible hit areas grow the small inline buttons to 44px (--ss-touch is 0 on desktop, so inset 0 = the button itself) */
+[data-ss-theme='linear'] :is(.ln-box__clear, .ln-box__btn)::after { content: ''; position: absolute; inset: calc(-6px * var(--ss-touch)); }
+[data-ss-theme='linear'] .ln-chip__x::after { content: ''; position: absolute; inset: calc(-12px * var(--ss-touch)); }
+/* no hover on touch screens: the stepper stays visible */
+@media (hover: none) {
+  [data-ss-theme='linear'] .ln-num__steps { opacity: 1; }
+}

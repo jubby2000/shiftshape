@@ -33,8 +33,8 @@
   align-items: center;
   justify-content: center;
   padding: var(--pc-button-pad-block) var(--pc-button-pad-inline);
-  min-height: var(--p-height-700);
-  min-width: var(--p-width-700);
+  min-height: calc(var(--p-height-700) + 16px * var(--ss-touch, 0));
+  min-width: calc(var(--p-width-700) + 16px * var(--ss-touch, 0));
   background: var(--pc-button-bg);
   border: none;
   border-radius: var(--p-border-radius-200);
@@ -193,13 +193,13 @@
 [data-ss-theme='polaris'] .polaris-button--sm {
   --pc-button-pad-block: var(--p-space-100);
   --pc-button-pad-inline: var(--p-space-200);
-  min-height: var(--p-height-600);
-  min-width: var(--p-width-600);
+  min-height: calc(var(--p-height-600) + 20px * var(--ss-touch, 0));
+  min-width: calc(var(--p-width-600) + 20px * var(--ss-touch, 0));
 }
 [data-ss-theme='polaris'] .polaris-button--lg {
   font: var(--p-font-weight-medium) var(--p-font-size-325) / var(--p-font-line-height-500) var(--p-font-family-sans);
-  min-height: var(--p-height-800);
-  min-width: var(--p-width-800);
+  min-height: calc(var(--p-height-800) + 12px * var(--ss-touch, 0));
+  min-width: calc(var(--p-width-800) + 12px * var(--ss-touch, 0));
 }
 [data-ss-theme='polaris'] .polaris-button--icon.polaris-button--sm {
   --pc-button-pad-block: var(--p-space-050);
@@ -208,11 +208,6 @@
 [data-ss-theme='polaris'] .polaris-button--icon.polaris-button--lg {
   --pc-button-pad-block: var(--p-space-150);
   --pc-button-pad-inline: var(--p-space-150);
-}
-@media (pointer: coarse) {
-  [data-ss-theme='polaris'] .polaris-button--sm { min-height: var(--p-height-700); min-width: var(--p-width-700); }
-  [data-ss-theme='polaris'] .polaris-button--md { min-height: var(--p-height-800); min-width: var(--p-width-800); }
-  [data-ss-theme='polaris'] .polaris-button--lg { min-height: var(--p-height-900); min-width: var(--p-width-900); }
 }
 [data-ss-theme='polaris'] .polaris-button--full {
   display: flex;
@@ -253,13 +248,13 @@
 [data-ss-theme='polaris'] .polaris-fab {
   --pc-button-pad-block: var(--p-space-300);
   --pc-button-pad-inline: var(--p-space-300);
-  min-height: var(--p-height-1000);
-  min-width: var(--p-height-1000);
+  min-height: calc(var(--p-height-1000) + 4px * var(--ss-touch, 0));
+  min-width: calc(var(--p-height-1000) + 4px * var(--ss-touch, 0));
   border-radius: var(--p-border-radius-full);
   font: var(--p-font-weight-medium) var(--p-font-size-325) / var(--p-font-line-height-500) var(--p-font-family-sans);
   filter: drop-shadow(0 8px 8px var(--pl-ink-400));
 }
-[data-ss-theme='polaris'] .polaris-fab--sm { --pc-button-pad-block: var(--p-space-200); --pc-button-pad-inline: var(--p-space-200); min-height: var(--p-height-900); min-width: var(--p-height-900); }
+[data-ss-theme='polaris'] .polaris-fab--sm { --pc-button-pad-block: var(--p-space-200); --pc-button-pad-inline: var(--p-space-200); min-height: calc(var(--p-height-900) + 8px * var(--ss-touch, 0)); min-width: calc(var(--p-height-900) + 8px * var(--ss-touch, 0)); }
 [data-ss-theme='polaris'] .polaris-fab--lg { --pc-button-pad-block: var(--p-space-400); --pc-button-pad-inline: var(--p-space-400); min-height: 52px; min-width: 52px; }
 [data-ss-theme='polaris'] .polaris-fab--extended { --pc-button-pad-inline: var(--p-space-500); }
 [data-ss-theme='polaris'] .polaris-fab .polaris-button__icon { margin: 0; }

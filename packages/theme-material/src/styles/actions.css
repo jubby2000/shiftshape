@@ -327,3 +327,14 @@
   [data-ss-theme='material'] .material-fab,
   [data-ss-theme='material'] .material-segmented__check { transition-property: background-color, color, box-shadow, opacity; }
 }
+
+/* ============================================================ Touch hit areas
+ * --ss-touch is 1 on touch. Visuals keep their size; a transparent ::after grows the tap target to 44px.
+ * At --ss-touch 0 every inset is 0, so nothing changes. shortcut: neighbours closer than the overhang share a few px of hit area. */
+[data-ss-theme='material'] .material-button::after {
+  content: '';
+  position: absolute;
+  inset: calc((min(0px, (var(--h) - 44px) / 2) - var(--outline-w)) * var(--ss-touch));
+}
+[data-ss-theme='material'] .material-toggle-button::after { content: ''; position: absolute; inset-block: calc(-2px * var(--ss-touch)); inset-inline: 0; }
+[data-ss-theme='material'] .material-segmented__item::after { content: ''; position: absolute; inset-block: calc(-3px * var(--ss-touch)); inset-inline: 0; }

@@ -40,7 +40,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 14px 40px 14px 16px; /* [measured 16 24 16 16; right side widened to hold the dismiss button] */
+  padding: 14px calc(40px + 16px * var(--ss-touch)) 14px 16px; /* [measured 16 24 16 16; right side widened to hold the dismiss button] */
   background: var(--ln-bg);
   border: 1px solid var(--ln-border-2);
   border-radius: 6px; /* [measured] */
@@ -60,8 +60,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: calc(24px + 20px * var(--ss-touch));
+  height: calc(24px + 20px * var(--ss-touch));
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -70,7 +70,7 @@
   cursor: default;
   transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease);
 }
-[data-ss-theme='linear'] .ln-toast__close { position: absolute; top: 10px; inset-inline-end: 8px; }
+[data-ss-theme='linear'] .ln-toast__close { position: absolute; top: calc(10px - 10px * var(--ss-touch)); inset-inline-end: calc(8px - 4px * var(--ss-touch)); }
 [data-ss-theme='linear'] .ln-toast__close[data-hovered],
 [data-ss-theme='linear'] .ln-alert__close[data-hovered] { background: var(--ln-fill-2); color: var(--ln-fg); }
 [data-ss-theme='linear'] .ln-toast__close[data-pressed],

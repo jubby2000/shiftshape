@@ -188,7 +188,7 @@
  * 'touch' is the plain M3 spec. 'compact' takes step -3 where M3 allows density.
  * --md-dense is 0 (touch) or 1 (compact); every size below is computed from it, here.
  */
-[data-ss-theme='material'] { --md-dense: 0; }
+[data-ss-theme='material'] { --md-dense: calc(1 - var(--ss-touch)); }
 [data-ss-theme='material'][data-ss-density='compact'] { --md-dense: 1; }
 @media (pointer: fine) {
   [data-ss-theme='material'][data-ss-density='auto'] { --md-dense: 1; }
@@ -208,7 +208,7 @@
   /* Navigation drawer: 56 -> 32 (Gmail, Drive, Calendar on the web). Tree rows: 40 -> 32. */
   --md-drawer-item-h: calc(56px - 24px * var(--md-dense));
   --md-drawer-icon: calc(24px - 4px * var(--md-dense));
-  --md-tree-h: calc(40px - 8px * var(--md-dense));
+  --md-tree-h: calc(40px - 8px * var(--md-dense) + 4px * var(--ss-touch));
   /* Toolbar: 64 -> 52. */
   --md-toolbar-h: calc(64px - 12px * var(--md-dense));
 }
