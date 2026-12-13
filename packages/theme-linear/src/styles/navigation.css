@@ -64,6 +64,7 @@
   box-sizing: border-box;
   background: var(--ln-panel);
   border-top: 1px solid var(--ln-border-1);
+  padding-block-end: env(safe-area-inset-bottom, 0px); /* clears the iPhone home bar */
 }
 [data-ss-theme='linear'] .ln-tabbar__list { display: flex; padding: 0 4px; }
 [data-ss-theme='linear'] .ln-tabbar__cell {

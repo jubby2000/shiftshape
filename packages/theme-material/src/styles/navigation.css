@@ -120,6 +120,7 @@
 
 /* ============================================================ TabBar (navigation bar) */
 [data-ss-theme='material'] .material-tabbar {
+  padding-block-end: env(safe-area-inset-bottom, 0px); /* clears the iPhone home bar */
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface-variant);
 }

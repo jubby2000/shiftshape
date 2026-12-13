@@ -19,6 +19,7 @@ import {
   Card,
   Text,
   Tooltip,
+  TabBar,
   useAppShell,
 } from '@shiftshape/core';
 import { Section } from './Section';
@@ -44,6 +45,14 @@ const sections = [
       { id: 'platform', label: 'Platform', icon: <Icon name="settings" /> },
     ],
   },
+];
+
+/** Bottom nav on narrow shells: the main destinations, pinned under the content. */
+const tabs = [
+  { id: 'inbox', label: 'Inbox', icon: <Icon name="mail" /> },
+  { id: 'projects', label: 'Projects', icon: <Icon name="folder" /> },
+  { id: 'calendar', label: 'Calendar', icon: <Icon name="calendar" /> },
+  { id: 'design', label: 'Design', icon: <Icon name="star" /> },
 ];
 
 /** A button anywhere in the shell can drive it through useAppShell(). */
@@ -82,6 +91,14 @@ function DemoShell({ width }: { width: number }) {
           />
         }
         sidebar={<Sidebar aria-label="Workspace" sections={sections} selectedKey={section} onSelectionChange={setSection} />}
+        bottomNav={
+          <TabBar
+            aria-label="Main"
+            items={tabs}
+            selectedKey={section}
+            onSelectionChange={setSection}
+          />
+        }
         aside={
           <Column padding="md">
             <Heading level={3}>Comet Billing</Heading>
@@ -114,7 +131,7 @@ export default function AppShellDemo() {
   const [w, setW] = useState<string | number>('wide');
   return (
     <>
-      <Section title="Responsive" note="Below 900px the sidebar and details panel become drawers; Masthead shows a menu button." layout="block">
+      <Section title="Responsive" note="Below 900px the sidebar and details panel become drawers, Masthead shows a menu button, and the bottom nav appears, pinned under the content." layout="block">
         <Column>
           <SegmentedControl
             aria-label="Frame width"

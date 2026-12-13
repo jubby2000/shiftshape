@@ -135,6 +135,7 @@
 /* ------------------------------------------------------------------ TabBar */
 [data-ss-theme='carbon'] .carbon-tabbar__list {
   display: flex;
+  padding-block-end: env(safe-area-inset-bottom, 0px); /* clears the iPhone home bar */
   background: var(--cds-background);
   border-block-start: 1px solid var(--cds-border-subtle-00);
 }

@@ -103,7 +103,10 @@ function ShellInner() {
         ))}
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* Example apps fill exactly one screen and scroll inside their own shell, so a bottom nav
+          stays on screen. On desktop the sticky h-screen aside used to set this height; on phones
+          the aside is a fixed drawer, so set it here. */}
+      <div className={`flex min-w-0 flex-1 flex-col ${isExample ? 'h-dvh' : ''}`}>
         <header className="sticky top-0 z-10 flex h-12 items-center gap-2 border-b border-neutral-200 bg-white/95 px-2 backdrop-blur md:gap-3 md:px-4">
           <button
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md hover:bg-neutral-100 md:hidden"
@@ -192,7 +195,7 @@ function ShellInner() {
           transparency={transparency}
           density={density}
           accent={accent || undefined}
-          style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
+          style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}
         >
           <main
             className={`relative min-w-0 flex-1 ${isExample ? 'flex min-h-0 flex-col' : 'px-4 py-6 md:px-10 md:py-10'}`}

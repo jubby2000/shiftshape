@@ -47,8 +47,8 @@
   }
   .glass-toasts--top { top: 0; left: 50%; translate: -50% 0; }
   .glass-toasts--top-end { top: 0; right: 0; width: min(100vw, 368px); --tx: 115%; --ty: 0; }
-  .glass-toasts--bottom { bottom: 0; left: 50%; translate: -50% 0; flex-direction: column-reverse; --ty: 130%; }
-  .glass-toasts--bottom-end { bottom: 0; right: 0; width: min(100vw, 368px); flex-direction: column-reverse; --tx: 115%; --ty: 0; }
+  .glass-toasts--bottom { bottom: var(--ss-bottom-inset, 0px); left: 50%; translate: -50% 0; flex-direction: column-reverse; --ty: 130%; }
+  .glass-toasts--bottom-end { bottom: var(--ss-bottom-inset, 0px); right: 0; width: min(100vw, 368px); flex-direction: column-reverse; --tx: 115%; --ty: 0; }
 
   .glass-toast {
     --t-c: var(--gl-gray);

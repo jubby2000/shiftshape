@@ -208,6 +208,11 @@ you could not match. Then any contract gaps. Keep it short.
   so render Pagination as `nav[aria-label=Pagination]` with `Page n` buttons.
 - Core also stops iOS from zooming into fields (16px text on touch) and removes
   the grey tap flash.
+- Bottom nav: AppShell's `bottomNav` pins a TabBar under the content and writes
+  its height to `--ss-bottom-inset` on the theme root. Add it to the bottom
+  offset of your bottom toast placements (`bottom: calc(16px + var(--ss-bottom-inset, 0px))`).
+  TabBar pads its bottom with `env(safe-area-inset-bottom, 0px)` for the iPhone
+  home bar, with its background reaching the screen edge.
 - Test at 390×844 with `?density=touch`: `/Mail`, `/Table`, `/Pagination`,
   `/TagGroup` and `/Dialog` must not scroll sideways.
 

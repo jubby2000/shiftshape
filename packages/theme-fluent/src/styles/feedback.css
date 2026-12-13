@@ -28,8 +28,8 @@
   pointer-events: none;
   outline: none;
 }
-[data-ss-theme='fluent'] .fluent-toaster--bottom { inset-block-end: 0; inset-inline: 0; align-items: center; flex-direction: column-reverse; }
-[data-ss-theme='fluent'] .fluent-toaster--bottom-end { inset-block-end: 0; inset-inline-end: 0; flex-direction: column-reverse; }
+[data-ss-theme='fluent'] .fluent-toaster--bottom { inset-block-end: var(--ss-bottom-inset, 0px); inset-inline: 0; align-items: center; flex-direction: column-reverse; }
+[data-ss-theme='fluent'] .fluent-toaster--bottom-end { inset-block-end: var(--ss-bottom-inset, 0px); inset-inline-end: 0; flex-direction: column-reverse; }
 [data-ss-theme='fluent'] .fluent-toaster--top { inset-block-start: 0; inset-inline: 0; align-items: center; }
 [data-ss-theme='fluent'] .fluent-toaster--top-end { inset-block-start: 0; inset-inline-end: 0; }
 [data-ss-theme='fluent'] .fluent-toast {

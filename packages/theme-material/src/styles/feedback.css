@@ -33,9 +33,9 @@
     pointer-events: none;
     outline: none;
   }
-  .material-toast-region--bottom { inset: auto 0 0 0; flex-direction: column-reverse; align-items: center; }
+  .material-toast-region--bottom { inset: auto 0 var(--ss-bottom-inset, 0px) 0; flex-direction: column-reverse; align-items: center; }
   .material-toast-region--top { inset: 0 0 auto 0; flex-direction: column; align-items: center; }
-  .material-toast-region--bottom-end { inset: auto 0 0 auto; flex-direction: column-reverse; align-items: flex-end; }
+  .material-toast-region--bottom-end { inset: auto 0 var(--ss-bottom-inset, 0px) auto; flex-direction: column-reverse; align-items: flex-end; }
   .material-toast-region--top-end { inset: 0 0 auto auto; flex-direction: column; align-items: flex-end; }
 
   .material-snackbar {
