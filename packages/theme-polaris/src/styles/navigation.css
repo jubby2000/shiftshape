@@ -110,6 +110,9 @@
   align-items: center;
   gap: var(--p-space-050);
   min-width: 0;
+  box-sizing: border-box;
+  min-height: calc(44px * var(--ss-touch)); /* 42px tall otherwise */
+  justify-content: center;
   padding: var(--p-space-100) var(--p-space-050);
   border-radius: var(--p-border-radius-200);
   color: var(--p-color-icon-secondary);

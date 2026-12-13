@@ -4350,6 +4350,19 @@
         "description": "Bottom content, usually a <Footer>."
       },
       {
+        "name": "bottomNav",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Bottom navigation, usually a <TabBar>. Pinned to the bottom of the shell while the\ncontent scrolls above it. Hidden while the on-screen keyboard is open. Bottom toasts\nmove up to sit above it. TabBar pads itself for the iPhone home bar when the page's\nviewport meta has `viewport-fit=cover`."
+      },
+      {
+        "name": "bottomNavVisibility",
+        "type": "'narrow' | 'always'",
+        "required": false,
+        "description": "'narrow': show `bottomNav` only below `collapseBelow` (phones), where the sidebar is a\ndrawer. 'always': show it at every width. Default 'narrow'.",
+        "default": "'narrow'"
+      },
+      {
         "name": "collapseBelow",
         "type": "'sm' | 'md' | 'lg' | 'xl'",
         "required": false,

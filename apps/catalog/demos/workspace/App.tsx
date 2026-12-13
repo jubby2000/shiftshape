@@ -161,6 +161,18 @@ export default function App() {
       <AppShell
         fill="parent"
         sidebarLabel="Workspace"
+        // The demo picks narrow from its own width, so the bottom nav follows that, not collapseBelow.
+        bottomNavVisibility="always"
+        bottomNav={
+          narrow ? (
+            <TabBar
+              aria-label="Workspace"
+              items={screens.map((s) => ({ id: s.id, label: s.label, icon: <Icon name={s.icon} /> }))}
+              selectedKey={screen}
+              onSelectionChange={(k) => go(k as Screen)}
+            />
+          ) : undefined
+        }
         sidebar={
           narrow ? undefined : (
             <Sidebar
@@ -198,14 +210,6 @@ export default function App() {
           <Box grow overflow="hidden" className="min-h-0">
             {body}
           </Box>
-          {narrow && (
-            <TabBar
-              aria-label="Workspace"
-              items={screens.map((s) => ({ id: s.id, label: s.label, icon: <Icon name={s.icon} /> }))}
-              selectedKey={screen}
-              onSelectionChange={(k) => go(k as Screen)}
-            />
-          )}
         </Column>
       </AppShell>
       <CommandPalette isOpen={paletteOpen} onOpenChange={setPaletteOpen} items={paletteItems} placeholder="Jump to a screen, open a project, or run an action" onAction={onAction} />

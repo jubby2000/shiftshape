@@ -211,7 +211,7 @@
 }
 [data-ss-theme='carbon'] .carbon-toasts--bottom,
 [data-ss-theme='carbon'] .carbon-toasts--bottom-end {
-  inset-block-end: var(--cds-spacing-05);
+  inset-block-end: calc(var(--cds-spacing-05) + var(--ss-bottom-inset, 0px));
   flex-direction: column-reverse;
 }
 [data-ss-theme='carbon'] .carbon-toasts--top-end,

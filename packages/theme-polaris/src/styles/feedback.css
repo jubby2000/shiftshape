@@ -17,9 +17,9 @@
   pointer-events: none;
   outline: none;
 }
-[data-ss-theme='polaris'] .polaris-toasts--bottom { bottom: var(--p-space-400); }
+[data-ss-theme='polaris'] .polaris-toasts--bottom { bottom: calc(var(--p-space-400) + var(--ss-bottom-inset, 0px)); }
 [data-ss-theme='polaris'] .polaris-toasts--top { top: var(--p-space-400); flex-direction: column-reverse; }
-[data-ss-theme='polaris'] .polaris-toasts--bottom-end { bottom: var(--p-space-400); align-items: flex-end; }
+[data-ss-theme='polaris'] .polaris-toasts--bottom-end { bottom: calc(var(--p-space-400) + var(--ss-bottom-inset, 0px)); align-items: flex-end; }
 [data-ss-theme='polaris'] .polaris-toasts--top-end { top: var(--p-space-400); align-items: flex-end; flex-direction: column-reverse; }
 [data-ss-theme='polaris'] .polaris-toast {
   pointer-events: auto;

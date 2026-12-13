@@ -47,6 +47,18 @@ export interface AppShellProps {
   /** Bottom content, usually a <Footer>. */
   footer?: ReactNode;
   /**
+   * Bottom navigation, usually a <TabBar>. Pinned to the bottom of the shell while the
+   * content scrolls above it. Hidden while the on-screen keyboard is open. Bottom toasts
+   * move up to sit above it. TabBar pads itself for the iPhone home bar when the page's
+   * viewport meta has `viewport-fit=cover`.
+   */
+  bottomNav?: ReactNode;
+  /**
+   * 'narrow': show `bottomNav` only below `collapseBelow` (phones), where the sidebar is a
+   * drawer. 'always': show it at every width. Default 'narrow'.
+   */
+  bottomNavVisibility?: 'narrow' | 'always';
+  /**
    * Shell width below which the sidebar and aside turn into drawers. Measured on
    * the shell itself, not the window. Default 'md'.
    */
@@ -131,6 +143,8 @@ export function AppShell({
   sidebar,
   aside,
   footer,
+  bottomNav,
+  bottomNavVisibility = 'narrow',
   collapseBelow = 'md',
   sidebarOpen,
   defaultSidebarOpen = true,
@@ -212,6 +226,35 @@ export function AppShell({
     </div>
   );
 
+  // Bottom nav: shown on narrow shells (or always), hidden while the on-screen keyboard
+  // covers the bottom. Its height goes to --ss-bottom-inset on the theme root so bottom
+  // toast regions (fixed to the viewport) sit above it.
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+  const showBottom = !!bottomNav && (bottomNavVisibility === 'always' || mode === 'drawer') && !keyboardOpen;
+  useEffect(() => {
+    const vv = typeof window === 'undefined' ? undefined : window.visualViewport;
+    if (!bottomNav || !vv) return;
+    // The visual viewport shrinks by the keyboard's height; 150px rules out browser toolbars.
+    const check = () => setKeyboardOpen(window.innerHeight - vv.height > 150);
+    check();
+    vv.addEventListener('resize', check);
+    return () => vv.removeEventListener('resize', check);
+  }, [bottomNav]);
+  useIsoLayoutEffect(() => {
+    const bar = bottomRef.current;
+    const themeRoot = rootRef.current?.closest<HTMLElement>('[data-ss-theme]');
+    if (!showBottom || !bar || !themeRoot) return;
+    const set = () => themeRoot.style.setProperty('--ss-bottom-inset', `${bar.getBoundingClientRect().height}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(bar);
+    return () => {
+      ro.disconnect();
+      themeRoot.style.removeProperty('--ss-bottom-inset');
+    };
+  }, [showBottom]);
+
   const onDrawerClick = (e: React.MouseEvent) => {
     if (closeDrawerOnSelect && (e.target as Element).closest?.(selectTargets)) state.setSidebarOpen(false);
   };
@@ -258,6 +301,11 @@ export function AppShell({
           {aside && mode === 'inline' && panel('end', state.asideOpen, asideW, aside, asideLabel)}
         </div>
         {footerPlacement === 'page' && footerEl}
+        {showBottom && (
+          <div ref={bottomRef} data-ss-shell="bottom-nav" style={{ flex: 'none', position: 'relative', zIndex: 2 }}>
+            {bottomNav}
+          </div>
+        )}
 
         {sidebar && mode === 'drawer' && (
           <Sheet placement="start" title={sidebarLabel} isOpen={state.sidebarOpen} onOpenChange={state.setSidebarOpen}>

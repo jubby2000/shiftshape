@@ -10,6 +10,8 @@ import '@shiftshape/theme-linear/styles.css';
 import { Shell } from '../shell/Shell';
 
 export const metadata = { title: 'Shiftshape catalog' };
+// viewport-fit=cover lets env(safe-area-inset-*) report the iPhone home bar, so bottom navs clear it.
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

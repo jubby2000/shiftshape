@@ -30,9 +30,9 @@
   pointer-events: none;
 }
 [data-ss-theme='brutal'] .brutal-toasts > * { pointer-events: auto; }
-[data-ss-theme='brutal'] .brutal-toasts--bottom-end { bottom: 0; inset-inline-end: 0; }
+[data-ss-theme='brutal'] .brutal-toasts--bottom-end { bottom: var(--ss-bottom-inset, 0px); inset-inline-end: 0; }
 [data-ss-theme='brutal'] .brutal-toasts--top-end { top: 0; inset-inline-end: 0; flex-direction: column-reverse; }
-[data-ss-theme='brutal'] .brutal-toasts--bottom { bottom: 0; left: 50%; translate: -50% 0; }
+[data-ss-theme='brutal'] .brutal-toasts--bottom { bottom: var(--ss-bottom-inset, 0px); left: 50%; translate: -50% 0; }
 [data-ss-theme='brutal'] .brutal-toasts--top { top: 0; left: 50%; translate: -50% 0; flex-direction: column-reverse; }
 [data-ss-theme='brutal'] .brutal-toasts:not(:has(*)) { display: none; }
 
