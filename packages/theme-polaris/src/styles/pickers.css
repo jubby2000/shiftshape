@@ -78,6 +78,7 @@
   align-items: center;
   gap: var(--p-space-200);
   margin: var(--p-space-100) var(--p-space-200) 0;
+  min-height: calc(44px * var(--ss-touch, 0));
   padding: var(--p-space-150) var(--p-space-300);
   border-radius: var(--p-border-radius-200);
   color: var(--p-color-text);
@@ -270,15 +271,16 @@
 [data-ss-theme='polaris'] .polaris-cal__month {
   /* fixed width: a percentage-width fixed table inside a fit-content popover otherwise grows to the viewport */
   flex: none;
-  width: 266px;
+  /* touch: 7 cells of 44px */
+  width: calc(266px + 42px * var(--ss-touch, 0));
 }
 [data-ss-theme='polaris'] .polaris-cal__title {
   padding-bottom: var(--p-space-100);
   text-align: center;
   font: var(--p-text-heading-sm);
-  line-height: var(--p-height-700);
+  line-height: calc(var(--p-height-700) + 16px * var(--ss-touch, 0));
   padding-bottom: 0;
-  height: var(--p-height-700);
+  height: calc(var(--p-height-700) + 16px * var(--ss-touch, 0));
   margin-bottom: var(--p-space-100);
 }
 [data-ss-theme='polaris'] .polaris-cal__grid {
@@ -303,6 +305,7 @@
   box-sizing: border-box;
   display: block;
   height: 100%;
+  min-height: calc(44px * var(--ss-touch, 0));
   margin: 0;
   padding: var(--p-space-200);
   background: transparent;
@@ -486,4 +489,11 @@
   @keyframes polaris-pk-fade {
     from { opacity: 0; }
   }
+}
+
+/* phones: the calendar popover stays inside the viewport (two months wrap, month width shrinks) */
+@media (max-width: 599.98px) {
+  [data-ss-theme='polaris'] .polaris-cal-dialog { max-width: calc(100vw - 16px); overflow: auto; }
+  [data-ss-theme='polaris'] .polaris-cal__months { flex-wrap: wrap; }
+  [data-ss-theme='polaris'] .polaris-cal__month { width: min(calc(266px + 42px * var(--ss-touch, 0)), calc(100vw - 64px)); }
 }

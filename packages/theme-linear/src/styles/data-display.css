@@ -48,7 +48,7 @@
 
 [data-ss-theme='linear'] .ln-table__th {
   box-sizing: border-box;
-  height: 32px;
+  height: calc(32px + 12px * var(--ss-touch));
   padding: 0 var(--_px);
   background: var(--ln-fill-1); /* the faint band Linear puts behind group headers */
   border-bottom: 1px solid var(--ln-border-1);
@@ -76,7 +76,7 @@
 [data-ss-theme='linear'] .ln-table__row { outline: none; cursor: default; }
 [data-ss-theme='linear'] .ln-table__td {
   box-sizing: border-box;
-  height: var(--_row);
+  height: max(var(--_row), calc(44px * var(--ss-touch)));
   padding: 0 var(--_px);
   border-bottom: 1px solid var(--ln-border-1);
   color: var(--ln-fg-2);
@@ -112,7 +112,7 @@
   align-items: center;
   gap: 10px;
   box-sizing: border-box;
-  min-height: 36px;
+  min-height: max(36px, calc(44px * var(--ss-touch)));
   padding: 0 12px;
   color: var(--ln-fg);
   font-size: var(--ln-fs-sm);
@@ -147,7 +147,7 @@
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  height: 28px; /* same row as the sidebar [measured 28px] */
+  height: calc(28px + 16px * var(--ss-touch)); /* same row as the sidebar [measured 28px] */
   padding-inline-end: 8px;
   border-radius: var(--ln-r-control);
   color: var(--ln-fg-2);
@@ -168,8 +168,8 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: calc(16px + 12px * var(--ss-touch));
+  height: calc(16px + 12px * var(--ss-touch));
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -250,7 +250,7 @@
   gap: 8px;
   box-sizing: border-box;
   width: 100%;
-  min-height: 36px;
+  min-height: max(36px, calc(44px * var(--ss-touch)));
   padding: 0 8px;
   border: 0;
   background: transparent;
@@ -365,9 +365,9 @@
   align-items: center;
   gap: 5px; /* [measured] */
   box-sizing: border-box;
-  height: 22px;
+  height: calc(22px + 6px * var(--ss-touch));
   padding: 0 8px 0 7px;
-  border-radius: 11px;
+  border-radius: calc(11px + 3px * var(--ss-touch));
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--ln-border-2);
   color: var(--ln-fg-2);
@@ -394,8 +394,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  height: 14px;
+  position: relative;
+  width: calc(14px + 6px * var(--ss-touch));
+  height: calc(14px + 6px * var(--ss-touch));
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -419,3 +420,21 @@
   box-shadow: inset 0 0 0 1px var(--ln-border-2, var(--ln-border-1));
 }
 [data-ss-theme='linear'] [data-ss-badge='subtle'] > .ln-badge--neutral:not(.ln-badge--dot) { color: var(--ln-fg-2); }
+
+/* ---- touch: 44px hit area around the tag remove button */
+[data-ss-theme='linear'] .ln-tag__remove::after { content: ''; position: absolute; inset: calc(-12px * var(--ss-touch)); }
+
+/* ---- no hover on touch screens: show what hover would reveal */
+@media (hover: none) {
+  [data-ss-theme='linear'] .ln-table__sort[data-dir='none'] { opacity: 0.6; }
+  [data-ss-theme='linear'] .ln-table__td.ln-table__sel .ln-check:not([data-selected], [data-focus-visible]) .ln-check__box { opacity: 1; }
+}
+
+/* ---- phones: the table scrolls sideways inside its wrapper */
+@media (max-width: 599.98px) {
+  [data-ss-theme='linear'] .ln-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* TagGroup: tags are 28px tall at touch; a transparent band makes the tap target 44px. */
+[data-ss-theme='linear'] .ln-tags .ln-tag { position: relative; }
+[data-ss-theme='linear'] .ln-tags .ln-tag::before { content: ''; position: absolute; inset-inline: 0; inset-block: calc(-8px * var(--ss-touch)); }

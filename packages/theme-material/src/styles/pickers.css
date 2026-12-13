@@ -287,9 +287,9 @@
 [data-ss-theme='material'] .material-color__swatches { display: flex; flex-wrap: wrap; gap: 8px; outline: none; }
 [data-ss-theme='material'] .material-color__swatch-item {
   position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 20px;
+  width: calc(40px + 4px * var(--ss-touch));
+  height: calc(40px + 4px * var(--ss-touch));
+  border-radius: calc(20px + 2px * var(--ss-touch));
   cursor: pointer;
   outline: none;
   transition: border-radius var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
@@ -320,4 +320,13 @@
   [data-ss-theme='material'] .material-color__swatch-item,
   [data-ss-theme='material'] .material-color__swatch-check,
   [data-ss-theme='material'] .material-color__area-thumb { transition: none; }
+}
+
+/* ============================================================ Touch hit areas */
+[data-ss-theme='material'] :is(.material-cal__nav, .material-cal__menu)::after { content: ''; position: absolute; inset: calc(-2px * var(--ss-touch)); }
+
+/* Phones: the 7-column grid shrinks so the calendar fits (cells stay >= 44px from 356px up). */
+@media (max-width: 599.98px) {
+  [data-ss-theme='material'] .material-cal { --_cell: min(48px, calc((100vw - 48px) / 7)); --_day: min(40px, calc(var(--_cell) - 4px)); }
+  [data-ss-theme='material'] .material-cal--inline { max-width: 100%; }
 }

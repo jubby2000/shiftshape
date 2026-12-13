@@ -9,7 +9,7 @@
  */
 
 [data-ss-theme='linear'] .ln-button {
-  --_h: 28px;
+  --_h: calc(28px + 16px * var(--ss-touch));
   --_px: 10px;
   --_fs: var(--ln-fs-sm);
   --_icon: 16px;
@@ -45,8 +45,8 @@
   outline: none;
   transition: background-color var(--ln-dur-quick) var(--ln-ease), color var(--ln-dur-quick) var(--ln-ease), border-color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur-quick) var(--ln-ease);
 }
-[data-ss-theme='linear'] .ln-button--sm { --_h: 24px; --_px: 8px; --_fs: var(--ln-fs-xs); --_gap: 4px; --_icon: 14px; }
-[data-ss-theme='linear'] .ln-button--lg { --_h: 32px; --_px: 12px; --_fs: var(--ln-fs-md); }
+[data-ss-theme='linear'] .ln-button--sm { --_h: calc(24px + 20px * var(--ss-touch)); --_px: 8px; --_fs: var(--ln-fs-xs); --_gap: 4px; --_icon: 14px; }
+[data-ss-theme='linear'] .ln-button--lg { --_h: calc(32px + 12px * var(--ss-touch)); --_px: 12px; --_fs: var(--ln-fs-md); }
 [data-ss-theme='linear'] .ln-button--icon { padding: 0; width: var(--_h); }
 [data-ss-theme='linear'] .ln-button--full { display: flex; width: 100%; }
 
@@ -149,7 +149,7 @@
 /* No FAB in Linear. A compact floating accent button: 32 / 40 / 48, 10px corner (a circle only
    when it is icon-only and large would look foreign in this system), high shadow + 1px ring. */
 [data-ss-theme='linear'] .ln-fab {
-  --_s: 40px;
+  --_s: calc(40px + 4px * var(--ss-touch));
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -171,7 +171,7 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), var(--ln-shadow-high);
   transition: background-color var(--ln-dur-quick) var(--ln-ease), box-shadow var(--ln-dur) var(--ln-ease);
 }
-[data-ss-theme='linear'] .ln-fab--sm { --_s: 32px; border-radius: 8px; }
+[data-ss-theme='linear'] .ln-fab--sm { --_s: calc(32px + 12px * var(--ss-touch)); border-radius: 8px; }
 [data-ss-theme='linear'] .ln-fab--lg { --_s: 48px; border-radius: 12px; }
 [data-ss-theme='linear'] .ln-fab--extended { padding: 0 14px 0 12px; }
 [data-ss-theme='linear'] .ln-fab__icon { display: inline-flex; }
@@ -189,7 +189,7 @@
   align-items: center;
   gap: 2px;
   box-sizing: border-box;
-  height: 28px;
+  height: calc(28px + 20px * var(--ss-touch));
   padding: 2px;
   border-radius: var(--ln-r-control);
   background: var(--ln-fill-1);
@@ -204,8 +204,8 @@
   gap: 6px;
   flex: 1 1 auto;
   box-sizing: border-box;
-  height: 24px;
-  min-width: 24px;
+  height: calc(24px + 20px * var(--ss-touch));
+  min-width: calc(24px + 20px * var(--ss-touch));
   padding: 0 8px;
   border: 0;
   border-radius: 4px;

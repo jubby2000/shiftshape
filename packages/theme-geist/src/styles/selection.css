@@ -18,7 +18,9 @@
   display: inline-flex;
   align-items: center;
   gap: 12px; /* --geist-space-gap-half */
-  padding-block: 3px;
+  padding-block: calc(3px + 9px * var(--ss-touch, 0));
+  box-sizing: border-box;
+  min-height: calc(44px * var(--ss-touch, 0)); /* a switch with no label is only its 14px track */
   font-size: 14px;
   line-height: 20px;
   color: var(--ds-gray-1000);
@@ -72,6 +74,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
+  padding-block: calc(12px * var(--ss-touch, 0));
   font-size: 14px;
   line-height: 20px;
   color: var(--ds-gray-1000);
@@ -124,6 +127,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
+  padding-block: calc(12px * var(--ss-touch, 0));
   font-size: 14px;
   line-height: 20px;
   color: var(--ds-gray-1000);

@@ -45,7 +45,7 @@
   align-items: center;
   flex: none;
   gap: var(--spacingS);
-  min-height: 32px;
+  min-height: calc(32px + 12px * var(--ss-touch));
   padding: 0 var(--spacingSNudge);
   margin: 0;
   border: var(--strokeWidthThin) solid transparent;
@@ -77,6 +77,7 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
+  min-height: calc(0px + 44px * var(--ss-touch));
   padding: 0 var(--spacingM);
   margin-block: var(--spacingXS);
   border: var(--strokeWidthThin) solid transparent;
@@ -168,6 +169,7 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--borderRadiusSmall);
+  padding-block: calc(12px * var(--ss-touch)); /* inline: grows the hit area only, not the layout */
 }
 [data-ss-theme='fluent'] .fluent-footer__link[data-hovered] { color: var(--colorBrandForegroundLinkHover); text-decoration: underline; }
 [data-ss-theme='fluent'] .fluent-footer__link[data-pressed] { color: var(--colorBrandForegroundLinkPressed); text-decoration: underline; }

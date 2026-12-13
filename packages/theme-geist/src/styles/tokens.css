@@ -183,8 +183,8 @@
   /* ---- control sizes: small 32, medium 40, large 48 (task brief).
      shortcut: the site stylesheet fetched here has --ds-size-* = 32/36/40; the brief's 32/40/48 is used.
      Change these three numbers to move every Geist control. */
-  --geist-size-sm: 32px;
-  --geist-size-md: 40px;
+  --geist-size-sm: calc(32px + 12px * var(--ss-touch, 0));
+  --geist-size-md: calc(40px + 4px * var(--ss-touch, 0));
   --geist-size-lg: 48px;
   --geist-control-radius: 6px; /* --geist-radius */
   --geist-control-radius-lg: 8px; /* large buttons: rounded-[8px] */

@@ -374,3 +374,11 @@
   background: var(--b-critical);
   color: var(--b-on-fill);
 }
+
+/* ---------------------------------------------------------------- touch: hit areas */
+[data-ss-theme='brutal'] .brutal-chip__x { position: relative; }
+[data-ss-theme='brutal'] .brutal-chip__x::after {
+  content: '';
+  position: absolute;
+  inset: calc(-10px * var(--ss-touch));
+}

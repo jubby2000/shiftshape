@@ -105,7 +105,7 @@ export default function TableDemo() {
             <div className="w-64">
               <SearchField aria-label="Search invoices" placeholder="Search invoices" value={q} onChange={setQ} />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {count > 0 && <span className="opacity-70">{count} selected</span>}
               <Button variant="outline" isDisabled={count === 0} iconStart={<Icon name="mail" />}>Send reminders</Button>
               <Button iconStart={<Icon name="add" />}>New invoice</Button>

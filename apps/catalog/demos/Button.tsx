@@ -76,9 +76,9 @@ export default function ButtonDemo() {
         <div className="flex max-w-md flex-col gap-4">
           <TextField label="Display name" defaultValue="Priya Raman" />
           <TextField label="Email" type="email" defaultValue="priya.raman@northwind.io" />
-          <div className="flex justify-between gap-3">
+          <div className="flex flex-wrap justify-between gap-3">
             <Button variant="ghost" tone="critical">Delete account</Button>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <Button variant="outline">Cancel</Button>
               <Button onPress={save} isPending={saving}>Save changes</Button>
             </div>

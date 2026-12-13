@@ -227,8 +227,8 @@
 
   /* ---- control heights (layout "size" tokens) and icon sizes */
   --cds-size-xs: 1.5rem; /* 24 */
-  --cds-size-sm: 2rem; /* 32 */
-  --cds-size-md: 2.5rem; /* 40 */
+  --cds-size-sm: calc(2rem + 0.75rem * var(--ss-touch)); /* 32, 44 on touch */
+  --cds-size-md: calc(2.5rem + 0.25rem * var(--ss-touch)); /* 40, 44 on touch */
   --cds-size-lg: 3rem; /* 48 */
   --cds-size-xl: 4rem; /* 64 */
   --cds-size-2xl: 5rem; /* 80 */

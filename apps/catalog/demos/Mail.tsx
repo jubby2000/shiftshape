@@ -2,7 +2,8 @@
 /**
  * A full mail app screen built only from @shiftshape/core: no theme-specific
  * code and no styling of components. Layout uses Row/Column/Box; Tailwind only
- * sets the screen height and pane widths.
+ * sets the screen height and pane widths. Under md (phones) the folders move into a
+ * Sheet and the list and reader take turns filling the screen.
  */
 import { useMemo, useState } from 'react';
 import {
@@ -20,6 +21,7 @@ import {
   Row,
   SearchField,
   Separator,
+  Sheet,
   Sidebar,
   Spacer,
   Surface,
@@ -139,10 +141,13 @@ function ComposeDialog() {
   );
 }
 
-function Reader({ m, onArchive, onDelete }: { m: Message; onArchive: () => void; onDelete: () => void }) {
+function Reader({ m, onArchive, onDelete, onBack }: { m: Message; onArchive: () => void; onDelete: () => void; onBack: () => void }) {
   return (
     <Column gap="none" height="full">
       <Row gap="xs" padding="sm">
+        <div className="md:hidden">
+          <IconButton aria-label="Back to messages" icon={<Icon name="chevronStart" />} variant="ghost" onPress={onBack} />
+        </div>
         <Toolbar aria-label="Message actions">
           <Tooltip content="Archive">
             <IconButton aria-label="Archive" icon={<Icon name="folder" />} variant="ghost" onPress={onArchive} />
@@ -210,6 +215,9 @@ export default function MailDemo() {
   const [query, setQuery] = useState('');
   const [items, setItems] = useState(messages);
   const [selected, setSelected] = useState<Selection>(new Set(['m1']));
+  // Phones only: which pane fills the screen, and the folders sheet. md: classes ignore both.
+  const [pane, setPane] = useState<'list' | 'reader'>('list');
+  const [foldersOpen, setFoldersOpen] = useState(false);
   const selectedId = selected === 'all' ? undefined : (Array.from(selected)[0] as string | undefined);
 
   const visible = useMemo(() => {
@@ -225,44 +233,57 @@ export default function MailDemo() {
     const m = items.find((x) => x.id === id);
     setItems((xs) => xs.filter((x) => x.id !== id));
     setSelected(new Set());
+    setPane('list');
     toast({ title: `Conversation ${verb}`, description: m?.subject, action: { label: 'Undo', onPress: () => m && setItems((xs) => [...xs, m].sort((a, b) => a.id.localeCompare(b.id))) } });
   };
 
-  return (
-    <Row gap="none" align="stretch" className="h-[calc(100vh-88px)] min-h-[560px]">
-      {/* Sidebar */}
-      <Box className="w-64 shrink-0" height="full">
-        <Sidebar
-          aria-label="Mailboxes"
-          header={
-            <Column gap="sm" padding="2xs">
-              <Row gap="xs">
-                <Avatar name="Jacob Smith" size="sm" status="online" />
-                <Column gap="none">
-                  <Text weight="bold" size="sm">Jacob Smith</Text>
-                  <Text variant="caption" tone="muted">jacob@northwind.co</Text>
-                </Column>
-              </Row>
-              <ComposeDialog />
+  const sidebar = (
+    <Sidebar
+      aria-label="Mailboxes"
+      header={
+        <Column gap="sm" padding="2xs">
+          <Row gap="xs">
+            <Avatar name="Jacob Smith" size="sm" status="online" />
+            <Column gap="none">
+              <Text weight="bold" size="sm">Jacob Smith</Text>
+              <Text variant="caption" tone="muted">jacob@northwind.co</Text>
             </Column>
-          }
-          sections={[{ items: folders }, { title: 'Labels', items: labels }]}
-          selectedKey={folder}
-          onSelectionChange={(k) => {
-            setFolder(String(k));
-            setSelected(new Set());
-          }}
-        />
+          </Row>
+          <ComposeDialog />
+        </Column>
+      }
+      sections={[{ items: folders }, { title: 'Labels', items: labels }]}
+      selectedKey={folder}
+      onSelectionChange={(k) => {
+        setFolder(String(k));
+        setSelected(new Set());
+        setPane('list');
+        setFoldersOpen(false);
+      }}
+    />
+  );
+
+  return (
+    <Row gap="none" align="stretch" className="h-[calc(100dvh-88px)] min-h-[560px]">
+      <Sheet placement="start" title="Mailboxes" isOpen={foldersOpen} onOpenChange={setFoldersOpen}>
+        {sidebar}
+      </Sheet>
+      {/* Sidebar */}
+      <Box className="hidden w-64 shrink-0 md:block" height="full">
+        {sidebar}
       </Box>
 
       {/* Message list */}
       {/* The message list keeps a readable minimum width; the reader shrinks first. */}
-      <Row gap="none" align="stretch" className="min-w-[320px] flex-1">
+      <div className={`${pane === 'reader' ? 'hidden md:flex' : 'flex'} min-w-0 flex-1 md:min-w-[320px]`}>
       <Surface variant="raised" radius="none" padding="none" width="full">
         <Column gap="none" height="full">
           <Box paddingX="md" paddingTop="md" paddingBottom="sm">
             <Column gap="sm">
               <Row gap="xs">
+                <div className="md:hidden">
+                  <IconButton aria-label="Mailboxes" icon={<Icon name="menu" />} variant="ghost" size="sm" onPress={() => setFoldersOpen(true)} />
+                </div>
                 <Heading level={1} size="md">{folders.find((f) => f.id === folder)?.label ?? 'Label'}</Heading>
                 <Text tone="muted" size="sm">{visible.filter((m) => m.unread).length} unread</Text>
                 <Spacer />
@@ -279,7 +300,10 @@ export default function MailDemo() {
                 aria-label="Messages"
                 selectionMode="single"
                 selectedKeys={selected}
-                onSelectionChange={setSelected}
+                onSelectionChange={(s) => {
+                  setSelected(s);
+                  setPane('reader');
+                }}
                 items={visible.map((m) => ({
                   id: m.id,
                   title: m.subject,
@@ -301,22 +325,22 @@ export default function MailDemo() {
           </Box>
         </Column>
       </Surface>
-      </Row>
+      </div>
 
       {/* Reader */}
       {/* A Row stretches its child to full height, which Surface has no prop for. */}
-      <Row gap="none" align="stretch" className="w-[46%] min-w-[340px] shrink">
+      <div className={`${pane === 'list' ? 'hidden md:flex' : 'flex'} w-full min-w-0 md:w-[46%] md:min-w-[340px] md:shrink`}>
 
         <Surface variant="base" radius="none" width="full">
           {current ? (
-            <Reader m={current} onArchive={() => remove(current.id, 'archived')} onDelete={() => remove(current.id, 'deleted')} />
+            <Reader m={current} onArchive={() => remove(current.id, 'archived')} onDelete={() => remove(current.id, 'deleted')} onBack={() => setPane('list')} />
           ) : (
             <Column align="center" justify="center" height="full">
               <EmptyState icon={<Icon name="mail" />} title="No message selected" description="Pick a conversation to read it." />
             </Column>
           )}
         </Surface>
-      </Row>
+      </div>
     </Row>
   );
 }

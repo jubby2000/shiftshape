@@ -23,7 +23,7 @@
   flex-wrap: nowrap;
   column-gap: var(--spacingXXS);
   width: 100%;
-  min-height: 32px;
+  min-height: calc(32px + 12px * var(--ss-touch));
   margin: 0;
   padding: 0;
   border: var(--strokeWidthThin) solid var(--_bd);
@@ -201,7 +201,7 @@
 /* ---- NumberField (SpinButton): grid 1fr 24px x 2 rows, border drawn on ::before above the buttons */
 [data-ss-theme='fluent'] .fluent-spin {
   display: grid;
-  grid-template-columns: 1fr 24px;
+  grid-template-columns: 1fr calc(24px + 20px * var(--ss-touch));
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: var(--spacingXS);
   row-gap: 0;
@@ -230,8 +230,8 @@
   grid-column: 2;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 16px;
+  width: calc(24px + 20px * var(--ss-touch));
+  height: calc(16px + 6px * var(--ss-touch));
   min-height: 0;
   margin: 0;
   padding: 0 5px;
@@ -260,8 +260,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: calc(40px + 4px * var(--ss-touch));
+  height: calc(40px + 4px * var(--ss-touch));
   border: var(--strokeWidthThin) solid var(--_bd);
   border-bottom-color: var(--_bdb);
   border-radius: var(--borderRadiusMedium);
@@ -340,4 +340,18 @@
   border-color: var(--colorTransparentStrokeDisabled);
   color: var(--colorNeutralForegroundDisabled);
   cursor: not-allowed;
+}
+
+/* touch: the bare in-control buttons (clear, calendar, expand, tag remove) keep their glyph size and
+   grow an invisible hit area to 44px. inset is 0 when --ss-touch is 0. */
+[data-ss-theme='fluent'] :is(.fluent-ctl__dismiss, .fluent-ctl__action, .fluent-ctl__expand, .fluent-tpk-tag__dismiss) { position: relative; }
+[data-ss-theme='fluent'] :is(.fluent-ctl__dismiss, .fluent-ctl__action, .fluent-ctl__expand)::before {
+  content: '';
+  position: absolute;
+  inset: calc(-12px * var(--ss-touch));
+}
+[data-ss-theme='fluent'] .fluent-tpk-tag__dismiss::before {
+  content: '';
+  position: absolute;
+  inset: calc(-15px * var(--ss-touch));
 }

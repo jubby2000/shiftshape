@@ -25,8 +25,8 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: var(--p-height-700);
-  height: var(--p-height-700);
+  width: calc(var(--p-height-700) + 16px * var(--ss-touch, 0));
+  height: calc(var(--p-height-700) + 16px * var(--ss-touch, 0));
   padding: 0;
   border: 0;
   border-radius: var(--p-border-radius-200);
@@ -226,7 +226,7 @@
   display: flex;
   align-items: center;
   gap: var(--p-space-200);
-  min-height: var(--p-height-700);
+  min-height: calc(var(--p-height-700) + 16px * var(--ss-touch, 0));
   padding: var(--p-space-150) var(--p-space-200);
   border-radius: var(--p-border-radius-200);
   color: var(--p-color-text);
@@ -348,6 +348,16 @@
 
 @media (max-width: 489px) {
   [data-ss-theme='polaris'] .polaris-scrim { padding: var(--p-space-200); }
+}
+/* phones: dialogs and side sheets never exceed the viewport */
+@media (max-width: 599.98px) {
+  [data-ss-theme='polaris'] .polaris-dialog {
+    max-width: min(var(--pl-dialog-w), calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+  }
+  [data-ss-theme='polaris'] .polaris-dialog--fullscreen { height: calc(100dvh - 32px); }
+  [data-ss-theme='polaris'] .polaris-sheet--end,
+  [data-ss-theme='polaris'] .polaris-sheet--start { width: min(375px, calc(100vw - 16px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ss-theme='polaris'] :is(.polaris-dialog, .polaris-sheet, .polaris-popover, .polaris-palette)[data-entering],

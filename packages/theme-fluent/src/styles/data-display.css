@@ -19,7 +19,7 @@
 
 /* ================================================================ Table */
 [data-ss-theme='fluent'] .fluent-table-wrap { --_row-h: 44px; --_head-h: 44px; max-width: 100%; color: var(--colorNeutralForeground1); }
-[data-ss-theme='fluent'] .fluent-table-wrap[data-density='compact'] { --_row-h: 34px; --_head-h: 34px; }
+[data-ss-theme='fluent'] .fluent-table-wrap[data-density='compact'] { --_row-h: calc(34px + 10px * var(--ss-touch)); --_head-h: calc(34px + 10px * var(--ss-touch)); }
 [data-ss-theme='fluent'] .fluent-table-wrap[data-density='spacious'] { --_row-h: 52px; --_head-h: 48px; }
 [data-ss-theme='fluent'] .fluent-table-scroll { overflow: auto; max-width: 100%; }
 [data-ss-theme='fluent'] .fluent-table { width: 100%; border-collapse: collapse; border-spacing: 0; table-layout: auto; outline: none; font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); }
@@ -62,7 +62,7 @@
 [data-ss-theme='fluent'] .fluent-table__sort[data-direction='descending'] { transform: rotate(180deg); }
 [data-ss-theme='fluent'] .fluent-table__col[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: -2px; }
 /* column resize handle: 12px hit area, a Stroke1 hairline that turns brand while dragging */
-[data-ss-theme='fluent'] .fluent-table__resizer { position: absolute; inset-block: 0; inset-inline-end: 0; width: 12px; cursor: col-resize; touch-action: none; box-sizing: border-box; outline: none; }
+[data-ss-theme='fluent'] .fluent-table__resizer { position: absolute; inset-block: 0; inset-inline-end: 0; width: calc(12px + 12px * var(--ss-touch)); cursor: col-resize; touch-action: none; box-sizing: border-box; outline: none; }
 [data-ss-theme='fluent'] .fluent-table__resizer::after { content: ''; position: absolute; inset-block: 8px; inset-inline-end: 0; width: var(--strokeWidthThin); background: var(--colorNeutralStroke2); transition: background var(--durationFaster) var(--curveEasyEase); }
 [data-ss-theme='fluent'] .fluent-table__resizer[data-hovered]::after,
 [data-ss-theme='fluent'] .fluent-table__resizer[data-focus-visible]::after { inset-block: 0; width: var(--strokeWidthThick); background: var(--colorNeutralStroke1Hover); }
@@ -89,7 +89,7 @@
 [data-ss-theme='fluent'] .fluent-table__col--select .fluent-checkbox,
 [data-ss-theme='fluent'] .fluent-table__cell--select .fluent-checkbox { display: inline-flex; vertical-align: middle; }
 [data-ss-theme='fluent'] .fluent-table__col--select .fluent-checkbox__box,
-[data-ss-theme='fluent'] .fluent-table__cell--select .fluent-checkbox__box { margin: var(--spacingS); }
+[data-ss-theme='fluent'] .fluent-table__cell--select .fluent-checkbox__box { margin: calc(8px + 6px * var(--ss-touch)) var(--spacingS); }
 [data-ss-theme='fluent'] .fluent-table__empty { padding: var(--spacingXXL) var(--spacingL); text-align: center; color: var(--colorNeutralForeground3); }
 
 /* ================================================================= List */
@@ -129,7 +129,7 @@
 [data-ss-theme='fluent'] .fluent-list__subtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--colorNeutralForeground3); font: var(--fontWeightRegular) var(--fontSizeBase200) / var(--lineHeightBase200) var(--fontFamilySmall); }
 [data-ss-theme='fluent'] .fluent-list__trailing { flex: none; color: var(--colorNeutralForeground3); font: var(--fontWeightRegular) var(--fontSizeBase200) / var(--lineHeightBase200) var(--fontFamilySmall); }
 [data-ss-theme='fluent'] .fluent-list__chevron { display: inline-flex; flex: none; width: 16px; height: 16px; color: var(--colorNeutralForeground3); }
-[data-ss-theme='fluent'] .fluent-list__check { display: inline-flex; flex: none; margin: calc(var(--spacingS) * -1) calc(var(--spacingS) * -1); }
+[data-ss-theme='fluent'] .fluent-list__check { display: inline-flex; flex: none; margin: calc(-8px - 6px * var(--ss-touch)) calc(var(--spacingS) * -1); }
 
 /* ================================================================= Tree */
 [data-ss-theme='fluent'] .fluent-tree { display: flex; flex-direction: column; outline: none; color: var(--colorNeutralForeground1); font: var(--fontWeightRegular) var(--fontSizeBase300) / var(--lineHeightBase300) var(--fontFamilyBase); }
@@ -139,7 +139,7 @@
   align-items: center;
   gap: var(--spacingXS);
   box-sizing: border-box;
-  min-height: 32px;
+  min-height: calc(32px + 12px * var(--ss-touch));
   padding-inline-start: calc((var(--tree-item-level, 1) - 1) * var(--spacingXXL) + var(--spacingXS));
   padding-inline-end: var(--spacingS);
   border-radius: var(--borderRadiusMedium);
@@ -152,7 +152,7 @@
 [data-ss-theme='fluent'] .fluent-tree__item[data-selected] > .fluent-tree__row { background: var(--colorSubtleBackgroundSelected); }
 [data-ss-theme='fluent'] .fluent-tree__item[data-focus-visible] > .fluent-tree__row { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: -2px; }
 [data-ss-theme='fluent'] .fluent-tree__item[data-disabled] > .fluent-tree__row { color: var(--colorNeutralForegroundDisabled); }
-[data-ss-theme='fluent'] .fluent-tree__chevron { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: none; background: transparent; color: var(--colorNeutralForeground3); cursor: pointer; outline: none; }
+[data-ss-theme='fluent'] .fluent-tree__chevron { display: inline-flex; flex: none; align-items: center; justify-content: center; width: calc(20px + 24px * var(--ss-touch)); height: calc(20px + 24px * var(--ss-touch)); padding: 0; border: none; background: transparent; color: var(--colorNeutralForeground3); cursor: pointer; outline: none; }
 [data-ss-theme='fluent'] .fluent-tree__chevron > svg { width: 12px; height: 12px; transition: transform var(--durationFast) var(--curveEasyEase); }
 [data-ss-theme='fluent'] .fluent-tree__chevron--empty { cursor: default; }
 [data-ss-theme='fluent'] .fluent-tree__item[data-expanded] > .fluent-tree__row .fluent-tree__chevron > svg { transform: rotate(90deg); }
@@ -349,7 +349,7 @@
   align-items: center;
   gap: var(--spacingXS);
   box-sizing: border-box;
-  height: 32px;
+  height: calc(32px + 12px * var(--ss-touch));
   padding-inline: var(--spacingSNudge);
   border: var(--strokeWidthThin) solid var(--_bd);
   border-radius: var(--borderRadiusMedium);
@@ -372,7 +372,7 @@
 [data-ss-theme='fluent'] .fluent-tag[data-selected][data-pressed] { --_bg: var(--colorBrandBackground2Pressed); --_fg: var(--colorBrandForeground2Pressed); }
 [data-ss-theme='fluent'] .fluent-tag[data-disabled] { --_bg: var(--colorNeutralBackgroundDisabled); --_fg: var(--colorNeutralForegroundDisabled); cursor: not-allowed; }
 [data-ss-theme='fluent'] .fluent-tag[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); outline-offset: 1px; box-shadow: 0 0 0 1px var(--colorStrokeFocus1); }
-[data-ss-theme='fluent'] .fluent-tag__dismiss { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-inline-start: var(--spacingXXS); padding: 0; border: none; border-radius: var(--borderRadiusSmall); background: transparent; color: inherit; cursor: pointer; outline: none; }
+[data-ss-theme='fluent'] .fluent-tag__dismiss { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-inline-start: var(--spacingXXS); padding: 0; border: none; border-radius: var(--borderRadiusSmall); background: transparent; color: inherit; cursor: pointer; outline: none; }
 [data-ss-theme='fluent'] .fluent-tag__dismiss[data-hovered] { background: var(--colorSubtleBackgroundHover); color: var(--colorNeutralForeground2BrandHover); }
 [data-ss-theme='fluent'] .fluent-tag__dismiss[data-focus-visible] { outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2); }
 
@@ -402,4 +402,19 @@
   background: transparent;
   color: var(--colorNeutralForeground2);
   box-shadow: inset 0 0 0 1px var(--colorNeutralStroke1);
+}
+
+/* touch: invisible 44px hit area around the 20px tag remove button (inset is 0 at --ss-touch: 0) */
+[data-ss-theme='fluent'] .fluent-tag__dismiss::before { content: ''; position: absolute; inset: calc(-12px * var(--ss-touch)); }
+
+/* no hover on touch: sort arrows stay faintly visible on sortable, unsorted columns */
+@media (hover: none) {
+  [data-ss-theme='fluent'] .fluent-table__col[data-allows-sorting] .fluent-table__sort { opacity: 0.4; }
+}
+
+/* phones: the table's scroll wrapper scrolls sideways instead of squeezing columns to nothing.
+   shortcut: 560px floor is a guess at a readable minimum, derive it from the column count if tables need it. */
+@media (max-width: 599.98px) {
+  [data-ss-theme='fluent'] .fluent-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  [data-ss-theme='fluent'] .fluent-table-scroll > .fluent-table { min-width: 560px; }
 }

@@ -44,7 +44,7 @@
   align-items: center;
   flex: none;
   gap: 8px;
-  height: 28px;
+  height: calc(28px + 16px * var(--ss-touch));
   padding: 0 6px;
   margin: 0 0 0 -6px;
   border: 0;
@@ -66,7 +66,7 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  height: 28px;
+  height: calc(28px + 16px * var(--ss-touch));
   padding: 0 8px;
   border-radius: var(--ln-r-control);
   color: var(--ln-fg-3);

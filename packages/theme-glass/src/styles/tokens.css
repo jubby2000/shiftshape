@@ -250,6 +250,47 @@
   }
 }
 
+/* density='touch' with platform 'auto': iOS metrics on any device (same values as the coarse-pointer blocks). */
+[data-ss-theme='glass'][data-ss-platform='auto'][data-ss-density='touch'] {
+  --gl-platform: ios;
+  --gl-ios: 1;
+  --gl-on-mac: initial; --gl-on-ios: ;
+  --gl-ck: 22px; --gl-r-check: 50%;
+  --gl-sw-w: 51px; --gl-sw-h: 31px; --gl-sw-thumb: 27px; --gl-sw-thumb-press: 33px;
+  --gl-grp-bg: var(--gl-grouped-bg-2); --gl-grp-r: 10px; --gl-grp-px: 16px; --gl-row-sep: 0.5px; --gl-row-py: 11px; --gl-row-gap: 12px;
+  --gl-fab: 56px;
+  --gl-sl-track: 4px; --gl-sl-thumb: 28px; --gl-sl-hit: 32px;
+  --gl-seg-h: 32px; --gl-seg-r: 9px; --gl-seg-pad: 2px; --gl-seg-fs: 13px;
+  --gl-h-sm: 32px; --gl-h-md: 44px; --gl-h-lg: 50px;
+  --gl-fs-ctl-sm: 15px; --gl-fs-ctl-md: 17px; --gl-fs-ctl-lg: 17px;
+  --gl-px-sm: 14px; --gl-px-md: 20px; --gl-px-lg: 28px;
+  --gl-r-btn-sm: 999px; --gl-r-btn-md: 999px; --gl-r-btn-lg: 999px;
+  --gl-icon-sm: 18px; --gl-icon-md: 22px; --gl-icon-lg: 24px;
+  --gl-ctl-weight: 400; --gl-ctl-weight-strong: 600;
+  --gl-d-ios: inline-block; --gl-d-mac: none;
+  --gl-r-group: 10px; --gl-row-h: 44px; --gl-focus-w: 2px;
+  --gl-bg: var(--gl-grouped-bg); --gl-surface: var(--gl-grouped-bg-2);
+  --gl-fs-body: 17px; --gl-lh-body: 22px; --gl-tr-body: -0.41px;
+  --gl-fs-small: 13px; --gl-lh-small: 18px; --gl-tr-small: -0.08px;
+  --gl-fs-largetitle: 34px; --gl-lh-largetitle: 41px; --gl-tr-largetitle: 0.4px;
+  --gl-fs-title1: 28px; --gl-lh-title1: 34px; --gl-tr-title1: 0.38px;
+  --gl-fs-title2: 22px; --gl-lh-title2: 28px; --gl-tr-title2: 0.35px;
+  --gl-fs-title3: 20px; --gl-lh-title3: 25px; --gl-tr-title3: 0.38px;
+  --gl-fs-headline: 17px; --gl-lh-headline: 22px; --gl-tr-headline: -0.41px;
+  --gl-fs-callout: 16px; --gl-lh-callout: 21px; --gl-tr-callout: -0.32px;
+  --gl-fs-subhead: 15px; --gl-lh-subhead: 20px; --gl-tr-subhead: -0.24px;
+  --gl-fs-footnote: 13px; --gl-lh-footnote: 18px; --gl-tr-footnote: -0.08px;
+  --gl-fs-caption1: 12px; --gl-lh-caption1: 16px; --gl-tr-caption1: 0px;
+  --gl-fs-caption2: 11px; --gl-lh-caption2: 13px; --gl-tr-caption2: 0.06px;
+}
+[data-ss-theme='glass'][data-ss-platform='auto'][data-ss-density='touch'] {
+    --gl-text: var(--gl-label);
+    --gl-text-2: var(--gl-label-2);
+    --gl-text-3: var(--gl-label-3);
+    --gl-text-4: var(--gl-label-4);
+    --gl-sep: var(--gl-separator);
+}
+
 /* Show one structure per platform: render both, add .gl-ios-only / .gl-mac-only. */
 [data-ss-theme='glass'] .gl-ios-only { display: var(--gl-d-ios); }
 [data-ss-theme='glass'] .gl-mac-only { display: var(--gl-d-mac); }

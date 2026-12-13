@@ -76,6 +76,8 @@
   display: flex;
   align-items: center;
   gap: var(--b-3);
+  box-sizing: border-box;
+  min-height: calc(44px * var(--ss-touch));
   padding: var(--b-2) var(--b-3);
   border-bottom: var(--b-bw) solid color-mix(in oklab, var(--b-ink) 18%, transparent);
   font: 600 var(--b-fs-md) / 1.25 var(--b-font-body);
@@ -304,8 +306,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 42px;
-  height: 42px;
+  width: calc(42px + 2px * var(--ss-touch));
+  height: calc(42px + 2px * var(--ss-touch));
   font: 600 var(--b-fs-md) / 1 var(--b-font-mono);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -436,7 +438,7 @@
   min-width: 0;
 }
 [data-ss-theme='brutal'] .brutal-color__input {
-  height: 36px;
+  height: calc(36px + 8px * var(--ss-touch));
   text-transform: uppercase;
   font: 700 var(--b-fs-md) / 1 var(--b-font-mono);
 }
@@ -446,13 +448,13 @@
 }
 [data-ss-theme='brutal'] .brutal-color__swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 32px);
+  grid-template-columns: repeat(auto-fill, calc(32px + 12px * var(--ss-touch)));
   gap: var(--b-2);
 }
 [data-ss-theme='brutal'] .brutal-color__sw {
   position: relative;
-  width: 32px;
-  height: 32px;
+  width: calc(32px + 12px * var(--ss-touch));
+  height: calc(32px + 12px * var(--ss-touch));
   box-sizing: border-box;
   border: var(--b-bw) solid var(--b-ink);
   box-shadow: var(--b-off-1) var(--b-off-1) 0 0 var(--b-ink);

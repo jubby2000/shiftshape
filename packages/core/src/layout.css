@@ -345,3 +345,38 @@
   [data-ss-theme][data-ss-pushed='start'] { padding-inline-start: calc(min(var(--ss-sheet-panel-width, 380px), 100vw - 16px) + 2 * var(--ss-space-xs, 8px)); }
 }
 @media (prefers-reduced-motion: reduce) { [data-ss-theme] { transition: none; } }
+
+/* ------------------------------------------------------------------ touch and phones
+ * --ss-touch is 1 when controls should be touch-sized, 0 otherwise:
+ *   density 'touch' -> 1, 'compact' -> 0, 'auto' (default) -> 1 on touch screens (pointer: coarse).
+ * Themes size their controls with it, for example height: calc(32px + 12px * var(--ss-touch)),
+ * so every tap target reaches 44-48px on touch, as Apple (44pt) and Material (48dp) require.
+ */
+[data-ss-theme] { --ss-touch: 0; }
+@media (pointer: coarse) {
+  [data-ss-theme]:not([data-ss-density='compact']) { --ss-touch: 1; }
+}
+[data-ss-theme][data-ss-density='touch'] { --ss-touch: 1; }
+
+@media (pointer: coarse) {
+  /* iOS Safari zooms the page when a focused field's text is under 16px. */
+  [data-ss-theme] :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), textarea, select) {
+    font-size: max(16px, 1em) !important;
+  }
+}
+/* Touch: no grey flash on tap; the themes draw their own pressed states. */
+[data-ss-theme] { -webkit-tap-highlight-color: transparent; }
+
+/* Phones: popovers, menus and listboxes never run off the screen. */
+@media (max-width: 599.98px) {
+  [data-ss-theme] [data-rac][data-placement] { max-inline-size: calc(100vw - 16px); }
+
+  /* Pagination with 9+ cells (prev, 7 pages and gaps, next) is wider than a phone at 44px a cell.
+   * Keep first, current and last: "< 1 … 6 … 20 >". Every theme renders
+   * nav[aria-label=Pagination] > prev, pages ("Page n", aria-current), gaps, next. */
+  [data-ss-theme] nav[aria-label='Pagination']:has(> :nth-child(8)) > [aria-label^='Page ']:not([aria-current], [aria-label='Page 1'], :nth-last-child(2)) {
+    display: none;
+  }
+  /* Still too wide (big cells, a narrow column): wrap rather than overflow the page. */
+  [data-ss-theme] nav[aria-label='Pagination'] { flex-wrap: wrap; max-inline-size: 100%; }
+}

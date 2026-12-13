@@ -24,7 +24,7 @@
   color: var(--b-ink);
   outline: none;
 }
-[data-ss-theme='brutal'] .brutal-table[data-density='compact'] { --_row: 34px; font-size: var(--b-fs-sm); }
+[data-ss-theme='brutal'] .brutal-table[data-density='compact'] { --_row: calc(34px + 10px * var(--ss-touch)); font-size: var(--b-fs-sm); }
 [data-ss-theme='brutal'] .brutal-table[data-density='spacious'] { --_row: 60px; }
 [data-ss-theme='brutal'] .brutal-table__th,
 [data-ss-theme='brutal'] .brutal-table__td {
@@ -190,7 +190,7 @@
   align-items: center;
   gap: var(--b-2);
   box-sizing: border-box;
-  min-height: 34px;
+  min-height: calc(34px + 10px * var(--ss-touch));
   padding-inline: calc(var(--_lvl) * var(--_ind) + var(--b-1)) var(--b-2);
   border: var(--b-bw) solid transparent;
   /* connector rails: one dashed vertical line per ancestor level */
@@ -464,7 +464,7 @@
   align-items: center;
   gap: var(--b-2);
   box-sizing: border-box;
-  height: 32px;
+  height: calc(32px + 12px * var(--ss-touch));
   padding: 0 var(--b-3);
   border: var(--b-bw) solid var(--b-ink);
   background: var(--b-surface);
@@ -530,3 +530,22 @@
 [data-ss-theme='brutal'] [data-ss-badge='subtle'] > .brutal-badge--positive { background: color-mix(in srgb, var(--b-positive) 30%, var(--b-surface)); }
 [data-ss-theme='brutal'] [data-ss-badge='subtle'] > .brutal-badge--warning { background: color-mix(in srgb, var(--b-warning) 35%, var(--b-surface)); }
 [data-ss-theme='brutal'] [data-ss-badge='subtle'] > .brutal-badge--critical { background: color-mix(in srgb, var(--b-critical) 25%, var(--b-surface)); }
+
+/* ---------------------------------------------------------------- touch: hit areas */
+/* shortcut: transparent ::after grows the tap area to 44px while the visual stays small. */
+[data-ss-theme='brutal'] .brutal-tag__remove { position: relative; }
+[data-ss-theme='brutal'] .brutal-tag__remove::after {
+  content: '';
+  position: absolute;
+  inset: calc(-13px * var(--ss-touch));
+}
+[data-ss-theme='brutal'] .brutal-tree__chev:not(.brutal-tree__chev--leaf)::after {
+  content: '';
+  position: absolute;
+  inset: calc(-12px * var(--ss-touch));
+}
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 599.98px) {
+  [data-ss-theme='brutal'] .brutal-table-wrap { -webkit-overflow-scrolling: touch; overflow-x: auto; }
+}

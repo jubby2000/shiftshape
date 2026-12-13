@@ -60,12 +60,24 @@ function ShellInner() {
   // (theme and option changes only touch the query string, so they keep the scroll).
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    setNavOpen(false);
   }, [pathname]);
+  // Phones: the page list is a drawer opened from the header.
+  const [navOpen, setNavOpen] = useState(false);
 
   return (
     <div className="flex min-h-screen font-sans text-[13px] text-neutral-900">
-      <aside className="sticky top-0 h-screen w-56 shrink-0 overflow-y-auto overscroll-contain border-r border-neutral-200 bg-white px-3 py-4">
-        <div className="mb-4 px-2 font-mono text-xs font-semibold tracking-tight">shiftshape</div>
+      {navOpen && <div className="fixed inset-0 z-30 bg-black/30 md:hidden" onClick={() => setNavOpen(false)} aria-hidden />}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-64 overflow-y-auto overscroll-contain border-r border-neutral-200 bg-white px-3 py-4 transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-56 md:shrink-0 md:translate-x-0 ${navOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full'}`}
+        aria-label="Pages"
+      >
+        <div className="mb-4 flex items-center justify-between px-2">
+          <span className="font-mono text-xs font-semibold tracking-tight">shiftshape</span>
+          <button className="rounded px-2 py-1 text-neutral-500 hover:bg-neutral-100 md:hidden" onClick={() => setNavOpen(false)} aria-label="Close pages">
+            ✕
+          </button>
+        </div>
         {Object.entries(catalogGroups).map(([group, names]) => (
           <div key={group} className="mb-4">
             <div className="px-2 pb-1 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">{group}</div>
@@ -80,7 +92,7 @@ function ShellInner() {
                 <NextLink
                   key={n}
                   href={`/${n}${qs ? `?${qs}` : ''}`}
-                  className={`flex items-center justify-between rounded px-2 py-1 ${n === component ? 'bg-neutral-900 text-white' : 'hover:bg-neutral-100'}`}
+                  className={`flex items-center justify-between rounded px-2 py-2 md:py-1 ${n === component ? 'bg-neutral-900 text-white' : 'hover:bg-neutral-100'}`}
                 >
                   {pageTitles[n] ?? n}
                   {!built && <span className="h-1.5 w-1.5 rounded-full bg-neutral-300" title="Not built in this theme" />}
@@ -92,8 +104,18 @@ function ShellInner() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex h-12 items-center gap-3 border-b border-neutral-200 bg-white/95 px-4 backdrop-blur">
-          <Choice value={themeId} onChange={setThemeId} options={themes.map((t) => [t.id, shortName(t)])} label="Theme" />
+        <header className="sticky top-0 z-10 flex h-12 items-center gap-2 border-b border-neutral-200 bg-white/95 px-2 backdrop-blur md:gap-3 md:px-4">
+          <button
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md hover:bg-neutral-100 md:hidden"
+            onClick={() => setNavOpen(true)}
+            aria-label="Open pages"
+            aria-expanded={navOpen}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+          </button>
+          <div className="min-w-0 overflow-x-auto [scrollbar-width:none]">
+            <Choice value={themeId} onChange={setThemeId} options={themes.map((t) => [t.id, shortName(t)])} label="Theme" />
+          </div>
           <Choice
             value={scheme}
             onChange={setScheme}
@@ -111,13 +133,13 @@ function ShellInner() {
               className="absolute inset-0 cursor-pointer opacity-0"
             />
           </label>
-          <div className="flex-1" />
+          <div className="hidden flex-1 md:block" />
           <OptionsMenu
             changed={
               (bg !== 'none' ? 1 : 0) +
               (accent ? 1 : 0) +
               (themeId === 'glass' ? (glassMode !== 'frosted' ? 1 : 0) + (platform !== 'auto' ? 1 : 0) + (transparency !== 'system' ? 1 : 0) : 0) +
-              (themeId === 'material' && density !== 'auto' ? 1 : 0) +
+              (density !== 'auto' ? 1 : 0) +
               (component === 'ToastRegion' && toastPlacement !== 'theme' ? 1 : 0)
             }
             onReset={() => {
@@ -140,11 +162,9 @@ function ShellInner() {
                 </OptionRow>
               </>
             )}
-            {themeId === 'material' && (
-              <OptionRow label="Density">
-                <Choice value={density} onChange={setDensity} options={[['auto', 'Auto'], ['compact', 'Compact'], ['touch', 'Touch']]} />
-              </OptionRow>
-            )}
+            <OptionRow label="Density">
+              <Choice value={density} onChange={setDensity} options={[['auto', 'Auto'], ['compact', 'Compact'], ['touch', 'Touch']]} />
+            </OptionRow>
             {component === 'ToastRegion' && (
               <OptionRow label="Toasts">
                 <Choice
@@ -175,7 +195,7 @@ function ShellInner() {
           style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
         >
           <main
-            className={`relative flex-1 ${isExample ? 'flex min-h-0 flex-col' : 'px-10 py-10'}`}
+            className={`relative min-w-0 flex-1 ${isExample ? 'flex min-h-0 flex-col' : 'px-4 py-6 md:px-10 md:py-10'}`}
             style={{ background: bg === 'none' ? 'var(--ss-page-bg)' : wallpapers[bg].css(scheme), color: 'var(--ss-page-fg)' }}
           >
             {bg !== 'none' && wallpapers[bg].content}
@@ -274,7 +294,7 @@ function OptionsMenu({ changed, onReset, children }: { changed: number; onReset:
         {changed > 0 && <span className="rounded-full bg-neutral-900 px-1.5 text-[10px] leading-4 text-white">{changed}</span>}
       </button>
       {open && (
-        <div className="absolute right-0 top-9 z-20 w-max min-w-72 rounded-lg border border-neutral-200 bg-white px-3 py-2 shadow-lg">
+        <div className="absolute right-0 top-9 z-20 w-max min-w-72 max-w-[calc(100vw-16px)] max-h-[calc(100dvh-80px)] overflow-y-auto rounded-lg border border-neutral-200 bg-white px-3 py-2 shadow-lg">
           {children}
           {changed > 0 && (
             <div className="mt-1 border-t border-neutral-100 pt-2 text-right">

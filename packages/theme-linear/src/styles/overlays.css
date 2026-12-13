@@ -87,8 +87,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: calc(28px + 16px * var(--ss-touch));
+  height: calc(28px + 16px * var(--ss-touch));
   padding: 0;
   border: 0;
   border-radius: var(--ln-r-control);
@@ -236,7 +236,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 28px;
+  min-height: calc(28px + 16px * var(--ss-touch));
   padding: 0 8px;
   border-radius: 6px;
   color: var(--ln-fg-2);
@@ -375,7 +375,7 @@
   display: flex;
   align-items: center;
   gap: 12px; /* [measured] */
-  min-height: 40px; /* [estimate] 46px on the marketing page's search rows; the app's command rows are denser */
+  min-height: max(40px, calc(44px * var(--ss-touch))); /* [estimate] 46px on the marketing page's search rows; the app's command rows are denser */
   margin: 1px 0;
   padding: 8px 12px; /* [measured] */
   border-radius: 8px; /* [measured] */
@@ -434,4 +434,11 @@
   [data-ss-theme='linear'] .ln-popover[data-exiting],
   [data-ss-theme='linear'] .ln-tooltip[data-exiting],
   [data-ss-theme='linear'] .ln-sheet[data-exiting] { animation-name: ln-fade-in; }
+}
+
+/* ---- phones: dialogs fit the dynamic viewport (width is already min(.., 100vw - 32px)); popover frames never outgrow the popover */
+@media (max-width: 599.98px) {
+  [data-ss-theme='linear'] .ln-dialog:not(.ln-dialog--fullscreen) { max-height: min(85vh, 720px, calc(100dvh - 32px)); }
+  [data-ss-theme='linear'] .ln-dialog--fullscreen { height: calc(100dvh - 32px); width: calc(100vw - 32px); }
+  [data-ss-theme='linear'] .ln-popover__frame { max-width: 100%; }
 }

@@ -108,9 +108,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin: -2px -6px 0 0;
+  width: calc(28px + 16px * var(--ss-touch, 0));
+  height: calc(28px + 16px * var(--ss-touch, 0));
+  margin: calc(-2px - 8px * var(--ss-touch, 0)) calc(-6px - 8px * var(--ss-touch, 0)) calc(-8px * var(--ss-touch, 0)) 0;
   padding: 0;
   border: 0;
   border-radius: 6px;
@@ -285,7 +285,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: calc(36px + 8px * var(--ss-touch, 0));
   padding: 6px 8px;
   border-radius: 6px;
   color: var(--ds-gray-1000);
@@ -393,7 +393,7 @@
 [data-ss-theme='geist'] .geist-palette__input::placeholder { color: var(--ds-gray-700); }
 [data-ss-theme='geist'] .geist-palette__input::-webkit-search-cancel-button { display: none; }
 [data-ss-theme='geist'] .geist-palette__list { flex: 1; min-height: 0; overflow: auto; padding: 8px; outline: none; }
-[data-ss-theme='geist'] .geist-palette__item { min-height: 40px; padding: 8px; }
+[data-ss-theme='geist'] .geist-palette__item { min-height: calc(40px + 4px * var(--ss-touch, 0)); padding: 8px; }
 [data-ss-theme='geist'] .geist-palette__item[data-focused],
 [data-ss-theme='geist'] .geist-palette__item[data-hovered] { background: var(--ds-gray-alpha-100); }
 [data-ss-theme='geist'] .geist-palette__item.geist-menu__item--destructive[data-focused] { background: var(--ds-red-200); }
@@ -423,4 +423,14 @@
 @media (prefers-reduced-motion: reduce) {
   [data-ss-theme='geist'] :is(.geist-dialog, .geist-sheet, .geist-popover, .geist-palette)[data-entering] { animation: geist-fade 100ms linear both !important; }
   [data-ss-theme='geist'] :is(.geist-dialog, .geist-sheet, .geist-popover, .geist-palette)[data-exiting] { animation: none !important; }
+}
+
+/* ---- phones: dialogs fit the viewport and scroll inside */
+@media (max-width: 599.98px) {
+  [data-ss-theme='geist'] .geist-dialog { width: min(420px, 100vw - 32px); max-height: calc(100dvh - 32px); }
+  [data-ss-theme='geist'] .geist-dialog--sm { width: min(360px, 100vw - 32px); }
+  [data-ss-theme='geist'] .geist-dialog--lg { width: min(640px, 100vw - 32px); }
+  [data-ss-theme='geist'] .geist-dialog--fullscreen { width: 100%; max-height: 100%; }
+  [data-ss-theme='geist'] .geist-sheet--start,
+  [data-ss-theme='geist'] .geist-sheet--end { width: min(420px, 92%, 100vw - 16px); }
 }

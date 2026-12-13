@@ -33,7 +33,7 @@ export default function PaginationDemo() {
       <Section title="In context" note="Paged customer list" layout="block">
         <div className="flex max-w-md flex-col gap-4">
           <List aria-label="Customers" items={customers.slice((page - 1) * perPage, page * perPage)} />
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <span className="opacity-70">
               {(page - 1) * perPage + 1}–{Math.min(page * perPage, customers.length)} of {customers.length}
             </span>

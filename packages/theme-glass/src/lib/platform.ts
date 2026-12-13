@@ -30,11 +30,11 @@ const subscribe = (cb: () => void) => {
 
 /** Resolved platform ('auto' -> iOS on touch screens). Server renders macOS. */
 export function usePlatform(): Platform {
-  const { platform } = useThemeOptions();
+  const { platform, density } = useThemeOptions();
   const coarse = useSyncExternalStore(
     subscribe,
     () => window.matchMedia(mq).matches,
     () => false,
   );
-  return platform === 'auto' ? (coarse ? 'ios' : 'macos') : platform;
+  return platform === 'auto' ? (density === 'touch' || (coarse && density !== 'compact') ? 'ios' : 'macos') : platform;
 }

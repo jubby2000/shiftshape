@@ -48,6 +48,7 @@
   gap: var(--spacingXS);
   box-sizing: border-box;
   margin: 0;
+  min-height: calc(40px + 4px * var(--ss-touch));
   padding: var(--spacingMNudge);
   border: none;
   border-radius: var(--borderRadiusMedium);
@@ -200,7 +201,7 @@
   align-items: center;
   gap: var(--spacingS);
   box-sizing: border-box;
-  min-height: 36px;
+  min-height: calc(36px + 8px * var(--ss-touch));
   padding: var(--spacingXS) var(--spacingMNudge);
   border-radius: var(--borderRadiusMedium);
   background: var(--colorSubtleBackground);
@@ -302,7 +303,7 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  min-height: 32px;
+  min-height: calc(32px + 12px * var(--ss-touch));
   padding-inline: var(--spacingSNudge);
   border-radius: var(--borderRadiusMedium);
   background: var(--colorSubtleBackground);
@@ -328,8 +329,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-width: 32px;
-  height: 32px;
+  min-width: calc(32px + 12px * var(--ss-touch));
+  height: calc(32px + 12px * var(--ss-touch));
   padding: 0 var(--spacingSNudge);
   border: var(--strokeWidthThin) solid transparent;
   border-radius: var(--borderRadiusMedium);
@@ -380,6 +381,7 @@
   align-items: center;
   gap: var(--spacingS);
   min-width: 0;
+  min-height: calc(0px + 44px * var(--ss-touch));
   padding: var(--spacingXS);
   border: none;
   border-radius: var(--borderRadiusMedium);
@@ -426,6 +428,7 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--borderRadiusSmall);
+  padding-block: calc(12px * var(--ss-touch)); /* inline: grows the hit area only, not the layout */
 }
 [data-ss-theme='fluent'] .fluent-link[data-hovered] { color: var(--colorBrandForegroundLinkHover); text-decoration: underline; }
 [data-ss-theme='fluent'] .fluent-link[data-pressed] { color: var(--colorBrandForegroundLinkPressed); text-decoration: underline; }
@@ -439,3 +442,6 @@
   [data-ss-theme='fluent'] .fluent-navitem,
   [data-ss-theme='fluent'] .fluent-page { transition-duration: 0.01ms; }
 }
+
+/* Phones: the inline search shrinks instead of pushing the bar wider than the screen. */
+@media (max-width: 599.98px) { [data-ss-theme='fluent'] .fluent-navbar__search { min-width: 0; } }

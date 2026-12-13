@@ -40,7 +40,7 @@
   align-items: center;
   gap: 5px; /* [measured: tab with icon gap 5px] */
   box-sizing: border-box;
-  height: 24px;
+  height: calc(24px + 20px * var(--ss-touch));
   padding: 0 8px;
   border-radius: var(--ln-r-control);
   color: var(--ln-fg-3);
@@ -152,7 +152,7 @@
   align-items: center;
   gap: 4px;
   box-sizing: border-box;
-  height: 28px;
+  height: calc(28px + 16px * var(--ss-touch));
   width: 100%;
   padding: 0 7px; /* [measured: padding-inline 7px] */
   border: 0;
@@ -182,7 +182,7 @@
   align-items: center;
   gap: 8px; /* [measured] */
   box-sizing: border-box;
-  height: 28px; /* [measured] */
+  height: calc(28px + 16px * var(--ss-touch)); /* [measured] */
   padding: 0 7px; /* [measured] */
   border-radius: var(--ln-r-control);
   color: var(--ln-fg-2);
@@ -214,7 +214,7 @@
 [data-ss-theme='linear'] .ln-sidebar--collapsed { width: 48px; }
 [data-ss-theme='linear'] .ln-sidebar--collapsed .ln-sidebar__header { padding: 0; justify-content: center; overflow: hidden; }
 [data-ss-theme='linear'] .ln-sidebar--collapsed .ln-sidebar__scroll { padding-inline: 8px; align-items: stretch; }
-[data-ss-theme='linear'] .ln-sidebar--collapsed .ln-sidebar__item { height: 32px; justify-content: center; padding: 0; }
+[data-ss-theme='linear'] .ln-sidebar--collapsed .ln-sidebar__item { height: calc(32px + 12px * var(--ss-touch)); justify-content: center; padding: 0; }
 [data-ss-theme='linear'] .ln-sidebar--collapsed :is(.ln-sidebar__label, .ln-sidebar__count) { display: none; }
 [data-ss-theme='linear'] .ln-sidebar--collapsed .ln-sidebar__footer { padding-inline: 0; display: flex; justify-content: center; overflow: hidden; }
 
@@ -272,7 +272,7 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  height: 24px; /* measured breadcrumb is 28px in the header; 24 here keeps it inline with 24px controls */
+  height: calc(24px + 20px * var(--ss-touch)); /* measured breadcrumb is 28px in the header; 24 here keeps it inline with 24px controls */
   padding: 0 6px;
   border-radius: var(--ln-r-control);
   color: var(--ln-fg-3);
@@ -299,8 +299,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-width: 28px;
-  height: 28px;
+  min-width: calc(28px + 16px * var(--ss-touch));
+  height: calc(28px + 16px * var(--ss-touch));
   padding: 0 6px;
   border: 0;
   border-radius: var(--ln-r-control);
@@ -416,3 +416,11 @@
 [data-ss-theme='linear'] .ln-link[data-pressed] { color: var(--ln-fg); }
 [data-ss-theme='linear'] .ln-link[data-disabled] { opacity: 0.5; cursor: default; }
 [data-ss-theme='linear'] .ln-link__ext { display: inline-flex; opacity: 0.8; }
+
+/* ---- touch: the stepper button gets a 44px row */
+[data-ss-theme='linear'] .ln-steps__btn { min-height: calc(44px * var(--ss-touch)); }
+
+/* ---- no hover on touch screens: the section fold chevron stays visible */
+@media (hover: none) {
+  [data-ss-theme='linear'] .ln-sidebar__fold { opacity: 1; }
+}

@@ -77,8 +77,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: calc(28px + 16px * var(--ss-touch));
+  height: calc(28px + 16px * var(--ss-touch));
   padding: 0;
   border: var(--b-bw) solid transparent;
   background: transparent;
@@ -142,8 +142,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: calc(32px + 12px * var(--ss-touch));
+  height: calc(32px + 12px * var(--ss-touch));
   padding: 0;
   border: var(--b-bw) solid transparent;
   background: transparent;
