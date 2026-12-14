@@ -172,6 +172,10 @@
      card's material shows through behind the rows (iOS's system background is for a
      full-screen list). */
   .glass-card .glass-list--plain .glass-list__box { background: transparent; }
+  /* Grouped content inside a card (table, accordion, inset list) keeps its rounded group but
+     drops the opaque white of iOS's grouped background for a translucent fill, so it reads
+     as a group on the card instead of a white slab over its glass. */
+  .glass-card :is(.glass-table-wrap, .glass-acc, .glass-list--inset .glass-list__box) { background: var(--gl-fill-4); }
 
   .glass-list__item {
     position: relative;
