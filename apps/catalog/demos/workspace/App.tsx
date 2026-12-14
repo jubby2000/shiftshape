@@ -116,7 +116,10 @@ export default function App() {
     <SettingsScreen {...props} />
   );
 
+  // Pinned: the nav bar stays at the top while the screen scrolls under it, as in iOS and
+  // Material apps. The page background fills the gaps around the simulation alert.
   const header = (
+    <Box sticky width="full" className="bg-[var(--ss-page-bg)]">
     <Column gap="none">
       <NavBar
         size="small"
@@ -154,6 +157,7 @@ export default function App() {
       )}
       <Separator />
     </Column>
+    </Box>
   );
 
   return (

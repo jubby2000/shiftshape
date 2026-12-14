@@ -241,6 +241,8 @@
   gap: var(--p-space-300);
   box-sizing: border-box;
   padding: var(--p-space-300) var(--p-space-400);
+  /* The page background, so content scrolling under a pinned nav bar stays hidden. */
+  background: var(--p-color-bg);
   color: var(--p-color-text);
 }
 [data-ss-theme='polaris'] .polaris-navbar__row {
