@@ -1,6 +1,6 @@
 {
   "name": "@shiftshape/theme-carbon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "IBM Carbon theme for Shiftshape, a themeable React component library.",
   "license": "MIT",
   "author": "Jacob Barlow",
@@ -47,7 +47,7 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
-    "@shiftshape/core": "^0.1.0",
+    "@shiftshape/core": "^0.2.0",
     "react-aria": "^3.54.0",
     "react-aria-components": "^1.23.0"
   },
