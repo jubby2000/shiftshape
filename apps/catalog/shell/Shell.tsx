@@ -39,7 +39,7 @@ function useParam<T extends string>(key: string, fallback: T): [T, (v: T) => voi
 function ShellInner() {
   const pathname = usePathname();
   const fromPath = decodeURIComponent(pathname.split('/')[1] ?? '');
-  const component: string = catalogNames.includes(fromPath) ? fromPath : 'Button';
+  const component: string = catalogNames.includes(fromPath) ? fromPath : 'GettingStarted';
   const sp = useSearchParams();
   const router = useRouter();
   const [themeId, setThemeId] = useParam<string>('theme', 'material');
