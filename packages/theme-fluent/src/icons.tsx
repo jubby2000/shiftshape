@@ -30,6 +30,22 @@ const make =
 
 const dot = (cx: number, cy: number, r = 0.9) => <circle cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />;
 
+/** Settings cog: 8 even teeth around a ring; the round stroke joins soften them, as in Fluent's Settings icon. */
+function gear(): string {
+  const pts: string[] = [];
+  const teeth = 8;
+  const R = 7.6;
+  const r = 5.9;
+  const w = (Math.PI * 2) / teeth;
+  for (let i = 0; i < teeth; i++) {
+    for (const [d, rad] of [[-0.28, r], [-0.15, R], [0.15, R], [0.28, r]] as const) {
+      const t = i * w + d * w;
+      pts.push(`${(10 + rad * Math.sin(t)).toFixed(2)} ${(10 - rad * Math.cos(t)).toFixed(2)}`);
+    }
+  }
+  return `M${pts.join('L')}Z`;
+}
+
 export const icons: Theme['icons'] = {
   add: make(<path d="M10 4v12M4 10h12" />),
   close: make(<path d="M5 5l10 10M15 5L5 15" />),
@@ -67,7 +83,7 @@ export const icons: Theme['icons'] = {
   settings: make(
     <>
       <circle cx={10} cy={10} r={2.5} />
-      <path d="M10 2.5l1.2 2 2.3-.5.9 2.2 2.2.9-.5 2.3 2 1.1-2 1.2.5 2.3-2.2.9-.9 2.2-2.3-.5-1.2 2-1.2-2-2.3.5-.9-2.2-2.2-.9.5-2.3-2-1.1 2-1.2-.5-2.3 2.2-.9.9-2.2 2.3.5z" transform="translate(0 -.4) scale(1 1)" />
+      <path d={gear()} />
     </>,
   ),
   home: make(<path d="M3.5 9L10 3.5 16.5 9v7a1 1 0 0 1-1 1h-3.5v-5h-4v5H4.5a1 1 0 0 1-1-1z" />),

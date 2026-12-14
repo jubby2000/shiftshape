@@ -159,6 +159,8 @@
   position: relative;
   display: inline-flex;
 }
+/* Carbon's 16px glyphs read too small over a 12px label in a bottom bar; Carbon ships 20px sizes too. */
+[data-ss-theme='carbon'] .carbon-tabbar__icon svg { width: 20px; height: 20px; }
 [data-ss-theme='carbon'] .carbon-tabbar__icon .carbon-count {
   position: absolute;
   inset-block-start: -0.375rem;

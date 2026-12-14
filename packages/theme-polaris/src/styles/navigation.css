@@ -108,7 +108,7 @@
   flex: 1 1 0;
   flex-direction: column;
   align-items: center;
-  gap: var(--p-space-050);
+  gap: var(--p-space-100);
   min-width: 0;
   box-sizing: border-box;
   min-height: calc(44px * var(--ss-touch)); /* 42px tall otherwise */
