@@ -18,6 +18,7 @@ import {
 import { Icon, useThemeOptions, type Key, type ThemeComponents } from '@shiftshape/core';
 import { useGlass } from '../lib/glass';
 import { usePlatform } from '../lib/platform';
+import { GlassIconFill } from '../icons';
 import { Pod } from '../lib/navigation-pod';
 import { useLargeTitleCollapse } from '../lib/navigation-collapse';
 import { dotWindow, pageRange } from '../lib/navigation-pages';
@@ -109,7 +110,8 @@ const TabBar: ThemeComponents['TabBar'] = ({ items, selectedKey, defaultSelected
               {({ isSelected }) => (
                 <>
                   <span className="glass-tabbar__icon" aria-hidden>
-                    {isSelected && it.selectedIcon ? it.selectedIcon : it.icon}
+                    {/* iOS tab bars draw filled glyphs (house.fill, gearshape.fill, ...) */}
+                    <GlassIconFill value>{isSelected && it.selectedIcon ? it.selectedIcon : it.icon}</GlassIconFill>
                     <CountBadge badge={it.badge} />
                   </span>
                   <span className="glass-tabbar__label">{it.label}</span>

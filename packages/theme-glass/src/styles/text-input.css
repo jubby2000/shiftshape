@@ -132,6 +132,50 @@
     cursor: text;
   }
 
+  /*
+   * iOS form row: a labeled single-line TextField is one row, as in a SwiftUI Form or the
+   * Settings app: label on the leading edge in body text, value right-aligned, no filled box.
+   * Standalone it is a white 44pt row with 10pt corners; inside a Card (already the white
+   * group) it is a plain row with a hairline under it. macOS keeps the label above the bezel.
+   * First value = iOS, second = macOS (see the header).
+   */
+  .glass-tf:not(.glass-tf--multi):has(> .glass-field__label) {
+    --f-bg: var(--gl-on-mac, transparent) var(--gl-on-ios, light-dark(#fff, rgb(255 255 255 / 0.06)));
+    --f-edge-w: var(--gl-on-mac, 0px) var(--gl-on-ios, 0.5px);
+    --f-inner: var(--gl-on-mac, #0000) var(--gl-on-ios, light-dark(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.35)));
+    --f-px: var(--gl-on-mac, 0px) var(--gl-on-ios, 6px);
+    display: var(--gl-on-mac, grid) var(--gl-on-ios, flex);
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: var(--gl-on-mac, center) var(--gl-on-ios, stretch);
+    box-sizing: border-box;
+    min-height: var(--gl-on-mac, 44px) var(--gl-on-ios, 0);
+    padding: var(--gl-on-mac, 0 16px) var(--gl-on-ios, 0);
+    border-radius: var(--gl-on-mac, 10px) var(--gl-on-ios, 0);
+    background: var(--gl-on-mac, var(--gl-grouped-bg-2)) var(--gl-on-ios, transparent);
+  }
+  .glass-tf:not(.glass-tf--multi):has(> .glass-field__label) > .glass-field__label {
+    margin: var(--gl-on-mac, 0) var(--gl-on-ios, 0 0 6px);
+    font: var(--gl-on-mac, 400 var(--gl-fs-body) / var(--gl-lh-body) var(--ss-font)) var(--gl-on-ios, 400 var(--gl-fs-small) / var(--gl-lh-small) var(--ss-font));
+    color: var(--gl-on-mac, var(--gl-text)) var(--gl-on-ios, var(--gl-text-2));
+    white-space: var(--gl-on-mac, nowrap) var(--gl-on-ios, normal);
+  }
+  .glass-tf:not(.glass-tf--multi):has(> .glass-field__label) .glass-field__input {
+    text-align: var(--gl-on-mac, end) var(--gl-on-ios, start);
+  }
+  .glass-tf:not(.glass-tf--multi):has(> .glass-field__label) > :is(.glass-field__desc, .glass-field__error, .glass-field__count) {
+    grid-column: 1 / -1;
+    margin-block-end: var(--gl-on-mac, 8px) var(--gl-on-ios, 0);
+  }
+  .glass-card .glass-tf:not(.glass-tf--multi):has(> .glass-field__label) {
+    padding: var(--gl-on-mac, 0) var(--gl-on-ios, 0);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: var(--gl-on-mac, inset 0 -0.5px 0 var(--gl-sep)) var(--gl-on-ios, none);
+  }
+  /* the last row of a group has no hairline under it (iOS sections end at the group edge) */
+  .glass-card .glass-tf:not(.glass-tf--multi):has(> .glass-field__label):last-child { box-shadow: none; }
+
   /* ------------------------------------------------------------ SearchField */
   .glass-sf {
     --f-h: calc(var(--gl-h-md) - var(--gl-ios) * 8px);

@@ -168,14 +168,19 @@
   .glass-list--inset { padding-inline: var(--gl-on-mac, 16px) var(--gl-on-ios, 0); }
   .glass-list--inset .glass-list__box { padding: 0; border-radius: var(--gl-on-mac, 10px) var(--gl-on-ios, 8px); background: var(--gl-on-mac, var(--gl-grouped-bg-2)) var(--gl-on-ios, var(--gl-mac-control-bg)); box-shadow: var(--gl-on-mac, none) var(--gl-on-ios, inset 0 0 0 0.5px var(--gl-sep)); }
   .glass-list--plain .glass-list__box { padding: var(--gl-on-mac, 0) var(--gl-on-ios, 4px); background: var(--gl-on-mac, var(--gl-system-bg)) var(--gl-on-ios, transparent); }
-  /* Inside a card the list is content of the card: no opaque sheet of its own, so a glass
-     card's material shows through behind the rows (iOS's system background is for a
-     full-screen list). */
-  .glass-card .glass-list--plain .glass-list__box { background: transparent; }
-  /* Grouped content inside a card (table, accordion, inset list) keeps its rounded group but
-     drops the opaque white of iOS's grouped background for a translucent fill, so it reads
-     as a group on the card instead of a white slab over its glass. */
-  .glass-card :is(.glass-table-wrap, .glass-acc, .glass-list--inset .glass-list__box) { background: var(--gl-fill-4); }
+  /* Inside a card, lists, tables and accordions are part of the card's group, as rows of an
+     iOS section: no sheet, panel or ring of their own (the card is already the white group). */
+  .glass-card :is(.glass-list--plain .glass-list__box, .glass-list--inset .glass-list__box, .glass-table-wrap, .glass-acc) {
+    background: transparent;
+    box-shadow: none;
+  }
+  /* The card's 16px padding is already the row inset, so iOS list and accordion rows don't add their own. */
+  .glass-card .glass-list__box { padding-inline: var(--gl-on-mac, 0) var(--gl-on-ios, 4px); }
+  .glass-card .glass-list__item { padding-inline: var(--gl-on-mac, 0) var(--gl-on-ios, 8px); }
+  .glass-card .glass-list__body { padding-inline-end: var(--gl-on-mac, 0) var(--gl-on-ios, 6px); }
+  .glass-card .glass-acc__trigger { padding-inline: var(--gl-on-mac, 0) var(--gl-on-ios, 4px); }
+  .glass-card .glass-acc__item + .glass-acc__item::before { inset-inline: 0; }
+  .glass-card .glass-acc__content { padding-inline: var(--gl-on-mac, 0) var(--gl-on-ios, 22px 4px); }
 
   .glass-list__item {
     position: relative;
