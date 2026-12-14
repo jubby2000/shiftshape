@@ -72,7 +72,7 @@ export const icons: Theme['icons'] = {
       <rect x={13} y={14} width={5} height={6} />
     </>,
   ),
-  home: make(<path d="M3 11.5L12 3.5l9 8M5.5 9.5v11h13v-11M10 20.5v-6h4v6" />),
+  home: make(<path d="M4 10L12 3.5 20 10v10.5H4zM10 20.5v-6h4v6" />),
   person: make(
     <>
       <rect x={8} y={3.5} width={8} height={8} />

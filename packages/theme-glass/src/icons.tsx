@@ -31,6 +31,28 @@ function make(body: ReactNode, opts: { dir?: boolean } = {}) {
   };
 }
 const P = ({ d }: { d: string }) => <path d={d} />;
+
+/**
+ * SF Symbols "gearshape": 8 even, broad teeth on a ring. Generated so every tooth matches;
+ * the round stroke joins give the soft corners.
+ */
+function gear(): string {
+  const teeth = 8;
+  const R = 9.1; // tooth tips
+  const r = 7.2; // body: short, broad teeth on a round body
+  const w = (Math.PI * 2) / teeth;
+  const at = (turns: number, rad: number) => {
+    const t = turns * w;
+    return `${(12 + rad * Math.sin(t)).toFixed(2)} ${(12 - rad * Math.cos(t)).toFixed(2)}`;
+  };
+  // Each tooth: flank up, arc along the tip circle, flank down, then arc along the body
+  // circle to the next tooth, so the body reads as a circle, not a polygon.
+  let d = `M${at(-0.29, r)}`;
+  for (let i = 0; i < teeth; i++) {
+    d += `L${at(i - 0.21, R)}A${R} ${R} 0 0 1 ${at(i + 0.21, R)}L${at(i + 0.29, r)}A${r} ${r} 0 0 1 ${at(i + 0.71, r)}`;
+  }
+  return `${d}Z`;
+}
 const dot = (cx: number, cy: number, r = 1) => <circle cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />;
 
 export const icons: Theme['icons'] = {
@@ -48,8 +70,8 @@ export const icons: Theme['icons'] = {
   more: make(<>{dot(6, 12, 1.5)}{dot(12, 12, 1.5)}{dot(18, 12, 1.5)}</>),
   settings: make(
     <>
-      <P d="M10.3 3.8h3.4l.5 2.1 1.3.7 2-.7 1.7 3-1.5 1.5v1.4l1.5 1.5-1.7 3-2-.7-1.3.7-.5 2.1h-3.4l-.5-2.1-1.3-.7-2 .7-1.7-3 1.5-1.5v-1.4L4.8 9.9l1.7-3 2 .7 1.3-.7z" />
-      <circle cx="12" cy="12" r="2.8" />
+      <P d={gear()} />
+      <circle cx="12" cy="12" r="3.2" />
     </>,
   ),
   home: make(<P d="M4 11l8-6.5 8 6.5M6 9.5V18a2 2 0 002 2h2.5v-5h3v5H16a2 2 0 002-2V9.5" />),
