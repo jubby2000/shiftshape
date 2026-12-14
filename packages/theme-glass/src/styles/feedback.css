@@ -136,6 +136,8 @@
   .glass-alert--positive { --a-c: var(--gl-green); }
   .glass-alert--warning { --a-c: var(--gl-orange); }
   .glass-alert--critical { --a-c: var(--gl-red); }
+  /* Inside a card: a translucent fill instead of iOS's opaque white grouped tile. */
+  .glass-card .glass-alert { background: var(--gl-fill-4); }
   .glass-alert__symbol { flex: none; display: inline-flex; color: var(--a-c); font-size: calc(18px + var(--gl-ios) * 4px); }
   .glass-alert__text { flex: 1; min-width: 0; }
   .glass-alert__title { font: 600 var(--gl-fs-headline) / var(--gl-lh-headline) var(--ss-font); letter-spacing: var(--gl-tr-headline); }
