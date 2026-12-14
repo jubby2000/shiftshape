@@ -1,6 +1,6 @@
 {
   "name": "@shiftshape/theme-fluent",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Microsoft Fluent 2 theme for Shiftshape, a themeable React component library.",
   "license": "MIT",
   "author": "Jacob Barlow",
@@ -46,7 +46,7 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
-    "@shiftshape/core": "^0.2.0",
+    "@shiftshape/core": "^0.2.1",
     "react-aria": "^3.54.0",
     "react-aria-components": "^1.23.0"
   },

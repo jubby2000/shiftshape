@@ -9,7 +9,7 @@ import { components, docs, props, snippets, themes, types } from './data';
 import { closeBrowser, renderPreview } from './preview';
 
 const server = new McpServer(
-  { name: 'shiftshape', version: '0.2.0' },
+  { name: 'shiftshape', version: '0.2.1' },
   {
     instructions: [
       'Shiftshape is a React component library: one API (@shiftshape/core) and swappable themes (@shiftshape/theme-*).',

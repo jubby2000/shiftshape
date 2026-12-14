@@ -12,7 +12,9 @@
     "build:packages": "node scripts/build-packages.mjs",
     "pack:packages": "mkdir -p packed && npm pack --workspace packages --pack-destination packed",
     "build:mcp": "npm run build -w @shiftshape/mcp",
-    "publish:packages": "npm publish -w packages --access public"
+    "publish:packages": "npm publish -w packages --access public",
+    "release": "node scripts/release.mjs",
+    "publish:new": "node scripts/publish-new.mjs"
   },
   "devDependencies": {
     "tsup": "^8.5.1"
