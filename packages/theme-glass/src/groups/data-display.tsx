@@ -26,10 +26,8 @@ import {
   TreeItem,
   TreeItemContent,
 } from 'react-aria-components';
-import { Icon, useLayout, useThemeOptions, type SortDescriptor, type TableColumn, type TableProps, type TreeNode, type ThemeComponents, type Key } from '@shiftshape/core';
-import { useGlass } from '../lib/glass';
+import { Icon, useLayout, type SortDescriptor, type TableColumn, type TableProps, type TreeNode, type ThemeComponents, type Key } from '@shiftshape/core';
 import { concentric } from '../lib/layout-concentric';
-import { usePlatform } from '../lib/platform';
 import { initials } from '../lib/data-display-person';
 
 // Apple: Table, List, Tree, Card, Accordion, Avatar, AvatarGroup, Badge, TagGroup, Separator.
@@ -244,17 +242,15 @@ const Tree: ThemeComponents['Tree'] = ({ 'aria-label': ariaLabel, items, selecti
 /* -------------------------------------------------------------------- Card */
 // A widget-like rounded card. elevated = glass in liquid mode, a lifted grouped surface in frosted;
 // filled = secondarySystemGroupedBackground; outlined = hairline only.
+// Cards are content, so they are never Liquid Glass, in any glass mode. Apple's HIG:
+// "Don't use Liquid Glass in the content layer." Glass is for controls and navigation that
+// float above content (tab bar, toolbars, sidebar, menus, sheets).
 const Card: ThemeComponents['Card'] = ({ children, title, subtitle, media, actions, headerAction, variant = 'elevated', onPress }) => {
-  const { glass } = useThemeOptions();
   const depth = useLayout().depth;
-  const g = useGlass({ material: 'regular', radius: usePlatform() === 'ios' ? 22 : 12 });
-  const panel = variant === 'elevated' && glass === 'liquid';
   return (
     <article
-      ref={panel ? g.ref : undefined}
-      className={cx('glass-card', `glass-card--${variant}`, onPress && 'glass-card--press', panel && g.className)}
+      className={cx('glass-card', `glass-card--${variant}`, onPress && 'glass-card--press')}
       style={{
-        ...(panel ? g.style : {}),
         // Rule 12: Card padding is the 16px of head/body; its default corner is 22 (iOS) / 12 (macOS), squircle-scaled.
         ...concentric({ parentDepth: depth, padding: '16px', fallback: 'calc((12px + var(--gl-ios) * 10px) * var(--gl-k, 1))' }),
       }}
