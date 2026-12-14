@@ -56,7 +56,15 @@ npm run pack:packages    # .tgz files in ./packed, to try in another app with np
 
 Each package's `exports` also has a `shiftshape-source` condition that points at `src/`. The catalog resolves it (see `apps/catalog/next.config.mjs` and its tsconfig), so it runs from source and never needs a build. Published apps get `dist/`.
 
-Publishing: `npm run publish:packages` after `npm login` (only `packages/*`; the catalog app is private). Every package runs its build in `prepack`.
+### Releasing
+
+All packages share one version. To release:
+
+1. On a branch, run `npm run release patch` (or `minor`, `major`, or an exact `x.y.z`). It bumps every package, the internal `@shiftshape/*` ranges, the MCP server's version and the lockfile.
+2. Commit, open a PR and merge it.
+3. [`publish.yml`](.github/workflows/publish.yml) builds, smoke-tests the MCP server and publishes every version that npm doesn't have yet, with provenance. It then tags `vX.Y.Z` and creates a GitHub release with generated notes.
+
+The workflow signs in with npm trusted publishing, so no token is stored. Each package needs it set up once on npmjs.com: package → Settings → Trusted Publisher → GitHub Actions, owner `jubby2000`, repository `shiftshape`, workflow `publish.yml`. `npm run publish:new -- --dry-run` lists what would be published. The manual fallback is `npm run publish:packages` after `npm login` (only `packages/*`; the catalog app is private). Every package runs its build in `prepack`.
 
 ## AI tools
 

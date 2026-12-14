@@ -1,0 +1,49 @@
+# Publishes the packages to npm when a version bump lands on main.
+# Bump with `npm run release patch|minor|major` on a branch, open a PR, merge it.
+# Versions already on npm are skipped, so pushes without a bump do nothing.
+#
+# Auth: npm trusted publishing (OIDC). No token is stored; npm trusts this workflow file
+# for each package (npmjs.com -> package -> Settings -> Trusted Publisher).
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/*/package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write # tag and create the GitHub release
+  id-token: write # npm trusted publishing and provenance
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # npm 11.5+ (bundled with Node 24) is needed for trusted publishing.
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run build:packages
+      - run: npm run build:mcp
+      - name: MCP smoke test
+        run: node packages/mcp/scripts/smoke.mjs
+      - name: Publish new versions
+        id: publish
+        run: node scripts/publish-new.mjs
+      - name: Tag and create a GitHub release
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./packages/core/package.json').version")
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --generate-notes

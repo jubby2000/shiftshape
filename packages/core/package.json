@@ -1,6 +1,6 @@
 {
   "name": "@shiftshape/core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Shiftshape core: one component API for many themes. ThemeProvider, layout primitives and the shared contract, built on React Aria.",
   "license": "MIT",
   "author": "Jacob Barlow",
