@@ -239,7 +239,7 @@
   animation: ss-panel-in-end var(--ss-shell-duration, 240ms) var(--ss-shell-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 .ss-sheet-panel[data-placement='start'] { inset-inline-end: auto; inset-inline-start: var(--ss-space-xs, 8px); animation-name: ss-panel-in-start; }
-.ss-sheet-panel > * { flex: 1; min-height: 0; display: flex; }
+.ss-sheet-panel > * { flex: 1; min-height: 0; min-width: 0; display: flex; }
 .ss-sheet-panel[data-state='closing'] {
   transform: translateX(calc(100% + 16px));
   transition: transform 200ms ease-in;
